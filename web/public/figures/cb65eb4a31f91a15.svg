@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-98.0 -88.5 196.1 129.4" width="196" height="129" role="img">
+
+<circle cx="0.0" cy="-68.5" r="2.81" fill="#133565" stroke="none" stroke-width="1.1"/>
+<circle cx="-17.1" cy="-50.0" r="2.81" fill="#133565" stroke="none" stroke-width="1.1"/>
+<circle cx="17.1" cy="-50.0" r="2.81" fill="#133565" stroke="none" stroke-width="1.1"/>
+<circle cx="-34.3" cy="-31.4" r="2.81" fill="#133565" stroke="none" stroke-width="1.1"/>
+<circle cx="0.0" cy="-31.4" r="2.81" fill="#133565" stroke="none" stroke-width="1.1"/>
+<circle cx="34.3" cy="-31.4" r="2.81" fill="#133565" stroke="none" stroke-width="1.1"/>
+<circle cx="-51.4" cy="-12.9" r="2.81" fill="#133565" stroke="none" stroke-width="1.1"/>
+<circle cx="-17.1" cy="-12.9" r="2.81" fill="#133565" stroke="none" stroke-width="1.1"/>
+<circle cx="17.1" cy="-12.9" r="2.81" fill="#133565" stroke="none" stroke-width="1.1"/>
+<circle cx="51.4" cy="-12.9" r="2.81" fill="#133565" stroke="none" stroke-width="1.1"/>
+<path d="M 0.0 -68.5 L -17.1 -50.0" fill="none" stroke="#aab3bf" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 0.0 -68.5 L 17.1 -50.0" fill="none" stroke="#aab3bf" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M -17.1 -50.0 L -34.3 -31.4" fill="none" stroke="#aab3bf" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M -17.1 -50.0 L 0.0 -31.4" fill="none" stroke="#aab3bf" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 17.1 -50.0 L 0.0 -31.4" fill="none" stroke="#aab3bf" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 17.1 -50.0 L 34.3 -31.4" fill="none" stroke="#aab3bf" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M -34.3 -31.4 L -51.4 -12.9" fill="none" stroke="#aab3bf" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M -34.3 -31.4 L -17.1 -12.9" fill="none" stroke="#aab3bf" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 0.0 -31.4 L -17.1 -12.9" fill="none" stroke="#aab3bf" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 0.0 -31.4 L 17.1 -12.9" fill="none" stroke="#aab3bf" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 34.3 -31.4 L 17.1 -12.9" fill="none" stroke="#aab3bf" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 34.3 -31.4 L 51.4 -12.9" fill="none" stroke="#aab3bf" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M -51.4 -12.9 L -68.5 5.7" fill="none" stroke="#aab3bf" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M -51.4 -12.9 L -34.3 5.7" fill="none" stroke="#aab3bf" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M -17.1 -12.9 L -34.3 5.7" fill="none" stroke="#aab3bf" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M -17.1 -12.9 L 0.0 5.7" fill="none" stroke="#aab3bf" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 17.1 -12.9 L 0.0 5.7" fill="none" stroke="#aab3bf" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 17.1 -12.9 L 34.3 5.7" fill="none" stroke="#aab3bf" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 51.4 -12.9 L 34.3 5.7" fill="none" stroke="#aab3bf" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 51.4 -12.9 L 68.5 5.7" fill="none" stroke="#aab3bf" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-80.5" y="5.7" width="24.0" height="17.7" rx="0.0" fill="none" stroke="#133565" stroke-width="1.5"/>
+<text x="-68.5" y="14.6" fill="#133565" font-size="10.5" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">C₀</text>
+<rect x="-46.3" y="5.7" width="24.0" height="17.7" rx="0.0" fill="none" stroke="#133565" stroke-width="1.5"/>
+<text x="-34.3" y="14.6" fill="#133565" font-size="10.5" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">C₁</text>
+<rect x="-12.0" y="5.7" width="24.0" height="17.7" rx="0.0" fill="none" stroke="#133565" stroke-width="1.5"/>
+<text x="0.0" y="14.6" fill="#133565" font-size="10.5" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">C₂</text>
+<rect x="22.3" y="5.7" width="24.0" height="17.7" rx="0.0" fill="none" stroke="#133565" stroke-width="1.5"/>
+<text x="34.3" y="14.6" fill="#133565" font-size="10.5" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">C₃</text>
+<rect x="56.5" y="5.7" width="24.0" height="17.7" rx="0.0" fill="none" stroke="#133565" stroke-width="1.5"/>
+<text x="68.5" y="14.6" fill="#133565" font-size="10.5" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">C₄</text>
+</svg>

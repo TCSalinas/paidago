@@ -1,0 +1,124 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{paes_estilo}
+
+\setencabezadoMdos{PAES M2 \textbar\ Funciones}{Módulo 05: Seno y Coseno}
+
+\begin{document}
+
+\portadaMdos{PAES M2 -- EJE ÁLGEBRA Y FUNCIONES \textbar\ MÓDULO 05}{Funciones Trigonométricas: Seno y Coseno}{Radianes, circunferencia unitaria, amplitud, período, traslaciones y modelamiento}
+
+\begin{estratega}[Mentalidad del Estratega M2: Ondas Periódicas bajo Control]
+En PAES M2, $\sen(x)$ y $\cos(x)$ dejan de vivir solo dentro de un triángulo y pasan a ser \textbf{funciones reales} definidas en radianes para modelar mareas, péndulos, temperatura u ondas. Tu objetivo es leer de un vistazo \textbf{cuatro datos clave} a partir de la fórmula o la curva: punto de partida, amplitud $|A|$, período $T$ y línea central $D$.
+\end{estratega}
+
+\begin{definicion}{1. Medida en Radianes y Circunferencia Unitaria ($r = 1$)}
+\begin{minipage}[t]{0.55\textwidth}
+\vspace{0pt}
+En funciones trigonométricas, el eje $X$ se mide en \textbf{radianes}: una vuelta completa equivale a $360^\circ = 2\pi\text{ rad}$, por lo que $\mathbf{180^\circ = \pi\text{ rad}}$. Para convertir:
+\[
+    \text{rad} = \text{grados}\cdot \frac{\pi}{180^\circ} \qquad\qquad \text{grados} = \text{rad}\cdot \frac{180^\circ}{\pi}
+\]
+En la circunferencia unitaria centrada en el origen, cada ángulo $\theta$ marca un punto $P(\mathbf{\cos\theta},\; \mathbf{\sen\theta})$:
+\begin{itemize}[leftmargin=1.2em]
+    \item \textbf{Dominio:} $\R$ \qquad \textbf{Recorrido base:} $[-1,\; 1]$.
+    \item \textbf{Paridad clave:} $\cos(-x) = \cos(x)$ (par) y $\sen(-x) = -\sen(x)$ (impar).
+    \item \textbf{Ángulos notables en radianes:} $\frac{\pi}{6}=30^\circ$, $\frac{\pi}{4}=45^\circ$, $\frac{\pi}{3}=60^\circ$, $\frac{\pi}{2}=90^\circ$.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}
+\vspace{0pt}
+\begin{center}
+\begin{tikzpicture}[scale=1.18]
+    \draw[->, gray] (-1.4,0) -- (1.45,0) node[right, font=\tiny] {$X\,(\cos)$};
+    \draw[->, gray] (0,-1.4) -- (0,1.45) node[above, font=\tiny] {$Y\,(\sen)$};
+    \draw[thick, demreblue] (0,0) circle (1.05cm);
+    \draw[dashed, estrategaorange] (0,0) -- (50:1.05cm);
+    \fill[m2purple] (50:1.05cm) circle (1.8pt);
+    \draw[thick, estrategaorange] (0.32,0) arc (0:50:0.32) node[midway, right=1pt, font=\tiny] {$\theta$};
+    \draw[dotted, thick, m2purple] (50:1.05cm) -- ({1.05*cos(50)},0) node[below, font=\tiny] {$\cos\theta$};
+    \draw[dotted, thick, softgreen!90!black] (50:1.05cm) -- (0,{1.05*sin(50)}) node[left=1pt, font=\tiny, fill=demrecyan!5, inner sep=1pt] {$\sen\theta$};
+    \node[above right, font=\tiny\bfseries, m2purple] at (50:1.05cm) {$P(\cos\theta,\sen\theta)$};
+    \node[below right, font=\tiny, darkgray] at (1.05,0) {$(1,0)$};
+    \node[above right, font=\tiny, darkgray] at (0,1.05) {$(0,1)$};
+    \node[above left, font=\tiny, darkgray] at (-1.05,0) {$(-1,0)$};
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+\end{definicion}
+
+\begin{definicion}{2. Gráficas Base y Parámetros $f(x) = A\sen(Bx + C) + D$ y $g(x) = A\cos(Bx + C) + D$}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=12.6cm, height=4.4cm,
+    axis lines=middle,
+    xmin=-0.3, xmax=6.6, ymin=-1.35, ymax=1.45,
+    xtick={0, 1.5708, 3.14159, 4.71239, 6.28318},
+    xticklabels={$0$, $\frac{\pi}{2}$, $\pi$, $\frac{3\pi}{2}$, $2\pi$},
+    ytick={-1, 1},
+    grid=major, grid style={dashed, gray!25},
+    tick label style={font=\scriptsize},
+    legend style={at={(0.98,0.97)}, anchor=north east, font=\scriptsize, fill=white, fill opacity=0.92, draw=bordergray}
+]
+    \addplot[domain=0:6.28318, samples=90, very thick, demreblue] {sin(deg(x))};
+    \addlegendentry{$y = \sen(x)$ (parte en $0$)}
+    \addplot[domain=0:6.28318, samples=90, very thick, m2purple, dashed] {cos(deg(x))};
+    \addlegendentry{$y = \cos(x)$ (parte en máx. $1$)}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+Para $f(x) = A\sen(Bx + C) + D$ o $g(x) = A\cos(Bx + C) + D$ ($A \neq 0,\; B \neq 0$):
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Parámetro} & \textbf{Fórmula exacta} & \textbf{Efecto geométrico} \\
+\midrule
+Amplitud ($|A|$) & Distancia del eje medio al pico & Estira verticalmente; $A < 0$ invierte la onda \\
+Período ($T$) & $T = \dfrac{2\pi}{|B|}$ & Ciclo completo (mayor $|B| \to$ menor $T$) \\
+Desfase horizontal & $-\dfrac{C}{B}$ (de $Bx + C = 0$) & Izquierda si $C/B > 0$; derecha si $C/B < 0$ \\
+Desplazamiento vertical ($D$) & Recta media $y = D$ & Sube o baja toda la onda en $D$ unidades \\
+Recorrido (Rango) & $[D - |A|,\; D + |A|]$ & \textbf{Mínimo:} $D - |A|$ \textbar\ \textbf{Máximo:} $D + |A|$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{definicion}
+
+\newpage
+\begin{atajo}[Signos en los Cuadrantes y Truco de los Extremos]
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{Regla «TODAS SIN TA COS»:} I cuadrante: todas $+$ \textbar\ II: solo $\sen$ $+$ \textbar\ III: solo $\tan$ $+$ \textbar\ IV: solo $\cos$ $+$. Así sabes al instante que $\sen\!\left(\frac{5\pi}{4}\right)$ (III cuadrante) es $-\frac{\sqrt{2}}{2}$.
+    \item \textbf{¿Te piden máximo o mínimo en un modelo?} Nunca evalúes en radianes raros si solo preguntan el máximo/mínimo global: el $\sen(\dots)$ y el $\cos(\dots)$ siempre oscilan entre $\mathbf{-1}$ y $\mathbf{+1}$. Reemplaza toda la función trigonométrica por $1$ y por $-1$ y listo.
+    \item \textbf{¡Cuidado con signo menos delante!:} En $h(t) = 12 - 5\sen(2t + \frac{\pi}{6})$, el valor \textbf{máximo} ocurre cuando $\sen(\dots) = -1$: $h_{\text{máx}} = 12 - 5(-1) = \mathbf{17}$.
+\end{itemize}
+\end{atajo}
+
+\begin{ejemplo}{1. Evaluación PAES M2, lectura gráfica y modelamiento periódico}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item \textbf{PAES M2 2026:} Considera $f(x) = 5\sen(x + \pi)$. Calcula $f(\pi/4)$.
+    \begin{align*}
+        f\!\left(\frac{\pi}{4}\right) &= 5\sen\!\left(\frac{\pi}{4} + \pi\right) = 5\sen\!\left(\frac{5\pi}{4}\right) \\
+        &= 5\left(-\frac{\sqrt{2}}{2}\right) = \mathbf{-\frac{5\sqrt{2}}{2}} \qquad\text{(III cuadrante, ref. }45^\circ\text{)}.
+    \end{align*}
+
+    \item \textbf{Lectura de parámetros:} En $g(x) = -3\cos(4x) + 2$, identifica amplitud, período y recorrido.
+    \[
+        |A| = |-3| = \mathbf{3}, \qquad T = \frac{2\pi}{4} = \mathbf{\frac{\pi}{2}}, \qquad \text{Rec} = [2 - 3,\; 2 + 3] = \mathbf{[-1,\; 5]}.
+    \]
+
+    \item \textbf{Modelo físico (mareas):} La profundidad del agua en un puerto es $h(t) = 3 + 1{,}5\cos\!\left(\frac{\pi}{6}t\right)$ metros ($t$ en horas desde medianoche). ¿Cada cuántas horas se repite la marea alta y cuál es la mínima profundidad?
+    \[
+        T = \frac{2\pi}{\pi/6} = \mathbf{12\text{ horas}}, \qquad h_{\text{mín}} = 3 - 1{,}5 = \mathbf{1{,}5\text{ m}} \quad\text{(en }t = 6\text{ h)}.
+    \]
+\end{enumerate}
+\end{ejemplo}
+
+\begin{demretip}[Errores clásicos en Trigonometría de Funciones]
+\begin{enumerate}[leftmargin=1.4em]
+    \item \textbf{Amplitud nunca es negativa:} En $f(x) = -3\sen(x)$, el signo menos invierte la curva, pero su amplitud sigue siendo $|-3| = 3$.
+    \item \textbf{El período divide por $|B|$, no multiplica:} $\sen(2x)$ completa $2$ ciclos en $[0, 2\pi]$, por lo que se comprime y su período es $\frac{2\pi}{2} = \pi$.
+    \item \textbf{Desfase con factor $B \neq 1$:} En $\sen(2x - \pi)$, factoriza $2$ primero: $\sen\!\left(2\left(x - \frac{\pi}{2}\right)\right)$. El desplazamiento horizontal es $\frac{\pi}{2}$ a la derecha, \textbf{no} $\pi$.
+\end{enumerate}
+\end{demretip}
+
+\end{document}

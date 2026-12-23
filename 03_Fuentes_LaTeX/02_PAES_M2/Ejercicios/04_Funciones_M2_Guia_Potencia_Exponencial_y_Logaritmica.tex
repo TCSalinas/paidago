@@ -1,0 +1,230 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{paes_estilo}
+
+\setencabezadoMdos{PAES M2 \textbar\ Funciones}{Guía 04: Potencia, Exp. y Log.}
+
+\begin{document}
+
+\portadaMdos{GUÍA DE EJERCICIOS PAES M2 \textbar\ MÓDULO 04}{Funciones Potencia, Exponencial y Logarítmica}{18 ejercicios PAES M2 con gráficos, asíntotas, modelamiento y suficiencia}
+
+\begin{instrucciones}
+Esta guía contiene \textbf{18 ejercicios} estilo PAES M2 organizados en función potencia, función exponencial, función logarítmica y \textbf{3 ítems finales de Suficiencia de Datos}. Consulta el solucionario separado para revisar claves y explicaciones.
+\end{instrucciones}
+
+\begin{suficienciabox}
+En las preguntas de Suficiencia de Datos no se pide calcular el valor final, sino decidir si los datos del enunciado junto con \textbf{(1)} y/o \textbf{(2)} bastan para responder. Evalúa siempre \textbf{(1)} por sí sola y luego \textbf{(2)} por separado antes de juntarlas.
+\end{suficienciabox}
+
+\seccionMdos{Parte I: Función Potencia (Preguntas 1 a 8)}
+
+\preguntaMdos{1}{Propuesto \textbar\ Representar} La gráfica de $f(x) = ax^n$ (con $n \in \mathbb{N},\; n > 1$) se muestra a continuación:
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=4.8cm, height=3.8cm,
+    axis lines=middle, xmin=-1.6, xmax=1.6, ymin=-1.8, ymax=0.6,
+    xtick={-1,1}, ytick={-1}, tick label style={font=\tiny}
+]
+    \addplot[domain=-1.3:1.3, samples=50, very thick, demreblue] {-x^2};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+A partir del gráfico, es correcto afirmar que:
+\begin{opcionescols}[4]
+    \item $a > 0$ y $n$ es impar.
+    \item $a < 0$ y $n$ es par.
+    \item $a < 0$ y $n$ es impar.
+    \item $a > 0$ y $n$ es par.
+\end{opcionescols}
+
+\preguntaMdos{2}{Propuesto \textbar\ Representar} Considera la función $g(x) = 2(x - 3)^3 + 1$. ¿Cuál es su punto de inflexión (simetría central) en el plano cartesiano?
+\begin{opcionescols}[4]
+    \item $(-3, 1)$
+    \item $(3, -1)$
+    \item $(3, 1)$
+    \item $(0, 1)$
+\end{opcionescols}
+
+\par\needspace{15\baselineskip}
+\preguntaMdos{3}{Propuesto \textbar\ Modelar} Un estanque se llena según el modelo $V(t) = a\cdot t^3$, donde $V$ es el volumen en litros y $t$ el tiempo en minutos. La tabla registra algunos valores:
+\begin{center}
+\small
+\begin{tabular}{lccc}
+\toprule
+$t$ (min) & $1$ & $2$ & $3$ \\
+\midrule
+$V$ (L) & $4$ & $32$ & $108$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+¿Cuál es el volumen de agua en el estanque a los $5$ minutos?
+\begin{opcionescols}[4]
+    \item $125\text{ L}$
+    \item $250\text{ L}$
+    \item $400\text{ L}$
+    \item $500\text{ L}$
+\end{opcionescols}
+
+\preguntaMdos{4}{Propuesto \textbar\ Argumentar} Dadas $f(x) = x^2$ y $g(x) = x^4$, para todo $x \in ]0, 1[$ se cumple que:
+\begin{opcionescols}[4]
+    \item $f(x) < g(x)$
+    \item $f(x) > g(x)$
+    \item $f(x) = g(x)$
+    \item $f(x) \le g(x)$
+\end{opcionescols}
+
+\preguntaMdos{5}{Propuesto \textbar\ Resolver Problemas} Si la gráfica de $f(x) = cx^5$ pasa por el punto $(-2, 64)$, ¿cuál es el valor de $c$?
+\begin{opcionescols}[4]
+    \item $2$
+    \item $-2$
+    \item $32$
+    \item $-32$
+\end{opcionescols}
+
+\preguntaMdos{6}{Propuesto \textbar\ Representar} Si la gráfica de $h(x) = x^3$ se traslada $2$ unidades hacia la izquierda y $4$ unidades hacia abajo, la expresión de la nueva función es:
+\begin{opcionescols}[4]
+    \item $(x - 2)^3 - 4$
+    \item $(x + 2)^3 - 4$
+    \item $(x - 2)^3 + 4$
+    \item $(x + 2)^3 + 4$
+\end{opcionescols}
+
+\preguntaMdos{7}{Propuesto \textbar\ Resolver Problemas} Sea $p(x) = -3x^2$. ¿Cuál es el recorrido de la función si su dominio se restringe al intervalo $[-2, 3]$?
+\begin{opcionescols}[4]
+    \item $[-27, 0]$
+    \item $[-27, -12]$
+    \item $[0, 27]$
+    \item $[-12, 0]$
+\end{opcionescols}
+
+\preguntaMdos{8}{Propuesto \textbar\ Argumentar} Si $f(x) = ax^n$ con $n$ impar mayor que $1$ y $a > 0$, la gráfica (excluyendo el origen) pasará siempre por los cuadrantes:
+\begin{opcionescols}[4]
+    \item I y II
+    \item II y IV
+    \item I y III
+    \item III y IV
+\end{opcionescols}
+
+\seccionMdos{Parte II: Funciones Exponencial y Logarítmica (Preguntas 9 a 16)}
+
+\preguntaMdos{9}{Propuesto \textbar\ Modelar} El decaimiento de una sustancia radiactiva se registra en la siguiente tabla ($M$ en gramos, $t$ en horas):
+\begin{center}
+\small
+\begin{tabular}{lcccc}
+\toprule
+$t$ (h) & $0$ & $1$ & $2$ & $3$ \\
+\midrule
+$M$ (g) & $100$ & $50$ & $25$ & $12{,}5$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+¿Cuál función modela correctamente la masa $M(t)$?
+\begin{opcionescols}[4]
+    \item $M(t) = 100 \cdot (0{,}5)^t$
+    \item $M(t) = 50 \cdot 2^t$
+    \item $M(t) = 100 \cdot 2^{-2t}$
+    \item $M(t) = 100 - 50t$
+\end{opcionescols}
+
+\preguntaMdos{10}{Propuesto \textbar\ Representar} ¿Cuál de las siguientes gráficas representa mejor a la función $f(x) = \left(\dfrac{1}{3}\right)^x$?
+\begin{center}
+\begin{tikzpicture}
+\node[font=\footnotesize\bfseries] at (1.5,3.2) {A)};
+\begin{axis}[at={(0,0)}, width=3.9cm, height=3.4cm, axis lines=middle, xmin=-1.5, xmax=1.8, ymin=-0.6, ymax=3.5, xtick=\empty, ytick={1}, tick label style={font=\tiny}]
+    \addplot[domain=-1.1:1.6, samples=40, very thick, demreblue] {(1/3)^x};
+\end{axis}
+\node[font=\footnotesize\bfseries] at (5.6,3.2) {B)};
+\begin{axis}[at={(4.1cm,0)}, width=3.9cm, height=3.4cm, axis lines=middle, xmin=-1.5, xmax=1.8, ymin=-0.6, ymax=3.5, xtick=\empty, ytick={1}, tick label style={font=\tiny}]
+    \addplot[domain=-1.6:1.1, samples=40, very thick, demreblue] {3^x};
+\end{axis}
+\node[font=\footnotesize\bfseries] at (9.7,3.2) {C)};
+\begin{axis}[at={(8.2cm,0)}, width=3.9cm, height=3.4cm, axis lines=middle, xmin=-1.5, xmax=1.8, ymin=-3.5, ymax=0.6, xtick=\empty, ytick={-1}, tick label style={font=\tiny}]
+    \addplot[domain=-1.1:1.6, samples=40, very thick, demreblue] {-(1/3)^x};
+\end{axis}
+\node[font=\footnotesize\bfseries] at (13.8,3.2) {D)};
+\begin{axis}[at={(12.3cm,0)}, width=3.9cm, height=3.4cm, axis lines=middle, xmin=-1.5, xmax=1.8, ymin=-3.5, ymax=0.6, xtick=\empty, ytick={-1}, tick label style={font=\tiny}]
+    \addplot[domain=-1.6:1.1, samples=40, very thick, demreblue] {-(3^x)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\preguntaMdos{11}{Propuesto \textbar\ Representar} Dada $g(x) = 2^x - 3$, su asíntota y su intersección con el eje $Y$ son, respectivamente:
+\begin{opcionescols}[2]
+    \item Asíntota $x = -3$, corte en $(0, 2)$
+    \item Asíntota $y = 3$, corte en $(0, 1)$
+    \item Asíntota $y = -3$, corte en $(0, -3)$
+    \item Asíntota $y = -3$, corte en $(0, -2)$
+\end{opcionescols}
+
+\preguntaMdos{12}{Propuesto \textbar\ Modelar} Una población de bacterias se triplica cada $2$ horas. Si inicialmente hay $50$ bacterias, ¿qué modelo entrega la población a las $t$ horas?
+\begin{opcionescols}[4]
+    \item $P(t) = 50 \cdot 3^t$
+    \item $P(t) = 50 \cdot 3^{2t}$
+    \item $P(t) = 50 \cdot 3^{t/2}$
+    \item $P(t) = 150t$
+\end{opcionescols}
+
+\preguntaMdos{13}{Propuesto \textbar\ Resolver Problemas} Si la gráfica de $f(x) = a\cdot b^x$ ($b > 0$) pasa por $(0, 3)$ y $(2, 27)$, ¿cuál es el valor de $b$?
+\begin{opcionescols}[4]
+    \item $9$
+    \item $3$
+    \item $13$
+    \item $24$
+\end{opcionescols}
+
+\preguntaMdos{14}{Propuesto \textbar\ Modelar} Se modela el valor de una máquina en dólares mediante $V(t) = 20.000\cdot (0{,}8)^t$, con $t$ en años. ¿Qué porcentaje de su valor pierde cada año?
+\begin{opcionescols}[4]
+    \item $8\,\%$
+    \item $20\,\%$
+    \item $80\,\%$
+    \item $0{,}8\,\%$
+\end{opcionescols}
+
+\preguntaMdos{15}{PAES M2 Regular 2026 (Adaptada) \textbar\ Representar} En la figura se representa la gráfica de $f(x) = a\cdot b^{x-2}$ (con $a, b > 0$), la cual pasa por $(2, 4)$ y $(3, 12)$. ¿Cuál expresión representa a $f(x + 1)$?
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=5.2cm, height=3.8cm,
+    axis lines=middle, xmin=0, xmax=3.6, ymin=0, ymax=14.5,
+    xtick={2,3}, ytick={4,12}, tick label style={font=\tiny}
+]
+    \addplot[domain=0:3.15, samples=50, very thick, m2purple] {4*(3^(x-2))};
+    \fill[m2purple] (axis cs:2,4) circle (2pt);
+    \fill[m2purple] (axis cs:3,12) circle (2pt);
+    \draw[dashed, gray] (axis cs:2,0) -- (axis cs:2,4) -- (axis cs:0,4);
+    \draw[dashed, gray] (axis cs:3,0) -- (axis cs:3,12) -- (axis cs:0,12);
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{opcionescols}[4]
+    \item $4 \cdot 3^{x-1}$
+    \item $3 \cdot 4^{x-1}$
+    \item $4 \cdot 3^{x-3}$
+    \item $12 \cdot 3^x$
+\end{opcionescols}
+
+\preguntaMdos{16}{Propuesto \textbar\ Argumentar} ¿Cuál es la asíntota vertical de la función $f(x) = \log(2x - 6)$?
+\begin{opcionescols}[4]
+    \item $x = 0$
+    \item $x = 6$
+    \item $x = 3$
+    \item $y = 3$
+\end{opcionescols}
+
+\seccionMdos{Parte III: Suficiencia de Datos PAES M2 (Preguntas 17 y 18)}
+
+\preguntaMdos{17}{Propuesto \textbar\ Argumentar} Sea la función potencia $f(x) = a x^n$, con $a \in \R\setminus\{0\}$ y $n \in \mathbb{N}$ ($n > 1$). Se puede determinar que el recorrido de $f$ es todo el conjunto $\R$, si se sabe que:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+    \item $n$ es un número impar.
+    \item $a > 0$
+\end{enumerate}
+\opcionesSuficiencia
+
+\preguntaMdos{18}{Propuesto \textbar\ Argumentar} Sea $f(x) = a\cdot b^x$, con $a \in \R\setminus\{0\}$ y $b > 0$, $b \neq 1$. Se puede asegurar que $f$ es estrictamente \textbf{decreciente} en todo $\R$, si se sabe que:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+    \item $a > 0$
+    \item $0 < b < 1$
+\end{enumerate}
+\opcionesSuficiencia
+
+\end{document}

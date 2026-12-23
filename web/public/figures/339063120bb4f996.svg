@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-27.8 -103.7 163.0 137.7" width="163" height="138" role="img">
+
+<path d="M 48.4 -72.6 L 0.0 -0.0 L 107.5 -0.0 Z" fill="none" stroke="#133565" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 16.1 -24.2 L 87.9 -24.2" fill="none" stroke="#1b6e4b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="48.4" y="-83.2" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">A</text>
+<text x="-7.9" y="13.4" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">B</text>
+<text x="115.4" y="13.4" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">C</text>
+<text x="8.2" y="-24.2" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">D</text>
+<text x="95.8" y="-24.2" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">E</text>
+<text x="24.4" y="-58.5" fill="#132238" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">6</text>
+<text x="-0.4" y="-12.1" fill="#132238" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">3</text>
+<text x="51.1" y="-34.3" fill="#1b6e4b" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">8</text>
+</svg>

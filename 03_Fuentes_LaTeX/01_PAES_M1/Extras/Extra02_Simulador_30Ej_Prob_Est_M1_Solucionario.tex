@@ -1,0 +1,203 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{paes_estilo}
+
+\setencabezado{PAES M1 \textbar\ Extra 02}{Solucionario Simulador 30 Ejercicios}
+
+\begin{document}
+
+\portadaMuno{SOLUCIONARIO DETALLADO PAES M1 \textbar\ EXTRA 02}{30 Ejercicios: Datos, Posición y Probabilidad}{Tabla Maestra de Claves y Desarrollo Paso a Paso (Preguntas 1 a 30)}
+
+\begin{center}
+\textbf{\color{demreblue}TABLA MAESTRA DE RESPUESTAS CORRECTAS}\\[4pt]
+\small
+\begin{tabular}{cccccccccc}
+\toprule
+\textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{10} \\
+\color{demreblue}\textbf{B} & \color{demreblue}\textbf{A} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{A} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{A} & \color{demreblue}\textbf{D} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{B} \\
+\midrule
+\textbf{11} & \textbf{12} & \textbf{13} & \textbf{14} & \textbf{15} & \textbf{16} & \textbf{17} & \textbf{18} & \textbf{19} & \textbf{20} \\
+\color{demreblue}\textbf{C} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{A} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{A} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{A} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{B} \\
+\midrule
+\textbf{21} & \textbf{22} & \textbf{23} & \textbf{24} & \textbf{25} & \textbf{26} & \textbf{27} & \textbf{28} & \textbf{29} & \textbf{30} \\
+\color{demreblue}\textbf{B} & \color{demreblue}\textbf{D} & \color{demreblue}\textbf{A} & \color{demreblue}\textbf{A} & \color{demreblue}\textbf{A} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{A} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{C} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\seccionMuno{I. Estadística Descriptiva (Preguntas 1 a 7)}
+
+\begin{solucion}{1}{B}
+\metadatosol{Resolver Problemas}{Propuesto}
+Multiplicamos cada valor por su frecuencia absoluta y dividimos por $N = 4+10+8+3 = 25$:
+\[
+\bar{x} = \frac{0(4) + 1(10) + 2(8) + 3(3)}{25} = \frac{0 + 10 + 16 + 9}{25} = \frac{35}{25} = \frac{7}{5} = \mathbf{1{,}40}.
+\]
+\end{solucion}
+
+\begin{solucion}{2}{A}
+\metadatosol{Representar}{Propuesto}
+El gráfico entrega $1+3+2+1 = 7$ datos ordenados: $4, 5, 5, \mathbf{5}, 6, 6, 7$. La posición central ($4^\circ$ dato) corresponde a la nota $\mathbf{5{,}0}$.
+\end{solucion}
+
+\begin{solucion}{3}{B}
+\metadatosol{Argumentar}{Propuesto}
+Al trasladar toda la muestra sumando una constante $+5$, las medidas de posición y tendencia central (media y mediana) también suman $+5$, mientras que el rango ($\text{Máx}-\text{Mín}$) no varía porque $(x_{\max}+5)-(x_{\min}+5) = x_{\max}-x_{\min}$.
+\end{solucion}
+
+\begin{solucion}{4}{A}
+\metadatosol{Resolver Problemas}{Propuesto}
+La diferencia entre dos frecuencias acumuladas consecutivas entrega la frecuencia absoluta de esa categoría: $42 - 25 = \mathbf{17}$ personas.
+\end{solucion}
+
+\begin{solucion}{5}{C}
+\metadatosol{Resolver Problemas}{Propuesto}
+La suma de los $4$ números iniciales es $4 \cdot 15 = 60$. Con el quinto número, los $5$ suman $5 \cdot 18 = 90$. Luego el quinto número vale $90 - 60 = \mathbf{30}$.
+\end{solucion}
+
+\begin{solucion}{6}{A}
+\metadatosol{Resolver Problemas}{Propuesto}
+Los $10$ trabajadores suman $10 \cdot \$500.000 = \$5.000.000$. Al agregar al jefe:
+\[
+    \frac{\$5.000.000 + \$1.600.000}{11} = \frac{\$6.600.000}{11} = \mathbf{\$600.000}.
+\]
+\end{solucion}
+
+\begin{solucion}{7}{D}
+\metadatosol{Argumentar}{Propuesto}
+Si originalmente el $4$ aparecía $5$ veces (y los demás valores $1$ vez), al quitar dos $4$ seguiría siendo moda con $3$; pero si originalmente aparecía $3$ veces y otro dato $2$ veces, perdería el primer lugar. Sin conocer los demás datos, no se puede determinar.
+\end{solucion}
+
+\seccionMuno{II. Medidas de Posición y Diagrama de Cajón (Preguntas 8 a 15)}
+
+\begin{solucion}{8}{B}
+\metadatosol{Representar}{Propuesto}
+Entre la mediana ($Q_2 = 38$) y el máximo ($56$) hay dos tramos completos: $[Q_2, Q_3]$ ($25\,\%$) y $[Q_3, \text{Máx}]$ ($25\,\%$), sumando el $\mathbf{50\,\%}$.
+\end{solucion}
+
+\begin{solucion}{9}{C}
+\metadatosol{Argumentar}{Propuesto}
+Tanto el bigote derecho $[48, 56]$ como el bigote izquierdo $[22, 32]$ concentran alrededor del $25\,\%$ de los socios; que tengan distinta longitud refleja únicamente su dispersión, por lo que es falso afirmar que hay más socios en uno que en el otro.
+\end{solucion}
+
+\begin{solucion}{10}{B}
+\metadatosol{Argumentar}{Propuesto}
+El Percentil $85$ divide los puntajes ordenados dejando al $85\,\%$ de los rendidores con puntaje menor o igual al obtenido por el postulante.
+\end{solucion}
+
+\begin{solucion}{11}{C}
+\metadatosol{Resolver Problemas}{Propuesto}
+Hay $8$ datos ya ordenados. La mediana $Q_2$ es el promedio de los dos valores centrales ($4^\circ$ y $5^\circ$): $\frac{8 + 10}{2} = \mathbf{9}$.
+\end{solucion}
+
+\begin{solucion}{12}{B}
+\metadatosol{Representar}{Propuesto}
+Leemos los bordes de la caja: $Q_1 = 500$ y $Q_3 = 750$. El rango intercuartil es $\text{RIC} = Q_3 - Q_1 = 750 - 500 = \mathbf{250}$.
+\end{solucion}
+
+\begin{solucion}{13}{A}
+\metadatosol{Resolver Problemas}{Propuesto}
+Sobre $Q_3 = 120$ se ubica el $25\,\%$ superior de la muestra: $0{,}25 \cdot 400 = \mathbf{100}$ personas.
+\end{solucion}
+
+\begin{solucion}{14}{C}
+\metadatosol{Argumentar}{Propuesto}
+Si $Q_2$ está al centro gráfico del rectángulo $[Q_1, Q_3]$, entonces las longitudes numéricas $Q_2 - Q_1$ y $Q_3 - Q_2$ son iguales.
+\end{solucion}
+
+\begin{solucion}{15}{C}
+\metadatosol{Resolver Problemas}{Propuesto}
+Con $N = 7$ datos ordenados, $Q_2$ es el $4^\circ$ dato ($30$); la mitad inferior $\{27, 28, 28\}$ tiene $Q_1 = 28$, y la mitad superior $\{31, 33, 34\}$ tiene centro en $\mathbf{33}$, que corresponde al \textbf{Cuartil 3 ($Q_3$)}.
+\end{solucion}
+
+\seccionMuno{III. Reglas de Probabilidad (Preguntas 16 a 25)}
+
+\begin{solucion}{16}{A}
+\metadatosol{Resolver Problemas}{Propuesto}
+Total $= 6 + 4 + 2 = 12$ bolitas. Las no amarillas (rojas y azules) son $4 + 2 = 6$: $P = \frac{6}{12} = \mathbf{\frac{1}{2}}$.
+\end{solucion}
+
+\begin{solucion}{17}{B}
+\metadatosol{Resolver Problemas}{Propuesto}
+En $\{1,2,3,4,5,6\}$, los primos son $\{2,3,5\}$ y los impares son $\{1,3,5\}$. Los que cumplen ambas condiciones (primo \textbf{e} impar) son $\{3, 5\}$, dando $\frac{2}{6} = \mathbf{\frac{1}{3}}$.
+\end{solucion}
+
+\begin{solucion}{18}{A}
+\metadatosol{Representar}{Propuesto}
+Mayores que $5$: $\{6,7,8\}$. Pares: $\{2,4,6,8\}$. La unión sin repetir elementos es $\{2,4,6,7,8\}$, con $5$ casos de $8$: $\mathbf{\frac{5}{8}}$.
+\end{solucion}
+
+\begin{solucion}{19}{B}
+\metadatosol{Resolver Problemas}{Propuesto}
+De los $36$ pares posibles, suman $8$: $(2,6), (3,5), (4,4), (5,3), (6,2)$, es decir, $\mathbf{\frac{5}{36}}$.
+\end{solucion}
+
+\begin{solucion}{20}{B}
+\metadatosol{Resolver Problemas}{Propuesto}
+Aplicando regla aditiva (el Rey de Diamantes pertenece a ambos conjuntos):
+\[
+P(\text{Rey} \cup \text{Diamante}) = \frac{4}{52} + \frac{13}{52} - \frac{1}{52} = \mathbf{\frac{16}{52}}.
+\]
+\end{solucion}
+
+\begin{solucion}{21}{B}
+\metadatosol{Resolver Problemas}{Propuesto}
+Sin reposición, tras sacar la primera roja quedan $4$ rojas de $7$ totales:
+\[
+P = \frac{5}{8} \cdot \frac{4}{7} = \mathbf{\frac{20}{56}}.
+\]
+\end{solucion}
+
+\begin{solucion}{22}{D}
+\metadatosol{Resolver Problemas}{Propuesto}
+Por complemento respecto a obtener tres sellos ($SSS$): $1 - \left(\frac{1}{2}\right)^3 = 1 - \frac{1}{8} = \mathbf{\frac{7}{8}}$.
+\end{solucion}
+
+\begin{solucion}{23}{A}
+\metadatosol{Representar}{Propuesto}
+Seguimos la rama inferior del árbol (Metro y luego Atrasado): $0{,}7 \cdot 0{,}1 = \mathbf{0{,}07}$.
+\end{solucion}
+
+\begin{solucion}{24}{A}
+\metadatosol{Modelar}{Propuesto}
+Estudiantes que practican al menos un deporte: $18 + 12 - 5 = 25$. Por tanto, no practican ninguno $30 - 25 = 5$ alumnos $\implies \mathbf{\frac{5}{30}}$.
+\end{solucion}
+
+\begin{solucion}{25}{A}
+\metadatosol{Resolver Problemas}{Propuesto}
+La probabilidad de salir buena es $1 - 0{,}05 = 0{,}95$. Por independencia: $0{,}95 \cdot 0{,}05 = \mathbf{0{,}0475}$.
+\end{solucion}
+
+\seccionMuno{IV. Integración de Conceptos PAES (Preguntas 26 a 30)}
+
+\begin{solucion}{26}{B}
+\metadatosol{Representar}{Propuesto}
+Hay $40$ Hombres y $30$ Solteros, pero los $10$ hombres solteros están contados dos veces:
+\[
+P(\text{Hombre} \cup \text{Soltero}) = \frac{40 + 30 - 10}{100} = \mathbf{\frac{60}{100}}.
+\]
+\end{solucion}
+
+\begin{solucion}{27}{B}
+\metadatosol{Resolver Problemas}{Propuesto}
+Aprobar exactamente uno significa (aprueba Matemática Y reprueba Lenguaje) O (reprueba Matemática Y aprueba Lenguaje):
+\[
+P = (0{,}6 \cdot 0{,}3) + (0{,}4 \cdot 0{,}7) = 0{,}18 + 0{,}28 = \mathbf{0{,}46}.
+\]
+\end{solucion}
+
+\begin{solucion}{28}{A}
+\metadatosol{Representar}{Propuesto}
+Total de jóvenes en $U$: $15 + 5 + 10 + 20 = 50$. Solo Música (y no Pintura) son $15$: $P = \mathbf{\frac{15}{50}}$.
+\end{solucion}
+
+\begin{solucion}{29}{C}
+\metadatosol{Resolver Problemas}{Propuesto}
+Los $4$ saltos deben sumar al menos $4 \cdot 6{,}0 = 24{,}0\text{ m}$. Los tres primeros suman $5{,}8 + 6{,}2 + 5{,}9 = 17{,}9\text{ m}$. Luego el cuarto debe medir al menos $24{,}0 - 17{,}9 = \mathbf{6{,}1\text{ m}}$.
+\end{solucion}
+
+\begin{solucion}{30}{C}
+\metadatosol{Argumentar}{Propuesto}
+Un diagrama de cajón exhibe directamente los cinco valores resumen ($\text{Mín}, Q_1, Q_2, Q_3, \text{Máx}$), permitiendo calcular $\text{Máx} - Q_3$ al instante, mientras que oculta la media, la moda, los datos repetidos y el tamaño total $N$.
+\end{solucion}
+
+\end{document}

@@ -1,0 +1,185 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{estilo_1ro_medio}
+
+\setencabezado{1° Medio \textbar\ Álgebra y Funciones}{Guía 03: Sistemas 2x2 y Funciones f(x,y)}
+
+\begin{document}
+
+\portada{GUÍA DE ESTUDIO 1° MEDIO \textbar\ MÓDULO 03}{Sistemas de Ecuaciones 2×2 y Funciones en Dos Variables}{10 preguntas de desarrollo escrito y 10 preguntas de selección única (20 ejercicios en total)}
+
+\begin{instrucciones}
+En la \textbf{Parte I (Desarrollo)} deja escrito el método solicitado, tus despejes y la comprobación o gráfico según corresponda. En la \textbf{Parte II (Selección Única)} marca la única alternativa correcta.
+\end{instrucciones}
+
+\seccion{Parte I: Preguntas de Desarrollo Escrito}
+
+\pregunta{1}{OA 4 \textbar\ Método de sustitución} Resuelve paso a paso mediante el método de \textbf{sustitución} y comprueba en ambas ecuaciones:
+\[
+    \begin{cases}
+        y = 2x - 1 \\
+        3x + 2y = 12
+    \end{cases}
+\]
+
+\pregunta{2}{OA 4 \textbar\ Métodos de reducción e igualación} Resuelve cada sistema aplicando el método indicado:
+\[
+    \text{a) Por reducción: }\begin{cases} 2x + 3y = 13 \\ 4x - 3y = -1 \end{cases}
+    \qquad\qquad
+    \text{b) Por igualación: }\begin{cases} x - 2y = 1 \\ x + 3y = 11 \end{cases}
+\]
+
+\pregunta{3}{OA 4 \textbar\ Método gráfico y tipos de solución}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Resuelve gráficamente el sistema $\begin{cases} x + y = 5 \\ 2x - y = 1 \end{cases}$ dibujando ambas rectas en un plano cartesiano e indicando las coordenadas del punto de intersección.
+    \item Sin resolver completamente, clasifica si el sistema $\begin{cases} 2x - 4y = 8 \\ x - 2y = 5 \end{cases}$ tiene solución única, infinitas soluciones o ninguna solución. Justifica comparando pendientes o razones de coeficientes.
+\end{enumerate}
+
+\pregunta{4}{OA 4 \textbar\ Modelamiento cotidiano} En una librería escolar, $3$ cuadernos iguales y $2$ lápices pasta cuestan en total $\$7.400$. En la misma librería, $2$ de esos cuadernos y $5$ lápices pasta cuestan $\$7.500$. Plantea el sistema de ecuaciones $2\times 2$ y determina el precio individual de cada cuaderno y de cada lápiz.
+
+\pregunta{5}{OA 4 \textbar\ Modelamiento geométrico} El perímetro de un rectángulo mide $44\text{ cm}$ y el doble de su ancho supera al largo en $2\text{ cm}$. Plantea un sistema de ecuaciones, determina las dimensiones del rectángulo y calcula su área.
+
+\pregunta{6}{OA 5 \textbar\ Tablas y haz de rectas en $f(x,y) = ax + by$} Sea la función lineal en dos variables $f(x, y) = 2x + 3y$.
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Completa una tabla de valores $(x, y)$ para el nivel $f(x, y) = 12$ usando $x \in \{-3, 0, 3, 6\}$, y otra tabla para el nivel $f(x, y) = 6$ usando $x \in \{0, 3\}$.
+    \item Grafica ambas rectas en un mismo plano cartesiano. ¿Cuál es la pendiente común de ambas rectas y por qué son paralelas?
+\end{enumerate}
+
+\pregunta{7}{OA 5 \textbar\ Ecuación $ax + by = c$ desde un gráfico} En el plano cartesiano adjunto aparecen dos rectas paralelas $L_1$ y $L_2$ que representan curvas de nivel de una función $f(x, y) = ax + by$:
+\begin{center}
+\begin{tikzpicture}[scale=0.68, >=Stealth]
+    \draw[step=1, softgray!90!gray, very thin] (-0.5,-0.5) grid (8.5,4.8);
+    \draw[->, thick, darkgray] (-0.6,0) -- (8.7,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, thick, darkgray] (0,-0.6) -- (0,5.0) node[above, font=\scriptsize] {$y$};
+    \foreach \x in {2,4,6,8} {\node[below, font=\scriptsize] at (\x,0) {\x};}
+    \foreach \y in {1,2,3,4} {\node[left, font=\scriptsize] at (0,\y) {\y};}
+    \draw[very thick, azulinst] (0,2) -- (4,0);
+    \draw[very thick, verdeinst] (0,4) -- (8,0);
+    \filldraw[azulinst] (0,2) circle (2.2pt) (4,0) circle (2.2pt);
+    \filldraw[verdeinst] (0,4) circle (2.2pt) (8,0) circle (2.2pt);
+    \node[above right, font=\footnotesize\bfseries, azulinst] at (1.8,1.1) {$L_1$};
+    \node[above right, font=\footnotesize\bfseries, verdeinst] at (3.8,2.1) {$L_2$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Determina la pendiente $m$ de ambas rectas.
+    \item Escribe las ecuaciones de $L_1$ y $L_2$ en la forma $ax + by = c$ (con $a=1$, $b$ y $c$ enteros).
+    \item Escribe la función $f(x, y)$ asociada e indica qué valor de $c$ corresponde a cada recta.
+\end{enumerate}
+
+\pregunta{8}{OA 5 \textbar\ Curvas de nivel en mapas e inclinación} El siguiente mapa topográfico muestra las proyecciones horizontales de líneas de nivel (cada línea sube $10\text{ metros}$ respecto de la anterior) en dos sectores de un cerro:
+\begin{center}
+\begin{tikzpicture}[scale=0.82]
+    \draw[thick, darkgray] (0,0) rectangle (8.4,2.8);
+    \draw[dashed, gray] (4.2,0) -- (4.2,2.8);
+    \foreach \x/\h in {0.8/10m, 1.9/20m, 3.0/30m} {
+        \draw[thick, azulinst] (\x,0.2) -- (\x,2.6);
+        \node[below, font=\tiny, azulinst] at (\x,0.2) {\h};
+    }
+    \foreach \x in {5.2, 5.65, 6.1, 6.55, 7.0, 7.45} {
+        \draw[thick, naranjainst] (\x,0.2) -- (\x,2.6);
+    }
+    \node[above, font=\scriptsize\bfseries, azulinst] at (2.1,2.85) {Sector Oeste};
+    \node[above, font=\scriptsize\bfseries, naranjainst] at (6.3,2.85) {Sector Este};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item ¿Qué sector presenta un terreno más empinado (mayor pendiente)? Justifica usando el espaciado de las líneas.
+    \item Para la función $f(x, y) = 3x + 2y$, escribe las ecuaciones de nivel correspondientes a $c = 6$, $c = 12$ y $c = 18$ y determina el punto de corte de cada una con el eje $Y$.
+\end{enumerate}
+
+\pregunta{9}{OA 5 \textbar\ Modelamiento cotidiano con $f(x, y)$} En un quiosco saludable, cada jugo natural ($x$) aporta $\$1.000$ y cada barra integral ($y$) aporta $\$1.500$, de modo que la venta total viene modelada por $f(x, y) = 1.000x + 1.500y$.
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Simplifica la ecuación para una compra de exactamente $\$6.000$ y completa una tabla con todas las combinaciones enteras no negativas $(x, y)$ posibles.
+    \item Si la compra sube a $\$9.000$, ¿cómo cambia gráficamente la recta respecto del caso anterior?
+\end{enumerate}
+
+\pregunta{10}{OA 5 \textbar\ Tabla de doble entrada para $f(x, y)$} Dada la función lineal $f(x, y) = 4x - 2y$:
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Completa una tabla de doble entrada evaluando $f(x, y)$ para $x \in \{1, 2, 3\}$ y $y \in \{0, 1, 2\}$.
+    \item Explica cuánto varía $f(x, y)$ cuando $x$ aumenta en $1$ unidad manteniendo $y$ fijo, y cuánto cuando $y$ aumenta en $1$ unidad manteniendo $x$ fijo.
+\end{enumerate}
+
+\newpage
+\seccion{Parte II: Preguntas de Selección Única}
+
+\pregunta{11}{OA 4 \textbar\ Solución de un sistema} En el sistema $\begin{cases} 3x + y = 11 \\ x - y = 1 \end{cases}$, ¿cuál es el valor del producto $x \cdot y$?
+\begin{opcionescols}[4]
+    \item $5$
+    \item $6$
+    \item $8$
+    \item $12$
+\end{opcionescols}
+
+\pregunta{12}{OA 4 \textbar\ Análisis de soluciones} ¿Para qué valor de $k$ el sistema $\begin{cases} 2x - 3y = 6 \\ 4x - 6y = k \end{cases}$ tiene \textbf{infinitas soluciones}?
+\begin{opcionescols}[4]
+    \item $k = 3$
+    \item $k = 6$
+    \item $k = 12$
+    \item $k = -12$
+\end{opcionescols}
+
+\pregunta{13}{OA 4 \textbar\ Recta de una ecuación lineal} Al despejar $y$ en la ecuación $3x + 4y = 12$ para escribirla en la forma $y = mx + n$, se obtiene:
+\begin{opcionescols}[2]
+    \item $y = -\frac{3}{4}x + 3$
+    \item $y = \frac{3}{4}x + 3$
+    \item $y = -\frac{4}{3}x + 4$
+    \item $y = -3x + 12$
+\end{opcionescols}
+
+\pregunta{14}{OA 4 \textbar\ Problema de planteo} La suma de dos números es $35$ y su diferencia positiva es $9$. ¿Cuál es el \textbf{menor} de ambos números?
+\begin{opcionescols}[4]
+    \item $11$
+    \item $13$
+    \item $17$
+    \item $22$
+\end{opcionescols}
+
+\pregunta{15}{OA 4 \textbar\ Intersección gráfica} ¿En qué punto se intersectan las rectas representadas por $y = x + 1$ y $y = -x + 5$?
+\begin{opcionescols}[4]
+    \item $(1, 2)$
+    \item $(2, 3)$
+    \item $(3, 4)$
+    \item $(3, 2)$
+\end{opcionescols}
+
+\pregunta{16}{OA 5 \textbar\ Pendiente de un haz de paralelas} Dada la función $f(x, y) = 5x + 2y$, al graficar la familia de rectas $5x + 2y = c$ para distintos valores de $c$, todas las rectas tienen pendiente igual a:
+\begin{opcionescols}[4]
+    \item $\dfrac{5}{2}$
+    \item $-\dfrac{2}{5}$
+    \item $-\dfrac{5}{2}$
+    \item $\dfrac{2}{5}$
+\end{opcionescols}
+
+\pregunta{17}{OA 5 \textbar\ Pertenencia a un nivel $f(x,y) = c$} ¿Cuál de los siguientes pares $(x, y)$ satisface que $f(x, y) = 15$ para la función $f(x, y) = 3x - 2y$?
+\begin{opcionescols}[4]
+    \item $(3, 3)$
+    \item $(5, 5)$
+    \item $(7, 3)$
+    \item $(4, -1)$
+\end{opcionescols}
+
+\pregunta{18}{OA 5 \textbar\ Ecuación desde gráfico} Una recta pasa por los puntos $(6, 0)$ y $(0, 3)$. ¿Cuál de las siguientes ecuaciones en forma $ax + by = c$ representa dicha recta?
+\begin{opcionescols}[4]
+    \item $2x + y = 6$
+    \item $x + 2y = 6$
+    \item $6x + 3y = 18$
+    \item $x - 2y = 6$
+\end{opcionescols}
+
+\pregunta{19}{OA 5 \textbar\ Lectura de curvas de nivel} En un plano topográfico de líneas de nivel equidistantes en altura, en la \textbf{Zona A} las líneas aparecen muy juntas entre sí, mientras que en la \textbf{Zona B} están muy separadas. ¿Qué afirmación es verdadera?
+\begin{opciones}
+    \item La Zona A tiene mayor pendiente que la Zona B.
+    \item La Zona B tiene mayor pendiente que la Zona A.
+    \item Ambas zonas tienen la misma pendiente porque el desnivel es igual.
+    \item La Zona A corresponde a un terreno completamente plano.
+\end{opciones}
+
+\pregunta{20}{OA 5 \textbar\ Variación del parámetro $c$} Considera las rectas $2x + 3y = 12$ y $2x + 3y = 18$. Al comparar sus gráficos en el plano cartesiano, es correcto afirmar que:
+\begin{opciones}
+    \item son perpendiculares y se cortan en el primer cuadrante.
+    \item tienen distinta pendiente y el mismo corte en el eje $Y$.
+    \item son paralelas y el corte con el eje $Y$ aumenta de $4$ a $6$.
+    \item la segunda recta tiene el doble de pendiente que la primera.
+\end{opciones}
+
+\end{document}

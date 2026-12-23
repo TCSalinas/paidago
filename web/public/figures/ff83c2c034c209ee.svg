@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-26.6 -97.7 441.4 135.8" width="441" height="136" role="img">
+<defs><marker id="arr-ff83c2c034-132238" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#132238"/></marker></defs>
+<text x="39.3" y="16.6" fill="#132238" font-size="12.0" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">I)</text>
+<text x="92.6" y="0.0" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">x</text>
+<path d="M -9.1 -0.0 L 84.7 -0.0" fill="none" stroke="#132238" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-ff83c2c034-132238)"/>
+<text x="0.0" y="-77.1" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">y</text>
+<path d="M 0.0 9.1 L 0.0 -66.5" fill="none" stroke="#132238" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-ff83c2c034-132238)"/>
+<path d="M -6.0 4.5 L 69.6 -54.4" fill="none" stroke="#133565" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="190.5" y="16.6" fill="#132238" font-size="12.0" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">II)</text>
+<text x="243.8" y="0.0" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">x</text>
+<path d="M 142.1 -0.0 L 235.9 -0.0" fill="none" stroke="#132238" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-ff83c2c034-132238)"/>
+<text x="151.2" y="-77.1" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">y</text>
+<path d="M 151.2 9.1 L 151.2 -66.5" fill="none" stroke="#132238" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-ff83c2c034-132238)"/>
+<path d="M 145.2 -18.1 L 220.8 -57.5" fill="none" stroke="#133565" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="341.7" y="16.6" fill="#132238" font-size="12.0" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">III)</text>
+<text x="395.0" y="0.0" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">x</text>
+<path d="M 293.3 -0.0 L 387.1 -0.0" fill="none" stroke="#132238" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-ff83c2c034-132238)"/>
+<text x="302.4" y="-77.1" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">y</text>
+<path d="M 302.4 9.1 L 302.4 -66.5" fill="none" stroke="#132238" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-ff83c2c034-132238)"/>
+<path d="M 296.4 -36.3 L 375.0 -36.3" fill="none" stroke="#133565" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

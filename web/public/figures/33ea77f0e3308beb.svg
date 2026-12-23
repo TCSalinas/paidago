@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-36.0 -171.4 584.0 227.8" width="584" height="228" role="img">
+<defs><marker id="arr-33ea77f0e3-c8431a" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#c8431a"/></marker></defs>
+<text x="67.0" y="-151.6" fill="#133565" font-size="9.2" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">A) Cuadrado de binomio: (a+b)²</text>
+<rect x="0.0" y="-134.1" width="89.4" height="89.4" rx="0.0" fill="#d5dbe3" stroke="#133565" stroke-width="1.5"/>
+<text x="44.7" y="-89.4" fill="#133565" font-size="11.5" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">a²</text>
+<rect x="89.4" y="-134.1" width="44.7" height="89.4" rx="0.0" fill="#f4d9d1" stroke="#c8431a" stroke-width="1.5"/>
+<text x="111.7" y="-89.4" fill="#b6401d" font-size="11.5" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">ab</text>
+<rect x="0.0" y="-44.7" width="89.4" height="44.7" rx="0.0" fill="#f4d9d1" stroke="#c8431a" stroke-width="1.5"/>
+<text x="44.7" y="-22.3" fill="#b6401d" font-size="11.5" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">ab</text>
+<rect x="89.4" y="-44.7" width="44.7" height="44.7" rx="0.0" fill="#c8dcd4" stroke="#1a6348" stroke-width="1.5"/>
+<text x="111.7" y="-22.3" fill="#1a6649" font-size="11.5" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">b²</text>
+<text x="44.7" y="21.8" fill="#334155" font-size="11.0" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">a</text>
+<path d="M 0.0 8.0 L 89.4 8.0" fill="none" stroke="#334155" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="111.7" y="21.8" fill="#334155" font-size="11.0" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">b</text>
+<path d="M 89.4 8.0 L 134.1 8.0" fill="none" stroke="#334155" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="-15.9" y="-89.4" fill="#334155" font-size="11.0" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">a</text>
+<path d="M -8.0 -44.7 L -8.0 -134.1" fill="none" stroke="#334155" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="-15.9" y="-22.3" fill="#334155" font-size="11.0" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">b</text>
+<path d="M -8.0 -0.0 L -8.0 -44.7" fill="none" stroke="#334155" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="67.0" y="36.7" fill="#334155" font-size="9.2" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">Área total = a² + 2ab + b²</text>
+<text x="363.9" y="-151.6" fill="#133565" font-size="9.2" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">B) Suma por diferencia: a² - b² = (a+b)(a-b)</text>
+<rect x="217.1" y="-111.7" width="95.8" height="63.8" rx="0.0" fill="#d5dbe3" stroke="#133565" stroke-width="1.5"/>
+<text x="264.9" y="-79.8" fill="#133565" font-size="11.0" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">a(a-b)</text>
+<rect x="217.1" y="-47.9" width="63.8" height="31.9" rx="0.0" fill="#c7e2ec" stroke="#007ba8" stroke-width="1.5"/>
+<text x="249.0" y="-31.9" fill="#02729d" font-size="11.0" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">b(a-b)</text>
+<rect x="280.9" y="-47.9" width="31.9" height="31.9" rx="0.0" fill="#f8e9ea" stroke="#b4232c" stroke-width="1.5" stroke-dasharray="5,4"/>
+<text x="296.9" y="-31.9" fill="#b4232c" font-size="10.5" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">-b²</text>
+<text x="264.9" y="-127.4" fill="#334155" font-size="11.0" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">a</text>
+<path d="M 217.1 -116.5 L 312.8 -116.5" fill="none" stroke="#334155" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="202.8" y="-79.8" fill="#334155" font-size="11.0" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">a-b</text>
+<path d="M 210.7 -47.9 L 210.7 -111.7" fill="none" stroke="#334155" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="202.8" y="-31.9" fill="#334155" font-size="11.0" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">b</text>
+<path d="M 210.7 -16.0 L 210.7 -47.9" fill="none" stroke="#334155" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="343.1" y="-71.9" fill="#c8431a" font-size="10.5" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">girar</text>
+<path d="M 327.2 -63.8 L 359.1 -63.8" fill="none" stroke="#c8431a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-33ea77f0e3-c8431a)"/>
+<rect x="373.5" y="-95.8" width="95.8" height="63.8" rx="0.0" fill="#d5dbe3" stroke="#133565" stroke-width="1.5"/>
+<text x="421.3" y="-63.8" fill="#133565" font-size="11.0" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">a(a-b)</text>
+<rect x="469.2" y="-95.8" width="31.9" height="63.8" rx="0.0" fill="#c7e2ec" stroke="#007ba8" stroke-width="1.5"/>
+<text x="485.2" y="-63.8" fill="#02729d" font-size="10.5" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">b(a-b)</text>
+<text x="421.3" y="-11.7" fill="#334155" font-size="11.0" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">a</text>
+<path d="M 373.5 -25.5 L 469.2 -25.5" fill="none" stroke="#334155" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="485.2" y="-11.7" fill="#334155" font-size="11.0" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">b</text>
+<path d="M 469.2 -25.5 L 501.1 -25.5" fill="none" stroke="#334155" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="515.4" y="-63.8" fill="#334155" font-size="11.0" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">a-b</text>
+<path d="M 507.5 -31.9 L 507.5 -95.8" fill="none" stroke="#334155" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="437.3" y="8.0" fill="#334155" font-size="9.2" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">Área final = (a+b)(a-b)</text>
+</svg>

@@ -1,0 +1,70 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{paes_estilo}
+
+\setencabezadoMdos{PAES M2 \textbar\ Prob. y Est.}{Módulo 11: Conteo y Combinatoria}
+
+\begin{document}
+
+\portadaMdos{PAES M2 -- EJE PROBABILIDAD Y ESTADÍSTICA \textbar\ MÓDULO 11}{Permutación y Combinatoria}{Principios de conteo, permutaciones lineales/circulares/con repetición, variaciones y combinaciones}
+
+\begin{estratega}[Mentalidad del Estratega M2: Dos Preguntas Filtro antes de Contar]
+El error número uno en Combinatoria es usar la fórmula equivocada. Antes de calcular nada en la PAES M2, hazte siempre estas \textbf{dos preguntas filtro en orden}:
+\begin{enumerate}[leftmargin=1.5em, itemsep=2pt]
+    \item \textbf{¿Importa el orden?} Si cambiar el orden produce un resultado distinto (filas, claves, podios o cargos distintos), usa \textbf{Permutación} (todos los $n$: $n!$ o $(n-1)!$ en mesa circular) o \textbf{Variación} ($k < n$: $V_k^n = \frac{n!}{(n-k)!}$ sin repetición; $n^k$ con repetición). Si \textbf{NO} importa el orden (comités sin cargos, grupos, manos de cartas), usa \textbf{Combinación} $\binom{n}{k}$.
+    \item \textbf{¿Se pueden repetir elementos?} Distingue claves con dígitos repetibles ($n^k$) de selecciones sin reposición.
+\end{enumerate}
+\end{estratega}
+
+\begin{definicion}{1. Principios Básicos y Fórmulas de Conteo}
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{Principio Multiplicativo («Y» secuencial):} Si un paso ocurre de $m$ formas y el siguiente de $n$ formas, ambos juntos ocurren de $\mathbf{m \cdot n}$ maneras. (\textbf{Principio Aditivo («O» excluyente):} $m + n$).
+    \item \textbf{Permutaciones (ordenando los $n$ elementos totales):}
+    \begin{itemize}[leftmargin=1.2em]
+        \item \textit{Lineal simple:} $\mathbf{P_n = n!}$ (con $0! = 1$, $1! = 1$, $4! = 24$, $5! = 120$, $6! = 720$).
+        \item \textit{Circular (mesa redonda):} Fija $1$ elemento como referencia $\implies \mathbf{P_{\text{circ}}(n) = (n - 1)!}$.
+        \item \textit{Con elementos repetidos:} $n$ objetos con repeticiones $a, b, \dots \implies \mathbf{PR_n = \frac{n!}{a!\cdot b!\cdots}}$.
+    \end{itemize}
+    \item \textbf{Variaciones (importa el orden, eliges $k$ de $n$):}
+    \[
+        \text{Sin repetición: } \mathbf{V_k^n = \frac{n!}{(n - k)!}} \qquad\text{\textbar}\qquad \text{Con repetición: } \mathbf{VR_k^n = n^k}
+    \]
+    \item \textbf{Combinaciones (NO importa el orden, eliges $k$ de $n$):}
+    \[
+        \mathbf{C_k^n = \binom{n}{k} = \frac{n!}{k!\cdot(n - k)!}} \qquad\text{Propiedad simétrica: } \binom{n}{k} = \binom{n}{n - k} \text{ (ej. } \binom{10}{8} = \binom{10}{2} = 45\text{).}
+    \]
+\end{itemize}
+\end{definicion}
+
+\newpage
+\begin{atajo}[3 Tácticas de Élite PAES M2]
+\begin{enumerate}[leftmargin=1.4em]
+    \item \textbf{Técnica del «Bloque Pegado» (elementos juntos):} Si $5$ personas hacen una fila pero Ana y Beto deben ir juntos, átalos en un bloque $[AB]$. Ahora ordenas $4$ bloques ($4! = 24$) y multiplicas por las permutaciones internas del bloque ($2! = 2$): $24 \cdot 2 = \mathbf{48}$.
+    \item \textbf{Complemento para «Al menos uno»:} Para contar grupos de $k$ elementos con \textit{al menos un} elemento especial, calcula el \textbf{Total} menos el caso \textbf{Ninguno especial} (mucho más corto que sumar casos $k=1, 2, 3\dots$).
+    \item \textbf{Casilleros antes que fórmulas:} En patentes, claves o números pares de $3$ cifras, dibuja $3$ casilleros \fbox{\phantom{a}} \fbox{\phantom{a}} \fbox{\phantom{a}} y rellena primero la posición más restringida (por ejemplo, la cifra final para que sea par).
+\end{enumerate}
+\end{atajo}
+
+\begin{ejemplo}{1. Repetición de letras, comités mixtos y probabilidad combinatoria}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item \textbf{Anagramas con repetición:} ¿Cuántas palabras distintas (con o sin sentido) se forman con todas las letras de \texttt{BANANA}?\\
+    Son $6$ letras en total, donde la \texttt{A} se repite $3$ veces y la \texttt{N} $2$ veces:
+    \[
+        PR_6^{3,2} = \frac{6!}{3!\cdot 2!} = \frac{720}{6\cdot 2} = \mathbf{60}.
+    \]
+
+    \item \textbf{Comité mixto + probabilidad:} De $6$ hombres y $4$ mujeres se eligen $2$ personas al azar. ¿Cuál es la probabilidad de que ambas sean mujeres?\\
+    Al ser un grupo sin cargos, no importa el orden ($\to$ combinación):
+    \[
+        P = \frac{\binom{4}{2}}{\binom{10}{2}} = \frac{6}{45} = \mathbf{\frac{2}{15}}.
+    \]
+\end{enumerate}
+\end{ejemplo}
+
+\begin{demretip}[Cargos distintos vs. Comisión sin cargos]
+\begin{itemize}[leftmargin=1.4em]
+    \item Elegir \textbf{Presidente, Secretario y Tesorero} entre $7$ personas es \textbf{Variación} ($7\cdot 6\cdot 5 = 210$): cambia el resultado si intercambias a las personas.
+    \item Elegir una \textbf{comisión de $3$ representantes} entre $7$ personas es \textbf{Combinación} ($\binom{7}{3} = 35$): importa solo quién está adentro, no el orden en que los nombraron.
+\end{itemize}
+\end{demretip}
+
+\end{document}

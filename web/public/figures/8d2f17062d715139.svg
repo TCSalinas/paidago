@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-165.3 -34.3 266.0 67.2" width="266" height="67" role="img">
+<defs><marker id="arr-8d2f17062d-334155" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155"/></marker></defs>
+<path d="M -147.8 -0.0 L 83.2 -0.0" fill="none" stroke="#334155" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-start="url(#arr-8d2f17062d-334155)" marker-end="url(#arr-8d2f17062d-334155)"/>
+<text x="46.2" y="11.4" fill="#334155" font-size="12.0" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">0</text>
+<path d="M 46.2 4.6 L 46.2 -4.6" fill="none" stroke="#334155" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-101.6" cy="-0.0" r="3.73" fill="#133565" stroke="#133565" stroke-width="1.1"/>
+<text x="-101.6" y="-12.8" fill="#133565" font-size="12.0" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">P</text>
+<circle cx="-64.7" cy="-0.0" r="3.73" fill="#133565" stroke="#133565" stroke-width="1.1"/>
+<text x="-64.7" y="-12.8" fill="#133565" font-size="12.0" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">Q</text>
+<circle cx="-27.7" cy="-0.0" r="3.73" fill="#133565" stroke="#133565" stroke-width="1.1"/>
+<text x="-27.7" y="-12.8" fill="#133565" font-size="12.0" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">R</text>
+</svg>

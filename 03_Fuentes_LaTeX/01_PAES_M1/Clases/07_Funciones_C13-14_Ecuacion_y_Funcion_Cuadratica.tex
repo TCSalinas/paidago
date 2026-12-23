@@ -1,0 +1,126 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{paes_estilo}
+
+\setencabezado{PAES M1 \textbar\ Álgebra y Funciones}{Módulo 07: Ecuación y Función Cuadrática}
+
+\begin{document}
+
+\portadaMuno{PAES M1 -- Eje Álgebra y Funciones \textbar\ Clases 13 y 14}{Ecuación de Segundo Grado y Función Cuadrática}{Factorización estratégica, discriminante, vértice y optimización con parábolas}
+
+\seccionMuno{Clase 13: Ecuación Cuadrática y Discriminante}
+
+\begin{estratega}
+En la PAES M1 rara vez conviene lanzarse de inmediato a la fórmula general $x = \frac{-b \pm \sqrt{b^2-4ac}}{2a}$. El $80\,\%$ de las ecuaciones cuadráticas salen en \textbf{10 segundos} eligiendo la ruta más limpia: despeje directo (si falta $bx$), factor común (si falta $c$) o factorización rápida de trinomio.
+\end{estratega}
+
+\begin{definicion}{1. Las Tres Rutas Óptimas de Resolución}
+Toda ecuación cuadrática llevada a su forma general es $ax^2 + bx + c = 0$ (con $a \neq 0$):
+\begin{enumerate}
+    \item \textbf{Incompleta pura ($b = 0$):} $ax^2 + c = 0 \implies$ despeja $x^2$ y aplica raíz cuadrada sin olvidar el doble signo:
+    \[
+        x^2 = k \;\;(k \ge 0) \implies x = \pm\sqrt{k}.
+    \]
+    \item \textbf{Incompleta binomial ($c = 0$):} $ax^2 + bx = 0 \implies$ saca factor común $x$:
+    \[
+        x(ax + b) = 0 \implies x_1 = 0 \quad\text{o}\quad x_2 = -\frac{b}{a}.
+    \]
+    \item \textbf{Completa ($a, b, c \neq 0$):} Intenta factorizar $(x + p)(x + q) = 0$ primero; si los números no saltan a la vista o hay raíces irracionales, aplica la \textbf{fórmula general}:
+    \[
+        x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}.
+    \]
+\end{enumerate}
+\end{definicion}
+
+\begin{definicion}{2. Discriminante ($\Delta$) y Propiedades de Vieta}
+La cantidad subradical $\Delta = b^2 - 4ac$ decide cuántas soluciones reales posee la ecuación:
+\begin{itemize}
+    \item $\Delta > 0 \implies$ \textbf{$2$ soluciones reales distintas}.
+    \item $\Delta = 0 \implies$ \textbf{$1$ solución real única} (raíz doble / Trinomio Cuadrado Perfecto).
+    \item $\Delta < 0 \implies$ \textbf{$0$ soluciones reales} (no corta al eje $X$).
+\end{itemize}
+\textbf{Atajo de Vieta (sin resolver la ecuación):} Si existen dos soluciones reales $x_1$ y $x_2$, siempre cumplen:
+\[
+    x_1 + x_2 = -\frac{b}{a} \qquad\text{y}\qquad x_1 \cdot x_2 = \frac{c}{a}.
+\]
+\end{definicion}
+
+\begin{demretip}[Prohibido Dividir por la Incógnita $x$]
+Ante ecuaciones como $x^2 = 9x$, si divides ambos lados por $x$ obtendrás únicamente $x = 9$ y \textbf{perderás la solución $x = 0$}. Pasa todo a un mismo lado y factoriza:
+\[
+    x^2 - 9x = 0 \implies x(x - 9) = 0 \implies x_1 = 0 \quad\text{y}\quad x_2 = 9.
+\]
+\end{demretip}
+
+\begin{ejemplo}{1. Discriminante y raíces irracionales exactas}
+Resuelve $x^2 - 6x + 7 = 0$ y verifica si posee soluciones reales.
+\begin{align*}
+    \Delta &= (-6)^2 - 4(1)(7) = 36 - 28 = 8 > 0 && \text{(dos soluciones reales distintas)} \\
+    x &= \frac{6 \pm \sqrt{8}}{2} = \frac{6 \pm 2\sqrt{2}}{2} = \mathbf{3 \pm \sqrt{2}}.
+\end{align*}
+\end{ejemplo}
+
+\newpage
+\seccionMuno{Clase 14: La Función Cuadrática y la Parábola}
+
+\begin{estratega}
+Cualquier pregunta sobre la parábola $f(x) = ax^2 + bx + c$ se domina leyendo tres piezas geométricas: hacia dónde abre ($a$), dónde corta al eje $Y$ ($c$), y dónde está su \textbf{vértice $V(x_v, y_v)$}, que representa el máximo o mínimo del modelo.
+\end{estratega}
+
+\begin{definicion}{1. Lectura Completa de $f(x) = ax^2 + bx + c$ en el Plano}
+\begin{itemize}
+    \item \textbf{Concavidad ($a$):} Si $a > 0$, abre hacia \textbf{arriba} ($\cup$, posee un \textbf{mínimo}). Si $a < 0$, abre hacia \textbf{abajo} ($\cap$, posee un \textbf{máximo}).
+    \item \textbf{Corte con el eje $Y$:} Siempre ocurre en $\mathbf{(0, c)}$.
+    \item \textbf{Eje de simetría y Vértice:} El eje vertical de simetría es $x_v = -\dfrac{b}{2a}$ (punto medio de dos cortes o puntos simétricos $\frac{x_1+x_2}{2}$). El vértice es $V = \bigl(x_v,\; f(x_v)\bigr)$.
+    \item \textbf{Forma canónica y traslaciones:} En $f(x) = a(x - h)^2 + k$, el vértice está directo en $(h, k)$. Respecto a $y = x^2$, $(x + 3)^2 + 4$ se traslada \textbf{$3$ unidades a la izquierda} y \textbf{$4$ hacia arriba}.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.88\linewidth, height=3.4cm,
+    axis lines=middle,
+    xlabel={$x$}, ylabel={$y$},
+    xlabel style={at={(ticklabel* cs:1.01)}, anchor=west, font=\scriptsize},
+    ylabel style={at={(ticklabel* cs:1.01)}, anchor=south, font=\scriptsize},
+    xmin=-2.5, xmax=12.5, ymin=-2.0, ymax=5.2,
+    xtick={0}, ytick={0},
+    legend style={at={(0.5,-0.14)}, anchor=north, legend columns=3, font=\footnotesize, draw=bordergray, fill=white},
+    clip=false
+]
+\addplot[domain=-2.1:2.1, very thick, demreblue] {x^2 - 1.2};
+\addlegendentry{$\Delta > 0$ ($2$ cortes en $X$)}
+\addplot[domain=3.1:6.9, very thick, softgreen!85!black] {(x-5)^2};
+\addlegendentry{$\Delta = 0$ ($1$ corte tangente)}
+\addplot[domain=8.1:11.9, very thick, alertred] {(x-10)^2 + 1.0};
+\addlegendentry{$\Delta < 0$ ($0$ cortes en $X$)}
+\addplot[only marks, mark=*, mark size=2pt, demreblue] coordinates {(-1.095,0) (1.095,0)};
+\addplot[only marks, mark=*, mark size=2pt, softgreen!85!black] coordinates {(5,0)};
+\node[above, font=\scriptsize\bfseries, demreblue] at (axis cs:0,-1.2) {};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{definicion}
+
+\begin{ejemplo}{1. Proyectil y optimización en contexto PAES}
+La altura de una bengala lanzada verticalmente desde una plataforma se modela por $h(t) = -5t^2 + 20t + 2$ ($t$ en segundos, $h$ en metros). Determina: a) altura de lanzamiento, b) instante de altura máxima y c) altura máxima.
+\begin{align*}
+    \text{a) Altura inicial (} t = 0 \text{):} &\quad h(0) = c = \mathbf{2\text{ metros}} \\
+    \text{b) Instante máximo:} &\quad t_v = -\frac{b}{2a} = -\frac{20}{2(-5)} = \mathbf{2\text{ segundos}} \\
+    \text{c) Altura máxima:} &\quad h(2) = -5(2)^2 + 20(2) + 2 = -20 + 40 + 2 = \mathbf{22\text{ metros}}.
+\end{align*}
+\end{ejemplo}
+
+\begin{ejemplo}{2. Vértice por simetría de raíces}
+Una parábola corta al eje $X$ en $(-1, 0)$ y $(5, 0)$ y pasa por $(0, -5)$. ¿Cuál es su vértice?
+\begin{align*}
+    x_v &= \frac{-1 + 5}{2} = 2 && \text{(eje de simetría al medio de las raíces)} \\
+    f(x) &= a(x + 1)(x - 5), \quad f(0) = a(1)(-5) = -5 \implies a = 1 \\
+    y_v &= f(2) = 1(2 + 1)(2 - 5) = -9 \implies \mathbf{V = (2,\; -9)}.
+\end{align*}
+\end{ejemplo}
+
+\begin{puenteMdos}{Módulo 04 M2: Función Potencia, Exponencial y Logarítmica}
+En PAES M2, la parábola $f(x) = ax^2$ es apenas el caso $n = 2$ de la gran familia de la \textbf{función potencia} $f(x) = a x^n$ ($n \in \mathbb{Z}\setminus\{0\}$). Allí extenderás tu lectura gráfica hacia exponentes pares e impares mayores ($x^3, x^4$), exponentes negativos con asíntotas ($x^{-1}, x^{-2}$), y modelarás fenómenos continuos mediante \textbf{funciones exponenciales y logarítmicas}.
+\end{puenteMdos}
+
+\end{document}

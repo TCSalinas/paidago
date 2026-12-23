@@ -1,0 +1,26 @@
+{
+  "name": "paidago",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Paidago — Plataforma unificada de estudio de Matemática (Enseñanza Media 1°–4°M y PAES M1/M2 Chile)",
+  "workspaces": [
+    "web",
+    "api"
+  ],
+  "scripts": {
+    "content:build": "python3 scripts/build_content.py && node scripts/validate_katex.mjs",
+    "content:validate": "node scripts/validate_katex.mjs",
+    "hygiene:check": "python3 scripts/check_repo_hygiene.py",
+    "dev:web": "npm --workspace=web run dev",
+    "dev:api": "npm --workspace=api run dev",
+    "build:web": "npm --workspace=web run build",
+    "typecheck:web": "npm --workspace=web run typecheck",
+    "typecheck:api": "npm --workspace=api run typecheck",
+    "test:web": "npm --workspace=web run test",
+    "test:api": "npm --workspace=api run test",
+    "verify:all": "npm run hygiene:check && npm run content:validate && npm run typecheck:web && npm run typecheck:api && npm run build:web && npm run test:web && npm run test:api"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

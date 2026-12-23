@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-44.0 -172.1 456.0 214.1" width="456" height="214" role="img">
+<defs><clipPath id="clip-3ed4468f16-0"><rect x="0.0" y="-144.1" width="380.0" height="144.1"/></clipPath><marker id="arr-3ed4468f16-334155" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155"/></marker></defs>
+<line x1="23.8" y1="-144.1" x2="23.8" y2="-0.0" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="3,3"/>
+<line x1="102.9" y1="-144.1" x2="102.9" y2="-0.0" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="3,3"/>
+<line x1="182.1" y1="-144.1" x2="182.1" y2="-0.0" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="3,3"/>
+<line x1="261.3" y1="-144.1" x2="261.3" y2="-0.0" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="3,3"/>
+<line x1="340.4" y1="-144.1" x2="340.4" y2="-0.0" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="3,3"/>
+<line x1="0.0" y1="-0.0" x2="380.0" y2="-0.0" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="3,3"/>
+<line x1="0.0" y1="-30.3" x2="380.0" y2="-30.3" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="3,3"/>
+<line x1="0.0" y1="-60.7" x2="380.0" y2="-60.7" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="3,3"/>
+<line x1="0.0" y1="-91.0" x2="380.0" y2="-91.0" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="3,3"/>
+<line x1="0.0" y1="-121.4" x2="380.0" y2="-121.4" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="3,3"/>
+<line x1="0.0" y1="-0.0" x2="380.0" y2="-0.0" stroke="#334155" stroke-width="1.15" marker-end="url(#arr-3ed4468f16-334155)"/>
+<line x1="23.8" y1="-0.0" x2="23.8" y2="-144.1" stroke="#334155" stroke-width="1.15" marker-end="url(#arr-3ed4468f16-334155)"/>
+<line x1="102.9" y1="-3.0" x2="102.9" y2="3.0" stroke="#334155" stroke-width="0.9"/>
+<text x="102.9" y="13.0" fill="#475569" font-size="9.5" text-anchor="middle" font-family="IBM Plex Mono, monospace">1</text>
+<line x1="182.1" y1="-3.0" x2="182.1" y2="3.0" stroke="#334155" stroke-width="0.9"/>
+<text x="182.1" y="13.0" fill="#475569" font-size="9.5" text-anchor="middle" font-family="IBM Plex Mono, monospace">2</text>
+<line x1="261.3" y1="-3.0" x2="261.3" y2="3.0" stroke="#334155" stroke-width="0.9"/>
+<text x="261.3" y="13.0" fill="#475569" font-size="9.5" text-anchor="middle" font-family="IBM Plex Mono, monospace">3</text>
+<line x1="340.4" y1="-3.0" x2="340.4" y2="3.0" stroke="#334155" stroke-width="0.9"/>
+<text x="340.4" y="13.0" fill="#475569" font-size="9.5" text-anchor="middle" font-family="IBM Plex Mono, monospace">4</text>
+<line x1="20.8" y1="-30.3" x2="26.8" y2="-30.3" stroke="#334155" stroke-width="0.9"/>
+<text x="17.8" y="-27.3" fill="#475569" font-size="9.5" text-anchor="end" font-family="IBM Plex Mono, monospace">4</text>
+<line x1="20.8" y1="-60.7" x2="26.8" y2="-60.7" stroke="#334155" stroke-width="0.9"/>
+<text x="17.8" y="-57.7" fill="#475569" font-size="9.5" text-anchor="end" font-family="IBM Plex Mono, monospace">8</text>
+<line x1="20.8" y1="-91.0" x2="26.8" y2="-91.0" stroke="#334155" stroke-width="0.9"/>
+<text x="17.8" y="-88.0" fill="#475569" font-size="9.5" text-anchor="end" font-family="IBM Plex Mono, monospace">12</text>
+<line x1="20.8" y1="-121.4" x2="26.8" y2="-121.4" stroke="#334155" stroke-width="0.9"/>
+<text x="17.8" y="-118.4" fill="#475569" font-size="9.5" text-anchor="end" font-family="IBM Plex Mono, monospace">16</text>
+<text x="190.0" y="24.0" fill="#334155" font-size="10.5" font-weight="600" text-anchor="middle" font-family="IBM Plex Sans, sans-serif">Períodos (n)</text>
+<text x="-24.0" y="-72.1" fill="#334155" font-size="10.5" font-weight="600" text-anchor="middle" transform="rotate(-90 -24.0 -72.1)" font-family="IBM Plex Sans, sans-serif">Cantidad</text>
+<g clip-path="url(#clip-3ed4468f16-0)">
+<circle cx="23.8" cy="-7.6" r="3.2" fill="#133565"/>
+<circle cx="102.9" cy="-15.2" r="3.2" fill="#133565"/>
+<circle cx="182.1" cy="-30.3" r="3.2" fill="#133565"/>
+<circle cx="261.3" cy="-60.7" r="3.2" fill="#133565"/>
+<circle cx="340.4" cy="-121.4" r="3.2" fill="#133565"/>
+<path d="M 23.8 -7.6 L 28.7 -7.9 L 33.6 -8.3 L 38.6 -8.6 L 43.5 -9.0 L 48.5 -9.4 L 53.4 -9.8 L 58.4 -10.3 L 63.3 -10.7 L 68.3 -11.2 L 73.2 -11.7 L 78.2 -12.2 L 83.1 -12.8 L 88.1 -13.3 L 93.0 -13.9 L 98.0 -14.5 L 102.9 -15.2 L 107.9 -15.8 L 112.8 -16.5 L 117.8 -17.3 L 122.7 -18.0 L 127.7 -18.8 L 132.6 -19.7 L 137.6 -20.5 L 142.5 -21.5 L 147.5 -22.4 L 152.4 -23.4 L 157.4 -24.4 L 162.3 -25.5 L 167.2 -26.6 L 172.2 -27.8 L 177.1 -29.1 L 182.1 -30.3 L 187.0 -31.7 L 192.0 -33.1 L 196.9 -34.6 L 201.9 -36.1 L 206.8 -37.7 L 211.8 -39.4 L 216.7 -41.1 L 221.7 -42.9 L 226.6 -44.8 L 231.6 -46.8 L 236.5 -48.9 L 241.5 -51.0 L 246.4 -53.3 L 251.4 -55.7 L 256.3 -58.1 L 261.3 -60.7 L 266.2 -63.4 L 271.2 -66.2 L 276.1 -69.1 L 281.1 -72.2 L 286.0 -75.4 L 290.9 -78.7 L 295.9 -82.2 L 300.8 -85.8 L 305.8 -89.6 L 310.7 -93.6 L 315.7 -97.7 L 320.6 -102.1 L 325.6 -106.6 L 330.5 -111.3 L 335.5 -116.2 L 340.4 -121.4" fill="none" stroke="#133565" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,4"/>
+<circle cx="23.8" cy="-121.4" r="3.2" fill="#133565"/>
+<circle cx="102.9" cy="-60.7" r="3.2" fill="#133565"/>
+<circle cx="182.1" cy="-30.3" r="3.2" fill="#133565"/>
+<circle cx="261.3" cy="-15.2" r="3.2" fill="#133565"/>
+<circle cx="340.4" cy="-7.6" r="3.2" fill="#133565"/>
+<path d="M 23.8 -121.4 L 28.7 -116.2 L 33.6 -111.3 L 38.6 -106.6 L 43.5 -102.1 L 48.5 -97.7 L 53.4 -93.6 L 58.4 -89.6 L 63.3 -85.8 L 68.3 -82.2 L 73.2 -78.7 L 78.2 -75.4 L 83.1 -72.2 L 88.1 -69.1 L 93.0 -66.2 L 98.0 -63.4 L 102.9 -60.7 L 107.9 -58.1 L 112.8 -55.7 L 117.8 -53.3 L 122.7 -51.0 L 127.7 -48.9 L 132.6 -46.8 L 137.6 -44.8 L 142.5 -42.9 L 147.5 -41.1 L 152.4 -39.4 L 157.4 -37.7 L 162.3 -36.1 L 167.2 -34.6 L 172.2 -33.1 L 177.1 -31.7 L 182.1 -30.3 L 187.0 -29.1 L 192.0 -27.8 L 196.9 -26.6 L 201.9 -25.5 L 206.8 -24.4 L 211.8 -23.4 L 216.7 -22.4 L 221.7 -21.5 L 226.6 -20.5 L 231.6 -19.7 L 236.5 -18.8 L 241.5 -18.0 L 246.4 -17.3 L 251.4 -16.5 L 256.3 -15.8 L 261.3 -15.2 L 266.2 -14.5 L 271.2 -13.9 L 276.1 -13.3 L 281.1 -12.8 L 286.0 -12.2 L 290.9 -11.7 L 295.9 -11.2 L 300.8 -10.7 L 305.8 -10.3 L 310.7 -9.8 L 315.7 -9.4 L 320.6 -9.0 L 325.6 -8.6 L 330.5 -8.3 L 335.5 -7.9 L 340.4 -7.6" fill="none" stroke="#133565" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2,3"/>
+</g>
+<text x="372.0" y="-132.1" fill="#133565" font-size="9.5" font-weight="600" text-anchor="end" font-family="IBM Plex Sans, sans-serif">Crecimiento: P(n) = 1 · 2ⁿ</text>
+<text x="372.0" y="-119.1" fill="#133565" font-size="9.5" font-weight="600" text-anchor="end" font-family="IBM Plex Sans, sans-serif">Decrecimiento: D(n) = 16 · ≤ft(1/2)ⁿ</text>
+</svg>

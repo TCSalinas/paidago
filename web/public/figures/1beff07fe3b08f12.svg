@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-17.5 -72.7 308.2 148.3" width="308" height="148" role="img">
+<defs><marker id="arr-1beff07fe3-133565" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#133565"/></marker><marker id="arr-1beff07fe3-334155" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155"/></marker><marker id="arr-1beff07fe3-c8431a" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#c8431a"/></marker></defs>
+<text x="43.9" y="-27.2" fill="#133565" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">0,3</text>
+<path d="M 0.0 -0.0 L 103.5 -33.3" fill="none" stroke="#133565" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-1beff07fe3-133565)"/>
+<text x="43.9" y="30.1" fill="#133565" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">0,7</text>
+<path d="M 0.0 -0.0 L 103.5 33.3" fill="none" stroke="#133565" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-1beff07fe3-133565)"/>
+<text x="111.4" y="-33.3" fill="#132238" font-size="11.0" font-weight="600" font-style="normal" text-anchor="start" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">Bus</text>
+<text x="111.4" y="33.3" fill="#132238" font-size="11.0" font-weight="600" font-style="normal" text-anchor="start" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">Metro</text>
+<text x="180.2" y="-52.2" fill="#334155" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">0,6</text>
+<text x="229.6" y="-49.9" fill="#334155" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">A tiempo</text>
+<path d="M 138.6 -33.3 L 221.8 -49.9" fill="none" stroke="#334155" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-1beff07fe3-334155)"/>
+<text x="180.2" y="-11.5" fill="#334155" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">0,4</text>
+<text x="229.6" y="-16.6" fill="#334155" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">Atrasado</text>
+<path d="M 138.6 -33.3 L 221.8 -16.6" fill="none" stroke="#334155" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-1beff07fe3-334155)"/>
+<text x="185.7" y="14.3" fill="#334155" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">0,9</text>
+<text x="229.6" y="16.6" fill="#334155" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">A tiempo</text>
+<path d="M 149.7 33.3 L 221.8 16.6" fill="none" stroke="#334155" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-1beff07fe3-334155)"/>
+<text x="185.7" y="55.0" fill="#c8431a" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">0,1</text>
+<text x="229.6" y="49.9" fill="#c8431a" font-size="10.5" font-weight="600" font-style="normal" text-anchor="start" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">Atrasado</text>
+<path d="M 149.7 33.3 L 221.8 49.9" fill="none" stroke="#c8431a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-1beff07fe3-c8431a)"/>
+</svg>

@@ -1,0 +1,85 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{paes_estilo}
+
+\setencabezado{PAES M1 \textbar\ Probabilidad y Estadística}{Módulo 10: Datos, Posición, Probabilidad y Táctica}
+
+\begin{document}
+
+\portadaMuno{PAES M1 -- Eje Probabilidad y Estadística \textbar\ Clases 19 y 20}{Datos, Medidas de Posición, Probabilidad y Táctica PAES}{Tablas, gráficos, diagramas de cajón, reglas del azar y protocolo de examen}
+
+\seccionMuno{Clase 19: Estadística, Medidas de Posición y Probabilidad}
+
+\begin{estratega}
+El eje de Probabilidad y Estadística es la fuente más rápida de puntos seguros en la PAES M1. Aquí casi no hay álgebra pesada, pero el DEMRE te pondrá trampas de \textbf{lectura cuidadosa}: ordenar los datos antes de buscar la mediana o cuartiles, no confundir el tamaño de un tramo del cajón con cantidad de personas, y traducir con precisión la conjunción \textbf{«Y»} versus la disyunción \textbf{«O»}.
+\end{estratega}
+
+\begin{definicion}{1. Estadística Descriptiva y Medidas de Posición (Cuartiles y Cajón)}
+\begin{itemize}
+    \item \textbf{Media aritmética ($\bar{x}$):} Suma ponderada $\dfrac{\sum (x_i \cdot f_i)}{N}$. ¡Multiplica cada valor por su frecuencia!
+    \item \textbf{Mediana ($Q_2$):} \textbf{Ordena primero} de menor a mayor. Con $N$ impar es el dato central; con $N$ par es el promedio de los dos centrales.
+    \item \textbf{Moda:} Dato con mayor frecuencia (puede no existir o ser bimodal/polimodal).
+    \item \textbf{Cuartiles y Percentiles:} $Q_1 = P_{25}$ (corta al $25\,\%$ inferior), $Q_2 = P_{50}$ (Mediana), $Q_3 = P_{75}$ (corta al $75\,\%$ inferior). El \textbf{Rango Intercuartil (RIC)} es $Q_3 - Q_1$ y contiene al $50\,\%$ central.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.92]
+    \draw[<->, thick, darkgray] (0,0) -- (11,0);
+    % Ticks en 1.2 (Min), 3.0 (Q1), 5.0 (Q2), 6.2 (Q3), 9.8 (Max)
+    \draw[thick, darkgray] (1.2,0.5) -- (1.2,1.1) (1.2,0.8) -- (3.0,0.8);
+    \filldraw[fill=demreblue!15, draw=demreblue, thick] (3.0,0.4) rectangle (6.2,1.2);
+    \draw[ultra thick, alertred] (5.0,0.4) -- (5.0,1.2);
+    \draw[thick, darkgray] (6.2,0.8) -- (9.8,0.8) (9.8,0.5) -- (9.8,1.1);
+
+    % Etiquetas inferiores
+    \foreach \x/\lbl in {1.2/Mín, 3.0/Q_1, 5.0/Q_2, 6.2/Q_3, 9.8/Máx} {
+        \draw (\x,-0.1) -- (\x,0.1);
+        \node[below=2pt, font=\footnotesize\bfseries] at (\x,0) {$\lbl$};
+    }
+    % Tramos 25%
+    \node[above, font=\scriptsize, darkgray] at (2.1,1.15) {$25\,\%$};
+    \node[above, font=\scriptsize, demreblue] at (4.0,1.25) {$25\,\%$};
+    \node[above, font=\scriptsize, demreblue] at (5.6,1.25) {$25\,\%$};
+    \node[above, font=\scriptsize, darkgray] at (8.0,1.15) {$25\,\%$ (más disperso)};
+\end{tikzpicture}
+\end{center}
+\textbf{¡Cuidado con la ilusión óptica!} Que el bigote derecho sea más largo significa que el $25\,\%$ superior está \textbf{más disperso}, jamás que haya más individuos allí. Cada uno de los cuatro tramos concentra $\approx 25\,\%$ de los datos.
+\end{definicion}
+
+\begin{definicion}{2. Reglas Fundamentales de Probabilidad Clásica}
+\begin{itemize}
+    \item \textbf{Regla de Laplace:} $P(A) = \dfrac{\text{casos favorables}}{\text{casos totales equiprobables}}$ \quad ($0 \le P(A) \le 1$).
+    \item \textbf{Regla Aditiva («O», unión $A \cup B$):} $P(A \cup B) = P(A) + P(B) - P(A \cap B)$ (resta siempre los repetidos que cumplen ambas condiciones a la vez).
+    \item \textbf{Regla Multiplicativa («Y», intersección):} Eventos sucesivos independientes o sin reposición se multiplican paso a paso (dibuja un \textbf{árbol de probabilidades} si las condiciones cambian).
+    \item \textbf{Truco del Complemento:} Ante frases como «al menos uno», calcula $P(\text{al menos uno}) = 1 - P(\text{ninguno})$.
+\end{itemize}
+\end{definicion}
+
+\newpage
+\seccionMuno{Clase 20: Táctica de Guerra y Protocolo de Prueba PAES}
+
+\begin{estratega}
+Saber matemáticas te lleva a $850$ puntos; tener disciplina táctica bajo presión del reloj te lleva a $1.000$ puntos. La PAES M1 dura $2$ horas y $20$ minutos para $65$ preguntas ($\approx 2$ minutos por pregunta). Nunca te quedes atascado $6$ minutos en un problema duro dejando preguntas fáciles al final sin leer.
+\end{estratega}
+
+\begin{atajo}[Protocolo de las Dos Pasadas]
+\begin{enumerate}
+    \item \textbf{Primera Pasada (Barrido Rápido):} Recorre de la pregunta $1$ a la $65$. Si tras $20$ segundos de lectura visualizas el camino, resuelve y marca al tiro. Si sientes bloqueo o cuentas demasiado largas, encierra el número de pregunta en un círculo y \textbf{salta de inmediato}.
+    \item \textbf{Segunda Pasada (El Asedio):} Con las preguntas accesibles ya aseguradas en tu hoja de respuestas, regresa tranquilo a resolver tus preguntas marcadas con el reloj a tu favor.
+\end{enumerate}
+\end{atajo}
+
+\begin{demretip}[Escáner de Palabras Clave y Prevención de Errores de Sistema]
+Antes de marcar una alternativa, chequea en $3$ segundos este filtro:
+\begin{itemize}
+    \item \textbf{«¿Qué preguntan exactamente?»:} ¿Piden $x$, $x+y$, el hermano mayor, la cantidad \emph{adicional} o las respuestas incorrectas?
+    \item \textbf{«Del resto» vs.\ «Del total»:} Revisa siempre sobre qué base se calcula la fracción o el porcentaje.
+    \item \textbf{«A lo menos ($\ge$)» vs.\ «A lo más / no supera ($\le$)»:} Verifica el sentido de la desigualdad y si requiere entero positivo en contextos discretos.
+    \item \textbf{Cuidado de traspaso:} Verifica cada $10$ preguntas que el número de fila en tu hoja óptica coincida con el del folleto.
+\end{itemize}
+\end{demretip}
+
+\begin{puenteMdos}{Módulos 10, 11 y 12 M2: Dispersión, Conteo y Modelos}
+En PAES M2 expandirás la base de Probabilidad y Estadística en tres módulos dedicados: en el \textbf{Módulo 10 M2} estudiarás \textbf{medidas de dispersión} (rango, varianza y desviación estándar) y \textbf{probabilidad condicional}; en el \textbf{Módulo 11 M2} dominarás las técnicas de conteo (\textbf{permutaciones, variaciones y combinaciones}); y en el \textbf{Módulo 12 M2} modelarás experimentos aleatorios con la \textbf{distribución Binomial} y la \textbf{distribución Normal ($Z$)}.
+\end{puenteMdos}
+
+\end{document}

@@ -1,0 +1,171 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{paes_estilo}
+
+\setencabezado{PAES M1 \textbar\ Álgebra y Funciones}{Solucionario 06: Función Lineal y Afín}
+
+\begin{document}
+
+\portadaMuno{SOLUCIONARIO DETALLADO PAES M1 \textbar\ MÓDULO 06}{Función Lineal, Afín y Modelamiento}{Tabla Maestra de Claves y Desarrollo Paso a Paso (Preguntas 1 a 20)}
+
+\begin{center}
+\textbf{\color{demreblue}TABLA MAESTRA DE RESPUESTAS CORRECTAS}\\[4pt]
+\small
+\begin{tabular}{cccccccccc}
+\toprule
+\textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{10} \\
+\color{demreblue}\textbf{A} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{D} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{A} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{A} \\
+\midrule
+\textbf{11} & \textbf{12} & \textbf{13} & \textbf{14} & \textbf{15} & \textbf{16} & \textbf{17} & \textbf{18} & \textbf{19} & \textbf{20} \\
+\color{demreblue}\textbf{C} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{D} & \color{demreblue}\textbf{A} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{A} & \color{demreblue}\textbf{C} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\seccionMuno{Parte I: Concepto de Función, Lineal vs.\ Afín y Gráficos (Preguntas 1 a 10)}
+
+\begin{solucion}{1}{A}
+\metadatosol{Resolver Problemas}{Propuesto}
+\[
+f(-2) = 3(-2) - 7 = -6 - 7 = \mathbf{-13}.
+\]
+\end{solucion}
+
+\begin{solucion}{2}{B}
+\metadatosol{Resolver Problemas}{Propuesto}
+Igualamos la salida a $22$ para despejar la preimagen $x$:
+\[
+5x - 3 = 22 \implies 5x = 25 \implies x = \mathbf{5}.
+\]
+\end{solucion}
+
+\begin{solucion}{3}{D}
+\metadatosol{Representar}{Propuesto}
+\begin{align*}
+    \text{Corte eje } Y\; (x = 0): &\quad f(0) = 6 \implies \mathbf{(0, 6)} \\
+    \text{Corte eje } X\; (y = 0): &\quad -2x + 6 = 0 \implies x = 3 \implies \mathbf{(3, 0)}.
+\end{align*}
+\end{solucion}
+
+\begin{solucion}{4}{B}
+\metadatosol{Representar}{Propuesto}
+Usando los puntos $(2, 4)$ y $(4, 10)$:
+\[
+m = \frac{\Delta y}{\Delta x} = \frac{10 - 4}{4 - 2} = \frac{6}{2} = \mathbf{3}.
+\]
+\end{solucion}
+
+\begin{solucion}{5}{B}
+\metadatosol{Representar}{Oficial DEMRE (Forma 4828313)}
+Cuando $x$ avanza $1$, $f(x)$ sube $1$ ($m = 1$), y en $x = 0$ se lee $f(0) = 5$ ($n = 5$):
+\[
+\mathbf{f(x) = x + 5}.
+\]
+\end{solucion}
+
+\begin{solucion}{6}{C}
+\metadatosol{Representar}{Oficial DEMRE (Forma 4828313)}
+El corte con el eje $Y$ es $(0, -5)$, luego $n = -5$. Sustituimos $(-1, -7)$:
+\begin{align*}
+    m(-1) - 5 &= -7 \implies -m = -2 \implies m = 2 \\
+    \mathbf{f(x)} &= \mathbf{2x - 5}.
+\end{align*}
+\end{solucion}
+
+\begin{solucion}{7}{A}
+\metadatosol{Representar}{Propuesto}
+Una función lineal $f(x) = mx$ ($m \neq 0$) pasa por el origen $(0,0)$ con pendiente distinta de cero (\textbf{Solo I}). II tiene $n \neq 0$ (afín) y III tiene $m = 0$ (constante).
+\end{solucion}
+
+\begin{solucion}{8}{C}
+\metadatosol{Argumentar}{Propuesto}
+Como $n \neq 0$, el corte vertical es $(0, n) \neq (0, 0)$, por lo que la recta \textbf{no pasa por el origen}.
+\end{solucion}
+
+\begin{solucion}{9}{B}
+\metadatosol{Resolver Problemas}{Oficial DEMRE (Forma 4828313)}
+Igualamos ambas expresiones en $x = a$:
+\[
+3a + 4 = -1 - 2a \implies 5a = -5 \implies a = \mathbf{-1}.
+\]
+\end{solucion}
+
+\begin{solucion}{10}{A}
+\metadatosol{Resolver Problemas}{Propuesto}
+La tasa de ingreso por segundo corresponde a la pendiente:
+\[
+m = \frac{210 - 120}{5 - 2} = \frac{90}{3} = \mathbf{30\text{ MB/s}}.
+\]
+\end{solucion}
+
+\seccionMuno{Parte II: Modelamiento Lineal y Aplicaciones (Preguntas 11 a 20)}
+
+\begin{solucion}{11}{C}
+\metadatosol{Modelar}{Propuesto}
+Sueldo base fijo $\$400.000$ ($n$) más $\$25.000$ por artículo ($m$): $\mathbf{S(x) = 25.000x + 400.000}$.
+\end{solucion}
+
+\begin{solucion}{12}{B}
+\metadatosol{Modelar}{Propuesto}
+Parte en $300\text{ mL}$ y disminuye $15\text{ mL}$ por minuto: $\mathbf{V(t) = 300 - 15t}$.
+\end{solucion}
+
+\begin{solucion}{13}{B}
+\metadatosol{Modelar}{Oficial DEMRE (PAES Invierno 2027)}
+Pago fijo $\$150.000$ más $\$100.000$ por cada video $x$: $\mathbf{g(x) = 100.000x + 150.000}$.
+\end{solucion}
+
+\begin{solucion}{14}{D}
+\metadatosol{Resolver Problemas}{Oficial DEMRE (PAES Invierno 2027)}
+Para $t = 55\text{ min}$, los minutos cobrados son $t - 15 = 40$:
+\begin{align*}
+    \text{Centro Q:} &\quad 30 \cdot 40 = \$1.200 \\
+    \text{Centro R:} &\quad 16 \cdot 40 = \$640 \\
+    \text{Diferencia:} &\quad \$1.200 - \$640 = \mathbf{\$560}.
+\end{align*}
+\end{solucion}
+
+\begin{solucion}{15}{A}
+\metadatosol{Modelar}{Propuesto}
+\begin{align*}
+    m &= \frac{4.000 - 3.000}{3 - 2} = 1.000 \\
+    f(2) &= 1.000(2) + n = 3.000 \implies n = 1.000 \\
+    \mathbf{f(x)} &= \mathbf{1.000x + 1.000}.
+\end{align*}
+\end{solucion}
+
+\begin{solucion}{16}{C}
+\metadatosol{Argumentar}{Propuesto}
+Si pierde $2\text{ L/min}$, en $1\text{ hora}$ ($60\text{ min}$) pierde $2 \cdot 60 = 120\text{ L}$. Como el volumen disminuye, $\mathbf{m = -120}$.
+\end{solucion}
+
+\begin{solucion}{17}{B}
+\metadatosol{Modelar}{Propuesto}
+Para $x > 100$, los primeros $100$ minutos están cubiertos por la base de $\$10.000$; solo se pagan a $\$50$ los $(x - 100)$ minutos extra: $\mathbf{f(x) = 50(x - 100) + 10.000}$.
+\end{solucion}
+
+\begin{solucion}{18}{B}
+\metadatosol{Representar}{Oficial DEMRE (PAES Invierno 2027)}
+El vehículo está detenido en los tramos horizontales ($m = 0$):
+\begin{align*}
+    \text{Tramo 1 (} t=1 \text{ a } t=1{,}5\text{):} &\quad 0{,}5\text{ h} \\
+    \text{Tramo 2 (} t=2{,}5 \text{ a } t=3{,}5\text{):} &\quad 1{,}0\text{ h} \\
+    \text{Total detenido:} &\quad 0{,}5 + 1{,}0 = \mathbf{1{,}5\text{ horas}}.
+\end{align*}
+\end{solucion}
+
+\begin{solucion}{19}{A}
+\metadatosol{Representar}{Oficial DEMRE (PAES Invierno 2027)}
+$p = g \cdot m$ es lineal (pasa por $(0, 0)$). Como $g_{\text{Tierra}} \approx 10 > g_{\text{Mercurio}} \approx 3{,}7$, la recta de la Tierra tiene mayor pendiente (\textbf{Gráfico A}).
+\end{solucion}
+
+\begin{solucion}{20}{C}
+\metadatosol{Resolver Problemas}{Propuesto}
+\begin{align*}
+    \text{Plan A} &< \text{Plan B} \\
+    30.000 &< 12.000 + 3.000x \\
+    18.000 &< 3.000x \implies x > 6.
+\end{align*}
+Como $x$ es entero, el Plan A es estrictamente más barato desde las $\mathbf{7\text{ visitas}}$.
+\end{solucion}
+
+\end{document}

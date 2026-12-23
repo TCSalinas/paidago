@@ -1,0 +1,134 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{paes_estilo}
+
+\setencabezadoMdos{PAES M2 \textbar\ Números}{Módulo 02: Reales y Finanzas}
+
+\begin{document}
+
+\portadaMdos{PAES M2 -- EJE NÚMEROS \textbar\ MÓDULO 02}{Números Reales y Matemática Financiera}{Operaciones en $\mathbb{R}$, racionalización, interés simple/compuesto, sueldo líquido, AFP y créditos}
+
+\begin{estratega}[Mentalidad del Estratega M2: Clausura y Tiempo Financiero]
+En los \textbf{Números Reales ($\R$)}, el DEMRE evalúa cuándo una operación garantiza o no un resultado racional ($\Q$) o irracional ($\I$): recuerda que basta un contraejemplo (como $0$ o inversos aditivos $\sqrt{2}$ y $-\sqrt{2}$) para refutar una afirmación general. En \textbf{Matemática Financiera}, la regla de oro es alinear siempre la \textbf{unidad de la tasa} con la \textbf{unidad del tiempo $t$} y comprender cómo las tasas se aplican sobre sueldos imponibles o saldos de crédito.
+\end{estratega}
+
+\begin{definicion}{1. El Conjunto $\mathbb{R}$: Clausura y Racionalización}
+\begin{minipage}[t]{0.55\textwidth}
+\vspace{0pt}
+El conjunto de los \textbf{Reales} es la unión disjunta $\R = \Q \cup \I$, donde $\Q \cap \I = \emptyset$. Las reglas de clausura que debes dominar son:
+\begin{itemize}[leftmargin=1.3em]
+    \item $\Q \pm \Q \in \Q$, \quad $\Q \cdot \Q \in \Q$, \quad $\Q / \Q_{\neq 0} \in \Q$.
+    \item $\Q \pm \I \in \I$ \textbf{(SIEMPRE irracional)}.
+    \item $\Q_{\neq 0} \cdot \I \in \I$ \quad(\textbf{¡Trampa del $0$!:} $0 \cdot \sqrt{2} = 0 \in \Q$).
+    \item $\I \pm \I$ e $\I \cdot \I$: \textbf{no siempre irracional}. Contraejemplo: $\sqrt{2} + (-\sqrt{2}) = 0 \in \Q$; \ $\sqrt{2} \cdot \sqrt{8} = 4 \in \Q$.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}
+\vspace{0pt}
+\begin{center}
+\begin{tikzpicture}[scale=0.72]
+    \draw[thick, m2purple, fill=m2purple!8, rounded corners=6pt] (-3.0,-1.75) rectangle (3.0,1.9);
+    \node[above right, font=\scriptsize\bfseries, m2purple] at (-2.9,1.92) {Números Reales ($\R = \Q \cup \I$)};
+    \draw[thick, demreblue, fill=white] (-0.95,-0.05) ellipse (1.65 and 1.45);
+    \node[font=\scriptsize\bfseries, demreblue] at (-0.95,1.08) {$\Q$};
+    \draw[thick, teal!80!black, fill=demreblue!10] (-1.05,-0.22) ellipse (1.15 and 0.92);
+    \node[font=\scriptsize\bfseries, teal!80!black] at (-1.05,0.4) {$\Z$};
+    \draw[thick, estrategaorange, fill=estrategaorange!12] (-1.05,-0.45) ellipse (0.65 and 0.45);
+    \node[font=\scriptsize\bfseries, estrategaorange!90!black] at (-1.05,-0.45) {$\N$};
+    \draw[thick, alertred, fill=alertred!8] (1.65,-0.05) ellipse (1.02 and 1.38);
+    \node[font=\scriptsize\bfseries, alertred] at (1.65,0.92) {$\I$};
+    \node[font=\scriptsize, align=center] at (1.65,-0.1) {$\pi,\; e$\\$\sqrt{2},\; \sqrt{5}$};
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+
+\medskip
+\noindent\textbf{Racionalización:} Eliminar raíces del denominador multiplicando por un $1$ conveniente:
+\[
+    \frac{a}{\sqrt{b}} = \frac{a\sqrt{b}}{b} \qquad\qquad \frac{c}{\sqrt{a} \pm \sqrt{b}} = \frac{c(\sqrt{a} \mp \sqrt{b})}{a - b} \quad\text{(conjugado por suma por diferencia).}
+\]
+\end{definicion}
+
+\begin{definicion}{2. Interés Simple vs. Interés Compuesto}
+Si invertimos un capital inicial $C_i$ a una tasa periódica de $i\,\%$ ($r = \frac{i}{100}$) durante $t$ períodos:
+\begin{minipage}[t]{0.52\textwidth}
+\vspace{0pt}
+\begin{itemize}[leftmargin=1.3em, itemsep=3pt]
+    \item \textbf{Interés Simple (crecimiento lineal):}\\
+    $C_f = C_i\left(1 + \frac{i}{100}\cdot t\right)$. El interés se calcula siempre solo sobre $C_i$.
+    \item \textbf{Interés Compuesto (fórmula oficial PAES M2):}\\
+    $C_f = C_i\left(1 + \frac{i}{100}\right)^t$. Los intereses se capitalizan generando nuevos intereses.
+    \item \textbf{Inflación / Depreciación:} Si un bien pierde un $d\,\%$ por período, el factor es $\left(1 - \frac{d}{100}\right)^t$.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.45\textwidth}
+\vspace{0pt}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=6.2cm, height=4.1cm,
+    axis lines=left,
+    xlabel={$t$ (períodos)}, ylabel={$C_f / C_i$},
+    xmin=0, xmax=10, ymin=0.9, ymax=4.4,
+    grid=major, grid style={dashed, gray!30},
+    label style={font=\scriptsize}, tick label style={font=\tiny},
+    legend style={at={(0.03,0.97)}, anchor=north west, font=\tiny, fill=white, fill opacity=0.9, draw=bordergray}
+]
+    \addplot[domain=0:10, samples=50, thick, demreblue] {1 + 0.15*x};
+    \addlegendentry{Simple ($15\%$)}
+    \addplot[domain=0:10, samples=50, very thick, m2purple] {(1.15)^x};
+    \addlegendentry{Compuesto ($15\%$)}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+\end{definicion}
+
+\newpage
+\begin{definicion}{3. Sueldo Líquido, AFP, Créditos y Amortización}
+En el temario PAES M2 de Matemática Financiera debes interpretar correctamente contextos económicos reales:
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{Liquidación de sueldo (Chile):}
+    \begin{itemize}[leftmargin=1.2em]
+        \item \textbf{Sueldo imponible} $=$ Sueldo base $+$ gratificación legal y bonos imponibles.
+        \item \textbf{Descuentos legales sobre el imponible:} \textbf{AFP} ($10\%$ ahorro previsional obligatorio $+$ comisión de administración de la AFP), \textbf{Salud} (Fonasa o plan Isapre, desde $7\%$) y \textbf{Seguro de Cesantía (AFC)} ($0{,}6\%$).
+        \item \textbf{Sueldo líquido} $=$ Sueldo imponible $-$ Total descuentos legales $+$ asignaciones no imponibles (colación/locomoción).
+    \end{itemize}
+    \item \textbf{Créditos (consumo, hipotecario, CAE) y tabla de amortización:} Al solicitar un préstamo por monto $A$ en $n$ cuotas fijas $R$ con tasa periódica $i$ (en decimal), cada cuota fija se calcula por:
+    \[
+        R = \frac{A \cdot i}{1 - (1 + i)^{-n}} \qquad\text{donde}\quad \text{Cuota } R = \underbrace{\text{Interés sobre saldo anterior}}_{i \cdot \text{Saldo}_{k-1}} + \underbrace{\text{Amortización}}_{\text{abono real a la deuda}}.
+    \]
+    Al comparar créditos en PAES M2, el \textbf{Costo Total} ($n\cdot R + \text{gastos asociados y seguros}$) decide cuál conviene más, no un gasto administrativo aislado. Los créditos hipotecarios suelen pactarse en \textbf{UF} (ajustada según el \textbf{IPC}).
+\end{itemize}
+\end{definicion}
+
+\begin{atajo}[Regla de Oro de la Capitalización Temporal]
+Si la tasa dice \textbf{«$0{,}5\,\%$ mensual»} y el plazo dice \textbf{«2 años»}, convierte primero el plazo a meses ($t = 24$), \textbf{NUNCA} multipliques la tasa por $12$ para hacerla compuesta anual: $(1{,}005)^{12} \approx 1{,}0617 > 1{,}06$, porque los intereses mensuales también ganan intereses dentro del año.
+\end{atajo}
+
+\begin{ejemplo}{1. Racionalización, comparación bancaria y liquidación de sueldo}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item \textbf{Racionalizar y reducir:}
+    \[
+        \frac{2}{\sqrt{5}-\sqrt{3}} = \frac{2(\sqrt{5}+\sqrt{3})}{(\sqrt{5}-\sqrt{3})(\sqrt{5}+\sqrt{3})} = \frac{2(\sqrt{5}+\sqrt{3})}{5-3} = \mathbf{\sqrt{5}+\sqrt{3}}.
+    \]
+    \item \textbf{PAES M2 2026:} Una cuenta $P$ ofrece $0{,}5\,\%$ compuesto mensual y una cuenta $Q$ ofrece $5\,\%$ compuesto anual. Al depositar $\$M$ por $1$ año ($12$ meses en $P$, $1$ año en $Q$), la diferencia entre los intereses obtenidos iguala la diferencia de montos finales:
+    \[
+        M(1{,}005)^{12} - M(1{,}05)^1 = \mathbf{M\bigl(1{,}005^{12} - 1{,}05\bigr)}.
+    \]
+    \item \textbf{Sueldo líquido y AFP:} Un trabajador tiene sueldo base $\$500.000$ y gratificación legal $\$125.000$ (sin colación ni locomoción):
+    \begin{align*}
+        \text{Sueldo imponible} &= \$500.000 + \$125.000 = \$625.000 \\
+        \text{Descuentos legales} &= (11{,}44\,\% + 7\,\% + 0{,}6\,\%) \cdot \$625.000 = 19{,}04\,\% \cdot \$625.000 = \$119.000 \\
+        \text{Sueldo líquido} &= \$625.000 - \$119.000 = \mathbf{\$506.000}.
+    \end{align*}
+\end{enumerate}
+\end{ejemplo}
+
+\begin{demretip}[Trampas frecuentes del DEMRE]
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{Orden de irracionales:} Para comparar raíces o diferencias como $\sqrt{3}-\sqrt{2}$ vs $\frac{1}{\sqrt{3}+\sqrt{2}}$, racionaliza primero o eleva al cuadrado cantidades positivas.
+    \item \textbf{Depreciación vs. retención:} Si un valor se multiplica por $0{,}8$ cada año, \textbf{retiene el $80\,\%$}, lo que significa que \textbf{pierde (se deprecia) un $20\,\%$ anual}.
+\end{itemize}
+\end{demretip}
+
+\end{document}

@@ -1,0 +1,139 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{paes_estilo}
+
+\setencabezadoMdos{PAES M2 \textbar\ Geometría}{Módulo 07: Trigonometría}
+
+\begin{document}
+
+\portadaMdos{PAES M2 -- EJE GEOMETRÍA \textbar\ MÓDULO 07}{Razones Trigonométricas en Triángulo Rectángulo}{SOH-CAH-TOA, ángulos notables ($30^\circ, 45^\circ, 60^\circ$), identidades y elevación/depresión}
+
+\begin{estratega}[Mentalidad del Estratega M2: Razones que dependen solo del Ángulo]
+Por semejanza AA, todos los triángulos rectángulos que comparten un ángulo agudo $\alpha$ son semejantes entre sí. Por eso los cocientes entre sus lados ($\sen\alpha$, $\cos\alpha$, $\tan\alpha$) no dependen del tamaño del triángulo, sino únicamente del ángulo $\alpha$. En PAES M2 combinas estas tres razones con el Teorema de Pitágoras para hallar alturas y distancias inaccesibles sin calculadora.
+\end{estratega}
+
+\begin{definicion}{1. Razones Trigonométricas y Regla SOH--CAH--TOA}
+\begin{minipage}[t]{0.55\textwidth}
+\vspace{0pt}
+En todo triángulo rectángulo respecto de un ángulo agudo $\alpha$:
+\begin{align*}
+    \mathbf{S}\text{eno:} \quad &\sen(\alpha) = \frac{\text{Cateto }\mathbf{O}\text{puesto}}{\mathbf{H}\text{ipotenusa}} = \frac{a}{c} \\[4pt]
+    \mathbf{C}\text{oseno:} \quad &\cos(\alpha) = \frac{\text{Cateto }\mathbf{A}\text{dyacente}}{\mathbf{H}\text{ipotenusa}} = \frac{b}{c} \\[4pt]
+    \mathbf{T}\text{angente:} \quad &\tan(\alpha) = \frac{\text{Cateto }\mathbf{O}\text{puesto}}{\text{Cateto }\mathbf{A}\text{dyacente}} = \frac{a}{b} = \frac{\sen(\alpha)}{\cos(\alpha)}
+\end{align*}
+\textbf{Identidad Pitagórica Fundamental:}\\
+Dividiendo $a^2 + b^2 = c^2$ por $c^2$:\\[2pt]
+$\mathbf{\sen^2(\alpha) + \cos^2(\alpha) = 1}$.\\[4pt]
+\textbf{Ángulos complementarios ($\alpha + \beta = 90^\circ$):}\\
+$\sen(\alpha) = \cos(90^\circ - \alpha)$ \quad y \quad $\cos(\alpha) = \sen(90^\circ - \alpha)$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}
+\vspace{0pt}
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+    \coordinate (C) at (0,0);
+    \coordinate (B) at (3.6,0);
+    \coordinate (A) at (0,2.5);
+    \draw[thick, demreblue, fill=demreblue!8] (C) -- (B) -- (A) -- cycle;
+    \draw (0.28,0) |- (0,0.28);
+    \draw[thick, estrategaorange] (2.85,0) arc (180:145.2:0.75);
+    \node[font=\footnotesize\bfseries, estrategaorange!90!black] at (2.6,0.32) {$\alpha$};
+    \node[left, font=\scriptsize\bfseries, demreblue] at (0,1.25) {Opuesto ($a$)};
+    \node[below, font=\scriptsize\bfseries, teal!80!black] at (1.8,0) {Adyacente ($b$)};
+    \node[above right, font=\scriptsize\bfseries, m2purple] at (1.8,1.35) {Hipotenusa ($c$)};
+    \node[above left, font=\tiny\bfseries] at (A) {$A$};
+    \node[below right, font=\tiny\bfseries] at (B) {$B$};
+    \node[below left, font=\tiny\bfseries] at (C) {$C$};
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+\end{definicion}
+
+\begin{definicion}{2. Ángulos Notables ($30^\circ$, $45^\circ$ y $60^\circ$) y sus Triángulos Generadores}
+\begin{minipage}[t]{0.48\textwidth}
+\vspace{0pt}
+No memorices la tabla al azar: recuerda los dos triángulos generadores (la mitad de un cuadrado de lado $1$ y la mitad de un triángulo equilátero de lado $2$):
+\begin{center}
+\begin{tikzpicture}[scale=0.82]
+    \draw[thick, demreblue] (0,0) -- (2.1,0) -- (2.1,2.1) -- cycle;
+    \draw (1.85,0) |- (2.1,0.25);
+    \node[below, font=\tiny] at (1.05,0) {$1$};
+    \node[right, font=\tiny] at (2.1,1.05) {$1$};
+    \node[above left, font=\tiny\bfseries] at (1.05,1.05) {$\sqrt{2}$};
+    \node[font=\tiny\bfseries, estrategaorange!90!black] at (0.6,0.22) {$45^\circ$};
+    \begin{scope}[shift={(3.7,0)}]
+        \draw[thick, m2purple] (0,0) -- (1.4,0) -- (1.4,2.42) -- cycle;
+        \draw (1.15,0) |- (1.4,0.25);
+        \node[below, font=\tiny] at (0.7,0) {$1$};
+        \node[right, font=\tiny] at (1.4,1.21) {$\sqrt{3}$};
+        \node[above left, font=\tiny\bfseries] at (0.7,1.25) {$2$};
+        \node[font=\tiny\bfseries, estrategaorange!90!black] at (0.45,0.28) {$60^\circ$};
+        \node[font=\tiny\bfseries, demreblue] at (1.13,1.25) {$30^\circ$};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\vspace{0pt}
+\begin{center}
+\small
+\begin{tabular}{cccc}
+\toprule
+$\alpha$ & $\sen(\alpha)$ & $\cos(\alpha)$ & $\tan(\alpha)$ \\
+\midrule
+$30^\circ$ ($\frac{\pi}{6}$) & $\dfrac{1}{2}$ & $\dfrac{\sqrt{3}}{2}$ & $\dfrac{1}{\sqrt{3}} = \dfrac{\sqrt{3}}{3}$ \\[6pt]
+$45^\circ$ ($\frac{\pi}{4}$) & $\dfrac{\sqrt{2}}{2}$ & $\dfrac{\sqrt{2}}{2}$ & $1$ \\[6pt]
+$60^\circ$ ($\frac{\pi}{3}$) & $\dfrac{\sqrt{3}}{2}$ & $\dfrac{1}{2}$ & $\sqrt{3}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}
+\end{definicion}
+
+\newpage
+\begin{definicion}{3. Ángulos de Elevación y de Depresión}
+\begin{center}
+\begin{tikzpicture}[scale=0.92]
+    \draw[thick, darkgray] (0,0) -- (9.2,0);
+    \draw[thick, demreblue, fill=demreblue!15] (7.5,0) rectangle (8.3,3.2);
+    \node[above, font=\scriptsize\bfseries, demreblue] at (7.9,3.2) {Torre};
+    \fill[m2purple] (1.2,0.5) circle (2pt) node[below=2pt, font=\scriptsize\bfseries] {Observador $A$};
+    \draw[dashed, gray] (1.2,0.5) -- (7.5,0.5);
+    \draw[thick, estrategaorange] (1.2,0.5) -- (7.5,3.2);
+    \draw[thick, estrategaorange] (2.4,0.5) arc (0:23:1.2) node[midway, right=2pt, font=\scriptsize\bfseries] {$\alpha$ elevación};
+    \draw[dashed, gray] (7.5,3.2) -- (4.8,3.2);
+    \draw[thick, m2purple] (6.3,3.2) arc (180:203:1.2) node[midway, left=3pt, font=\scriptsize\bfseries] {$\beta$ depresión};
+    \node[font=\tiny, darkgray] at (4.6,-0.35) {Por rectas horizontales paralelas, el ángulo de depresión desde arriba ($\beta$) iguala al de elevación desde abajo ($\alpha$).};
+\end{tikzpicture}
+\end{center}
+Siempre dibuja la \textbf{línea horizontal visual} primero: tanto la elevación (mirar hacia arriba) como la depresión (mirar hacia abajo) se miden exclusivamente respecto de la \textbf{horizontal}, nunca desde la pared vertical.
+\end{definicion}
+
+\begin{atajo}[Tríos Pitagóricos + Despeje Rápido]
+Si te dan una razón trigonométrica exacta, como $\cos(\alpha) = \frac{3}{5}$ (para $\alpha$ agudo), dibuja al instante un triángulo rectángulo con cateto adyacente $3$ e hipotenusa $5$: el trío $(3, 4, 5)$ te entrega el cateto opuesto $4$ en dos segundos, sin pasar por $\sen^2\alpha + \cos^2\alpha = 1$. Luego $\sen(\alpha) = \frac{4}{5}$ y $\tan(\alpha) = \frac{4}{3}$.
+\end{atajo}
+
+\begin{ejemplo}{1. Identidad fundamental y problema clásico de doble observación}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item \textbf{Doble observación hacia un edificio:} Desde un punto $A$ en el suelo se observa la cima de un edificio con ángulo de elevación de $30^\circ$. Al avanzar $40\text{ m}$ hacia la base hasta el punto $B$, el ángulo sube a $60^\circ$. Calcula la altura $h$ del edificio (despreciando la estatura del observador).\\
+    Sea $x$ la distancia desde $B$ hasta la base:
+    \begin{align*}
+        \tan(60^\circ) &= \frac{h}{x} = \sqrt{3} \implies x = \frac{h}{\sqrt{3}} \\
+        \tan(30^\circ) &= \frac{h}{40 + x} = \frac{1}{\sqrt{3}} \implies h\sqrt{3} = 40 + \frac{h}{\sqrt{3}} \\
+        3h &= 40\sqrt{3} + h \implies 2h = 40\sqrt{3} \implies \mathbf{h = 20\sqrt{3}\text{ m}}.
+    \end{align*}
+
+    \item \textbf{Componentes de velocidad:} Un avión despega a $70\text{ m/s}$ formando $30^\circ$ con la pista horizontal. Su rapidez vertical de ascenso es:
+    \[
+        v_y = 70\sen(30^\circ) = 70 \cdot \frac{1}{2} = \mathbf{35\text{ m/s}}.
+    \]
+\end{enumerate}
+\end{ejemplo}
+
+\begin{demretip}[Trampas comunes en Trigonometría M2]
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{¿Ángulo con el suelo o con la pared?} Si una escalera apoya en la pared formando $30^\circ$ \textit{con la pared}, su altura usa $\cos(30^\circ)$, \textbf{no} $\sen(30^\circ)$. ¡Lee qué lado es adyacente al ángulo!
+    \item \textbf{Seno y Coseno de un ángulo agudo siempre cumplen $0 < \sen\alpha < 1$ y $0 < \cos\alpha < 1$:} si un despeje te da $\sen\alpha = 1{,}4$, cometiste un error al armar la razón (invertiste hipotenusa y cateto).
+\end{itemize}
+\end{demretip}
+
+\end{document}

@@ -1,0 +1,139 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{paes_estilo}
+
+\setencabezado{PAES M1 \textbar\ Geometría}{Módulo 09: Cuerpos, Isometrías y Semejanza}
+
+\begin{document}
+
+\portadaMuno{PAES M1 -- Eje Geometría \textbar\ Clases 17 y 18}{Cuerpos Geométricos, Isometrías y Semejanza}{Áreas y volúmenes de prismas y cilindros, movimientos en el plano, Thales y semejanza}
+
+\seccionMuno{Clase 17: Cuerpos Geométricos (Cubos, Prismas y Cilindros)}
+
+\begin{estratega}
+Para dominar cuerpos geométricos en la PAES M1 evita memorizar decenas de fórmulas sueltas. Todo prisma recto y cilindro obedece la misma regla maestra: su volumen es \textbf{Área de la base por la altura}, mientras que su superficie total resulta de imaginar la \textbf{red plana} al desarmar la caja o desenrollar la etiqueta de una lata.
+\end{estratega}
+
+\begin{definicion}{1. Área de Superficie y Volumen de Cuerpos PAES M1}
+\begin{center}
+\small
+\begin{tabular}{lll}
+\toprule
+\textbf{Cuerpo Recto} & \textbf{Área Total de Superficie ($A_T$)} & \textbf{Volumen ($V = A_{\text{base}}\cdot h$)} \\
+\midrule
+Cubo (arista $a$) & $A_T = 6a^2$ \quad ($6$ caras cuadradas) & $V = a^3$ \\
+Paralelepípedo ($a, b, c$) & $A_T = 2(ab + ac + bc)$ & $V = a \cdot b \cdot c$ \\
+Prisma recto cualquiera & $A_T = 2\,A_{\text{base}} + P_{\text{base}} \cdot h$ & $V = A_{\text{base}} \cdot h$ \\
+Cilindro (radio $r$, altura $h$) & $A_T = 2\pi r^2 + 2\pi r h$ \quad ($A_{\text{lat}} = 2\pi rh$) & $V = \pi r^2 \cdot h$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\medskip
+\begin{center}
+\begin{tikzpicture}[scale=0.82, >=Stealth]
+    % Cilindro 3D
+    \begin{scope}[shift={(0,0)}]
+        \draw[thick, demreblue, fill=demreblue!10] (-1.2,0) arc (180:360:1.2 and 0.38) -- (1.2,2.4) arc (0:180:1.2 and 0.38) -- cycle;
+        \draw[thick, demreblue, fill=demreblue!18] (0,2.4) ellipse (1.2 and 0.38);
+        \draw[dashed, demreblue!60] (-1.2,0) arc (180:0:1.2 and 0.38);
+        \draw[thick, estrategaorange] (0,2.4) -- (1.2,2.4) node[midway, above=1pt, font=\scriptsize\bfseries] {$r$};
+        \node[right, font=\footnotesize\bfseries, demreblue] at (1.25,1.2) {$h$};
+        \node[below, font=\footnotesize\bfseries, darkgray] at (0,-0.55) {Cilindro 3D ($V = \pi r^2 h$)};
+    \end{scope}
+
+    % Flecha a red plana
+    \draw[->, very thick, estrategaorange] (2.2,1.2) -- (3.3,1.2) node[midway, above=2pt, font=\scriptsize\bfseries] {desarrollar};
+
+    % Red plana del cilindro
+    \begin{scope}[shift={(3.8,0.2)}]
+        \filldraw[fill=demrecyan!15, draw=demreblue, thick] (0,0) rectangle (4.8,2.0);
+        \node[font=\footnotesize\bfseries, demreblue, align=center] at (2.4,1.15) {Cara lateral rectangular\\$A_{\text{lat}} = 2\pi r \cdot h$};
+        \node[font=\scriptsize\bfseries, darkgray] at (2.4,0.25) {Ancho $= 2\pi r$};
+        \filldraw[fill=estrategaorange!20, draw=estrategaorange, thick] (2.4,2.55) circle (0.48);
+        \node[font=\scriptsize\bfseries, estrategaorange!90!black] at (2.4,2.55) {$\pi r^2$};
+        \filldraw[fill=estrategaorange!20, draw=estrategaorange, thick] (2.4,-0.55) circle (0.48);
+        \node[font=\scriptsize\bfseries, estrategaorange!90!black] at (2.4,-0.55) {$\pi r^2$};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+\end{definicion}
+
+\begin{demretip}[¿Cambian todas las dimensiones o solo la altura?]
+\begin{itemize}
+    \item Si en un cilindro solo la altura $h$ se triplica (radio fijo), el volumen se multiplica por $\mathbf{3}$.
+    \item Si en un cilindro solo el radio $r$ se duplica (altura fija), el volumen se multiplica por $2^2 = \mathbf{4}$ (porque $r$ está al cuadrado en $\pi r^2 h$).
+    \item Si \textbf{todas} las aristas de un cuerpo se multiplican por $k$, sus longitudes crecen por $k$, sus áreas totales por $\mathbf{k^2}$ y sus volúmenes por $\mathbf{k^3}$.
+\end{itemize}
+\end{demretip}
+
+\begin{ejemplo}{1. Área total de un tarro cilíndrico cerrado}
+Calcula el área total de aluminio necesaria para fabricar un tarro cilíndrico cerrado de radio $r = 3\text{ cm}$ y altura $h = 5\text{ cm}$.
+\[
+    A_T = 2\pi r^2 + 2\pi r h = 2\pi(3^2) + 2\pi(3)(5) = 18\pi + 30\pi = \mathbf{48\pi\text{ cm}^2}.
+\]
+\end{ejemplo}
+
+\seccionMuno{Clase 18: Isometrías, Semejanza y Teorema de Thales}
+
+\begin{definicion}{1. Transformaciones Isométricas en el Plano Cartesiano}
+Una \textbf{isometría} mueve una figura sin alterar ni sus medidas ni su forma (figuras congruentes). Para todo punto $P(x, y)$:
+\begin{center}
+\footnotesize
+\begin{tabular}{ll@{\hspace{1.4em}}ll}
+\toprule
+\textbf{Isometría} & \textbf{Regla $(x,y)$} & \textbf{Rotación (origen, antihoraria)} & \textbf{Regla $(x,y)$} \\
+\midrule
+Traslación $\vec{v}=(a, b)$ & $(x + a,\; y + b)$ & $90^\circ$ ($= 270^\circ$ horario) & $(-y,\; x)$ \\
+Reflexión eje $X$ & $(x,\; -y)$ & $180^\circ$ ($=$ simetría origen) & $(-x,\; -y)$ \\
+Reflexión eje $Y$ & $(-x,\; y)$ & $270^\circ$ ($= 90^\circ$ horario) & $(y,\; -x)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Vectores:} Para ir desde el punto $A$ hasta el punto $B$, el vector traslación es $\vec{v} = B - A$.
+\end{definicion}
+
+\begin{definicion}{2. Semejanza de Triángulos y Teorema de Thales}
+Dos figuras son \textbf{semejantes} ($\sim$) si tienen exactamente los mismos ángulos interiores y sus lados homólogos son proporcionales con razón lineal $k = \frac{L_{\text{imagen}}}{L_{\text{original}}}$. En triángulos bastan tres criterios: \textbf{AA} (dos pares de ángulos iguales), \textbf{LAL} (dos lados en razón $k$ y ángulo comprendido igual) y \textbf{LLL} (tres lados en razón $k$).
+
+\begin{center}
+\begin{tikzpicture}[scale=0.78]
+\begin{scope}[shift={(0,0)}]
+    % Triángulo Thales (DE // BC)
+    \draw[thick, demreblue] (0,0) -- (4.0,0) -- (2.4,2.6) -- cycle;
+    \draw[very thick, estrategaorange] (0.96,1.04) -- (3.36,1.04);
+    \node[above, font=\scriptsize\bfseries] at (2.4,2.6) {$A$};
+    \node[left, font=\scriptsize\bfseries] at (-0.05,0) {$B$};
+    \node[right, font=\scriptsize\bfseries] at (4.05,0) {$C$};
+    \node[above left, font=\scriptsize\bfseries, estrategaorange!90!black] at (0.96,1.04) {$D$};
+    \node[above right, font=\scriptsize\bfseries, estrategaorange!90!black] at (3.36,1.04) {$E$};
+    \node[font=\footnotesize, darkgray] at (2.0,-0.55) {Si $\overline{DE} \parallel \overline{BC} \implies \triangle ADE \sim \triangle ABC$};
+\end{scope}
+\begin{scope}[shift={(5.8,0.4)}]
+    \node[align=left, anchor=west, font=\small] at (0,1.1) {
+        \textbf{Proporciones de Thales (lados completos):}\\[3pt]
+        $\dfrac{AD}{AB} = \dfrac{AE}{AC} = \dfrac{\mathbf{DE}}{\mathbf{BC}} = k$ \qquad y \qquad $\dfrac{AD}{DB} = \dfrac{AE}{EC}$.\\[4pt]
+        \textbf{¡Trampa clásica!:} Si $\overline{DE}$ compara\\
+        con $\overline{BC}$, usa el lado entero $AB = AD + DB$,\\
+        \textbf{nunca} solo el segmento cortado $DB$.
+    };
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\end{definicion}
+
+\begin{ejemplo}{1. Rotación compuesta y aplicación de Thales}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em, itemsep=2pt]
+    \item \textbf{Isometría compuesta:} Al punto $P(2, -5)$ se le aplica una reflexión respecto al eje $X$ y luego una rotación de $90^\circ$ antihoraria respecto al origen:
+    $(2, -5) \xrightarrow{\text{eje }X} (2, 5) \xrightarrow{\text{rot. }90^\circ} \mathbf{(-5, 2)}$.
+    \item \textbf{Thales con paralelo medio:} En la figura anterior con $\overline{DE} \parallel \overline{BC}$, si $AD = 6\text{ cm}$, $DB = 4\text{ cm}$ y $DE = 9\text{ cm}$, halla $\overline{BC}$:
+    \[
+        AB = 6 + 4 = 10\text{ cm} \implies \frac{6}{10} = \frac{9}{BC} \implies BC = \frac{90}{6} = \mathbf{15\text{ cm}}.
+    \]
+\end{enumerate}
+\end{ejemplo}
+
+\begin{puenteMdos}{Módulos 06 y 09 M2: Homotecia y Esfera}
+En PAES M2, la semejanza de figuras da paso a la \textbf{Homotecia} con centro $O$ y razón $k$ positiva o negativa en el plano cartesiano (Módulo 06 M2: $P' = O + k(P - O)$, escalando longitudes por $|k|$, áreas por $k^2$ y volúmenes por $|k|^3$). Asimismo, a los prismas y cilindros de este módulo se añaden en el Módulo 09 M2 la superficie ($4\pi r^2$) y el volumen ($\frac{4}{3}\pi r^3$) de la \textbf{Esfera}.
+\end{puenteMdos}
+
+\end{document}

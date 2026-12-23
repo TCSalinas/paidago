@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-34.0 -152.5 236.4 190.5" width="236" height="190" role="img">
+<defs><clipPath id="clip-f43506e4e3-0"><rect x="0.0" y="-124.5" width="170.4" height="124.5"/></clipPath><marker id="arr-f43506e4e3-334155" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155"/></marker></defs>
+<line x1="0.0" y1="-0.0" x2="170.4" y2="-0.0" stroke="#334155" stroke-width="1.15" marker-end="url(#arr-f43506e4e3-334155)"/>
+<line x1="0.0" y1="-0.0" x2="0.0" y2="-124.5" stroke="#334155" stroke-width="1.15" marker-end="url(#arr-f43506e4e3-334155)"/>
+<line x1="94.6" y1="-3.0" x2="94.6" y2="3.0" stroke="#334155" stroke-width="0.9"/>
+<text x="94.6" y="13.0" fill="#475569" font-size="9.5" text-anchor="middle" font-family="IBM Plex Mono, monospace">2</text>
+<line x1="142.0" y1="-3.0" x2="142.0" y2="3.0" stroke="#334155" stroke-width="0.9"/>
+<text x="142.0" y="13.0" fill="#475569" font-size="9.5" text-anchor="middle" font-family="IBM Plex Mono, monospace">3</text>
+<line x1="-3.0" y1="-34.3" x2="3.0" y2="-34.3" stroke="#334155" stroke-width="0.9"/>
+<text x="-6.0" y="-31.3" fill="#475569" font-size="9.5" text-anchor="end" font-family="IBM Plex Mono, monospace">4</text>
+<line x1="-3.0" y1="-103.0" x2="3.0" y2="-103.0" stroke="#334155" stroke-width="0.9"/>
+<text x="-6.0" y="-100.0" fill="#475569" font-size="9.5" text-anchor="end" font-family="IBM Plex Mono, monospace">12</text>
+<g clip-path="url(#clip-f43506e4e3-0)">
+<path d="M 0.0 -3.8 L 2.3 -4.0 L 4.7 -4.3 L 7.0 -4.5 L 9.3 -4.7 L 11.6 -5.0 L 14.0 -5.3 L 16.3 -5.6 L 18.6 -5.9 L 21.0 -6.2 L 23.3 -6.6 L 25.6 -6.9 L 27.9 -7.3 L 30.3 -7.7 L 32.6 -8.1 L 34.9 -8.6 L 37.3 -9.1 L 39.6 -9.6 L 41.9 -10.1 L 44.3 -10.7 L 46.6 -11.3 L 48.9 -11.9 L 51.2 -12.5 L 53.6 -13.2 L 55.9 -14.0 L 58.2 -14.7 L 60.6 -15.6 L 62.9 -16.4 L 65.2 -17.3 L 67.5 -18.3 L 69.9 -19.3 L 72.2 -20.4 L 74.5 -21.5 L 76.9 -22.7 L 79.2 -24.0 L 81.5 -25.3 L 83.8 -26.7 L 86.2 -28.2 L 88.5 -29.8 L 90.8 -31.4 L 93.2 -33.2 L 95.5 -35.0 L 97.8 -37.0 L 100.1 -39.0 L 102.5 -41.2 L 104.8 -43.5 L 107.1 -45.9 L 109.5 -48.4 L 111.8 -51.1 L 114.1 -54.0 L 116.5 -57.0 L 118.8 -60.1 L 121.1 -63.5 L 123.4 -67.0 L 125.8 -70.7 L 128.1 -74.7 L 130.4 -78.8 L 132.8 -83.2 L 135.1 -87.8 L 137.4 -92.7 L 139.7 -97.9 L 142.1 -103.3 L 144.4 -109.0 L 146.7 -115.1 L 149.1 -121.5" fill="none" stroke="#2b4c7e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="94.6" cy="-34.3" r="3.3" fill="#2b4c7e"/>
+<circle cx="142.0" cy="-103.0" r="3.3" fill="#2b4c7e"/>
+</g>
+</svg>

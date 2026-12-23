@@ -1,0 +1,373 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{paes_estilo}
+
+\setencabezado{PAES M1 \textbar\ Extra 02}{Simulador 30 Ejercicios: Probabilidad y Estadística}
+
+\begin{document}
+
+\portadaMuno{SIMULADOR TEMÁTICO PAES M1 \textbar\ EXTRA 02}{30 Ejercicios: Datos, Posición y Probabilidad}{Entrenamiento intensivo sin calculadora con gráficos, diagramas de cajón, árboles y Venn}
+
+\begin{instrucciones}
+Este simulador intensivo de $30$ preguntas cubre todo el Eje de Probabilidad y Estadística PAES M1. Tiempo sugerido: $55$ minutos. Las claves y desarrollos completos paso a paso se encuentran en el solucionario separado de este Extra 02.
+\end{instrucciones}
+
+\seccionMuno{I. Estadística Descriptiva (Preguntas 1 a 7)}
+
+\pregunta{1}{Propuesto \textbar\ Resolver Problemas} En un curso se encuestó a los estudiantes sobre la cantidad de libros leídos durante el semestre, obteniéndose la tabla adjunta. ¿Cuál es la media aritmética de libros leídos?
+\begin{center}
+\small
+\begin{tabular}{cc}
+\toprule
+\textbf{Cantidad de libros} & \textbf{Frecuencia Absoluta} \\
+\midrule
+$0$ & $4$ \\
+$1$ & $10$ \\
+$2$ & $8$ \\
+$3$ & $3$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{opcionescols}[4]
+    \item $1{,}50$
+    \item $1{,}40$
+    \item $1{,}25$
+    \item $1{,}00$
+\end{opcionescols}
+
+\pregunta{2}{Propuesto \textbar\ Representar} La gráfica muestra las notas obtenidas por un grupo de estudiantes en un control:
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    ybar, bar width=18pt,
+    width=0.48\linewidth, height=3.6cm,
+    xlabel={Notas}, ylabel={Alumnos},
+    ymin=0, ymax=3.8,
+    xtick={4,5,6,7}, ytick={0,1,2,3},
+    enlarge x limits=0.25,
+    grid=major, grid style={dashed, gray!30}
+]
+\addplot[fill=demreblue!35, draw=demreblue, thick] coordinates {(4,1) (5,3) (6,2) (7,1)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+¿Cuál es la mediana de las notas obtenidas?
+\begin{opcionescols}[4]
+    \item $5{,}0$
+    \item $5{,}5$
+    \item $6{,}0$
+    \item $6{,}5$
+\end{opcionescols}
+
+\pregunta{3}{Propuesto \textbar\ Argumentar} Si a todos los datos numéricos de una muestra estadística se les suma $5$ unidades, es siempre correcto afirmar que:
+\begin{opciones}
+    \item el rango de los datos aumenta en $5$ unidades.
+    \item la media aritmética aumenta en $5$ unidades.
+    \item la mediana se mantiene inalterada.
+    \item la diferencia entre el máximo y el mínimo aumenta en $5$ unidades.
+\end{opciones}
+
+\pregunta{4}{Propuesto \textbar\ Resolver Problemas} Una tabla de frecuencia acumulada indica que hasta el dato «$15$ años» hay $25$ personas, y hasta el dato «$16$ años» hay $42$ personas. ¿Cuántas personas tienen exactamente $16$ años?
+\begin{opcionescols}[4]
+    \item $17$
+    \item $25$
+    \item $42$
+    \item $67$
+\end{opcionescols}
+
+\pregunta{5}{Propuesto \textbar\ Resolver Problemas} El promedio de $4$ números es $15$. Si se agrega un quinto número, el nuevo promedio resulta $18$. ¿Cuál es el valor del quinto número?
+\begin{opcionescols}[4]
+    \item $24$
+    \item $28$
+    \item $30$
+    \item $34$
+\end{opcionescols}
+
+\pregunta{6}{Propuesto \textbar\ Resolver Problemas} El sueldo promedio de $10$ trabajadores es de $\$500.000$. Si se incorpora al jefe con un sueldo de $\$1.600.000$, ¿cuál es el nuevo sueldo promedio de los $11$ integrantes?
+\begin{opcionescols}[4]
+    \item $\$600.000$
+    \item $\$650.000$
+    \item $\$550.000$
+    \item $\$700.000$
+\end{opcionescols}
+
+\pregunta{7}{Propuesto \textbar\ Argumentar} En un grupo de $8$ datos numéricos, la única moda es $4$. Si se eliminan dos datos con valor $4$, ¿cuál afirmación es siempre verdadera?
+\begin{opciones}
+    \item La nueva moda deja de ser $4$.
+    \item El promedio disminuye obligatoriamente.
+    \item La mediana cambia de valor.
+    \item No se puede determinar si el $4$ sigue siendo la moda sin conocer los demás datos.
+\end{opciones}
+
+\seccionMuno{II. Medidas de Posición y Diagrama de Cajón (Preguntas 8 a 15)}
+
+\pregunta{8}{Propuesto \textbar\ Representar} El siguiente diagrama de cajón representa las edades de los socios de un club deportivo (Mín $= 22$, $Q_1 = 32$, $Q_2 = 38$, $Q_3 = 48$, Máx $= 56$):
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+    \draw[<->, thick, darkgray] (0,0) -- (10.0,0);
+    \draw[thick, darkgray] (1.2,0.45) -- (1.2,0.95) (1.2,0.7) -- (3.2,0.7);
+    \filldraw[fill=demreblue!18, draw=demreblue, thick] (3.2,0.35) rectangle (6.8,1.05);
+    \draw[ultra thick, alertred] (4.6,0.35) -- (4.6,1.05);
+    \draw[thick, darkgray] (6.8,0.7) -- (8.8,0.7) (8.8,0.45) -- (8.8,0.95);
+    \foreach \x/\lbl in {1.2/22, 3.2/32, 4.6/38, 6.8/48, 8.8/56} {
+        \draw (\x,-0.1) -- (\x,0.1);
+        \node[below=2pt, font=\scriptsize\bfseries] at (\x,0) {$\lbl$};
+    }
+\end{tikzpicture}
+\end{center}
+¿Qué porcentaje aproximado de los socios tiene \textbf{entre $38$ y $56$ años}?
+\begin{opcionescols}[4]
+    \item $25\,\%$
+    \item $50\,\%$
+    \item $75\,\%$
+    \item $100\,\%$
+\end{opcionescols}
+
+\pregunta{9}{Propuesto \textbar\ Argumentar} Observando el mismo diagrama anterior, es \textbf{falso} afirmar que:
+\begin{opciones}
+    \item el rango de las edades es $34$ años.
+    \item el tercer cuartil es $48$ años.
+    \item hay más socios entre $48$ y $56$ años que entre $22$ y $32$ años.
+    \item el $25\,\%$ de los socios tiene $32$ años o menos.
+\end{opciones}
+
+\pregunta{10}{Propuesto \textbar\ Argumentar} ¿Cuál es la interpretación correcta del Percentil $85$ ($P_{85}$) en una prueba de selección?
+\begin{opciones}
+    \item El postulante respondió correctamente el $85\,\%$ de la prueba.
+    \item El postulante obtuvo un puntaje igual o superior al $85\,\%$ de los rendidores.
+    \item El postulante está dentro del $15\,\%$ de los puntajes más bajos.
+    \item El puntaje exacto del postulante es $85$ puntos.
+\end{opciones}
+
+\pregunta{11}{Propuesto \textbar\ Mecanización} Dado el conjunto ordenado de datos $3, 5, 6, 8, 10, 11, 14, 18$, ¿cuál es el valor del segundo cuartil ($Q_2$)?
+\begin{opcionescols}[4]
+    \item $8$
+    \item $10$
+    \item $9$
+    \item $9{,}5$
+\end{opcionescols}
+
+\pregunta{12}{Propuesto \textbar\ Representar} El diagrama de cajón adjunto muestra los salarios (en miles de pesos) de una sucursal (Mín $= 400$, $Q_1 = 500$, $Q_2 = 600$, $Q_3 = 750$, Máx $= 900$). ¿Cuál es el \textbf{rango intercuartil} de esta muestra?
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+    \draw[<->, thick, darkgray] (0,0) -- (10.0,0);
+    \draw[thick, darkgray] (1.0,0.45) -- (1.0,0.95) (1.0,0.7) -- (2.8,0.7);
+    \filldraw[fill=softgray, draw=demreblue, thick] (2.8,0.35) rectangle (6.8,1.05);
+    \draw[ultra thick, demreblue] (4.4,0.35) -- (4.4,1.05);
+    \draw[thick, darkgray] (6.8,0.7) -- (9.0,0.7) (9.0,0.45) -- (9.0,0.95);
+    \foreach \x/\lbl in {1.0/400, 2.8/500, 4.4/600, 6.8/750, 9.0/900} {
+        \draw (\x,-0.1) -- (\x,0.1);
+        \node[below=2pt, font=\scriptsize\bfseries] at (\x,0) {$\lbl$};
+    }
+\end{tikzpicture}
+\end{center}
+\begin{opcionescols}[4]
+    \item $500$
+    \item $250$
+    \item $450$
+    \item $350$
+\end{opcionescols}
+
+\pregunta{13}{Propuesto \textbar\ Resolver Problemas} En una encuesta a $400$ personas, el tercer cuartil ($Q_3$) del tiempo diario en redes sociales resultó ser $120$ minutos. ¿Aproximadamente cuántas personas dedican $120$ minutos \textbf{o más} al día?
+\begin{opcionescols}[4]
+    \item $100$
+    \item $200$
+    \item $300$
+    \item $400$
+\end{opcionescols}
+
+\pregunta{14}{Propuesto \textbar\ Argumentar} En un diagrama de cajón, la línea de la mediana está ubicada exactamente en el centro de la caja rectangular. Esto significa siempre que:
+\begin{opciones}
+    \item toda la muestra es perfectamente simétrica en sus extremos.
+    \item el promedio coincide exactamente con la mediana.
+    \item la amplitud entre $Q_1$ y $Q_2$ es igual a la amplitud entre $Q_2$ y $Q_3$.
+    \item el rango intercuartil vale cero.
+\end{opciones}
+
+\pregunta{15}{Propuesto \textbar\ Mecanización} Las temperaturas máximas de $7$ días consecutivos fueron: $27$, $28$, $28$, $30$, $31$, $33$, $34$. ¿Qué medida de posición corresponde al valor $33$?
+\begin{opcionescols}[4]
+    \item Cuartil 1
+    \item Mediana
+    \item Cuartil 3
+    \item Percentil 90
+\end{opcionescols}
+
+\seccionMuno{III. Reglas de Probabilidad (Preguntas 16 a 25)}
+
+\pregunta{16}{Propuesto \textbar\ Mecanización} En una tómbola hay $6$ bolitas amarillas, $4$ rojas y $2$ azules, todas iguales. Al extraer una al azar, ¿cuál es la probabilidad de que \textbf{NO} sea amarilla?
+\begin{opcionescols}[4]
+    \item $\dfrac{1}{2}$
+    \item $\dfrac{1}{3}$
+    \item $\dfrac{1}{4}$
+    \item $\dfrac{1}{6}$
+\end{opcionescols}
+
+\pregunta{17}{Propuesto \textbar\ Mecanización} Se lanza un dado común de $6$ caras. ¿Cuál es la probabilidad de obtener un número que sea primo \textbf{e} impar a la vez?
+\begin{opcionescols}[4]
+    \item $\dfrac{1}{2}$
+    \item $\dfrac{1}{3}$
+    \item $\dfrac{2}{3}$
+    \item $\dfrac{1}{6}$
+\end{opcionescols}
+
+\pregunta{18}{Propuesto \textbar\ Representar} Una ruleta circular está dividida en $8$ sectores iguales numerados del $1$ al $8$. Al girarla, ¿cuál es la probabilidad de obtener un número mayor que $5$ \textbf{o} un número par?
+\begin{center}
+\begin{tikzpicture}[scale=0.68]
+    \draw[thick, demreblue, fill=demreblue!5] (0,0) circle (1.6);
+    \foreach \i in {1,...,8} {
+        \draw[darkgray] (0,0) -- ({(\i-1)*45}:1.6);
+        \node[font=\scriptsize\bfseries, demreblue] at ({(\i-0.5)*45}:1.12) {$\i$};
+    }
+    \filldraw[estrategaorange] (0,0) circle (2.2pt);
+\end{tikzpicture}
+\end{center}
+\begin{opcionescols}[4]
+    \item $\dfrac{5}{8}$
+    \item $\dfrac{6}{8}$
+    \item $\dfrac{3}{8}$
+    \item $\dfrac{7}{8}$
+\end{opcionescols}
+
+\pregunta{19}{Propuesto \textbar\ Resolver Problemas} Al lanzar dos dados comunes de $6$ caras, ¿cuál es la probabilidad de que la suma de sus caras sea exactamente $8$?
+\begin{opcionescols}[4]
+    \item $\dfrac{4}{36}$
+    \item $\dfrac{5}{36}$
+    \item $\dfrac{6}{36}$
+    \item $\dfrac{8}{36}$
+\end{opcionescols}
+
+\pregunta{20}{Propuesto \textbar\ Resolver Problemas} De un naipe inglés tradicional de $52$ cartas ($13$ de cada pinta, con $4$ reyes en total), ¿cuál es la probabilidad de extraer un «Rey» \textbf{o} una carta de «Diamante»?
+\begin{opcionescols}[4]
+    \item $\dfrac{17}{52}$
+    \item $\dfrac{16}{52}$
+    \item $\dfrac{4}{52}$
+    \item $\dfrac{13}{52}$
+\end{opcionescols}
+
+\pregunta{21}{Propuesto \textbar\ Resolver Problemas} De una caja con $5$ manzanas rojas y $3$ verdes se extrae una al azar, \textbf{no se devuelve}, y luego se extrae una segunda manzana. ¿Cuál es la probabilidad de que ambas sean rojas?
+\begin{opcionescols}[4]
+    \item $\dfrac{25}{64}$
+    \item $\dfrac{20}{56}$
+    \item $\dfrac{20}{64}$
+    \item $\dfrac{15}{56}$
+\end{opcionescols}
+
+\pregunta{22}{Propuesto \textbar\ Resolver Problemas} Si se lanzan $3$ monedas comunes al aire, ¿cuál es la probabilidad de obtener \textbf{al menos una} cara?
+\begin{opcionescols}[4]
+    \item $\dfrac{1}{8}$
+    \item $\dfrac{3}{8}$
+    \item $\dfrac{5}{8}$
+    \item $\dfrac{7}{8}$
+\end{opcionescols}
+
+\pregunta{23}{Propuesto \textbar\ Representar} El diagrama de árbol adjunto muestra las probabilidades de que un trabajador viaje en Bus o en Metro, y llegue A tiempo o Atrasado. ¿Cuál es la probabilidad de escoger al azar un trabajador que haya viajado en Metro \textbf{y} llegue Atrasado?
+\begin{center}
+\begin{tikzpicture}[scale=0.88, >=Stealth]
+    \coordinate (O) at (0,0);
+    \coordinate (B) at (2.8,0.9);
+    \coordinate (M) at (2.8,-0.9);
+    \draw[->, thick, demreblue] (O) -- (B) node[midway, above left, font=\scriptsize] {$0{,}3$};
+    \draw[->, thick, demreblue] (O) -- (M) node[midway, below left, font=\scriptsize] {$0{,}7$};
+    \node[right, font=\footnotesize\bfseries] at (B) {Bus};
+    \node[right, font=\footnotesize\bfseries] at (M) {Metro};
+    \draw[->, thick, darkgray] (3.75,0.9) -- (6.0,1.35) node[midway, above, font=\scriptsize] {$0{,}6$} node[right, font=\scriptsize] {A tiempo};
+    \draw[->, thick, darkgray] (3.75,0.9) -- (6.0,0.45) node[midway, below, font=\scriptsize] {$0{,}4$} node[right, font=\scriptsize] {Atrasado};
+    \draw[->, thick, darkgray] (4.05,-0.9) -- (6.0,-0.45) node[midway, above, font=\scriptsize] {$0{,}9$} node[right, font=\scriptsize] {A tiempo};
+    \draw[->, thick, estrategaorange] (4.05,-0.9) -- (6.0,-1.35) node[midway, below, font=\scriptsize] {$0{,}1$} node[right, font=\scriptsize\bfseries] {Atrasado};
+\end{tikzpicture}
+\end{center}
+\begin{opcionescols}[4]
+    \item $0{,}07$
+    \item $0{,}10$
+    \item $0{,}70$
+    \item $0{,}80$
+\end{opcionescols}
+
+\pregunta{24}{Propuesto \textbar\ Resolver Problemas} En un curso de $30$ alumnos, $18$ practican fútbol, $12$ practican tenis y $5$ practican ambos deportes. Si se elige un estudiante al azar, ¿cuál es la probabilidad de que \textbf{NO} practique ninguno de estos dos deportes?
+\begin{opcionescols}[4]
+    \item $\dfrac{5}{30}$
+    \item $\dfrac{10}{30}$
+    \item $\dfrac{15}{30}$
+    \item $\dfrac{25}{30}$
+\end{opcionescols}
+
+\pregunta{25}{Propuesto \textbar\ Resolver Problemas} Una fábrica produce botellas con una probabilidad de falla del $0{,}05$. Si se escogen $2$ botellas al azar de manera independiente, ¿cuál es la probabilidad de que la primera salga sin falla \textbf{y} la segunda salga defectuosa?
+\begin{opcionescols}[4]
+    \item $0{,}0475$
+    \item $0{,}0500$
+    \item $0{,}0025$
+    \item $0{,}9500$
+\end{opcionescols}
+
+\seccionMuno{IV. Integración de Conceptos PAES (Preguntas 26 a 30)}
+
+\pregunta{26}{Propuesto \textbar\ Representar} La tabla de contingencia muestra la distribución de $100$ empleados según sexo y estado civil:
+\begin{center}
+\small
+\begin{tabular}{lccc}
+\toprule
+& \textbf{Solteros(as)} & \textbf{Casados(as)} & \textbf{Total} \\
+\midrule
+\textbf{Hombres} & $10$ & $30$ & $40$ \\
+\textbf{Mujeres} & $20$ & $40$ & $60$ \\
+\textbf{Total} & $30$ & $70$ & $100$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Si se selecciona una persona al azar, ¿cuál es la probabilidad de que sea Hombre \textbf{o} sea Soltero(a)?
+\begin{opcionescols}[4]
+    \item $\dfrac{70}{100}$
+    \item $\dfrac{60}{100}$
+    \item $\dfrac{50}{100}$
+    \item $\dfrac{40}{100}$
+\end{opcionescols}
+
+\pregunta{27}{Propuesto \textbar\ Resolver Problemas} La probabilidad de que Juan apruebe Matemática es $0{,}6$ y la de que apruebe Lenguaje es $0{,}7$. Asumiendo independencia entre ambos ramos, ¿cuál es la probabilidad de que apruebe \textbf{exactamente uno} de los dos ramos?
+\begin{opcionescols}[4]
+    \item $0{,}42$
+    \item $0{,}46$
+    \item $0{,}58$
+    \item $0{,}88$
+\end{opcionescols}
+
+\pregunta{28}{Propuesto \textbar\ Representar} El diagrama de Venn muestra los pasatiempos en un grupo de jóvenes respecto del universo $U$:
+\begin{center}
+\begin{tikzpicture}[scale=0.82]
+    \draw[thick, darkgray] (-2.9,-1.55) rectangle (3.1,1.85);
+    \node[below left, font=\small\bfseries, darkgray] at (3.0,1.78) {$U$};
+    \fill[demreblue!15] (-0.75,0) circle (1.05);
+    \fill[alertred!12] (0.75,0) circle (1.05);
+    \draw[thick, demreblue] (-0.75,0) circle (1.05);
+    \draw[thick, alertred] (0.75,0) circle (1.05);
+    \node[above, font=\scriptsize\bfseries, demreblue] at (-1.25,1.12) {Música (M)};
+    \node[above, font=\scriptsize\bfseries, alertred!85!black] at (1.15,1.12) {Pintura (P)};
+    \node[font=\footnotesize\bfseries] at (-1.15,0) {$15$};
+    \node[font=\footnotesize\bfseries] at (0,0) {$5$};
+    \node[font=\footnotesize\bfseries] at (1.15,0) {$10$};
+    \node[font=\footnotesize\bfseries, darkgray] at (-2.35,-1.2) {$20$};
+\end{tikzpicture}
+\end{center}
+¿Cuál es la probabilidad de escoger al azar a un joven que disfrute la Música, pero \textbf{NO} la Pintura?
+\begin{opcionescols}[4]
+    \item $\dfrac{15}{50}$
+    \item $\dfrac{20}{50}$
+    \item $\dfrac{5}{50}$
+    \item $\dfrac{15}{30}$
+\end{opcionescols}
+
+\pregunta{29}{Propuesto \textbar\ Resolver Problemas} Para clasificar a una final, un atleta necesita que el promedio de sus $4$ saltos sea mayor o igual a $6{,}0\text{ m}$. Si sus tres primeros saltos midieron $5{,}8\text{ m}$, $6{,}2\text{ m}$ y $5{,}9\text{ m}$, ¿cuánto debe medir como mínimo su último salto?
+\begin{opcionescols}[4]
+    \item $5{,}9\text{ m}$
+    \item $6{,}0\text{ m}$
+    \item $6{,}1\text{ m}$
+    \item $6{,}2\text{ m}$
+\end{opcionescols}
+
+\pregunta{30}{Propuesto \textbar\ Argumentar} ¿En cuál de las siguientes situaciones un diagrama de cajón \textbf{SÍ} entrega directamente la información buscada?
+\begin{opciones}
+    \item Determinar si la media aritmética es mayor que la moda.
+    \item Calcular el porcentaje exacto de datos iguales a la mediana.
+    \item Conocer la diferencia entre el valor máximo y el tercer cuartil.
+    \item Conocer la cantidad exacta total de individuos de la muestra.
+\end{opciones}
+
+\end{document}

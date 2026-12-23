@@ -1,0 +1,8 @@
+# Copia este archivo como api/.dev.vars para desarrollo local (NUNCA lo subas a git)
+JWT_SECRET=reemplazar-por-secreto-aleatorio-largo-de-al-menos-32-bytes
+# Opcional: activa login con Google OAuth
+# GOOGLE_CLIENT_ID=
+# GOOGLE_CLIENT_SECRET=
+# Opcional: activa protección anti-bot Cloudflare Turnstile en registro/login
+# TURNSTILE_SITE_KEY=
+# TURNSTILE_SECRET_KEY=

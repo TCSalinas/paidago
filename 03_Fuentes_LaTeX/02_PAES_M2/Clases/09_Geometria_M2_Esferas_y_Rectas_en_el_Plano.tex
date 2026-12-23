@@ -1,0 +1,107 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{paes_estilo}
+
+\setencabezadoMdos{PAES M2 \textbar\ Geometría}{Módulo 09: Esferas y Rectas}
+
+\begin{document}
+
+\portadaMdos{PAES M2 -- EJE GEOMETRÍA \textbar\ MÓDULO 09}{Esferas y Rectas en el Plano}{Área y volumen de esferas y semiesferas; pendiente, paralelismo, perpendicularidad y distancia}
+
+\begin{estratega}[Mentalidad del Estratega M2: Dos Herramientas Clave]
+Este módulo une la \textbf{Esfera} (el cuerpo redondo exclusivo de M2) con la \textbf{Geometría Analítica de Rectas}. En esferas basta dominar las dos fórmulas del radio $r$ y tener extremo cuidado con semiesferas cerradas (donde aparece el área del círculo basal). En rectas, todo nace de comparar pendientes: rectas paralelas comparten inclinación ($m_1 = m_2$), mientras rectas perpendiculares cumplen $m_1 \cdot m_2 = -1$.
+\end{estratega}
+
+\begin{definicion}{1. Área Superficial y Volumen de la Esfera}
+\begin{minipage}[t]{0.56\textwidth}
+\vspace{0pt}
+Una \textbf{esfera} de radio $r$ y centro $O$ queda determinada por:
+\begin{itemize}[leftmargin=1.3em]
+    \item \textbf{Área de superficie:} $\mathbf{A = 4\pi r^2}$ (equivale a $4$ veces el área de su círculo máximo).
+    \item \textbf{Volumen:} $\mathbf{V = \frac{4}{3}\pi r^3}$.
+    \item \textbf{Semiesfera sólida (¡Trampa clásica!)}: El casquete curvo mide $2\pi r^2$, pero si está cerrada incluye la tapa plana ($\pi r^2$), sumando $\mathbf{A_{\text{total}} = 3\pi r^2}$ y $V = \frac{2}{3}\pi r^3$.
+    \item \textbf{Escala:} Al multiplicar el radio por $k$, el área crece por $\mathbf{k^2}$ y el volumen por $\mathbf{k^3}$.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.41\textwidth}
+\vspace{0pt}
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+    \shade[ball color=demreblue!18, opacity=0.85] (0,0) circle (1.5cm);
+    \draw[thick, demreblue] (0,0) circle (1.5cm);
+    \draw[dashed, demreblue!75] (1.5,0) arc (0:180:1.5 and 0.42);
+    \draw[thick, demreblue] (-1.5,0) arc (180:360:1.5 and 0.42);
+    \fill[m2purple] (0,0) circle (1.8pt) node[below left, font=\scriptsize\bfseries] {$O$};
+    \draw[very thick, estrategaorange, ->] (0,0) -- (1.35,0.65) node[pos=0.68, above left=0pt, font=\scriptsize\bfseries] {$r$};
+    \node[font=\tiny\bfseries, darkgray] at (0,-1.82) {Círculo máximo: $\pi r^2$};
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+\end{definicion}
+
+\begin{definicion}{2. Rectas en el Plano, Pendiente y Posición Relativa}
+\begin{minipage}[t]{0.55\textwidth}
+\vspace{0pt}
+Dados dos puntos $A(x_1, y_1)$ y $B(x_2, y_2)$ del plano cartesiano:
+\begin{itemize}[leftmargin=1.2em, itemsep=3pt]
+    \item \textbf{Pendiente:} $m = \frac{y_2 - y_1}{x_2 - x_1}$ ($x_1 \neq x_2$).
+    \item \textbf{Punto medio:} $M = \left(\frac{x_1 + x_2}{2},\; \frac{y_1 + y_2}{2}\right)$.
+    \item \textbf{Distancia entre $A$ y $B$:}\\ $d = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$.
+    \item \textbf{Ecuación punto--pendiente:} $y - y_1 = m(x - x_1)$.
+    \item \textbf{Paralelas ($L_1 \parallel L_2$):} $\mathbf{m_1 = m_2}$ (y $n_1 \neq n_2$).
+    \item \textbf{Perpendiculares ($L_1 \perp L_2$):} $\mathbf{m_1 \cdot m_2 = -1} \iff m_2 = -\frac{1}{m_1}$.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}
+\vspace{0pt}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=5.8cm, height=4.4cm,
+    axis lines=middle, xmin=-1, xmax=5, ymin=-1, ymax=5,
+    xtick={1,4}, ytick={1,3}, tick label style={font=\tiny},
+    legend style={at={(0.98,0.98)}, anchor=north east, font=\tiny, fill=white, fill opacity=0.9, draw=bordergray}
+]
+    \addplot[domain=-0.5:4.5, very thick, demreblue] {0.5*x + 0.5};
+    \addlegendentry{$m_1 = \frac{1}{2}$}
+    \addplot[domain=0:3.5, very thick, estrategaorange] {-2*x + 5.5};
+    \addlegendentry{$m_2 = -2$}
+    \fill[m2purple] (axis cs:2,1.5) circle (2pt);
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+\end{definicion}
+
+\newpage
+\begin{atajo}[Pendiente desde la Ecuación General y Relación Esfera--Cilindro]
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{Pendiente en $Ax + By + C = 0$:} Despejando $y = -\frac{A}{B}x - \frac{C}{B}$, lees directo $\mathbf{m = -\frac{A}{B}}$. Para obtener una recta perpendicular al instante, intercambia $A$ y $B$ y cambia un signo ($Bx - Ay = K$).
+    \item \textbf{Razón Esfera--Cilindro circunscrito (Arquímedes):} Un cilindro de radio $r$ y altura $h = 2r$ contiene exactamente una esfera de radio $r$. El volumen de la esfera es siempre $\mathbf{\frac{2}{3}}$ del volumen del cilindro ($\frac{4}{3}\pi r^3$ vs. $2\pi r^3$).
+\end{itemize}
+\end{atajo}
+
+\begin{ejemplo}{1. Semiesfera sólida, perpendicularidad y área con los ejes}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item \textbf{Semiesfera maciza:} Calcula el área total de una semiesfera sólida cerrada de radio $r = 6\text{ cm}$.\\
+    Sumamos la superficie curva ($\frac{1}{2}\cdot 4\pi r^2 = 2\pi r^2$) más la tapa plana ($\pi r^2$):
+    \[
+        A_{\text{total}} = 3\pi r^2 = 3\pi(6^2) = \mathbf{108\pi\text{ cm}^2}.
+    \]
+
+    \item \textbf{Recta perpendicular:} Halla la ecuación de la recta $L_2$ perpendicular a $2x - 3y = 6$ que pasa por $(4, 1)$.
+    \begin{align*}
+        m_1 &= -\frac{2}{-3} = \frac{2}{3} \implies m_2 = -\frac{3}{2} \\
+        y - 1 &= -\frac{3}{2}(x - 4) \implies y = -\frac{3}{2}x + 6 + 1 \implies \mathbf{y = -\frac{3}{2}x + 7}.
+    \end{align*}
+\end{enumerate}
+\end{ejemplo}
+
+\begin{demretip}[Errores que cuestan puntos en Esferas y Rectas]
+\begin{enumerate}[leftmargin=1.4em]
+    \item \textbf{Confundir radio con diámetro:} Si el enunciado da diámetro $d = 10\text{ cm}$, divide por $2$ antes de elevar al cuadrado o al cubo ($r = 5\text{ cm}$).
+    \item \textbf{Multiplicar por $\pi$ fuera de orden en variaciones:} Si el radio de una esfera aumenta al doble ($r \to 2r$), su volumen no se duplica: crece $2^3 = 8$ veces (un $+700\,\%$ de aumento).
+    \item \textbf{Pendiente indefinida o nula:} Recta horizontal tiene $m = 0$ ($y = c$); recta vertical tiene pendiente indefinida ($x = c$). Entre sí son perpendiculares aunque no se pueda multiplicar $0 \cdot \infty$.
+\end{enumerate}
+\end{demretip}
+
+\end{document}

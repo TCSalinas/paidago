@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-27.8 -148.3 479.0 191.6" width="479" height="192" role="img">
+
+<text x="78.5" y="-128.5" fill="#133565" font-size="9.2" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">Homotecia Directa (k = 2 &gt; 0)</text>
+<path d="M 0.0 -0.0 L 107.1 -71.4" fill="none" stroke="#64748b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,4"/>
+<path d="M 0.0 -0.0 L 164.2 -28.6" fill="none" stroke="#64748b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,4"/>
+<path d="M 0.0 -0.0 L 128.5 -107.1" fill="none" stroke="#64748b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,4"/>
+<path d="M 53.5 -35.7 L 82.1 -14.3 L 64.3 -53.5 Z" fill="#dee3e9" stroke="none" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 53.5 -35.7 L 82.1 -14.3 L 64.3 -53.5 Z" fill="none" stroke="#133565" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 107.1 -71.4 L 164.2 -28.6 L 128.5 -107.1 Z" fill="none" stroke="#1b6e4b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="0.0" cy="-0.0" r="2.26" fill="#334155" stroke="none" stroke-width="1.1"/>
+<text x="-7.9" y="0.0" fill="#334155" font-size="10.5" font-weight="600" font-style="normal" text-anchor="end" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">O</text>
+<text x="82.1" y="-0.8" fill="#133565" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">B</text>
+<text x="64.3" y="-64.2" fill="#133565" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">C</text>
+<text x="164.2" y="-15.1" fill="#1b6e4b" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">B&#x27;</text>
+<text x="128.5" y="-117.7" fill="#1b6e4b" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">C&#x27;</text>
+<text x="78.5" y="17.8" fill="#132238" font-size="9.2" font-weight="normal" font-style="normal" text-anchor="middle" font-family="IBM Plex Sans, system-ui, sans-serif"><tspan x="78.5" dy="0.0">Mismo lado de O; lados paralelos.</tspan><tspan x="78.5" dy="11.5">OA&#x27; = 2 OA</tspan></text>
+<text x="332.0" y="-128.5" fill="#c8431a" font-size="9.2" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">Homotecia Inversa (k = -1,5 &lt; 0)</text>
+<path d="M 271.3 -50.0 L 396.3 -23.2" fill="none" stroke="#64748b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,4"/>
+<path d="M 292.7 -14.3 L 364.1 -76.8" fill="none" stroke="#64748b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,4"/>
+<path d="M 264.2 -17.9 L 407.0 -71.4" fill="none" stroke="#64748b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,4"/>
+<path d="M 271.3 -50.0 L 292.7 -14.3 L 264.2 -17.9 Z" fill="#dee3e9" stroke="none" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 271.3 -50.0 L 292.7 -14.3 L 264.2 -17.9 Z" fill="none" stroke="#133565" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 396.3 -23.2 L 364.1 -76.8 L 407.0 -71.4 Z" fill="none" stroke="#c8431a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="321.3" cy="-39.3" r="2.51" fill="#334155" stroke="none" stroke-width="1.1"/>
+<text x="321.3" y="-47.4" fill="#334155" font-size="10.5" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">O</text>
+<text x="271.3" y="-60.6" fill="#133565" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">A</text>
+<text x="396.3" y="-9.8" fill="#c8431a" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">A&#x27;</text>
+<text x="356.3" y="-87.4" fill="#c8431a" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">B&#x27;</text>
+<text x="321.3" y="16.1" fill="#132238" font-size="9.2" font-weight="normal" font-style="normal" text-anchor="middle" font-family="IBM Plex Sans, system-ui, sans-serif"><tspan x="321.3" dy="0.0">Lado opuesto de O (figura invertida).</tspan><tspan x="321.3" dy="11.5">Ejemplo real: cámara oscura y retina del ojo.</tspan></text>
+</svg>

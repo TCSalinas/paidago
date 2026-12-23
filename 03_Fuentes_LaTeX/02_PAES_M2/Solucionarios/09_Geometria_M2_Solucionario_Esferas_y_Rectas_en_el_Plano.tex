@@ -1,0 +1,166 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{paes_estilo}
+
+\setencabezadoMdos{PAES M2 \textbar\ Geometría}{Solucionario 09: Esferas y Rectas}
+
+\begin{document}
+
+\portadaMdos{SOLUCIONARIO DETALLADO PAES M2 \textbar\ MÓDULO 09}{Esferas y Rectas en el Plano}{Claves oficiales y desarrollos paso a paso para los 17 ejercicios}
+
+\begin{center}
+\textbf{\color{m2purple}TABLA MAESTRA DE RESPUESTAS CORRECTAS}\\[4pt]
+\small
+\begin{tabular}{ccccccccc}
+\toprule
+\textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} \\
+\color{m2purple}\textbf{B} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{B} \\
+\midrule
+\textbf{10} & \textbf{11} & \textbf{12} & \textbf{13} & \textbf{14} & \textbf{15} & \textbf{16} & \textbf{17} & -- \\
+\color{m2purple}\textbf{A} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{C} & -- \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\seccionMdos{Resoluciones Paso a Paso}
+
+\begin{solucionMdos}{1}{B}
+\metadatosol{Mecanización}{Propuesto}
+Con $r = 3\text{ cm}$ calculamos volumen y superficie:
+\[
+    V = \frac{4}{3}\pi(3^3) = \mathbf{36\pi\text{ cm}^3}, \qquad A = 4\pi(3^2) = \mathbf{36\pi\text{ cm}^2}.
+\]
+\end{solucionMdos}
+
+\begin{solucionMdos}{2}{A}
+\metadatosol{Resolver Problemas}{Propuesto}
+Despejamos $r$ desde el área y calculamos $V$:
+\begin{align*}
+    4\pi r^2 &= 100\pi \implies r^2 = 25 \implies r = 5\text{ cm} \\
+    V &= \frac{4}{3}\pi(5^3) = \mathbf{\frac{500\pi}{3}\text{ cm}^3}.
+\end{align*}
+\end{solucionMdos}
+
+\begin{solucionMdos}{3}{D}
+\metadatosol{Resolver Problemas}{Propuesto}
+La semiesfera sólida cerrada combina el domo curvo ($2\pi r^2$) con la cara plana circular ($\pi r^2$):
+\[
+    A_T = 3\pi r^2 = 3\pi(6^2) = \mathbf{108\pi\text{ cm}^2}.
+\]
+\end{solucionMdos}
+
+\begin{solucionMdos}{4}{C}
+\metadatosol{Argumentar}{Propuesto}
+Al duplicar $r$ ($k = 2$): la superficie crece $2^2 = 4$ veces ($400\,\%$ respecto del original $\implies \mathbf{+300\,\%}$ de aumento) y el volumen crece $2^3 = 8$ veces ($800\,\% \implies \mathbf{+700\,\%}$ de aumento).
+\end{solucionMdos}
+
+\begin{solucionMdos}{5}{B}
+\metadatosol{Resolver Problemas}{Propuesto}
+$V_{\text{esf}} = \frac{4}{3}\pi(3^3) = 36\pi\text{ cm}^3$ y $V_{\text{cil}} = \pi(3^2)\cdot 6 = 54\pi\text{ cm}^3$:
+\[
+    \frac{V_{\text{esf}}}{V_{\text{cil}}} = \frac{36\pi}{54\pi} = \mathbf{\frac{2}{3}}.
+\]
+\end{solucionMdos}
+
+\begin{solucionMdos}{6}{A}
+\metadatosol{Resolver Problemas}{Propuesto}
+Si la esfera toca las $6$ caras del cubo de arista $6$, su diámetro es $6\text{ cm}$ ($r = 3\text{ cm}$):
+\[
+    V_{\text{libre}} = V_{\text{cubo}} - V_{\text{esfera}} = 6^3 - \frac{4}{3}\pi(3^3) = \mathbf{216 - 36\pi}.
+\]
+\end{solucionMdos}
+
+\begin{solucionMdos}{7}{D}
+\metadatosol{Mecanización}{Propuesto}
+Calculamos la pendiente entre $A(-2, 5)$ y $B(4, -7)$:
+\[
+    m = \frac{y_2 - y_1}{x_2 - x_1} = \frac{-7 - 5}{4 - (-2)} = \frac{-12}{6} = \mathbf{-2}.
+\]
+\end{solucionMdos}
+
+\begin{solucionMdos}{8}{C}
+\metadatosol{Resolver Problemas}{Propuesto}
+Despejamos la recta dada $y = \frac{2}{3}x - 2$ ($m_1 = \frac{2}{3}$). La perpendicular tiene $m_2 = -\frac{3}{2}$ y pasa por $(4, 1)$:
+\[
+    y - 1 = -\frac{3}{2}(x - 4) \implies \mathbf{y = -\frac{3}{2}x + 7}.
+\]
+\end{solucionMdos}
+
+\begin{solucionMdos}{9}{B}
+\metadatosol{Mecanización}{Propuesto}
+Aplicamos la fórmula de distancia entre dos puntos:
+\[
+    d = \sqrt{(5 - (-1))^2 + (10 - 2)^2} = \sqrt{6^2 + 8^2} = \sqrt{100} = \mathbf{10}.
+\]
+\end{solucionMdos}
+
+\begin{solucionMdos}{10}{A}
+\metadatosol{Mecanización}{Propuesto}
+Promediamos las coordenadas respectivas de $P(-4, 7)$ y $Q(8, -1)$:
+\[
+    M = \left(\frac{-4 + 8}{2},\; \frac{7 + (-1)}{2}\right) = \mathbf{(2,\; 3)}.
+\]
+\end{solucionMdos}
+
+\begin{solucionMdos}{11}{D}
+\metadatosol{Resolver Problemas}{Propuesto}
+Igualamos las pendientes $m_1 = -\frac{3}{k}$ y $m_2 = -\frac{6}{-8} = \frac{3}{4}$:
+\[
+    -\frac{3}{k} = \frac{3}{4} \implies \mathbf{k = -4} \qquad\text{(términos libres no proporcionales)}.
+\]
+\end{solucionMdos}
+
+\begin{solucionMdos}{12}{C}
+\metadatosol{Representar}{Propuesto}
+Los cortes con los ejes son $(3{,}5,\; 0)$ y $(0,\; 7)$:
+\[
+    \text{Área} = \frac{3{,}5 \cdot 7}{2} = \frac{24{,}5}{2} = \mathbf{12{,}25\text{ u}^2}.
+\]
+\end{solucionMdos}
+
+\begin{solucionMdos}{13}{B}
+\metadatosol{Resolver Problemas}{Propuesto}
+El segmento de $(0,0)$ a $(3,4)$ tiene pendiente $m_1 = \frac{4}{3}$. La perpendicular tiene pendiente $m_2 = -\frac{3}{4}$ y pasa por $(0,0)$:
+\[
+    y = -\frac{3}{4}x \iff 4y = -3x \iff \mathbf{3x + 4y = 0}.
+\]
+\end{solucionMdos}
+
+\begin{solucionMdos}{14}{A}
+\metadatosol{Modelar}{Propuesto}
+Dos semiesferas iguales forman $1$ esfera completa de $r = 2\text{ m}$:
+\begin{align*}
+    V_{\text{esf}} &= \frac{4}{3}\pi(2^3) = \frac{32\pi}{3}\text{ m}^3, \qquad V_{\text{cil}} = \pi(2^2)\cdot 5 = 20\pi = \frac{60\pi}{3}\text{ m}^3 \\
+    V_{\text{total}} &= \frac{60\pi + 32\pi}{3} = \mathbf{\frac{92\pi}{3}\text{ m}^3}.
+\end{align*}
+\end{solucionMdos}
+
+\begin{solucionMdos}{15}{D}
+\metadatosol{Resolver Problemas}{Propuesto}
+Interceptamos ambas rectas y calculamos la distancia al origen:
+\begin{align*}
+    2x + 1 &= -x + 7 \implies 3x = 6 \implies x = 2,\; y = 5 \\
+    d &= \sqrt{2^2 + 5^2} = \sqrt{4 + 25} = \mathbf{\sqrt{29}}.
+\end{align*}
+\end{solucionMdos}
+
+\begin{solucionMdos}{16}{A}
+\metadatosol{Argumentar}{Propuesto}
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{(1) por sí sola:} $4\pi r^2 = 144\pi \implies r = 6\text{ cm} \implies V = 288\pi\text{ cm}^3$. \textbf{Suficiente.}
+    \item \textbf{(2) por sí sola:} Conocer la densidad sin conocer la masa no determina el volumen. \textbf{Insuficiente.}
+\end{itemize}
+\textbf{Conclusión:} \textbf{(1) por sí sola}.
+\end{solucionMdos}
+
+\begin{solucionMdos}{17}{C}
+\metadatosol{Argumentar}{Propuesto}
+Necesitamos conocer la pendiente $m_0$ de $L_0$ para obtener $m = -1/m_0$.
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{(1) por sí sola:} Un solo punto $(1,2)$ admite infinitas pendientes posibles. \textbf{Insuficiente.}
+    \item \textbf{(2) por sí sola:} Un solo punto $(5,10)$ tampoco define $m_0$. \textbf{Insuficiente.}
+    \item \textbf{Ambas juntas (1) y (2):} Fijan $m_0 = \frac{10 - 2}{5 - 1} = 2 \implies m = -\frac{1}{2}$.
+\end{itemize}
+\textbf{Conclusión:} \textbf{Ambas juntas, (1) y (2)}.
+\end{solucionMdos}
+
+\end{document}

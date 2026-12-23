@@ -1,0 +1,200 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{estilo_1ro_medio}
+
+\setencabezado{1° Medio \textbar\ Álgebra y Funciones}{Módulo 03: Sistemas 2x2 y Funciones f(x,y)}
+
+\begin{document}
+
+\portada{Matemática 1° Medio -- Eje Álgebra y Funciones \textbar\ OA 4 y OA 5}{Sistemas de Ecuaciones Lineales 2×2 y Funciones $f(x,y) = ax + by$}{Métodos de resolución, interpretación gráfica, haces de rectas paralelas y líneas de nivel}
+
+\begin{panorama}[Objetivos de Aprendizaje e Indicadores del Módulo]
+\begin{itemize}
+    \item \textbf{OA 4:} Resolver sistemas de ecuaciones lineales ($2\times 2$) relacionados con problemas cotidianos y de otras asignaturas, gráfica y simbólicamente (igualación, sustitución y reducción).
+    \item \textbf{OA 5:} Graficar y analizar relaciones lineales en dos variables de la forma $f(x, y) = ax + by$ (tablas de valores con $a, b$ fijos, haces de rectas paralelas $ax + by = c$ variando $c$, pendiente $-a/b$, líneas de nivel y aplicaciones).
+\end{itemize}
+\end{panorama}
+
+\seccion{1. Ecuación Lineal en Dos Variables y Sistemas $2 \times 2$ (OA 4)}
+
+\begin{definicion}{Ecuación Lineal $ax + by = c$ y Sistema de Ecuaciones $2\times 2$}
+Una sola ecuación lineal con dos incógnitas $ax + by = c$ ($a, b, c \in \Q$, con $b \neq 0$) tiene \textbf{infinitas soluciones} reales $(x, y)$, las cuales forman una recta al graficarse:
+\[
+    ax + by = c \quad\Longleftrightarrow\quad y = \underbrace{\left(-\frac{a}{b}\right)}_{\text{pendiente } m}x + \underbrace{\frac{c}{b}}_{\text{corte eje } Y}.
+\]
+Un \textbf{sistema de ecuaciones lineales $2 \times 2$} reúne dos ecuaciones simultáneas:
+\[
+    \begin{cases}
+        a_1 x + b_1 y = c_1 \\
+        a_2 x + b_2 y = c_2
+    \end{cases}
+\]
+Resolver el sistema significa hallar el par ordenado $(x, y)$ que hace verdaderas \textbf{ambas} igualdades a la vez (geométricamente, el punto donde se intersectan las dos rectas).
+\end{definicion}
+
+\begin{procedimiento}[Los 4 Métodos de Resolución para Escoger el Más Rápido]
+\begin{enumerate}
+    \item \textbf{Método Gráfico:} Despejas $y$ (o buscas los cortes con los ejes haciendo $x=0$ e $y=0$) en ambas ecuaciones, trazas las dos rectas y lees el punto de intersección $(x_0, y_0)$. Ideal para visualizar cuántas soluciones hay.
+    \item \textbf{Método de Sustitución:} Ideal cuando una variable ya está despejada o tiene coeficiente $1$ o $-1$. Despejas esa variable en una ecuación y la reemplazas dentro de la otra.
+    \item \textbf{Método de Igualación:} Despejas la \textbf{misma} incógnita (por ejemplo $y$) en ambas ecuaciones e igualas las expresiones resultantes.
+    \item \textbf{Método de Reducción (Eliminación):} Multiplicas una o ambas ecuaciones por números adecuados para que una incógnita quede con coeficientes opuestos (ej. $+6y$ y $-6y$), luego sumas verticalmente para eliminarla de golpe.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{definicion}{Análisis de Soluciones: Única, Infinitas o Sin Solución}
+Al comparar dos rectas $a_1 x + b_1 y = c_1$ y $a_2 x + b_2 y = c_2$ (con coeficientes no nulos), existen tres casos geométricos:
+\begin{center}
+\footnotesize
+\begin{tabular}{p{3.8cm}p{5.8cm}l}
+\toprule
+\textbf{Posición de las rectas} & \textbf{Relación entre coeficientes} & \textbf{Cantidad de soluciones} \\
+\midrule
+Rectas secantes & $\dfrac{a_1}{a_2} \neq \dfrac{b_1}{b_2}$ (pendientes distintas) & \textbf{Solución única} $(x_0, y_0)$ \\[5pt]
+Rectas coincidentes & $\dfrac{a_1}{a_2} = \dfrac{b_1}{b_2} = \dfrac{c_1}{c_2}$ (misma recta) & \textbf{Infinitas soluciones} \\[5pt]
+Rectas paralelas distintas & $\dfrac{a_1}{a_2} = \dfrac{b_1}{b_2} \neq \dfrac{c_1}{c_2}$ (igual pendiente) & \textbf{Sin solución} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.64, >=Stealth]
+    % Caso 1: Solucion unica
+    \begin{scope}[shift={(0,0)}]
+        \draw[->, darkgray] (-0.4,0) -- (3.6,0) node[right, font=\scriptsize] {$x$};
+        \draw[->, darkgray] (0,-0.4) -- (0,3.4) node[above, font=\scriptsize] {$y$};
+        \draw[very thick, azulinst] (0.2,0.5) -- (3.3,2.9);
+        \draw[very thick, verdeinst] (0.4,3.0) -- (3.1,0.3);
+        \filldraw[alerta] (1.76,1.72) circle (2.6pt);
+        \node[font=\footnotesize\bfseries, azulinst, align=center] at (1.7,-0.85) {1) Solución única\\(secantes)};
+    \end{scope}
+    % Caso 2: Infinitas soluciones
+    \begin{scope}[shift={(6.0,0)}]
+        \draw[->, darkgray] (-0.4,0) -- (3.6,0) node[right, font=\scriptsize] {$x$};
+        \draw[->, darkgray] (0,-0.4) -- (0,3.4) node[above, font=\scriptsize] {$y$};
+        \draw[line width=2.4pt, azulinst!40] (0.3,0.7) -- (3.2,2.7);
+        \draw[thick, dashed, naranjainst] (0.3,0.7) -- (3.2,2.7);
+        \node[font=\footnotesize\bfseries, azulinst, align=center] at (1.7,-0.85) {2) Infinitas soluciones\\(coincidentes)};
+    \end{scope}
+    % Caso 3: Sin solucion
+    \begin{scope}[shift={(12.0,0)}]
+        \draw[->, darkgray] (-0.4,0) -- (3.6,0) node[right, font=\scriptsize] {$x$};
+        \draw[->, darkgray] (0,-0.4) -- (0,3.4) node[above, font=\scriptsize] {$y$};
+        \draw[very thick, azulinst] (0.3,0.4) -- (3.1,2.2);
+        \draw[very thick, alerta] (0.3,1.5) -- (3.1,3.3);
+        \node[font=\footnotesize\bfseries, alerta, align=center] at (1.7,-0.85) {3) Sin solución\\(paralelas)};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{ejemplo}{Resolución por reducción y comprobación en la prueba}
+Resuelve el sistema $\begin{cases} 3x + 2y = 16 \\ 5x - 3y = 14 \end{cases}$ y comprueba tu solución.
+\begin{enumerate}
+    \item \textbf{Eliminar $y$ por reducción:} Multiplicamos la $1^{\text{ra}}$ ecuación por $3$ y la $2^{\text{da}}$ por $2$ para igualar coeficientes opuestos en $y$:
+    \begin{align*}
+        9x + 6y &= 48 \\
+        10x - 6y &= 28 \\[-2pt]
+        \hline
+        19x + 0 &= 76 \implies x = \frac{76}{19} = \mathbf{4}.
+    \end{align*}
+    \item \textbf{Reemplazar $x = 4$ en la primera ecuación:} $3(4) + 2y = 16 \implies 12 + 2y = 16 \implies 2y = 4 \implies \mathbf{y = 2}$.
+    \item \textbf{Comprobación:} En ec.\ 1: $3(4) + 2(2) = 16$ $\checkmark$; en ec.\ 2: $5(4) - 3(2) = 20 - 6 = 14$ $\checkmark$. Solución: $\mathbf{(4, 2)}$.
+\end{enumerate}
+\end{ejemplo}
+
+\seccion{2. Funciones Lineales en Dos Variables $f(x, y) = ax + by$ (OA 5)}
+
+\begin{definicion}{Función Lineal en Dos Variables y Curvas / Líneas de Nivel}
+Una \textbf{función lineal en dos variables} asigna un valor numérico a cada par $(x, y)$ mediante la regla:
+\[
+    f(x, y) = ax + by, \qquad\text{con } a, b \in \Q \text{ fijos y } x, y \text{ variables}.
+\]
+Si fijamos el resultado $f(x, y) = c$, obtenemos la ecuación de una recta $ax + by = c$. Al hacer variar $c$ ($c_1, c_2, c_3, \dots$) manteniendo $a$ y $b$ constantes:
+\begin{itemize}
+    \item Se genera un \textbf{haz de rectas paralelas} en el plano cartesiano, porque todas comparten la misma pendiente:
+    \[
+        \mathbf{m = -\frac{a}{b}} \quad (b \neq 0).
+    \]
+    \item Solo cambia el intercepto con el eje $Y$, dado por $n = \dfrac{c}{b}$, lo que traslada la recta paralelamente.
+    \item Estas rectas representan \textbf{líneas de nivel} (curvas de igual altura en un plano inclinado o techo, capas geológicas de sedimento, frentes de ola o combinaciones de igual costo).
+\end{itemize}
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.74, >=Stealth]
+    % Panel A: Haz de rectas paralelas
+    \begin{scope}[shift={(0,0)}]
+        \draw[step=1, softgray!90!gray, very thin] (-0.2,-0.2) grid (6.4,4.4);
+        \draw[->, thick, darkgray] (-0.3,0) -- (6.6,0) node[right, font=\scriptsize] {$x$};
+        \draw[->, thick, darkgray] (0,-0.3) -- (0,4.6) node[above, font=\scriptsize] {$y$};
+        \foreach \k in {1,2,3,4,5,6} {\node[below, font=\tiny] at (\k,0) {\k};}
+        \foreach \k in {1,2,3,4} {\node[left, font=\tiny] at (0,\k) {\k};}
+
+        % f(x,y) = x + 2y = c  -> y = -0.5x + c/2
+        % c = 2 -> (2,0) a (0,1)
+        \draw[very thick, verdeinst] (0,1) -- (2,0);
+        \node[font=\tiny\bfseries, verdeinst, right] at (1.5,0.45) {$c = 2$};
+        % c = 4 -> (4,0) a (0,2)
+        \draw[very thick, azulinst] (0,2) -- (4,0);
+        \node[font=\tiny\bfseries, azulinst, right] at (2.8,0.85) {$c = 4$};
+        % c = 6 -> (6,0) a (0,3)
+        \draw[very thick, naranjainst] (0,3) -- (6,0);
+        \node[font=\tiny\bfseries, naranjainst, right] at (4.1,1.25) {$c = 6$};
+
+        \node[font=\scriptsize\bfseries, azulinst, align=center] at (3.2,-1.1) {Haz de paralelas: $f(x,y)=x+2y=c$\\Pendiente común $m = -\frac{a}{b} = -\frac{1}{2}$};
+    \end{scope}
+
+    % Panel B: Densidad de lineas de nivel y pendiente 3D
+    \begin{scope}[shift={(9.6,0.3)}]
+        \draw[thick, darkgray] (0,0) rectangle (5.6,3.8);
+        % Zona izquierda: líneas separadas (pendiente suave)
+        \foreach \x in {0.7, 1.4, 2.1} {
+            \draw[thick, azulinst] (\x, 0.2) -- (\x, 3.6);
+        }
+        % Zona derecha: líneas muy juntas (pendiente fuerte)
+        \foreach \x in {3.7, 4.0, 4.3, 4.6, 4.9, 5.2} {
+            \draw[thick, alerta] (\x, 0.2) -- (\x, 3.6);
+        }
+        \node[font=\scriptsize\bfseries, azulinst, align=center] at (1.4, 2.0) {Líneas\\espaciadas};
+        \node[font=\scriptsize\bfseries, alerta, align=center] at (4.45, 2.0) {Líneas\\juntas};
+        \node[font=\tiny, azulinst] at (1.4, -0.3) {Pendiente suave};
+        \node[font=\tiny, alerta] at (4.45, -0.3) {Mayor pendiente};
+        \node[font=\scriptsize\bfseries, darkgray, align=center] at (2.8, -1.4) {Lectura de líneas de nivel\\(igual desnivel $\Delta c$)};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{procedimiento}[Cómo Escribir $ax + by = c$ Desde Dos Puntos o un Gráfico]
+Si una recta del haz corta al eje $X$ en $(p, 0)$ y al eje $Y$ en $(0, q)$ (con $p, q \neq 0$):
+\begin{enumerate}
+    \item La pendiente es $m = \dfrac{0 - q}{p - 0} = -\dfrac{q}{p}$.
+    \item La ecuación directa por cortes es $\dfrac{x}{p} + \dfrac{y}{q} = 1$. Multiplicando por $p\cdot q$ queda en forma estándar entera:
+    \[
+        \mathbf{qx + py = p\cdot q}.
+    \]
+    \item Por ejemplo, si pasa por $(5, 0)$ y $(0, 3)$, la ecuación inmediata es $3x + 5y = 15$ (pendiente $-\frac{3}{5}$). Toda recta paralela tendrá forma $3x + 5y = c$ cambiando solo $c$.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{ejemplo}{Tabla de valores, recta de nivel y modelamiento cotidiano}
+Una panadería vende cajas surtidas con $x$ empanadas de queso ($\$1.200$ c/u) e $y$ jugos naturales ($\$800$ c/u). El ingreso de cada caja viene dado por $f(x, y) = 1.200x + 800y$.
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item \textbf{Ecuación de nivel para un presupuesto de $\$4.800$:}
+    \[
+        1.200x + 800y = 4.800 \quad\xrightarrow{\div 400}\quad \mathbf{3x + 2y = 12}.
+    \]
+    \item \textbf{Tabla de combinaciones enteras no negativas para $c = 4.800$:}
+    \begin{center}
+    \small
+    \begin{tabular}{c|ccc}
+    \toprule
+    $x$ (empanadas) & $0$ & $2$ & $4$ \\
+    \midrule
+    $y = \frac{12 - 3x}{2}$ (jugos) & $6$ & $3$ & $0$ \\
+    \bottomrule
+    \end{tabular}
+    \end{center}
+    \item \textbf{Pendiente e interpretación:} $m = -\frac{3}{2} = -1{,}5$. Significa que, manteniendo fijo el presupuesto en $\$4.800$, por cada $2$ empanadas adicionales que agregas a la caja debes restar $3$ jugos. Si el presupuesto sube a $c = 7.200$ ($3x + 2y = 18$), la recta se traslada paralelamente conservando la misma pendiente $-\frac{3}{2}$.
+\end{enumerate}
+\end{ejemplo}
+
+\end{document}

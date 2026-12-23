@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-40.2 -115.8 219.5 156.0" width="219" height="156" role="img">
+<defs><marker id="arr-8669622bb1-334155" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155"/></marker></defs>
+<rect x="-22.7" y="-98.3" width="184.5" height="121.0" rx="0.0" fill="#f4d9d1" stroke="#c8431a" stroke-width="1.5"/>
+<rect x="0.0" y="-75.6" width="139.1" height="75.6" rx="0.0" fill="#c6dbd2" stroke="#1a6348" stroke-width="1.5"/>
+<text x="69.6" y="-37.8" fill="#1a6649" font-size="11.0" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">Jardín 12 m × 8 m</text>
+<text x="150.4" y="-45.9" fill="#334155" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">1 m</text>
+<path d="M 139.1 -37.8 L 161.8 -37.8" fill="none" stroke="#334155" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-start="url(#arr-8669622bb1-334155)" marker-end="url(#arr-8669622bb1-334155)"/>
+</svg>

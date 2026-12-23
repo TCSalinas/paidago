@@ -1,0 +1,312 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{paes_estilo}
+
+\setencabezado{PAES Matemática M1 · Eje Números}{Módulo 02: Potencias y Raíces Enésimas}
+
+\begin{document}
+
+\portadaMuno{Eje Temático: Números · Clases 3 y 4}{Módulo 02: Potencias y Raíces Enésimas}{Potencias de base racional, factorización estratégica, modelos exponenciales, raíces reales y estimación}
+
+% ============================================================================
+% CLASE 3: POTENCIAS
+% ============================================================================
+\seccionMuno{Clase 3: Potencias de Base Racional, el «Uno Fantasma» y Modelos Discretos}
+
+\begin{estratega}
+En la PAES M1 el DEMRE nunca te pedirá calcular $15^4$ a mano. Lo que realmente evalúa es tu capacidad para leer la \textbf{estructura} de una potencia: detectar signos ocultos, invertir exponentes negativos al instante, factorizar sumas repetidas y modelar crecimientos o decrecimientos paso a paso. El mayor enemigo aquí no es la dificultad aritmética, sino pasar por alto detalles invisibles que cambian por completo el resultado.
+\end{estratega}
+
+\subsection*{1. Anatomía de la Potencia y la Técnica del «Uno Fantasma»}
+
+Una potencia $a^n$ (con base $a \in \Q$ y exponente $n \in \N$) resume una multiplicación reiterada de la base $a$ consigo misma $n$ veces: $a^n = \underbrace{a \cdot a \cdots a}_{n \text{ factores}}$. Sin embargo, en álgebra y aritmética PAES todo número o potencia $a$ lleva consigo tres «unos invisibles» que conviene hacer visibles a tiempo:
+
+\begin{itemize}
+    \item \textbf{Como multiplicador:} $a = {\color{demrecyan}\mathbf{1}} \cdot a$. Imprescindible para factorizar sumas de potencias iguales (por ejemplo, $3^x + 3^x + 3^x = 1\cdot 3^x + 1\cdot 3^x + 1\cdot 3^x = 3\cdot 3^x$).
+    \item \textbf{Como exponente:} $a = a^{{\color{softgreen}\mathbf{1}}}$. Crucial al multiplicar o dividir potencias de igual base (por ejemplo, $2 \cdot 2^5 = 2^{1} \cdot 2^5 = 2^6$).
+    \item \textbf{Como denominador:} $a = \dfrac{a}{{\color{estrategaorange}\mathbf{1}}}$. Indispensable para invertir enteros con exponente negativo sin confundir el signo.
+\end{itemize}
+
+\begin{definicion}{Exponente Cero y Exponente Negativo (Inverso Multiplicativo)}
+Sea $a \in \Q \setminus \{0\}$ y $n \in \N$:
+\begin{itemize}
+    \item \textbf{Exponente cero:} $a^0 = 1$. \textit{Importante:} la expresión $0^0$ \textbf{no está definida}.
+    \item \textbf{Exponente negativo en enteros:} $a^{-n} = \left(\dfrac{a}{1}\right)^{-n} = \left(\dfrac{1}{a}\right)^n = \dfrac{1}{a^n}$.
+    \item \textbf{Exponente negativo en fracciones:} para $a, b \neq 0$, $\left(\dfrac{a}{b}\right)^{-n} = \left(\dfrac{b}{a}\right)^n = \dfrac{b^n}{a^n}$.
+\end{itemize}
+\textbf{Ejemplos rápidos a lápiz (invertir la base NO cambia su signo):}
+\[
+    \left(\frac{2}{3}\right)^{-3} = \left(\frac{3}{2}\right)^3 = \frac{27}{8}, \qquad
+    5^{-2} = \left(\frac{5}{1}\right)^{-2} = \left(\frac{1}{5}\right)^2 = \frac{1}{25}, \qquad
+    \left(-\frac{1}{2}\right)^{-3} = (-2)^3 = -8.
+\]
+\end{definicion}
+
+\subsection*{2. Signos en Base Negativa y Propiedades Fundamentales}
+
+El exponente únicamente afecta a lo que se encuentra \textbf{inmediatamente debajo} de él. Por eso la presencia o ausencia de paréntesis modifica por completo el signo del resultado:
+
+\begin{demretip}[Alerta DEMRE: Paréntesis vs. Sin Paréntesis]
+\begin{itemize}
+    \item \textbf{Con paréntesis:} $(-3)^2 = (-3)\cdot(-3) = +9$. El exponente $2$ afecta al signo negativo y al $3$.
+    \item \textbf{Sin paréntesis:} $-3^2 = -(3\cdot 3) = -9$. El exponente $2$ solo afecta al $3$; el signo menos queda afuera.
+    \item \textbf{Regla de paridad (con paréntesis):} para $a>0$ y $n \in \Z$, $(-a)^n$ es \textbf{positivo} si $n$ es par, y \textbf{negativo} si $n$ es impar. Por ejemplo: $(-2)^{-3} = \left(-\frac{1}{2}\right)^3 = -\frac{1}{8}$.
+\end{itemize}
+\end{demretip}
+
+\begin{definicion}{Propiedades de las Potencias (Base Racional y Exponente Racional)}
+Para bases $a, b \in \R \setminus \{0\}$ y exponentes $m, n \in \Q$ (siempre que las expresiones estén definidas en $\R$):
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{llp{6.5cm}}
+\toprule
+\textbf{Propiedad} & \textbf{Expresión} & \textbf{Regla operativa} \\
+\midrule
+Multiplicación de igual base & $a^m \cdot a^n = a^{m+n}$ & Se conserva la base y se suman los exponentes. \\
+División de igual base & $\dfrac{a^m}{a^n} = a^{m-n}$ & Se conserva la base y se restan los exponentes. \\
+Potencia de una potencia & $(a^m)^n = a^{m\cdot n}$ & Se conserva la base y se multiplican los exponentes. \\
+Multiplicación de igual exponente & $a^n \cdot b^n = (a \cdot b)^n$ & Se multiplican las bases y se conserva el exponente. \\
+División de igual exponente & $\dfrac{a^n}{b^n} = \left(\dfrac{a}{b}\right)^n$ & Se dividen las bases y se conserva el exponente. \\
+Base $1$ & $1^n = 1$ & Toda potencia de base $1$ y exponente racional vale $1$. \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{definicion}
+
+\subsection*{3. Suma de Potencias Iguales, Crecimiento Discreto y Notación Científica}
+
+\begin{atajo}[Suma o Resta de Potencias: ¡Factoriza, Nunca Sumes Exponentes!]
+No existe ninguna propiedad para sumar o restar potencias directamente: $2^3 + 2^3 \neq 2^6$ y $2^3 + 2^3 \neq 4^3$.
+\begin{itemize}
+    \item \textbf{Términos idénticos:} cuenta cuántas veces se repite el término y usa el «Uno Fantasma»:
+    \[
+        3^x + 3^x + 3^x = 3 \cdot 3^x = 3^{\mathbf{1}} \cdot 3^x = 3^{x+1}.
+    \]
+    \item \textbf{Exponentes distintos con igual base:} factoriza por la potencia de \textbf{menor exponente}:
+    \[
+        2^{10} + 2^8 = 2^8(2^2 + 1) = 2^8 \cdot 5.
+    \]
+\end{itemize}
+\end{atajo}
+
+\begin{definicion}{Crecimiento/Decrecimiento Exponencial Discreto y Notación Científica}
+\begin{itemize}
+    \item \textbf{Modelos discretos:} cuando una cantidad inicial $P_0$ varía multiplicándose por un factor constante $r > 0$ cada cierto intervalo de tiempo $k$, tras $t$ unidades de tiempo (donde $t/k$ es el número de períodos) se cumple:
+    \[
+        P(t) = P_0 \cdot r^{\frac{t}{k}}.
+    \]
+    Si $r > 1$ hay \textbf{crecimiento} (ej. bipartición celular: $r = 2$; aumento porcentual de $i\,\%$: $r = 1 + \frac{i}{100}$). Si $0 < r < 1$ hay \textbf{decrecimiento} (ej. pérdida de la mitad en cada etapa: $r = \frac{1}{2}$; descuento de $i\,\%$: $r = 1 - \frac{i}{100}$).
+    \item \textbf{Notación científica:} todo número positivo muy grande o muy pequeño se escribe como $m \cdot 10^n$, donde $1 \le m < 10$ y $n \in \Z$. Por ejemplo, $0{,}00035 = 3{,}5 \cdot 10^{-4}$ y un \textit{Gúgol} ($1$ seguido de $100$ ceros) equivale a $10^{100}$.
+\end{itemize}
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=11.6cm, height=4.4cm,
+    axis lines=middle,
+    xlabel={Períodos ($n$)},
+    ylabel={Cantidad},
+    xlabel style={at={(ticklabel* cs:1.01)}, anchor=west, font=\footnotesize},
+    ylabel style={at={(ticklabel* cs:1.02)}, anchor=south, font=\footnotesize},
+    xmin=-0.3, xmax=4.5,
+    ymin=0, ymax=19,
+    xtick={0,1,2,3,4},
+    ytick={0,4,8,12,16},
+    grid=major,
+    grid style={dashed, bordergray},
+    legend style={at={(0.52,0.97)}, anchor=north, legend columns=1, font=\footnotesize, draw=bordergray, fill=white, cells={anchor=west}},
+    tick label style={font=\footnotesize}
+]
+\addplot[only marks, mark=*, mark size=2.6pt, color=demreblue] coordinates {(0,1) (1,2) (2,4) (3,8) (4,16)};
+\addlegendentry{Crecimiento: $P(n) = 1 \cdot 2^n$}
+\addplot[dashed, color=demreblue!60, domain=0:4, samples=40] {2^x};
+
+\addplot[only marks, mark=square*, mark size=2.5pt, color=estrategaorange] coordinates {(0,16) (1,8) (2,4) (3,2) (4,1)};
+\addlegendentry{Decrecimiento: $D(n) = 16 \cdot \left(\frac{1}{2}\right)^n$}
+\addplot[dotted, thick, color=estrategaorange!80, domain=0:4, samples=40] {16*(0.5)^x};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\subsection*{4. Ejercicios Guiados — Clase 3}
+
+\begin{ejemplo}{1. Exponentes negativos y trampa del paréntesis}
+Calcula el valor numérico de $\left(\dfrac{1}{2}\right)^{-3} - 3^2 + (-2)^4 \cdot 4^{-1}$.
+\begin{align*}
+    \left(\frac{1}{2}\right)^{-3} - 3^2 + (-2)^4 \cdot 4^{-1}
+    &= 2^3 - (3 \cdot 3) + 16 \cdot \frac{1}{4} && \text{(invierte recíprocos y cuida paréntesis)} \\
+    &= 8 - 9 + 4 && \text{(multiplicación antes que suma/resta)} \\
+    &= \mathbf{3}.
+\end{align*}
+\end{ejemplo}
+
+\begin{ejemplo}{2. Factorización de potencias de distinta base o exponente}
+Simplifica la expresión $\dfrac{5^{12} + 5^{11}}{6 \cdot 5^{10}}$.
+\begin{align*}
+    \frac{5^{12} + 5^{11}}{6 \cdot 5^{10}}
+    &= \frac{5^{11}(5^1 + 1)}{6 \cdot 5^{10}} && \text{(factoriza por la menor potencia del numerador)} \\
+    &= \frac{5^{11} \cdot \cancel{6}}{\cancel{6} \cdot 5^{10}} = 5^{11 - 10} = \mathbf{5}.
+\end{align*}
+\end{ejemplo}
+
+\begin{ejemplo}{3. Modelo exponencial discreto con cambio de base (Estilo DEMRE)}
+En un cultivo, cada bacteria se reproduce por bipartición cada $2$ horas. Si inicialmente había $4^{10}$ bacterias, ¿cuántas horas deben transcurrir para alcanzar $64^{10}$ bacterias?
+\begin{align*}
+    P(t) = 4^{10} \cdot 2^{\frac{t}{2}} &= 64^{10} \\
+    (2^2)^{10} \cdot 2^{\frac{t}{2}} &= (2^6)^{10} && \text{(lleva todo a base } 2\text{)} \\
+    2^{20 + \frac{t}{2}} &= 2^{60} \implies 20 + \frac{t}{2} = 60 \implies \frac{t}{2} = 40 \implies t = \mathbf{80\text{ horas}}.
+\end{align*}
+\end{ejemplo}
+
+\begin{ejemplo}{4. Operatoria en notación científica}
+Calcula el valor de $\dfrac{(4{,}5 \cdot 10^8) \cdot (2 \cdot 10^{-3})}{3 \cdot 10^2}$ expresado en notación científica.
+\begin{align*}
+    \frac{4{,}5 \cdot 2}{3} \cdot \frac{10^8 \cdot 10^{-3}}{10^2}
+    &= \frac{9}{3} \cdot 10^{8 + (-3) - 2} \\
+    &= \mathbf{3 \cdot 10^3} && \text{(como } 1 \le 3 < 10\text{, ya está en notación científica)}.
+\end{align*}
+\end{ejemplo}
+
+% ============================================================================
+% CLASE 4: RAICES ENESIMAS
+% ============================================================================
+\newpage
+\seccionMuno{Clase 4: Raíces Enésimas, Descomposición, Racionalización y Orden}
+
+\begin{estratega}
+Las raíces no constituyen una materia aislada: son simplemente \textbf{potencias con exponente fraccionario} vistas desde el otro lado de la igualdad. Si comprendes su conexión con las potencias, sabes cuándo existen en los reales según la paridad del índice y dominas los cuadrados y cubos perfectos, podrás simplificar, racionalizar y ordenar irracionales con total seguridad.
+\end{estratega}
+
+\subsection*{1. Relación Potencia-Raíz y Restricciones según el Índice}
+
+\begin{definicion}{Definición de Raíz Enésima y Exponente Racional}
+Sea $n \in \N$ con $n \ge 2$ (\textbf{índice}) y $a \in \R$ (\textbf{cantidad subradical}). Se define la raíz enésima de $a$ como:
+\[
+    \sqrt[n]{a} = b \iff b^n = a \quad (\text{con } b \ge 0 \text{ cuando } n \text{ es par}).
+\]
+\textbf{Conexión con potencias:} cuando $\sqrt[n]{a}$ está definida en $\R$, se cumple que:
+\[
+    \sqrt[n]{a^m} = a^{\frac{m}{n}} = \left(\sqrt[n]{a}\right)^m \qquad (m \in \Z,\ n \in \N,\ n \ge 2).
+\]
+Si la raíz no muestra índice ni exponente, recuerda el «Uno Fantasma» y el índice $2$ implícito: $\sqrt{5} = \sqrt[{\color{demrecyan}\mathbf{2}}]{5^{{\color{softgreen}\mathbf{1}}}} = 5^{\frac{1}{2}}$.
+\end{definicion}
+
+\begin{demretip}[Restricciones Reales: Índice Par vs. Índice Impar]
+\begin{itemize}
+    \item \textbf{Índice $n$ par ($n = 2, 4, 6, \dots$):} la raíz $\sqrt[n]{a}$ existe en $\R$ \textbf{solo si $a \ge 0$}, y su resultado principal es siempre \textbf{no negativo}. Por ejemplo, $\sqrt{-9}$ \textbf{no es un número real}. Además, recuerda siempre el valor absoluto:
+    \[
+        \sqrt{x^2} = |x|. \qquad \text{Así, } \sqrt{(-5)^2} = \sqrt{25} = 5 = |-5| \neq -5.
+    \]
+    \item \textbf{Índice $n$ impar ($n = 3, 5, 7, \dots$):} la raíz $\sqrt[n]{a}$ existe en $\R$ para \textbf{cualquier $a \in \R$} (positivo, cero o negativo) y conserva el signo del subradical. Por ejemplo, $\sqrt[3]{-8} = -2$ porque $(-2)^3 = -8$.
+\end{itemize}
+\end{demretip}
+
+\subsection*{2. Propiedades, Descomposición y Racionalización Simple}
+
+Para descomponer raíces con velocidad en la PAES, busca el \textbf{mayor cuadrado perfecto} ($4$, $9$, $16$, $25$, $36$, $49$, $64$, $81$, $100$, $121$, $144$) o \textbf{cubo perfecto} ($8$, $27$, $64$, $125$, $216$) que divida al subradical:
+\[
+    \sqrt{72} = \sqrt{36 \cdot 2} = \sqrt{36} \cdot \sqrt{2} = \mathbf{6\sqrt{2}}, \qquad
+    \sqrt[3]{54} = \sqrt[3]{27 \cdot 2} = \sqrt[3]{27} \cdot \sqrt[3]{2} = \mathbf{3\sqrt[3]{2}}.
+\]
+
+\begin{definicion}{Propiedades Operativas y Racionalización Simple}
+Suponiendo que todas las raíces involucradas existen en $\R$ ($b \neq 0$ en divisiones):
+\begin{itemize}
+    \item \textbf{Multiplicación de igual índice:} $\sqrt[n]{a} \cdot \sqrt[n]{b} = \sqrt[n]{a \cdot b}$.
+    \item \textbf{División de igual índice:} $\dfrac{\sqrt[n]{a}}{\sqrt[n]{b}} = \sqrt[n]{\dfrac{a}{b}}$.
+    \item \textbf{Raíz de una raíz:} $\sqrt[m]{\sqrt[n]{a}} = \sqrt[m\cdot n]{a}$.
+    \item \textbf{Introducción de un factor positivo ($k \ge 0$):} $k\sqrt[n]{a} = \sqrt[n]{k^n \cdot a}$. Útil para comparar raíces.
+    \item \textbf{Suma y resta de raíces semejantes:} solo se agrupan raíces con \textbf{igual índice e igual cantidad subradical} (tras descomponerlas): $p\sqrt[n]{a} + q\sqrt[n]{a} = (p+q)\sqrt[n]{a}$.
+    \item \textbf{Racionalización de monomios:} para eliminar una raíz del denominador, amplificamos por un «uno conveniente»:
+    \[
+        \frac{a}{\sqrt{b}} = \frac{a}{\sqrt{b}} \cdot \frac{\sqrt{b}}{\sqrt{b}} = \frac{a\sqrt{b}}{b} \qquad \text{y en general} \qquad \frac{a}{\sqrt[n]{b^k}} = \frac{a}{\sqrt[n]{b^k}} \cdot \frac{\sqrt[n]{b^{n-k}}}{\sqrt[n]{b^{n-k}}} = \frac{a\sqrt[n]{b^{n-k}}}{b}.
+    \]
+\end{itemize}
+\end{definicion}
+
+\begin{demretip}[Trampa Clásica: ¡Las Raíces NO se Separan en Sumas ni Restas!]
+Nunca distribuyas una raíz sobre una suma o resta:
+\[
+    \sqrt{a + b} \neq \sqrt{a} + \sqrt{b} \qquad \text{y} \qquad \sqrt{a^2 + b^2} \neq a + b \quad (\text{con } a,b > 0).
+\]
+Por ejemplo, $\sqrt{16 + 9} = \sqrt{25} = 5$, jamás $\sqrt{16} + \sqrt{9} = 4 + 3 = 7$.
+\end{demretip}
+
+\subsection*{3. Estimación y Orden de Raíces en la Recta Numérica}
+
+\begin{atajo}[Acotación e Ingreso bajo una Misma Raíz]
+\begin{enumerate}
+    \item \textbf{Para estimar} una raíz como $\sqrt{20}$, enciérrala entre los dos cuadrados perfectos consecutivos más cercanos:
+    \[
+        16 < 20 < 25 \implies \sqrt{16} < \sqrt{20} < \sqrt{25} \implies 4 < \sqrt{20} < 5.
+    \]
+    \item \textbf{Para ordenar} expresiones mixtas como $\sqrt{2}$, $\sqrt{5}$, $2\sqrt{3}$ y $\sqrt{20}$, introduce todos los factores externos dentro de la raíz ($2\sqrt{3} = \sqrt{2^2 \cdot 3} = \sqrt{12}$) y compara directamente los subradicales: $2 < 5 < 12 < 20 \implies \sqrt{2} < \sqrt{5} < 2\sqrt{3} < \sqrt{20}$.
+\end{enumerate}
+\end{atajo}
+
+\begin{center}
+\begin{tikzpicture}[scale=2.3, >=Stealth]
+    % Recta principal
+    \draw[thick, ->, color=darkgray] (-0.25,0) -- (5.35,0) node[right, font=\footnotesize\bfseries]{$\R$};
+
+    % Marcas enteras 0..5 y equivalentes en raiz
+    \foreach \x/\r in {0/0, 1/1, 2/4, 3/9, 4/16, 5/25} {
+        \draw[thick, color=darkgray] (\x,0.08) -- (\x,-0.08);
+        \node[below, font=\footnotesize\bfseries, color=demreblue] at (\x,-0.10) {$\x$};
+        \node[below, font=\scriptsize, color=darkgray] at (\x,-0.30) {$(\sqrt{\r})$};
+    }
+
+    % Puntos irracionales a escala exacta: sqrt(2)=1.4142, sqrt(5)=2.2361, 2sqrt(3)=3.4641, sqrt(20)=4.4721
+    \fill[estrategaorange] (1.4142,0) circle (1.3pt);
+    \draw[estrategaorange, thick] (1.4142,0.04) -- (1.4142,0.34);
+    \node[above, font=\footnotesize\bfseries, color=estrategaorange, fill=white, inner sep=1pt] at (1.4142,0.34) {$\sqrt{2} \approx 1{,}41$};
+
+    \fill[softgreen!85!black] (2.2361,0) circle (1.3pt);
+    \draw[softgreen!85!black, thick] (2.2361,0.04) -- (2.2361,0.48);
+    \node[above, font=\footnotesize\bfseries, color=softgreen!85!black, fill=white, inner sep=1pt] at (2.2361,0.48) {$\sqrt{5} \approx 2{,}24$};
+
+    \fill[demrecyan] (3.4641,0) circle (1.3pt);
+    \draw[demrecyan, thick] (3.4641,0.04) -- (3.4641,0.28);
+    \node[above, font=\footnotesize\bfseries, color=demrecyan, fill=white, inner sep=1pt] at (3.4641,0.28) {$2\sqrt{3} = \sqrt{12} \approx 3{,}46$};
+
+    \fill[alertred] (4.4721,0) circle (1.3pt);
+    \draw[alertred, thick] (4.4721,0.04) -- (4.4721,0.48);
+    \node[above, font=\footnotesize\bfseries, color=alertred, fill=white, inner sep=1pt] at (4.4721,0.48) {$\sqrt{20} \approx 4{,}47$};
+\end{tikzpicture}
+\end{center}
+\vspace{-4pt}
+\subsection*{4. Ejercicios Guiados — Clase 4}
+
+\begin{ejemplo}{1. Racionalización simple y reducción de raíces semejantes}
+Simplifica la expresión $\dfrac{12}{\sqrt{3}} + \sqrt{75} - 2\sqrt{12}$.
+\begin{align*}
+    \frac{12}{\sqrt{3}} + \sqrt{75} - 2\sqrt{12}
+    &= \frac{12}{\sqrt{3}}\cdot\frac{\sqrt{3}}{\sqrt{3}} + \sqrt{25\cdot 3} - 2\sqrt{4\cdot 3} && \text{(racionaliza y descompone)} \\
+    &= \frac{12\sqrt{3}}{3} + 5\sqrt{3} - 2(2\sqrt{3}) \\
+    &= 4\sqrt{3} + 5\sqrt{3} - 4\sqrt{3} = \mathbf{5\sqrt{3}}.
+\end{align*}
+\end{ejemplo}
+
+\begin{ejemplo}{2. Índice impar, potencia fraccionaria y multiplicación de igual índice}
+a) Calcula $\sqrt[3]{-27} + \sqrt{2}\cdot \sqrt{18}$. \qquad b) Para $x > 0$, expresa $\sqrt[3]{x^2} \cdot \sqrt{x}$ como una sola potencia.
+\begin{align*}
+    \text{a)}\quad \sqrt[3]{-27} + \sqrt{2}\cdot \sqrt{18} &= -3 + \sqrt{36} = -3 + 6 = \mathbf{3}. \\[4pt]
+    \text{b)}\quad \sqrt[3]{x^2} \cdot \sqrt{x} &= x^{\frac{2}{3}} \cdot x^{\frac{1}{2}} = x^{\frac{4}{6} + \frac{3}{6}} = \mathbf{x^{\frac{7}{6}}}.
+\end{align*}
+\end{ejemplo}
+
+\begin{ejemplo}{3. Estimación en contexto geométrico}
+Un jardín cuadrado tiene un área de $20\text{ m}^2$. ¿Entre qué dos números enteros consecutivos se encuentra su perímetro?
+\begin{align*}
+    \text{Lado del cuadrado:} &\quad \ell = \sqrt{20}\text{ m} \\
+    \text{Perímetro:} &\quad P = 4\sqrt{20} = \sqrt{4^2 \cdot 20} = \sqrt{16 \cdot 20} = \sqrt{320}\text{ m}.
+\end{align*}
+Como $17^2 = 289$ y $18^2 = 324$, se cumple $289 < 320 < 324 \implies \mathbf{17\text{ m} < P < 18\text{ m}}$.\\
+\textit{Trampa DEMRE:} si primero acotas $4 < \sqrt{20} < 5$ y luego multiplicas por $4$, obtienes $16 < P < 20$, intervalo demasiado amplio.
+\end{ejemplo}
+
+\begin{puenteMdos}{Módulos 01 y 02 M2: Logaritmos y Reales}
+En PAES M2 profundizarás estos conceptos en el \textbf{Módulo 01 M2 (Logaritmos)}, conectando $b^x = a \iff \sqrt[x]{a} = b \iff \log_b(a) = x$, y en el \textbf{Módulo 02 M2 (Números Reales)} con racionalización de denominadores binomiales ($\frac{a}{\sqrt{b}\pm\sqrt{c}}$), cerradura de irracionales y matemática financiera.
+\end{puenteMdos}
+
+\end{document}

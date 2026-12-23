@@ -1,0 +1,205 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{estilo_1ro_medio}
+
+\setencabezado{Matemática 1° Medio \textbar\ Eje Geometría}{Módulo 05: Homotecia, Thales, Semejanza y Euclides (OA 8 a 11)}
+
+\begin{document}
+
+\portada{Matemática 1° Medio -- Eje Geometría \textbar\ OA 8, OA 9, OA 10 y OA 11}{Homotecia Geométrica y Vectorial, Teorema de Thales y Euclides}{Transformaciones por escala desde un centro, vectores, semejanza y relaciones métricas en el triángulo rectángulo}
+
+\begin{panorama}[Objetivos de Aprendizaje e Indicadores del Módulo]
+\begin{itemize}
+    \item \textbf{OA 8 y OA 11:} Identificar homotecias y su razón $k$ (directa e inversa); aplicar propiedades de paralelismo, perímetros y áreas; resolver problemas no rutinarios y de homotecia vectorial $\vec{v}' = k\vec{v}$ y cartesiana $P' = O + k(P - O)$.
+    \item \textbf{OA 9:} Deducir y analizar el Teorema de Thales mediante homotecia, escribiendo y resolviendo proporciones entre segmentos y rectas paralelas.
+    \item \textbf{OA 10:} Aplicar semejanza y proporcionalidad a modelos a escala y resolver problemas rutinarios y no rutinarios usando el \textbf{Teorema de Euclides}.
+\end{itemize}
+\end{panorama}
+
+\seccion{1. Homotecia Geométrica y Vectorial (OA 8 y OA 11)}
+
+\begin{definicion}{Concepto de Homotecia, Signo de $k$ y Leyes de Escala}
+Una \textbf{homotecia} de centro $O$ y razón $k \in \R \setminus \{0\}$ transforma cada punto $A$ en un punto $A'$ colineal con $O$ y $A$, tal que el vector $\overrightarrow{OA'} = k \cdot \overrightarrow{OA}$ (en distancias, $|k| = \dfrac{OA'}{OA} = \dfrac{A'B'}{AB}$). Toda homotecia conserva las medidas de los ángulos y el paralelismo ($\overline{AB} \parallel \overline{A'B'}$), generando figuras \textbf{semejantes}:
+\begin{center}
+\small
+\begin{tabular}{cccc}
+\toprule
+\textbf{Valor de $k$} & \textbf{Posición respecto de $O$} & \textbf{Orientación} & \textbf{Tamaño resultante} \\
+\midrule
+$k > 1$ & Mismo lado que el original & Directa & Ampliación ($|k| > 1$) \\
+$0 < k < 1$ & Mismo lado que el original & Directa & Reducción ($|k| < 1$) \\
+$-1 < k < 0$ & Lado opuesto de $O$ & Invertida ($180^\circ$) & Reducción \\
+$k < -1$ & Lado opuesto de $O$ & Invertida ($180^\circ$) & Ampliación \\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Efecto en longitudes, áreas y coordenadas:}
+\begin{itemize}
+    \item \textbf{Lados y perímetros:} se multiplican por $|k|$ ($P' = |k|\cdot P$).
+    \item \textbf{Áreas:} se multiplican por $k^2$ ($A' = k^2 \cdot A$, siempre positivo).
+    \item \textbf{Vectores ($\vec{v}' = k\vec{v}$):} multiplica cada componente por $k$. Si $k < 0$, el vector mantiene su dirección pero invierte su sentido.
+    \item \textbf{Coordenadas cartesianas:} para centro $O(x_0, y_0)$ y punto $P(x, y)$, la imagen es:
+    \[
+        \mathbf{P' = O + k(P - O) = \bigl(x_0 + k(x - x_0),\;\; y_0 + k(y - y_0)\bigr)}.
+    \]
+\end{itemize}
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85, >=Stealth]
+\begin{scope}[shift={(0,0)}]
+    \node[font=\footnotesize\bfseries, azulinst] at (2.2,3.6) {Homotecia Directa ($k = 2 > 0$)};
+    \coordinate (O) at (0,0);
+    \coordinate (A) at (1.5,1.0);
+    \coordinate (B) at (2.3,0.4);
+    \coordinate (C) at (1.8,1.5);
+    \coordinate (Ap) at (3.0,2.0);
+    \coordinate (Bp) at (4.6,0.8);
+    \coordinate (Cp) at (3.6,3.0);
+    \draw[dashed, gray] (O) -- (Ap) (O) -- (Bp) (O) -- (Cp);
+    \fill[azulinst!14] (A) -- (B) -- (C) -- cycle;
+    \draw[thick, azulinst] (A) -- (B) -- (C) -- cycle;
+    \draw[thick, verdeinst] (Ap) -- (Bp) -- (Cp) -- cycle;
+    \fill[darkgray] (O) circle (1.8pt) node[left, font=\scriptsize\bfseries] {$O$};
+    \node[below, font=\scriptsize, azulinst] at (B) {$B$};
+    \node[above, font=\scriptsize, azulinst] at (C) {$C$};
+    \node[below, font=\scriptsize, verdeinst] at (Bp) {$B'$};
+    \node[above, font=\scriptsize, verdeinst] at (Cp) {$C'$};
+    \node[font=\tiny, align=center] at (2.2,-0.5) {Mismo lado de $O$; lados paralelos.\\$OA' = 2\,OA$};
+\end{scope}
+
+\begin{scope}[shift={(9.0,1.1)}]
+    \node[font=\footnotesize\bfseries, naranjainst] at (0.3,2.5) {Homotecia Inversa ($k = -1{,}5 < 0$)};
+    \coordinate (O2) at (0,0);
+    \coordinate (A2) at (-1.4,0.3);
+    \coordinate (B2) at (-0.8,-0.7);
+    \coordinate (C2) at (-1.6,-0.6);
+    \coordinate (A2p) at (2.1,-0.45);
+    \coordinate (B2p) at (1.2,1.05);
+    \coordinate (C2p) at (2.4,0.9);
+    \draw[dashed, gray] (A2) -- (A2p) (B2) -- (B2p) (C2) -- (C2p);
+    \fill[azulinst!14] (A2) -- (B2) -- (C2) -- cycle;
+    \draw[thick, azulinst] (A2) -- (B2) -- (C2) -- cycle;
+    \draw[thick, naranjainst] (A2p) -- (B2p) -- (C2p) -- cycle;
+    \fill[darkgray] (O2) circle (2pt) node[above=2pt, font=\scriptsize\bfseries] {$O$};
+    \node[above, font=\scriptsize, azulinst] at (A2) {$A$};
+    \node[below, font=\scriptsize, naranjainst] at (A2p) {$A'$};
+    \node[above left, font=\scriptsize, naranjainst] at (B2p) {$B'$};
+    \node[font=\tiny, align=center] at (0,-1.55) {Lado opuesto de $O$ (figura invertida).\\Ejemplo real: cámara oscura y retina del ojo.};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{ejemplo}{Homotecia con centro fuera del origen y distancia}
+A $P(4, 1)$ se le aplica una homotecia con centro $O(1, 3)$ y razón $k = -2$.
+\[
+    P' = (1, 3) + (-2)\cdot\bigl(4 - 1,\; 1 - 3\bigr) = (1, 3) + (-2)(3, -2) = (1, 3) + (-6, 4) = \mathbf{(-5, 7)}.
+\]
+Como $k < 0$, el centro $O$ queda entre $P$ y $P'$, de modo que la distancia total entre punto e imagen es $PP' = OP + OP' = OP(1 + |k|)$.
+\end{ejemplo}
+
+\seccion{2. Teorema de Thales desde la Homotecia (OA 9)}
+
+\begin{definicion}{Teorema de Thales Explicado con Homotecia}
+Si trazamos una recta paralela a un lado de un triángulo (o si tres o más paralelas $L_1 \parallel L_2 \parallel L_3$ cortan a dos transversales), los triángulos formados desde el punto de intersección $O$ son \textbf{homotéticos} (caso $k > 0$ si están al mismo lado de $O$; caso $k < 0$ en reloj de arena si quedan en lados opuestos). Por lo tanto, todos sus segmentos correspondientes son proporcionales:
+\begin{enumerate}
+    \item \textbf{Entre tramos sobre las secantes:} $\dfrac{a}{b} = \dfrac{c}{d}$ \quad y \quad $\dfrac{a}{a+b} = \dfrac{c}{c+d}$.
+    \item \textbf{Comparando las bases paralelas ($DE \parallel BC$):} recuerda que $A'B' = |k|\cdot AB$, donde $|k|$ es la razón de distancias \textbf{desde el vértice/centro $A$}, ¡nunca uses un tramo cortado!
+    \[
+        \mathbf{\frac{AD}{AB} = \frac{AE}{AC} = \frac{DE}{BC}}.
+    \]
+\end{enumerate}
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.82]
+\begin{scope}[shift={(0,0)}]
+    \coordinate (A) at (1.8,2.8);
+    \coordinate (B) at (0,0);
+    \coordinate (C) at (3.8,0);
+    \coordinate (D) at (0.9,1.4);
+    \coordinate (E) at (2.8,1.4);
+    \draw[thick, azulinst] (A) -- (B) -- (C) -- cycle;
+    \draw[very thick, verdeinst] (D) -- (E);
+    \node[above, font=\scriptsize] at (A) {$A$};
+    \node[below left, font=\scriptsize] at (B) {$B$};
+    \node[below right, font=\scriptsize] at (C) {$C$};
+    \node[left, font=\scriptsize, verdeinst] at (D) {$D$};
+    \node[right, font=\scriptsize, verdeinst] at (E) {$E$};
+    \node[font=\footnotesize\bfseries, azulinst] at (1.9,-0.65) {Thales 1 (Homotecia $k > 0$)};
+\end{scope}
+
+\begin{scope}[shift={(7.0,0)}]
+    \coordinate (O) at (1.8,1.4);
+    \draw[very thick, azulinst] (0.5,2.7) -- (3.1,2.7) node[right, font=\scriptsize] {$D$};
+    \node[left, font=\scriptsize, azulinst] at (0.5,2.7) {$E$};
+    \draw[very thick, verdeinst] (0,0) -- (3.6,0) node[right, font=\scriptsize] {$C$};
+    \node[left, font=\scriptsize, verdeinst] at (0,0) {$B$};
+    \draw[thick, darkgray] (0.5,2.7) -- (3.6,0) (3.1,2.7) -- (0,0);
+    \fill (O) circle (1.8pt) node[right=4pt, font=\scriptsize] {$O$};
+    \node[font=\footnotesize\bfseries, azulinst, align=center] at (1.8,-0.8) {Thales 2: Reloj ($k < 0$)\\$\frac{OE}{OC} = \frac{OD}{OB} = \frac{ED}{BC}$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\seccion{3. Semejanza, Escalas y Teorema de Euclides (OA 10)}
+
+\begin{definicion}{Criterios de Semejanza, Escalas y Teorema de Euclides}
+Dos triángulos son semejantes ($\sim$) si cumplen los criterios \textbf{AA} (dos ángulos iguales), \textbf{LAL} (dos lados en proporción y ángulo entre ellos igual) o \textbf{LLL} (tres lados proporcionales). En mapas o planos de \textbf{escala} $1 : E$, cada longitud real mide $E$ veces la del plano, y cada área real mide $E^2$ veces la del plano.
+
+\medskip
+\textbf{Teorema de Euclides en el Triángulo Rectángulo ($\angle ACB = 90^\circ$):}\\
+Al trazar la altura $h = \overline{CD}$ desde el ángulo recto hasta la hipotenusa $c = \overline{AB}$, la hipotenusa se divide en dos proyecciones $p = AD$ y $q = BD$ ($c = p + q$). Por semejanza entre los tres triángulos rectángulos ($\triangle ABC \sim \triangle ACD \sim \triangle CBD$) se cumplen:
+\begin{center}
+\small
+\begin{tabular}{ll}
+\toprule
+\textbf{Teorema} & \textbf{Fórmula y Lectura Visual} \\
+\midrule
+\textbf{De la altura ($h$)} & $\mathbf{h^2 = p \cdot q}$ \quad (altura al cuadrado = producto de las proyecciones) \\
+\textbf{Del cateto ($a$ y $b$)} & $\mathbf{a^2 = c \cdot q} \qquad\text{y}\qquad \mathbf{b^2 = c \cdot p}$ \quad (cateto$^2$ = hipotenusa $\times$ su propia proyección) \\
+\textbf{Área doble ($2A_{\triangle}$)} & $\mathbf{a \cdot b = c \cdot h} \implies h = \dfrac{a \cdot b}{c}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (6.2,0);
+    \coordinate (H) at (2.2,0);
+    \coordinate (C) at (2.2,2.97);
+    \draw[very thick, azulinst, fill=azulinst!8] (A) -- (B) -- (C) -- cycle;
+    \draw[very thick, alerta, dashed] (C) -- (H) node[midway, right=2pt, font=\footnotesize\bfseries] {$h$};
+    % Ángulos rectos en C y en H
+    \draw[azulinst] ($(C)!0.28cm!(A)$) -- ($(C)!0.28cm!(A)+(C)!0.28cm!(B)-(C)$) -- ($(C)!0.28cm!(B)$);
+    \draw[alerta] (H) -- (2.2,0.26) -- (2.46,0.26) -- (2.46,0);
+    \node[left, font=\footnotesize\bfseries] at (A) {$A$};
+    \node[right, font=\footnotesize\bfseries] at (B) {$B$};
+    \node[above, font=\footnotesize\bfseries] at (C) {$C$};
+    \node[below, font=\footnotesize\bfseries] at (H) {$D$};
+
+    \node[above left, font=\footnotesize\bfseries, verdeinst] at (1.1,1.5) {$b$};
+    \node[above right, font=\footnotesize\bfseries, naranjainst] at (4.2,1.5) {$a$};
+    \draw[decorate, decoration={brace, amplitude=4pt, mirror}, thick, verdeinst] (0,-0.54) -- (2.2,-0.54) node[midway, below=4pt, font=\footnotesize\bfseries] {$p$};
+    \draw[decorate, decoration={brace, amplitude=4pt, mirror}, thick, naranjainst] (2.2,-0.54) -- (6.2,-0.54) node[midway, below=4pt, font=\footnotesize\bfseries] {$q$};
+    \draw[decorate, decoration={brace, amplitude=4pt, mirror}, thick, azulinst] (0,-1.18) -- (6.2,-1.18) node[midway, below=4pt, font=\footnotesize\bfseries] {Hipotenusa $c = p + q$};
+\end{tikzpicture}
+\end{center}
+
+\begin{ojoerror}[¿Con qué proyección va cada cateto en Euclides?]
+No cruces las proyecciones: el cateto $b$ (lado izquierdo $\overline{AC}$) toca el vértice $A$, por lo que va multiplicado por \textbf{su} proyección adyacente $p = AD$ ($b^2 = c \cdot p$). El cateto $a = BC$ toca a $B$, luego va con $q = BD$ ($a^2 = c \cdot q$).
+\end{ojoerror}
+
+\begin{ejemplo}{Aplicación combinada del Teorema de Euclides}
+En un triángulo rectángulo en $C$, las proyecciones de los catetos sobre la hipotenusa miden $p = 3\text{ cm}$ y $q = 12\text{ cm}$. Calcula paso a paso:
+\begin{align*}
+    \text{Hipotenusa:} &\quad c = p + q = 3 + 12 = \mathbf{15\text{ cm}}. \\
+    \text{Altura } h: &\quad h^2 = p \cdot q = 3 \cdot 12 = 36 \implies h = \sqrt{36} = \mathbf{6\text{ cm}}. \\
+    \text{Cateto } b: &\quad b^2 = c \cdot p = 15 \cdot 3 = 45 \implies b = \sqrt{45} = \mathbf{3\sqrt{5}\text{ cm}}. \\
+    \text{Cateto } a: &\quad a^2 = c \cdot q = 15 \cdot 12 = 180 \implies a = \sqrt{180} = \mathbf{6\sqrt{5}\text{ cm}}.
+\end{align*}
+Comprobación por Pitágoras: $b^2 + a^2 = 45 + 180 = 225 = 15^2 = c^2$. $\checkmark$
+\end{ejemplo}
+
+\end{document}

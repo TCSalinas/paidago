@@ -1,0 +1,116 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{paes_estilo}
+
+\setencabezadoMdos{PAES M2 \textbar\ Prob. y Est.}{Módulo 10: Dispersión y Condicional}
+
+\begin{document}
+
+\portadaMdos{PAES M2 -- EJE PROBABILIDAD Y ESTADÍSTICA \textbar\ MÓDULO 10}{Medidas de Dispersión y Probabilidad Condicional}{Rango, varianza, desviación estándar, CV, transformaciones lineales y $P(A\mid B)$}
+
+\begin{estratega}[Mentalidad del Estratega M2: Estabilidad y Nuevo Universo]
+En estadística descriptiva M2 ya no basta con el promedio: dos grupos con idéntica media pueden tener comportamientos opuestos según qué tan \textbf{dispersos} (varianza $\sigma^2$, desviación estándar $\sigma$) o homogéneos ($CV$) sean sus datos. En probabilidad condicional, el símbolo $P(A\mid B)$ significa literalmente \textbf{«encoge tu espacio muestral al evento $B$ que ya ocurrió»}.
+\end{estratega}
+
+\begin{definicion}{1. Medidas de Dispersión y Propiedades bajo Cambio Lineal}
+\begin{minipage}[t]{0.55\textwidth}
+\vspace{0pt}
+Para un conjunto de $n$ datos $\{x_1, x_2, \dots, x_n\}$ con media $\bar{x}$:
+\begin{itemize}[leftmargin=1.2em, itemsep=3pt]
+    \item \textbf{Rango:} $R = x_{\text{máx}} - x_{\text{mín}}$.
+    \item \textbf{Desviación media:} $DM = \frac{\sum_{i=1}^n |x_i - \bar{x}|}{n}$.
+    \item \textbf{Varianza:} $\mathbf{\sigma^2 = \frac{\sum_{i=1}^n (x_i - \bar{x})^2}{n}}$.
+    \item \textbf{Desviación estándar:} $\mathbf{\sigma = \sqrt{\sigma^2}}$ (en la misma unidad de los datos).
+    \item \textbf{Coeficiente de variación:} $CV = \frac{\sigma}{|\bar{x}|}$ ($\bar{x}\neq 0$). A menor $CV$, el grupo es \textbf{más homogéneo} (estable).
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}
+\vspace{0pt}
+\begin{center}
+\begin{tikzpicture}[scale=0.82]
+    \node[font=\scriptsize\bfseries, demreblue] at (2.5,2.5) {Grupo A: Homogéneo ($\sigma$ menor)};
+    \draw[thick, ->] (0,1.8) -- (5.0,1.8);
+    \foreach \x/\lbl in {1.5/4, 2.5/5, 3.5/6} {\draw (\x,1.7) -- (\x,1.9) node[below=4pt, font=\tiny] {\lbl};}
+    \foreach \x in {2.1,2.4,2.5,2.6,2.9} {\fill[demreblue] (\x,2.0) circle (2.2pt);}
+    \node[font=\scriptsize\bfseries, m2purple] at (2.5,0.9) {Grupo B: Disperso ($\sigma$ mayor)};
+    \draw[thick, ->] (0,0.2) -- (5.0,0.2);
+    \foreach \x/\lbl in {0.6/1, 2.5/5, 4.4/9} {\draw (\x,0.1) -- (\x,0.3) node[below=4pt, font=\tiny] {\lbl};}
+    \foreach \x in {0.6,1.5,2.5,3.5,4.4} {\fill[m2purple] (\x,0.4) circle (2.2pt);}
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+
+\medskip
+\noindent\textbf{Propiedades oro en transformación lineal $Y = aX + b$:}
+\[
+    \bar{y} = a\bar{x} + b \qquad\text{\textbar}\qquad \mathbf{\sigma_Y = |a|\cdot \sigma_X} \qquad\text{\textbar}\qquad \mathbf{\sigma_Y^2 = a^2\cdot \sigma_X^2}
+\]
+(\textit{Sumar una constante $b$ traslada el promedio pero \textbf{NO cambia} la dispersión porque las distancias entre datos se mantienen}).
+\end{definicion}
+
+\begin{definicion}{2. Probabilidad Condicional e Independencia}
+\begin{minipage}[t]{0.54\textwidth}
+\vspace{0pt}
+La probabilidad de que ocurra $A$ \textbf{dado que ya ocurrió $B$} (con $P(B) > 0$) es:
+\[
+    \mathbf{P(A \mid B) = \frac{P(A \cap B)}{P(B)}} \qquad \text{(conteo: } \frac{|A \cap B|}{|B|}\text{)}
+\]
+\begin{itemize}[leftmargin=1.2em]
+    \item \textbf{Regla multiplicativa:} $P(A \cap B) = P(B) \cdot P(A \mid B)$.
+    \item \textbf{Independencia de eventos:} $A$ y $B$ son independientes si saber $B$ no altera a $A$: $P(A\mid B) = P(A) \iff \mathbf{P(A \cap B) = P(A)\cdot P(B)}$.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.43\textwidth}
+\vspace{0pt}
+\begin{center}
+\begin{tikzpicture}[scale=0.8, >=Stealth]
+    \coordinate (O) at (0,0);
+    \coordinate (M1) at (1.9,0.75);
+    \coordinate (M2) at (1.9,-0.75);
+    \draw[->, thick, demreblue] (O) -- (M1) node[midway, above left=-2pt, font=\tiny] {$0{,}6$};
+    \draw[->, thick, m2purple] (O) -- (M2) node[midway, below left=-2pt, font=\tiny] {$0{,}4$};
+    \node[right, font=\tiny\bfseries] at (M1) {$M_1$};
+    \node[right, font=\tiny\bfseries] at (M2) {$M_2$};
+    \draw[->, thick, darkgray] (2.65,0.75) -- (4.3,1.1) node[midway, above, font=\tiny] {$0{,}05$} node[right, font=\tiny] {Falla};
+    \draw[->, thick, darkgray] (2.65,0.75) -- (4.3,0.4) node[midway, below, font=\tiny] {$0{,}95$} node[right, font=\tiny] {OK};
+    \draw[->, thick, alertred] (2.65,-0.75) -- (4.3,-0.4) node[midway, above, font=\tiny] {$0{,}10$} node[right, font=\tiny\bfseries] {Falla};
+    \draw[->, thick, darkgray] (2.65,-0.75) -- (4.3,-1.1) node[midway, below, font=\tiny] {$0{,}90$} node[right, font=\tiny] {OK};
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+\end{definicion}
+
+\newpage
+\begin{atajo}[Identificar Dispersión sin Calcular Cuadrados y Árbol de Bayes]
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{¿Cuándo $\sigma = 0$?} Únicamente cuando \textbf{todos} los datos son idénticos (por ejemplo $\{7, 7, 7, 7\}$).
+    \item \textbf{Cambiar de escala vs. sumar constante:} Si sumas $+10$ a cada dato, la desviación estándar no cambia; si multiplicas por $-2$, la desviación estándar se duplica ($|-2| = 2$, nunca negativa) y la varianza se cuadruplica ($\times 4$).
+    \item \textbf{Teorema de Bayes en diagramas de árbol:} Si te piden «sabiendo que falló, ¿probabilidad de que venga de $M_2$?», el denominador es la suma de \textbf{todas} las ramas que terminan en \textit{Falla}, y el numerador es solo la rama $M_2 \to \text{Falla}$.
+\end{itemize}
+\end{atajo}
+
+\begin{ejemplo}{1. Cálculo de varianza, transformación lineal y condicional en árbol}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item \textbf{Varianza y desviación estándar de $\{2, 4, 6, 8\}$:}
+    \begin{align*}
+        \bar{x} &= \frac{2+4+6+8}{4} = 5 \qquad\text{(desviaciones: }{-3}, -1, {+1}, {+3}\text{)} \\
+        \sigma^2 &= \frac{(-3)^2 + (-1)^2 + 1^2 + 3^2}{4} = \frac{20}{4} = \mathbf{5} \implies \mathbf{\sigma = \sqrt{5}}.
+    \end{align*}
+
+    \item \textbf{Cambio lineal:} Si además definimos $Y = -2X + 10$, entonces $\sigma_Y = |-2|\cdot\sigma_X = 2\sqrt{5}$ y $\sigma_Y^2 = (-2)^2\cdot 5 = \mathbf{20}$.
+
+    \item \textbf{Condicional en el árbol anterior (Bayes):} La máquina $M_1$ produce $60\,\%$ de las piezas ($5\,\%$ con falla) y $M_2$ el $40\,\%$ ($10\,\%$ con falla). Si una pieza salió fallada, ¿cuál es la probabilidad de que provenga de $M_2$?
+    \begin{align*}
+        P(\text{Falla}) &= 0{,}60\cdot 0{,}05 + 0{,}40\cdot 0{,}10 = 0{,}03 + 0{,}04 = 0{,}07 \\
+        P(M_2\mid\text{Falla}) &= \frac{0{,}04}{0{,}07} = \mathbf{\frac{4}{7}}.
+    \end{align*}
+\end{enumerate}
+\end{ejemplo}
+
+\begin{demretip}[No confundas $P(A\mid B)$ con $P(B\mid A)$ ni sin reemplazo]
+\begin{itemize}[leftmargin=1.4em]
+    \item Si en una tabla de contingencia te piden «si es \textbf{Mujer}, ¿probabilidad de que apruebe?», tu universo denominador es solo el \textbf{total de Mujeres}, \textbf{no} el total de aprobados ni el gran total.
+    \item Al extraer dos personas o fichas \textbf{sin reemplazo} (como PAES M2 2026 P47), el segundo denominador disminuye en $1$ ($N - 1$), y si el evento «solo una cumple» no fija el orden, multiplica por $2$ los casos favorables (primero A y luego B, o primero B y luego A).
+\end{itemize}
+\end{demretip}
+
+\end{document}

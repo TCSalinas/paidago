@@ -1,0 +1,185 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{paes_estilo}
+
+\setencabezadoMdos{PAES M2 \textbar\ Geometría}{Guía 07: Trigonometría}
+
+\begin{document}
+
+\portadaMdos{GUÍA DE EJERCICIOS PAES M2 \textbar\ MÓDULO 07}{Razones Trigonométricas en Triángulo Rectángulo}{17 ejercicios PAES M2: SOH-CAH-TOA, ángulos notables, modelamiento y suficiencia}
+
+\begin{instrucciones}
+Esta guía contiene \textbf{17 ejercicios} bajo formato oficial PAES M2: cálculo con razones trigonométricas y tríos pitagóricos, ángulos notables, identidades básicas, problemas geométricos de elevación/depresión y \textbf{2 ítems finales de Suficiencia de Datos}. Consulta el solucionario separado para revisar los desarrollos.
+\end{instrucciones}
+
+\begin{suficienciabox}
+En las preguntas de Suficiencia de Datos no se pide calcular el valor final, sino decidir si los datos del enunciado junto con \textbf{(1)} y/o \textbf{(2)} bastan para responder. Evalúa siempre \textbf{(1)} por sí sola y luego \textbf{(2)} por separado antes de juntarlas.
+\end{suficienciabox}
+
+\seccionMdos{Parte I: Definiciones, Tríos y Ángulos Notables (Preguntas 1 a 8)}
+
+\preguntaMdos{1}{Propuesto \textbar\ Mecanización} En un triángulo rectángulo, $\alpha$ es un ángulo agudo tal que $\sen(\alpha) = \dfrac{5}{13}$. ¿Cuál es el valor de $\tan(\alpha)$?
+\begin{opcionescols}[4]
+    \item $\dfrac{12}{13}$
+    \item $\dfrac{13}{12}$
+    \item $\dfrac{5}{12}$
+    \item $\dfrac{12}{5}$
+\end{opcionescols}
+
+\preguntaMdos{2}{Propuesto \textbar\ Resolver Problemas} Una escalera de $10\text{ m}$ se apoya sobre una pared vertical formando un ángulo de $30^\circ$ con el suelo horizontal. ¿A qué altura del suelo toca la escalera a la pared?
+\begin{opcionescols}[4]
+    \item $5\text{ m}$
+    \item $5\sqrt{3}\text{ m}$
+    \item $10\sqrt{3}\text{ m}$
+    \item $5\sqrt{2}\text{ m}$
+\end{opcionescols}
+
+\preguntaMdos{3}{Propuesto \textbar\ Resolver Problemas} Desde un punto ubicado a $20\text{ m}$ de la base de una antena vertical sobre suelo horizontal, se observa su extremo superior con un ángulo de elevación de $60^\circ$. ¿Cuál es la altura de la antena?
+\begin{opcionescols}[4]
+    \item $\dfrac{20\sqrt{3}}{3}\text{ m}$
+    \item $20\sqrt{3}\text{ m}$
+    \item $40\text{ m}$
+    \item $10\sqrt{3}\text{ m}$
+\end{opcionescols}
+
+\preguntaMdos{4}{Propuesto \textbar\ Mecanización} ¿Cuál es el valor numérico exacto de $\sen^2(45^\circ) + \cos(60^\circ)$?
+\begin{opcionescols}[4]
+    \item $\dfrac{\sqrt{2}+1}{2}$
+    \item $\dfrac{3}{4}$
+    \item $\dfrac{1}{2}$
+    \item $1$
+\end{opcionescols}
+
+\preguntaMdos{5}{Propuesto \textbar\ Resolver Problemas} Si $\alpha$ es un ángulo agudo tal que $\cos(\alpha) = \dfrac{3}{5}$, ¿cuál es el valor de $\sen(\alpha) + \tan(\alpha)$?
+\begin{opcionescols}[4]
+    \item $\dfrac{7}{5}$
+    \item $\dfrac{32}{15}$
+    \item $\dfrac{16}{15}$
+    \item $\dfrac{4}{3}$
+\end{opcionescols}
+
+\preguntaMdos{6}{Propuesto \textbar\ Argumentar} Si $\sen(28^\circ) = k$, entonces $\cos(62^\circ)$ equivale necesariamente a:
+\begin{opcionescols}[4]
+    \item $k$
+    \item $1 - k$
+    \item $\sqrt{1 - k^2}$
+    \item $\dfrac{1}{k}$
+\end{opcionescols}
+
+\preguntaMdos{7}{Propuesto \textbar\ Representar} Una rampa recta alcanza una altura vertical $h$ formando un ángulo de $45^\circ$ con el piso horizontal. ¿Cuál es el largo inclinado de la rampa en función de $h$?
+\begin{opcionescols}[4]
+    \item $h$
+    \item $2h$
+    \item $h\sqrt{2}$
+    \item $\dfrac{h\sqrt{2}}{2}$
+\end{opcionescols}
+
+\preguntaMdos{8}{Propuesto \textbar\ Resolver Problemas} Desde lo alto de un faro de $30\sqrt{3}\text{ m}$ de altura sobre el nivel del mar, se divisa un bote con un ángulo de depresión de $30^\circ$.
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+    \draw[thick, demreblue] (0,0) -- (4.8,0);
+    \draw[very thick, darkgray] (0,0) -- (0,2.2) node[midway, left, font=\tiny\bfseries] {$30\sqrt{3}\text{ m}$};
+    \draw[dashed, gray] (0,2.2) -- (3.0,2.2);
+    \draw[thick, estrategaorange] (0,2.2) -- (4.5,0);
+    \fill[m2purple] (4.5,0) circle (2pt) node[above right, font=\tiny\bfseries] {Bote};
+    \draw[thick, m2purple] (1.1,2.2) arc (0:-26:1.1) node[midway, right=2pt, font=\tiny\bfseries] {$30^\circ$};
+    \node[below, font=\tiny] at (2.25,0) {$d$};
+\end{tikzpicture}
+\end{center}
+¿A qué distancia horizontal $d$ de la base del faro se encuentra el bote?
+\begin{opcionescols}[4]
+    \item $30\text{ m}$
+    \item $30\sqrt{3}\text{ m}$
+    \item $60\text{ m}$
+    \item $90\text{ m}$
+\end{opcionescols}
+
+\seccionMdos{Parte II: Aplicaciones Geométricas e Identidades (Preguntas 9 a 15)}
+
+\preguntaMdos{9}{Propuesto \textbar\ Resolver Problemas} Un árbol proyecta sobre el suelo horizontal una sombra de $12\sqrt{3}\text{ m}$ justo cuando los rayos del Sol forman un ángulo de $30^\circ$ con la horizontal. ¿Cuál es la altura del árbol?
+\begin{opcionescols}[4]
+    \item $12\text{ m}$
+    \item $6\sqrt{3}\text{ m}$
+    \item $24\text{ m}$
+    \item $36\text{ m}$
+\end{opcionescols}
+
+\preguntaMdos{10}{Propuesto \textbar\ Argumentar} Para todo ángulo agudo $\alpha$, la expresión $(\sen\alpha + \cos\alpha)^2 - 1$ es equivalente a:
+\begin{opcionescols}[4]
+    \item $0$
+    \item $2\sen(\alpha)\cos(\alpha)$
+    \item $\sen^2(\alpha) - \cos^2(\alpha)$
+    \item $\sen(\alpha)\cos(\alpha)$
+\end{opcionescols}
+
+\par\needspace{11\baselineskip}
+\preguntaMdos{11}{Propuesto \textbar\ Representar} En el triángulo $ABC$ rectángulo en $C$ de la figura, con catetos $a$, $b$ e hipotenusa $c$, ¿cuál igualdad es siempre falsa?
+\begin{center}
+\begin{tikzpicture}[scale=0.82]
+    \draw[thick, demreblue] (0,0) -- (3.0,0) -- (0,2.0) -- cycle;
+    \draw (0.25,0) |- (0,0.25);
+    \node[below left, font=\tiny] at (0,0) {$C$};
+    \node[above left, font=\tiny] at (0,2.0) {$A$};
+    \node[below right, font=\tiny] at (3.0,0) {$B$};
+    \node[font=\tiny\bfseries, m2purple] at (0.35,1.4) {$\beta$};
+    \node[font=\tiny\bfseries, estrategaorange!90!black] at (2.25,0.22) {$\alpha$};
+    \node[left, font=\tiny] at (0,1.0) {$a$};
+    \node[below, font=\tiny] at (1.5,0) {$b$};
+    \node[above right, font=\tiny] at (1.5,1.05) {$c$};
+\end{tikzpicture}
+\end{center}
+\begin{opcionescols}[4]
+    \item $\sen(\alpha) = \dfrac{a}{c}$
+    \item $\cos(\beta) = \dfrac{a}{c}$
+    \item $\tan(\beta) = \dfrac{a}{b}$
+    \item $\sen(\beta) = \cos(\alpha)$
+\end{opcionescols}
+
+\preguntaMdos{12}{MINEDUC 4° Medio (Adaptada) \textbar\ Modelar} Al momento de despegar, un avión se eleva con rapidez constante de $70\text{ m/s}$ en línea recta formando un ángulo de $30^\circ$ respecto de la pista horizontal. ¿Cuál es la componente vertical $v_y$ de su velocidad de ascenso?
+\begin{opcionescols}[4]
+    \item $35\text{ m/s}$
+    \item $35\sqrt{3}\text{ m/s}$
+    \item $70\sqrt{3}\text{ m/s}$
+    \item $\dfrac{70\sqrt{3}}{3}\text{ m/s}$
+\end{opcionescols}
+
+\preguntaMdos{13}{Propuesto \textbar\ Resolver Problemas} Un poste vertical de $8\text{ m}$ de altura se afirma con un cable tensor recto desde su cima hasta el suelo, formando $60^\circ$ con el piso. ¿Cuánto mide el cable tensor?
+\begin{opcionescols}[4]
+    \item $16\text{ m}$
+    \item $4\sqrt{3}\text{ m}$
+    \item $8\sqrt{3}\text{ m}$
+    \item $\dfrac{16\sqrt{3}}{3}\text{ m}$
+\end{opcionescols}
+
+\preguntaMdos{14}{Propuesto \textbar\ Resolver Problemas} Desde un punto $A$ en terreno plano se observa la cima de una torre con elevación de $30^\circ$. Al caminar $40\text{ m}$ en línea recta hacia la base hasta el punto $B$, el nuevo ángulo de elevación es $60^\circ$. ¿Cuál es la altura de la torre?
+\begin{opcionescols}[4]
+    \item $20\text{ m}$
+    \item $40\sqrt{3}\text{ m}$
+    \item $20\sqrt{3}\text{ m}$
+    \item $10\sqrt{3}\text{ m}$
+\end{opcionescols}
+
+\preguntaMdos{15}{Propuesto \textbar\ Resolver Problemas} La base de un triángulo isósceles mide $12\text{ cm}$ y cada uno de sus ángulos basales mide $60^\circ$. ¿Cuál es el área exacta de este triángulo?
+\begin{opcionescols}[4]
+    \item $18\sqrt{3}\text{ cm}^2$
+    \item $36\sqrt{3}\text{ cm}^2$
+    \item $72\sqrt{3}\text{ cm}^2$
+    \item $36\text{ cm}^2$
+\end{opcionescols}
+
+\seccionMdos{Parte III: Suficiencia de Datos PAES M2 (Preguntas 16 y 17)}
+
+\preguntaMdos{16}{Propuesto \textbar\ Argumentar} En un triángulo rectángulo $ABC$, recto en $C$, uno de sus ángulos agudos mide $\alpha$. Se puede calcular el valor numérico exacto de $\cos(\alpha)$, si se conoce que:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+    \item $\sen(\alpha) = \dfrac{5}{13}$
+    \item la hipotenusa $\overline{AB}$ mide $26\text{ cm}$.
+\end{enumerate}
+\opcionesSuficiencia
+
+\preguntaMdos{17}{Propuesto \textbar\ Argumentar} En un triángulo rectángulo $ABC$, recto en $C$, se puede determinar exactamente su \textbf{área}, si se sabe que:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+    \item la hipotenusa $\overline{AB}$ mide $10\text{ cm}$.
+    \item el ángulo interior $\measuredangle CAB$ mide $30^\circ$.
+\end{enumerate}
+\opcionesSuficiencia
+
+\end{document}

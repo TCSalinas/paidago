@@ -1,0 +1,138 @@
+\documentclass[11pt]{article}
+\usepackage{../../estilo_3ro_medio}
+
+\setencabezado{Matemática 3° Medio — Guía de Ejercicios (OA 4)}{Módulo 2: Ángulos Interior, Exterior y Circunscrito}
+
+\begin{document}
+
+\portada{Matemática 3° Medio · Guía de Práctica · OA 4}{Guía 2: Ángulos Interior, Exterior, Circunscrito y Cuadrilátero Inscrito}{Aplicación de semisuma, semidiferencia, cuadriláteros inscritos y problemas combinados}
+
+\begin{instrucciones}
+\begin{itemize}
+    \item Las figuras son \textbf{referenciales}. Identifica primero la ubicación del vértice antes de elegir la fórmula.
+    \item En la sección de desarrollo, justifica cada paso indicando el teorema utilizado.
+\end{itemize}
+\end{instrucciones}
+
+\seccion{I. Selección Única (Alternativas A--D)}
+
+\pregunta{1}{Básico · Ángulo interior} En la figura, las cuerdas $\seg{AC}$ y $\seg{BD}$ se cortan en el punto interior $P$. Si $\arco{AB} = 112^\circ$ y $\arco{CD} = 48^\circ$, ¿cuál es la medida del ángulo $\alpha$?
+\begin{center}
+\begin{tikzpicture}[scale=0.82]
+    \def\R{1.45}
+    \coordinate (A) at (-40:\R);
+    \coordinate (B) at (42:\R);
+    \coordinate (C) at (145:\R);
+    \coordinate (D) at (215:\R);
+    \draw[thick,azulinst!85!black] (0,0) circle (\R);
+    \draw[line width=2pt,naranjainst] (-40:\R) arc (-40:42:\R);
+    \draw[line width=2pt,naranjainst] (145:\R) arc (145:215:\R);
+    \path[name path=c1] (A) -- (C);
+    \path[name path=c2] (B) -- (D);
+    \path[name intersections={of=c1 and c2, by=P}];
+    \draw[thick] (A) -- (C) (B) -- (D);
+    \node[azulluz] at ($(P)+(0:0.45)$) {\footnotesize $\alpha$};
+    \node[naranjainst] at (0:\R+0.42) {\footnotesize $112^\circ$};
+    \node[naranjainst] at (180:\R+0.40) {\footnotesize $48^\circ$};
+    \foreach \p/\pos in {A/below right,B/above right,C/above left,D/below left}{\fill (\p) circle (1.5pt) node[\pos=1pt] {\footnotesize $\p$};}
+    \fill (P) circle (1.5pt) node[above=2pt] {\footnotesize $P$};
+\end{tikzpicture}
+\end{center}
+\begin{opcionescols}[4]
+    \item $32^\circ$
+    \item $64^\circ$
+    \item $80^\circ$
+    \item $160^\circ$
+\end{opcionescols}
+
+\pregunta{2}{Básico · Ángulo exterior (dos secantes)} Desde un punto exterior $P$ se trazan dos rectas secantes que determinan arcos de $144^\circ$ y $46^\circ$, como se muestra en la figura. ¿Cuál es la medida de $\alpha$?
+\begin{center}
+\begin{tikzpicture}[scale=0.82]
+    \def\R{1.4}
+    \coordinate (P) at (-2.9,0);
+    \coordinate (B) at (50:\R);
+    \coordinate (A) at (-50:\R);
+    \draw[thick,azulinst!85!black] (0,0) circle (\R);
+    \draw[line width=2pt,naranjainst] (-50:\R) arc (-50:50:\R);
+    \draw[line width=2pt,verdeinst] (144:\R) arc (144:216:\R);
+    \draw[thick] (P) -- (B) (P) -- (A);
+    \node[azulluz] at ($(P)+(0:0.62)$) {\footnotesize $\alpha$};
+    \node[naranjainst] at (0:\R+0.42) {\footnotesize $144^\circ$};
+    \node[verdeinst] at (180:0.95) {\footnotesize $46^\circ$};
+    \fill (P) circle (1.5pt) node[left=1pt] {\footnotesize $P$};
+    \fill (B) circle (1.5pt) node[above right=1pt] {\footnotesize $B$};
+    \fill (A) circle (1.5pt) node[below right=1pt] {\footnotesize $A$};
+\end{tikzpicture}
+\end{center}
+\begin{opcionescols}[4]
+    \item $49^\circ$
+    \item $52^\circ$
+    \item $95^\circ$
+    \item $98^\circ$
+\end{opcionescols}
+
+\pregunta{3}{Básico · Ángulo circunscrito} Desde un punto exterior $P$ se trazan dos tangentes $\seg{PA}$ y $\seg{PB}$ a una circunferencia. Si los arcos comprendidos miden $250^\circ$ y $110^\circ$, ¿cuánto mide $\ang{APB}$?
+\begin{opcionescols}[4]
+    \item $55^\circ$
+    \item $70^\circ$
+    \item $110^\circ$
+    \item $140^\circ$
+\end{opcionescols}
+
+\pregunta{4}{Intermedio · Tangente y secante} Desde un punto exterior $P$ se traza una tangente $\seg{PT}$ y una secante que corta a la circunferencia en $A$ y $B$. Si el arco mayor $\arco{TB}$ mide $162^\circ$ y el arco menor $\arco{TA}$ mide $54^\circ$, ¿cuál es la medida de $\ang{TPB}$?
+\begin{opcionescols}[4]
+    \item $54^\circ$
+    \item $81^\circ$
+    \item $108^\circ$
+    \item $116^\circ$
+\end{opcionescols}
+
+\pregunta{5}{Intermedio · Despejando un arco} Dos cuerdas se cortan en un punto interior $P$ formando un ángulo interior de $74^\circ$. Si uno de los arcos comprendidos mide $52^\circ$, ¿cuánto mide el otro arco comprendido?
+\begin{opcionescols}[4]
+    \item $63^\circ$
+    \item $96^\circ$
+    \item $104^\circ$
+    \item $126^\circ$
+\end{opcionescols}
+
+\pregunta{6}{Intermedio · Cuadrilátero inscrito} El cuadrilátero $ABCD$ está inscrito en una circunferencia. Si $\ang{BAD} = 76^\circ$, ¿cuál es la medida de su ángulo opuesto $\ang{BCD}$?
+\begin{opcionescols}[4]
+    \item $76^\circ$
+    \item $104^\circ$
+    \item $114^\circ$
+    \item $152^\circ$
+\end{opcionescols}
+
+\pregunta{7}{Desafío · Circunscrito con un solo dato} Desde un punto exterior $P$ se trazan dos tangentes $\seg{PA}$ y $\seg{PB}$ a una circunferencia. Si el arco menor $\arco{AB}$ mide $132^\circ$, ¿cuál es la medida del ángulo circunscrito $\ang{APB}$?
+\begin{opcionescols}[4]
+    \item $48^\circ$
+    \item $66^\circ$
+    \item $96^\circ$
+    \item $114^\circ$
+\end{opcionescols}
+
+\pregunta{8}{Desafío · Ecuación en cuadrilátero inscrito} En un cuadrilátero $ABCD$ inscrito en una circunferencia, los ángulos opuestos miden $\ang{A} = 2x + 15^\circ$ y $\ang{C} = 3x - 10^\circ$. ¿Cuál es la medida de $\ang{A}$?
+\begin{opcionescols}[4]
+    \item $35^\circ$
+    \item $70^\circ$
+    \item $85^\circ$
+    \item $95^\circ$
+\end{opcionescols}
+
+\seccion{II. Desarrollo Escrito}
+
+\pregunta{9}{Ángulo interior y suplementario} Dos cuerdas $\seg{AC}$ y $\seg{BD}$ se cortan en el punto interior $P$. Si $\arco{AB} = 104^\circ$ y $\arco{CD} = 56^\circ$, calcula:
+\begin{enumerate}[label=\alph*)]
+    \item La medida de $\ang{APB}$.
+    \item La medida del ángulo adyacente $\ang{BPC}$.
+\end{enumerate}
+
+\pregunta{10}{Ecuación con ángulo exterior} Desde un punto exterior $P$ se trazan dos secantes que forman un ángulo exterior de $38^\circ$. Si el arco mayor comprendido mide $5x + 10^\circ$ y el arco menor mide $2x - 6^\circ$, determina el valor de $x$ y la medida de ambos arcos.
+
+\pregunta{11}{Integración: circunscrito e inscrito} Desde un punto exterior $P$ se trazan dos tangentes $\seg{PA}$ y $\seg{PB}$ a una circunferencia, formando un ángulo circunscrito $\ang{APB} = 50^\circ$. Sea $C$ un punto ubicado en el arco mayor $\arco{AB}$. Calcula, justificando cada paso:
+\begin{enumerate}[label=\alph*)]
+    \item La medida del arco menor $\arco{AB}$ y del arco mayor $\arco{ACB}$.
+    \item La medida del ángulo inscrito $\ang{ACB}$.
+\end{enumerate}
+
+\end{document}

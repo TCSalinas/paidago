@@ -1,0 +1,207 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{estilo_1ro_medio}[2026/11/25 Estilo unificado Matematica 1ro Medio]
+
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[T1]{fontenc}
+\RequirePackage{lmodern}
+\RequirePackage[spanish,es-nodecimaldot,es-tabla]{babel}
+\spanishplainpercent
+\RequirePackage{amsmath,amssymb,amsfonts,mathtools}
+\RequirePackage[letterpaper,margin=1.85cm,top=2.25cm,bottom=2.05cm,headheight=22pt,headsep=14pt]{geometry}
+\RequirePackage{tikz}
+\usetikzlibrary{babel,calc,patterns,arrows.meta,decorations.pathreplacing,angles,quotes,shapes.geometric,positioning,backgrounds}
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\RequirePackage{xcolor}
+\RequirePackage{enumitem}
+\RequirePackage{fancyhdr}
+\RequirePackage{booktabs}
+\RequirePackage{array}
+\RequirePackage{colortbl}
+\RequirePackage{multirow}
+\RequirePackage{makecell}
+\RequirePackage{multicol}
+\RequirePackage{cancel}
+\RequirePackage{microtype}
+\RequirePackage{float}
+\RequirePackage{needspace}
+\RequirePackage{hyperref}
+
+% ============================================================================
+% Paleta sobria para 1ro Medio (alto contraste, minima carga de cajas)
+% ============================================================================
+\definecolor{azulinst}{RGB}{18, 56, 98}
+\definecolor{azulluz}{RGB}{0, 118, 168}
+\definecolor{verdeinst}{RGB}{24, 122, 82}
+\definecolor{naranjainst}{RGB}{198, 78, 16}
+\definecolor{alerta}{RGB}{176, 36, 40}
+\definecolor{softgray}{RGB}{246, 248, 250}
+\definecolor{darkgray}{RGB}{52, 58, 66}
+\definecolor{bordergray}{RGB}{210, 218, 226}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=azulinst,
+    urlcolor=azulluz,
+    citecolor=verdeinst
+}
+
+% Ajuste global de parrafos y listas
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist[itemize]{leftmargin=1.4em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=2pt,topsep=3pt}
+
+% ============================================================================
+% Encabezado y pie de pagina
+% ============================================================================
+\pagestyle{fancy}
+\fancyhf{}
+\cfoot{\small\color{darkgray}\thepage}
+\renewcommand{\headrulewidth}{0.7pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{bordergray}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{bordergray}\leaders\hrule height \footrulewidth\hfill}}
+
+\newcommand{\setencabezado}[2]{%
+    \lhead{\footnotesize\textit{\color{darkgray}#1}}%
+    \rhead{\footnotesize\textbf{\color{azulinst}#2}}%
+}
+
+% ============================================================================
+% Portada superior limpia
+% ============================================================================
+\newcommand{\portada}[3]{%
+    \thispagestyle{plain}%
+    \begin{tcolorbox}[enhanced,blanker,borderline west={3.5pt}{0pt}{azulinst},%
+        left=4.5mm,right=2mm,top=1mm,bottom=1.5mm,before skip=0pt,after skip=2mm]
+        {\footnotesize\bfseries\color{azulinst}\MakeUppercase{#1}}\\[1.5mm]
+        {\LARGE\bfseries\color{azulinst!85!black}#2}\\[2mm]
+        {\small\itshape\color{darkgray}#3}
+    \end{tcolorbox}
+    \vspace{2mm}
+    {\color{azulinst!30}\hrule height 0.7pt}
+    \vspace{4mm}
+}
+
+% ============================================================================
+% Bloques de contenido teorico (cajas sutiles solo cuando aportan claridad)
+% ============================================================================
+\newtcolorbox{panorama}[1][Objetivos de Aprendizaje del Módulo]{%
+    enhanced,blanker,
+    borderline west={1.6pt}{0pt}{darkgray!45},
+    left=3.5mm,right=1mm,top=1.5mm,bottom=1.5mm,
+    before skip=6pt,after skip=8pt,
+    title={#1},
+    fonttitle=\small\bfseries,coltitle=darkgray,
+    bottomtitle=3pt
+}
+
+\newtcolorbox{definicion}[1]{%
+    enhanced,breakable,
+    pad at break=3mm,
+    colback=softgray!75,
+    colframe=bordergray,
+    boxrule=0.45pt,
+    borderline west={2.5pt}{0pt}{azulinst},
+    arc=1mm,
+    left=3.5mm,right=3.5mm,top=1.5mm,bottom=2.5mm,
+    before skip=8pt,after skip=8pt,
+    title={#1},
+    fonttitle=\bfseries,coltitle=azulinst,
+    colbacktitle=softgray!75,
+    toptitle=2mm,bottomtitle=1.5mm,titlerule=0pt
+}
+
+\newtcolorbox{procedimiento}[1][Procedimiento Paso a Paso para la Prueba]{%
+    enhanced,blanker,
+    borderline west={1.6pt}{0pt}{verdeinst!75},
+    left=3.5mm,right=1mm,top=1.5mm,bottom=1.5mm,
+    before skip=7pt,after skip=8pt,
+    title={#1},
+    fonttitle=\bfseries,coltitle=verdeinst!90!black,
+    bottomtitle=3.5pt
+}
+
+\newtcolorbox{ojoerror}[1][Error Frecuente — ¡Fíjate Bien!]{%
+    enhanced,blanker,
+    borderline west={2pt}{0pt}{alerta},
+    left=3.5mm,right=1mm,top=1.5mm,bottom=1.5mm,
+    before skip=7pt,after skip=8pt,
+    title={#1},
+    fonttitle=\bfseries\small,coltitle=alerta,
+    bottomtitle=3pt
+}
+
+\newenvironment{ejemplo}[1]{%
+    \par\needspace{5\baselineskip}%
+    \vspace{6pt}%
+    \noindent{\color{azulinst}\bfseries Ejemplo resuelto — #1}\par\vspace{2pt}%
+    \ignorespaces
+}{%
+    \par\vspace{3pt}%
+    {\color{bordergray}\hrule height 0.4pt}%
+    \vspace{6pt}%
+}
+
+% ============================================================================
+% Bloques para Guias y Solucionarios (desarrollo escrito + seleccion unica)
+% ============================================================================
+\newtcolorbox{instrucciones}{%
+    enhanced,blanker,
+    borderline west={2pt}{0pt}{azulinst!75},
+    left=3.5mm,right=1mm,
+    before skip=6pt,after skip=8pt,
+    title={Instrucciones de Trabajo},
+    fonttitle=\bfseries\small,coltitle=azulinst,
+    bottomtitle=1.5pt
+}
+
+\newcommand{\pregunta}[2]{%
+    \par\needspace{6\baselineskip}%
+    \vspace{5pt}%
+    \noindent\textbf{\color{azulinst}#1.}\;\,{\footnotesize\color{darkgray}[#2]}\quad\ignorespaces
+}
+
+\newcommand{\metadatosol}[2]{%
+    \noindent{\footnotesize\color{darkgray}\textbf{Indicador:} #1 \textbar\ \textbf{Objetivo:} #2}\par\vspace{3pt}\ignorespaces
+}
+
+\newenvironment{solucion}[2]{%
+    \par\needspace{6\baselineskip}%
+    \vspace{6pt}%
+    \noindent{\color{azulinst}\bfseries Ejercicio #1}\hfill{\color{azulinst}\bfseries #2}\par\vspace{1.5pt}%
+    {\color{azulinst!30}\hrule height 0.5pt}%
+    \vspace{4pt}\ignorespaces
+}{%
+    \par\vspace{6pt}%
+}
+
+% Alternativas para seleccion unica
+\newenvironment{opciones}{%
+    \begin{enumerate}[label=\textbf{\Alph*)},leftmargin=1.8em,itemsep=2pt,topsep=4pt]%
+}{\end{enumerate}}
+
+\newenvironment{opcionescols}[1][2]{%
+    \begin{multicols}{#1}%
+    \begin{enumerate}[label=\textbf{\Alph*)},leftmargin=1.6em,itemsep=2pt,topsep=2pt]%
+}{\end{enumerate}\end{multicols}}
+
+% Secciones limpias
+\newcommand{\seccion}[1]{%
+    \vspace{6pt}%
+    \section*{\color{azulinst}#1}%
+    \vspace{-4pt}%
+    {\color{azulinst!35}\hrule height 1pt}%
+    \vspace{4pt}%
+}
+
+% Simbolos habituales en Matematica 1ro Medio
+\DeclareMathOperator{\sen}{sen}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\I}{\mathbb{I}}

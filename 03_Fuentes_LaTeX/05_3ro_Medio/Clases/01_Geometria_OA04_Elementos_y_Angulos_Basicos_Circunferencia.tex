@@ -1,0 +1,283 @@
+\documentclass[11pt]{article}
+\usepackage{../../estilo_3ro_medio}
+
+\setencabezado{Matemática 3° Medio — Unidad de Geometría (OA 4)}{Módulo 1: Elementos y Ángulos Básicos}
+
+\begin{document}
+
+\portada{Matemática 3° Medio · Geometría · OA 4}{Elementos de la Circunferencia y Ángulos Básicos}{Radio, cuerda, diámetro, secante, tangente y teoremas del ángulo del centro, inscrito y semiinscrito}
+
+\begin{panorama}
+Al finalizar este módulo serás capaz de:
+\begin{itemize}
+    \item Identificar y escribir con notación geométrica correcta los elementos principales de una circunferencia.
+    \item Aplicar la relación de perpendicularidad entre el radio y la recta tangente en el punto de tangencia.
+    \item Calcular medidas de arcos y ángulos utilizando los teoremas del \textbf{ángulo del centro}, \textbf{ángulo inscrito} y \textbf{ángulo semiinscrito}.
+    \item Utilizar propiedades derivadas clave: ángulos inscritos sobre un mismo arco y ángulo inscrito en una semicircunferencia.
+\end{itemize}
+\end{panorama}
+
+\seccion{1. Elementos y Simbología de la Circunferencia}
+
+Una \textbf{circunferencia} de centro $O$ y radio $r$ es el conjunto de todos los puntos del plano que se encuentran a una misma distancia $r$ del punto $O$. En geometría escolar es fundamental distinguir entre un \textbf{segmento} (tiene principio y fin), una \textbf{recta} (se extiende indefinidamente) y un \textbf{arco} (porción curva de la circunferencia).
+
+\begin{center}
+\begin{minipage}{0.55\textwidth}
+\footnotesize
+\begin{tabular}{@{}cl@{}}
+\toprule
+\textbf{Símbolo} & \textbf{Significado en geometría} \\
+\midrule
+$\seg{AB}$ & Segmento de extremos $A$ y $B$ (radio, cuerda, diámetro) \\
+$\recta{AB}$ o $L$ & Recta que pasa por $A$ y $B$ (secante o tangente) \\
+$\arco{AB}$ & Arco menor comprendido entre $A$ y $B$ \\
+$\ang{AOB}$ & Medida del ángulo de vértice $O$ \\
+$\perp$ & Perpendicular (forma un ángulo de $90^\circ$) \\
+$\cong$ & Congruente (tienen igual medida) \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}{0.44\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.95]
+    \def\R{1.85}
+    \coordinate (O) at (0,0);
+    \coordinate (A) at (180:\R);
+    \coordinate (B) at (0:\R);
+    \coordinate (C) at (52:\R);
+    \coordinate (D) at (215:\R);
+    \coordinate (E) at (335:\R);
+    \coordinate (I) at (148:\R);
+    \coordinate (G) at (270:\R);
+
+    % Circunferencia
+    \draw[thick,azulinst!85!black] (O) circle (\R);
+    % Arco destacado BC
+    \draw[line width=2.2pt,naranjainst] (0:\R) arc (0:52:\R);
+
+    % Diametro AB y Radio OC
+    \draw[thick] (A) -- (B);
+    \draw[thick,azulluz] (O) -- (C);
+    % Cuerda DE
+    \draw[thick,verdeinst] (D) -- (E);
+    % Secante IC
+    \draw[thick,{Latex[length=2mm]}-{Latex[length=2mm]},darkgray] ($(I)!-0.32!(C)$) -- ($(C)!-0.32!(I)$);
+    % Tangente en G
+    \draw[thick,{Latex[length=2mm]}-{Latex[length=2mm]},alerta] (-2.1,-\R) -- (2.1,-\R);
+    \coordinate (H) at (1.35,-\R);
+
+    % Puntos
+    \foreach \p in {O,A,B,C,D,E,I,G,H}{
+        \fill (\p) circle (1.6pt);
+    }
+
+    % Etiquetas sin solapamiento
+    \node[below] at (O) {\footnotesize $O$};
+    \node[left=2pt] at (A) {\footnotesize $A$};
+    \node[right=2pt] at (B) {\footnotesize $B$};
+    \node[above right=1pt] at (C) {\footnotesize $C$};
+    \node[below left=1pt] at (D) {\footnotesize $D$};
+    \node[below right=1pt] at (E) {\footnotesize $E$};
+    \node[above left=1pt] at (I) {\footnotesize $I$};
+    \node[below=2pt] at (G) {\footnotesize $G$};
+    \node[below=2pt] at (H) {\footnotesize $H$};
+\end{tikzpicture}
+\end{minipage}
+\end{center}
+
+En la figura anterior identificamos los seis elementos esenciales:
+\begin{itemize}
+    \item \textbf{Radio ($\seg{OC}$, $\seg{OA}$, $\seg{OB}$):} segmento que une el centro $O$ con cualquier punto de la circunferencia. Todos los radios miden lo mismo.
+    \item \textbf{Cuerda ($\seg{DE}$):} segmento que une dos puntos cualesquiera de la circunferencia.
+    \item \textbf{Diámetro ($\seg{AB}$):} cuerda que pasa por el centro $O$. Es la cuerda más larga y mide el doble del radio ($d = 2r$).
+    \item \textbf{Arco ($\arco{BC}$):} porción de la circunferencia comprendida entre dos puntos. Si no se indica lo contrario, $\arco{BC}$ designa al \textit{arco menor} (menor a $180^\circ$). Una circunferencia completa mide $360^\circ$.
+    \item \textbf{Recta secante ($\recta{IC}$):} recta que interseca a la circunferencia en dos puntos distintos.
+    \item \textbf{Recta tangente ($\recta{GH}$):} recta que toca a la circunferencia en un único punto, llamado \textit{punto de tangencia} ($G$).
+\end{itemize}
+
+\begin{definicion}{Propiedad fundamental: Radio y Recta Tangente}
+Todo radio trazado hacia el punto de tangencia $T$ es \textbf{perpendicular} a la recta tangente en ese punto:
+\[\seg{OT} \perp L \quad \Longleftrightarrow \quad \ang{OTP} = 90^\circ.\]
+\end{definicion}
+
+\seccion{2. Ángulo del Centro}
+
+\begin{definicion}{Teorema del Ángulo del Centro}
+Un \textbf{ángulo del centro} tiene su vértice en el centro $O$ de la circunferencia y sus lados son dos radios. Su medida es \textbf{igual} a la medida angular del arco que subtiende:
+\[\ang{AOB} = \arco{AB}.\]
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+    \def\R{1.65}
+    \coordinate (O) at (0,0);
+    \coordinate (A) at (-35:\R);
+    \coordinate (B) at (45:\R);
+    \draw[thick,azulinst!85!black] (O) circle (\R);
+    \draw[line width=2pt,naranjainst] (-35:\R) arc (-35:45:\R);
+    \draw[thick] (O) -- (A) (O) -- (B);
+    \draw[azulluz,thick] (-35:0.45) arc (-35:45:0.45);
+    \node[azulluz] at (5:0.72) {\footnotesize $\alpha$};
+    \node[naranjainst] at (5:\R+0.36) {\footnotesize $\alpha$};
+    \fill (O) circle (1.6pt) node[left=2pt] {\footnotesize $O$};
+    \fill (A) circle (1.6pt) node[below right=1pt] {\footnotesize $A$};
+    \fill (B) circle (1.6pt) node[above right=1pt] {\footnotesize $B$};
+\end{tikzpicture}
+\end{center}
+
+\begin{ejemplo}{Cálculo con ángulo del centro y arco mayor}
+En una circunferencia de centro $O$, el arco menor $\arco{AB}$ mide $86^\circ$. Determina la medida de $\ang{AOB}$ y del arco mayor comprendido entre $A$ y $B$.
+
+\textbf{Desarrollo:}
+\begin{enumerate}
+    \item Como $\ang{AOB}$ tiene su vértice en el centro $O$ y subtiende al arco $\arco{AB}$, por el teorema del ángulo del centro: $\ang{AOB} = \arco{AB} = 86^\circ$.
+    \item La circunferencia completa mide $360^\circ$, por lo que el arco mayor mide $360^\circ - 86^\circ = 274^\circ$.
+\end{enumerate}
+\end{ejemplo}
+
+\seccion{3. Ángulo Inscrito y sus Propiedades Derivadas}
+
+\begin{definicion}{Teorema del Ángulo Inscrito}
+Un \textbf{ángulo inscrito} tiene su vértice sobre la circunferencia y sus lados son dos cuerdas. Su medida equivale a la \textbf{mitad} del arco que subtiende (y, por tanto, a la mitad del ángulo del centro que subtiende el mismo arco):
+\[\ang{ACB} = \frac{\arco{AB}}{2} = \frac{\ang{AOB}}{2}.\]
+\end{definicion}
+
+\textbf{Idea intuitiva:} Si trazamos el radio $\seg{OC}$, se forman triángulos isósceles (pues $\seg{OA}=\seg{OB}=\seg{OC}=r$). Al aplicar la propiedad del ángulo exterior en dichos triángulos isósceles, se comprueba que el ángulo central siempre duplica al inscrito.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+    % Figura 1: Inscrito y centro
+    \begin{scope}[xshift=-4.6cm]
+        \def\R{1.65}
+        \coordinate (O) at (0,0);
+        \coordinate (A) at (220:\R);
+        \coordinate (B) at (320:\R);
+        \coordinate (C) at (95:\R);
+        \draw[thick,azulinst!85!black] (O) circle (\R);
+        \draw[line width=2pt,naranjainst] (220:\R) arc (220:320:\R);
+        \draw[thick] (C) -- (A) (C) -- (B);
+        \draw[thick,dashed,azulluz] (O) -- (A) (O) -- (B);
+        \draw[azulluz,thick] (220:0.42) arc (220:320:0.42);
+        \node[azulluz] at (270:0.68) {\footnotesize $2\alpha$};
+        \draw[verdeinst,thick] ($(C)+(242:0.46)$) arc (242:293:0.46);
+        \node[verdeinst] at ($(C)+(268:0.75)$) {\footnotesize $\alpha$};
+        \fill (O) circle (1.5pt) node[above=1pt] {\footnotesize $O$};
+        \fill (A) circle (1.5pt) node[below left=1pt] {\footnotesize $A$};
+        \fill (B) circle (1.5pt) node[below right=1pt] {\footnotesize $B$};
+        \fill (C) circle (1.5pt) node[above=2pt] {\footnotesize $C$};
+        \node[below=1.95cm,darkgray] at (0,0) {\footnotesize Teorema del ángulo inscrito};
+    \end{scope}
+
+    % Figura 2: Mismo arco
+    \begin{scope}[xshift=0cm]
+        \def\R{1.65}
+        \coordinate (O) at (0,0);
+        \coordinate (A) at (220:\R);
+        \coordinate (B) at (320:\R);
+        \coordinate (C) at (115:\R);
+        \coordinate (D) at (60:\R);
+        \draw[thick,azulinst!85!black] (O) circle (\R);
+        \draw[line width=2pt,naranjainst] (220:\R) arc (220:320:\R);
+        \draw[thick,azulluz] (C) -- (A) (C) -- (B);
+        \draw[thick,verdeinst] (D) -- (A) (D) -- (B);
+        \fill (A) circle (1.5pt) node[below left=1pt] {\footnotesize $A$};
+        \fill (B) circle (1.5pt) node[below right=1pt] {\footnotesize $B$};
+        \fill (C) circle (1.5pt) node[above left=1pt] {\footnotesize $C$};
+        \fill (D) circle (1.5pt) node[above right=1pt] {\footnotesize $D$};
+        \node[azulluz] at ($(C)+(265:0.55)$) {\footnotesize $\alpha$};
+        \node[verdeinst] at ($(D)+(255:0.55)$) {\footnotesize $\alpha$};
+        \node[below=1.95cm,darkgray] at (0,0) {\footnotesize Mismo arco $\Rightarrow \ang{ACB}=\ang{ADB}$};
+    \end{scope}
+
+    % Figura 3: Semicircunferencia
+    \begin{scope}[xshift=4.6cm]
+        \def\R{1.65}
+        \coordinate (O) at (0,0);
+        \coordinate (A) at (180:\R);
+        \coordinate (B) at (0:\R);
+        \coordinate (C) at (120:\R);
+        \draw[thick,azulinst!85!black] (O) circle (\R);
+        \draw[thick] (A) -- (B);
+        \draw[thick,azulluz] (C) -- (A) (C) -- (B);
+        % Marca de 90 grados
+        \coordinate (P1) at ($(C)!0.26cm!(A)$);
+        \coordinate (P2) at ($(C)!0.26cm!(B)$);
+        \coordinate (P3) at ($(P1)+(P2)-(C)$);
+        \draw[alerta,thick] (P1) -- (P3) -- (P2);
+        \fill (O) circle (1.5pt) node[below=2pt] {\footnotesize $O$};
+        \fill (A) circle (1.5pt) node[left=2pt] {\footnotesize $A$};
+        \fill (B) circle (1.5pt) node[right=2pt] {\footnotesize $B$};
+        \fill (C) circle (1.5pt) node[above left=1pt] {\footnotesize $C$};
+        \node[below=1.95cm,darkgray] at (0,0) {\footnotesize Diámetro $\seg{AB} \Rightarrow \ang{ACB}=90^\circ$};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+De este teorema se desprenden dos consecuencias muy útiles en pruebas:
+\begin{enumerate}
+    \item \textbf{Ángulos inscritos sobre el mismo arco:} todos los ángulos inscritos que subtienden un mismo arco $\arco{AB}$ tienen exactamente la misma medida.
+    \item \textbf{Ángulo inscrito en una semicircunferencia:} si $\seg{AB}$ es diámetro, el arco que subtiende mide $180^\circ$, por lo que cualquier ángulo inscrito $\ang{ACB}$ mide $\frac{180^\circ}{2} = 90^\circ$.
+\end{enumerate}
+
+\begin{ojoerror}
+Un error muy común es confundir cuándo se \textbf{divide por 2} y cuándo se \textbf{multiplica por 2}:
+\begin{itemize}
+    \item El \textbf{ángulo del centro} (y el arco) siempre es el \textbf{grande} ($2\alpha$).
+    \item El \textbf{ángulo inscrito} siempre es el \textbf{pequeño} ($\alpha$).
+\end{itemize}
+Si te dan el ángulo inscrito $\ang{ACB}=53^\circ$ y te piden el ángulo del centro $\ang{AOB}$, debes multiplicar: $\ang{AOB} = 2 \cdot 53^\circ = 106^\circ$ (¡revisa siempre la multiplicación!).
+\end{ojoerror}
+
+\seccion{4. Ángulo Semiinscrito}
+
+\begin{definicion}{Teorema del Ángulo Semiinscrito}
+Un \textbf{ángulo semiinscrito} tiene su vértice en un punto de la circunferencia; uno de sus lados es una \textbf{cuerda} y el otro es una \textbf{recta tangente} en ese punto. Su medida equivale a la \textbf{mitad} del arco comprendido entre sus lados (o la mitad del ángulo del centro correspondiente):
+\[\ang{ABT} = \frac{\arco{AB}}{2} = \frac{\ang{AOB}}{2}.\]
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.92]
+    \def\R{1.65}
+    \coordinate (O) at (0,0);
+    \coordinate (B) at (90:\R);
+    \coordinate (A) at (-30:\R);
+    \coordinate (T) at (2.2,\R);
+    \coordinate (T2) at (-1.4,\R);
+    \draw[thick,azulinst!85!black] (O) circle (\R);
+    \draw[line width=2pt,naranjainst] (-30:\R) arc (-30:90:\R);
+    \draw[thick,{Latex[length=2mm]}-{Latex[length=2mm]},alerta] (T2) -- (T);
+    \draw[thick] (B) -- (A);
+    \draw[thick,dashed,azulluz] (O) -- (B) (O) -- (A);
+    \draw[azulluz,thick] (-30:0.42) arc (-30:90:0.42);
+    \node[azulluz] at (30:0.70) {\footnotesize $2\alpha$};
+    \draw[verdeinst,thick] ($(B)+(0:0.48)$) arc (0:-60:0.48);
+    \node[verdeinst] at ($(B)+(-28:0.76)$) {\footnotesize $\alpha$};
+    \fill (O) circle (1.5pt) node[left=2pt] {\footnotesize $O$};
+    \fill (B) circle (1.5pt) node[above=2pt] {\footnotesize $B$};
+    \fill (A) circle (1.5pt) node[below right=1pt] {\footnotesize $A$};
+    \fill (T) circle (1.5pt) node[above=2pt] {\footnotesize $T$};
+\end{tikzpicture}
+\end{center}
+
+\begin{ejemplo}{Cálculo de un ángulo semiinscrito a partir del ángulo del centro}
+La recta $\recta{BT}$ es tangente a la circunferencia de centro $O$ en el punto $B$. Si el ángulo del centro $\ang{AOB} = 138^\circ$, calcula la medida del ángulo semiinscrito $\ang{ABT}$ formado por la tangente $\recta{BT}$ y la cuerda $\seg{BA}$.
+
+\textbf{Desarrollo:}
+\begin{enumerate}
+    \item El ángulo del centro $\ang{AOB}$ mide $138^\circ$, por lo que el arco menor $\arco{AB}$ mide $138^\circ$.
+    \item El ángulo $\ang{ABT}$ es semiinscrito y comprende exactamente al mismo arco $\arco{AB}$.
+    \item Por el teorema del ángulo semiinscrito:
+    \[\ang{ABT} = \frac{\arco{AB}}{2} = \frac{138^\circ}{2} = 69^\circ.\]
+\end{enumerate}
+\end{ejemplo}
+
+\begin{procedimiento}[Cómo responder con claridad en tu prueba]
+\begin{enumerate}
+    \item \textbf{Ubica el vértice:} ¿está en el centro $O$ (ángulo del centro) o sobre la circunferencia (inscrito si son dos cuerdas; semiinscrito si es cuerda y tangente)?
+    \item \textbf{Identifica el arco subtendido:} remarca mentalmente (o con lápiz) el arco que queda frente al ángulo.
+    \item \textbf{Escribe el teorema antes de calcular:} por ejemplo, ``Por teorema del ángulo inscrito, $\ang{ACB} = \frac{\arco{AB}}{2}$''. Esto ordena tu desarrollo y evita errores de planteamiento.
+\end{enumerate}
+\end{procedimiento}
+
+\end{document}

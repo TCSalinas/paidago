@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-49.8 -92.9 283.2 157.9" width="283" height="158" role="img">
+<defs><marker id="arr-d6c7c2f786-334155" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155"/></marker><marker id="arr-d6c7c2f786-b6401d" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b6401d"/></marker></defs>
+<circle cx="0.0" cy="-28.7" r="2.47" fill="#2b4c7e" stroke="none" stroke-width="1.1"/>
+<text x="-6.4" y="-28.7" fill="#2b4c7e" font-size="10.5" font-weight="600" font-style="normal" text-anchor="end" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">Lente</text>
+<path d="M 0.0 -28.7 L 95.8 -47.9 L 172.4 -63.2" fill="none" stroke="#64748b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,4"/>
+<path d="M 0.0 -28.7 L 95.8 -9.6 L 172.4 5.7" fill="none" stroke="#64748b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,4"/>
+<rect x="95.8" y="-47.9" width="3.8" height="38.3" rx="0.0" fill="#d5dbe3" stroke="none" stroke-width="1.1"/>
+<path d="M 95.8 -9.6 L 95.8 -47.9" fill="none" stroke="#133565" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="89.4" y="-61.5" fill="#133565" font-size="10.5" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">Img: 0,8× 0,6 m</text>
+<path d="M 172.4 5.7 L 172.4 -63.2" fill="none" stroke="#c8431a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="172.4" y="-72.4" fill="#b6401d" font-size="10.5" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">Muro: 2,4× 1,8 m</text>
+<text x="47.9" y="25.3" fill="#334155" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">1,2 m</text>
+<path d="M 0.0 14.4 L 95.8 14.4" fill="none" stroke="#334155" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" marker-start="url(#arr-d6c7c2f786-334155)" marker-end="url(#arr-d6c7c2f786-334155)"/>
+<text x="86.2" y="44.4" fill="#b6401d" font-size="10.5" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">d_máx</text>
+<path d="M 0.0 33.5 L 172.4 33.5" fill="none" stroke="#b6401d" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" marker-start="url(#arr-d6c7c2f786-b6401d)" marker-end="url(#arr-d6c7c2f786-b6401d)"/>
+</svg>

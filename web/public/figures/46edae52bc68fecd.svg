@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-27.9 -122.6 475.0 170.9" width="475" height="171" role="img">
+<defs><marker id="arr-46edae52bc-334155" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155"/></marker></defs>
+<text x="104.6" y="0.0" fill="#334155" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">x</text>
+<path d="M -10.8 -0.0 L 96.8 -0.0" fill="none" stroke="#334155" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-46edae52bc-334155)"/>
+<text x="0.0" y="-102.0" fill="#334155" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">y</text>
+<path d="M 0.0 10.8 L 0.0 -91.4" fill="none" stroke="#334155" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-46edae52bc-334155)"/>
+<path d="M 5.4 -13.4 L 88.7 -78.0" fill="none" stroke="#133565" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 10.8 -80.6 L 83.3 -8.1" fill="none" stroke="#1b6e4b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="47.3" cy="-46.2" r="2.46" fill="#b4232c" stroke="#b4232c" stroke-width="1.1"/>
+<text x="45.7" y="22.8" fill="#133565" font-size="9.2" font-weight="600" font-style="normal" text-anchor="middle" font-family="IBM Plex Sans, system-ui, sans-serif"><tspan x="45.7" dy="0.0">1) Solución única</tspan><tspan x="45.7" dy="11.5">(secantes)</tspan></text>
+<text x="265.9" y="0.0" fill="#334155" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">x</text>
+<path d="M 150.5 -0.0 L 258.0 -0.0" fill="none" stroke="#334155" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-46edae52bc-334155)"/>
+<text x="161.3" y="-102.0" fill="#334155" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">y</text>
+<path d="M 161.3 10.8 L 161.3 -91.4" fill="none" stroke="#334155" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-46edae52bc-334155)"/>
+<path d="M 169.3 -18.8 L 247.3 -72.6" fill="none" stroke="#a1aec1" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 169.3 -18.8 L 247.3 -72.6" fill="none" stroke="#c8431a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,4"/>
+<text x="207.0" y="22.8" fill="#133565" font-size="9.2" font-weight="600" font-style="normal" text-anchor="middle" font-family="IBM Plex Sans, system-ui, sans-serif"><tspan x="207.0" dy="0.0">2) Infinitas soluciones</tspan><tspan x="207.0" dy="11.5">(coincidentes)</tspan></text>
+<text x="427.2" y="0.0" fill="#334155" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">x</text>
+<path d="M 311.8 -0.0 L 419.3 -0.0" fill="none" stroke="#334155" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-46edae52bc-334155)"/>
+<text x="322.6" y="-102.0" fill="#334155" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">y</text>
+<path d="M 322.6 10.8 L 322.6 -91.4" fill="none" stroke="#334155" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-46edae52bc-334155)"/>
+<path d="M 330.6 -10.8 L 405.9 -59.1" fill="none" stroke="#133565" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 330.6 -40.3 L 405.9 -88.7" fill="none" stroke="#b4232c" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="368.3" y="22.8" fill="#b4232c" font-size="9.2" font-weight="600" font-style="normal" text-anchor="middle" font-family="IBM Plex Sans, system-ui, sans-serif"><tspan x="368.3" dy="0.0">3) Sin solución</tspan><tspan x="368.3" dy="11.5">(paralelas)</tspan></text>
+</svg>

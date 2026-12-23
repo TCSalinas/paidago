@@ -1,0 +1,143 @@
+\documentclass[11pt]{article}
+\usepackage{../../estilo_3ro_medio}
+
+\setencabezado{Matemática 3° Medio — Unidad de Geometría (OA 4)}{Módulo 3: Relaciones Métricas de Segmentos}
+
+\begin{document}
+
+\portada{Matemática 3° Medio · Geometría · OA 4}{Relaciones Métricas de Segmentos en la Circunferencia}{Teorema de las cuerdas, de las secantes, de la tangente y la secante, y tangentes desde un punto exterior}
+
+\begin{panorama}
+Al finalizar este módulo serás capaz de:
+\begin{itemize}
+    \item Calcular longitudes de segmentos en la circunferencia aplicando el \textbf{teorema de las cuerdas}.
+    \item Aplicar correctamente el \textbf{teorema de las secantes} y el \textbf{teorema de la tangente y la secante}, diferenciando segmento exterior y segmento total.
+    \item Utilizar la congruencia de \textbf{segmentos tangentes trazados desde un punto exterior}.
+\end{itemize}
+\end{panorama}
+
+\seccion{1. Teorema de las Cuerdas}
+
+\begin{definicion}{Teorema de las Cuerdas}
+Si dos cuerdas $\seg{AB}$ y $\seg{CD}$ se intersecan en un punto interior $P$ de la circunferencia, el producto de las longitudes de los segmentos determinados en una cuerda es igual al producto de las longitudes de los segmentos determinados en la otra:
+\[PA \cdot PB = PC \cdot PD.\]
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.88]
+    \def\R{1.55}
+    \coordinate (A) at (155:\R);
+    \coordinate (B) at (-20:\R);
+    \coordinate (C) at (55:\R);
+    \coordinate (D) at (225:\R);
+    \draw[thick,azulinst!85!black] (0,0) circle (\R);
+    \path[name path=c1] (A) -- (B);
+    \path[name path=c2] (C) -- (D);
+    \path[name intersections={of=c1 and c2, by=P}];
+    \draw[thick,azulluz] (A) -- (B);
+    \draw[thick,verdeinst] (C) -- (D);
+    \foreach \p/\pos in {A/above left,B/below right,C/above right,D/below left}{\fill (\p) circle (1.5pt) node[\pos=1pt] {\footnotesize $\p$};}
+    \fill (P) circle (1.6pt) node[above=3pt] {\footnotesize $P$};
+\end{tikzpicture}
+\end{center}
+
+\begin{ejemplo}{Aplicación del teorema de las cuerdas}
+Dos cuerdas $\seg{AB}$ y $\seg{CD}$ se cortan en $P$. Si $PA = 6\text{ cm}$, $PB = 4\text{ cm}$ y $PC = 3\text{ cm}$, calcula $PD$.
+
+\textbf{Desarrollo:} Por el teorema de las cuerdas:
+\[PA \cdot PB = PC \cdot PD \implies 6 \cdot 4 = 3 \cdot PD \implies 24 = 3 \cdot PD \implies PD = 8\text{ cm}.\]
+\end{ejemplo}
+
+\seccion{2. Teorema de las Secantes}
+
+\begin{definicion}{Teorema de las Secantes}
+Si desde un punto exterior $P$ se trazan dos rectas secantes que cortan a la circunferencia en $A, B$ y en $C, D$ respectivamente (con $A$ entre $P$ y $B$, y $C$ entre $P$ y $D$), entonces el producto del \textbf{segmento exterior} por el \textbf{segmento total} es constante:
+\[PA \cdot PB = PC \cdot PD.\]
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.84]
+    \def\R{1.45}
+    \coordinate (P) at (-3.1,0);
+    \coordinate (B) at (42:\R);
+    \coordinate (D) at (-42:\R);
+    \draw[thick,azulinst!85!black,name path=circ] (0,0) circle (\R);
+    \path[name path=s1] (P) -- (B);
+    \path[name path=s2] (P) -- (D);
+    \path[name intersections={of=circ and s1, by={A,B1}}];
+    \path[name intersections={of=circ and s2, by={C,D1}}];
+    \draw[thick,azulluz] (P) -- (B);
+    \draw[thick,verdeinst] (P) -- (D);
+    \fill (P) circle (1.6pt) node[left=1pt] {\footnotesize $P$};
+    \fill (A) circle (1.5pt) node[above left=1pt] {\footnotesize $A$};
+    \fill (B) circle (1.5pt) node[above right=1pt] {\footnotesize $B$};
+    \fill (C) circle (1.5pt) node[below left=1pt] {\footnotesize $C$};
+    \fill (D) circle (1.5pt) node[below right=1pt] {\footnotesize $D$};
+\end{tikzpicture}
+\end{center}
+
+\begin{ojoerror}
+El error más frecuente en el teorema de las secantes es multiplicar \textit{exterior por interior} ($PA \cdot AB$). \textbf{¡Eso es incorrecto!} Siempre debes multiplicar \textbf{exterior por total}:
+\[PA \cdot \underbrace{(PA + AB)}_{PB} = PC \cdot \underbrace{(PC + CD)}_{PD}.\]
+\end{ojoerror}
+
+\seccion{3. Teorema de la Tangente y la Secante}
+
+\begin{definicion}{Teorema de la Tangente y la Secante}
+Si desde un punto exterior $P$ se traza un segmento tangente $\seg{PT}$ (con $T$ punto de tangencia) y una secante que corta a la circunferencia en $A$ y $B$ (con $A$ entre $P$ y $B$), entonces el cuadrado de la tangente equivale al producto del segmento exterior por el segmento total de la secante:
+\[PT^2 = PA \cdot PB.\]
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.84]
+    \def\R{1.45}
+    \coordinate (P) at (-3.0,\R);
+    \coordinate (T) at (90:\R);
+    \coordinate (B) at (-35:\R);
+    \draw[thick,azulinst!85!black,name path=circ] (0,0) circle (\R);
+    \path[name path=s1] (P) -- (B);
+    \path[name intersections={of=circ and s1, by={A,B1}}];
+    \draw[thick,alerta] (P) -- (T);
+    \draw[thick,azulluz] (P) -- (B);
+    \fill (P) circle (1.6pt) node[left=1pt] {\footnotesize $P$};
+    \fill (T) circle (1.5pt) node[above=1pt] {\footnotesize $T$};
+    \fill (A) circle (1.5pt) node[below left=1pt] {\footnotesize $A$};
+    \fill (B) circle (1.5pt) node[below right=1pt] {\footnotesize $B$};
+\end{tikzpicture}
+\end{center}
+
+\begin{ejemplo}{Cálculo de la tangente}
+Desde un punto exterior $P$ se traza una tangente $\seg{PT}$ y una secante $\seg{PAB}$ tal que $PA = 4\text{ cm}$ y $AB = 5\text{ cm}$. Calcula la longitud de $\seg{PT}$.
+
+\textbf{Desarrollo:}
+\begin{enumerate}
+    \item Primero obtenemos el segmento total de la secante: $PB = PA + AB = 4 + 5 = 9\text{ cm}$.
+    \item Aplicamos el teorema de la tangente y la secante:
+    \[PT^2 = PA \cdot PB = 4 \cdot 9 = 36 \implies PT = \sqrt{36} = 6\text{ cm}.\]
+\end{enumerate}
+\end{ejemplo}
+
+\seccion{4. Tangentes desde un Punto Exterior}
+
+\begin{definicion}{Teorema de las Tangentes desde un Punto Exterior}
+Los dos segmentos tangentes trazados desde un mismo punto exterior $P$ hasta sus puntos de tangencia $A$ y $B$ en la circunferencia tienen \textbf{exactamente la misma longitud}:
+\[PA = PB.\]
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.84]
+    \def\R{1.4}
+    \coordinate (P) at (-2.8,0);
+    \coordinate (A) at (120:\R);
+    \coordinate (B) at (240:\R);
+    \draw[thick,azulinst!85!black] (0,0) circle (\R);
+    \draw[thick,alerta] (P) -- (A);
+    \draw[thick,alerta] (P) -- (B);
+    \fill (P) circle (1.6pt) node[left=1pt] {\footnotesize $P$};
+    \fill (A) circle (1.5pt) node[above=1pt] {\footnotesize $A$};
+    \fill (B) circle (1.5pt) node[below=1pt] {\footnotesize $B$};
+    \node[right=2.0cm,darkgray] at (0,0) {\small $PA = PB$};
+\end{tikzpicture}
+\end{center}
+
+\end{document}

@@ -1,0 +1,275 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{paes_estilo}
+
+\setencabezado{PAES M1 \textbar\ Geometría}{Guía 08: Geometría Plana y Pitágoras}
+
+\begin{document}
+
+\portadaMuno{EJERCICIOS PROPUESTOS PAES M1 \textbar\ MÓDULO 08}{Geometría Plana, Áreas y Teorema de Pitágoras}{20 ejercicios progresivos con figuras ilustrativas: polígonos, contorno, Pitágoras y círculo}
+
+\begin{instrucciones}
+Resuelve sin calculadora recordando que las figuras son solo indicativas (respeta únicamente los datos numéricos y marcas de ángulo recto entregadas). Consulta el desarrollo completo y visual en el solucionario separado del Módulo 08.
+\end{instrucciones}
+
+\seccionMuno{Parte I: Polígonos, Perímetros y Áreas (Clase 15)}
+
+\pregunta{1}{Propuesto \textbar\ Mecanización} Un rectángulo mide $14\text{ cm}$ de largo y $9\text{ cm}$ de ancho. ¿Cuáles son su perímetro y su área, respectivamente?
+\begin{opcionescols}[2]
+    \item $23\text{ cm}$ y $126\text{ cm}^2$
+    \item $46\text{ cm}$ y $63\text{ cm}^2$
+    \item $46\text{ cm}$ y $126\text{ cm}^2$
+    \item $28\text{ cm}$ y $126\text{ cm}^2$
+\end{opcionescols}
+
+\pregunta{2}{Propuesto \textbar\ Mecanización} Se tienen un triángulo de base $12\text{ cm}$ y altura $7\text{ cm}$, y un rombo de diagonales $12\text{ cm}$ y $7\text{ cm}$. Respecto a sus áreas, es verdadero afirmar que:
+\begin{opciones}
+    \item el área del triángulo es la mitad del área del rombo.
+    \item el área del rombo es el doble que la del triángulo.
+    \item el triángulo tiene mayor área porque su base es mayor.
+    \item ambas figuras tienen exactamente la misma área ($42\text{ cm}^2$).
+\end{opciones}
+
+\pregunta{3}{Oficial DEMRE \textbar\ PAES Invierno 2027} Las diagonales de un rombo miden $24\text{ cm}$ y $30\text{ cm}$. ¿Cuál es su área?
+\begin{opcionescols}[4]
+    \item $180\text{ cm}^2$
+    \item $360\text{ cm}^2$
+    \item $720\text{ cm}^2$
+    \item $1.440\text{ cm}^2$
+\end{opcionescols}
+
+\pregunta{4}{Propuesto \textbar\ Mecanización} ¿Cuál es el área del trapecio adjunto, cuyas bases paralelas miden $10\text{ cm}$ y $18\text{ cm}$ y su altura mide $6\text{ cm}$?
+\begin{center}
+\begin{tikzpicture}[scale=0.68]
+    \draw[thick, demreblue, fill=demreblue!10] (0,0) -- (5.4,0) -- (4.2,2.0) -- (1.2,2.0) -- cycle;
+    \draw[dashed, estrategaorange, thick] (1.2,2.0) -- (1.2,0) node[midway, right=2pt, font=\footnotesize\bfseries] {$6\text{ cm}$};
+    \draw[estrategaorange] (1.2,0.28) -- (1.48,0.28) -- (1.48,0);
+    \node[below, font=\footnotesize] at (2.7,0) {$18\text{ cm}$};
+    \node[above, font=\footnotesize] at (2.7,2.0) {$10\text{ cm}$};
+\end{tikzpicture}
+\end{center}
+\begin{opcionescols}[4]
+    \item $84\text{ cm}^2$
+    \item $108\text{ cm}^2$
+    \item $168\text{ cm}^2$
+    \item $540\text{ cm}^2$
+\end{opcionescols}
+
+\pregunta{5}{Oficial DEMRE \textbar\ Forma 4828313} Para hallar el área de un trapecio de bases $8\text{ cm}$ y $15\text{ cm}$, cuya altura $h$ mide $75\text{ mm}$, Stephanie plantea el siguiente procedimiento:
+\begin{itemize}
+    \item \textbf{Paso 1:} $A = \left(\dfrac{8 + 15}{2}\right) \cdot 75$ \qquad\qquad \textbf{Paso 2:} $A = \dfrac{23}{2} \cdot 75$
+    \item \textbf{Paso 3:} $A = \dfrac{1.725}{2}$ \qquad\qquad\qquad\;\;\; \textbf{Paso 4:} $A = 862{,}5\text{ cm}^2$
+\end{itemize}
+¿En qué paso cometió el error?
+\begin{opcionescols}[4]
+    \item Paso 1
+    \item Paso 2
+    \item Paso 3
+    \item Paso 4
+\end{opcionescols}
+
+\pregunta{6}{Oficial DEMRE \textbar\ Adaptado} La figura está formada por tres rectángulos contiguos de ancho $4\text{ cm}$ cada uno. La altura del primero es $9\text{ cm}$ y cada rectángulo siguiente aumenta su altura en un tercio respecto del anterior, alcanzando el tercero $16\text{ cm}$. ¿Cuál es el \textbf{perímetro} de la figura exterior completa?
+\begin{center}
+\begin{tikzpicture}[scale=0.65]
+    \fill[demrecyan!15] (0,0) rectangle (1.3,1.8);
+    \fill[demrecyan!25] (1.3,0) rectangle (2.6,2.4);
+    \fill[demrecyan!35] (2.6,0) rectangle (3.9,3.2);
+    \draw[very thick, demreblue] (0,0) -- (3.9,0) -- (3.9,3.2) -- (2.6,3.2) -- (2.6,2.4) -- (1.3,2.4) -- (1.3,1.8) -- (0,1.8) -- cycle;
+    \draw[dashed, gray] (1.3,0) -- (1.3,1.8) (2.6,0) -- (2.6,2.4);
+    \node[below, font=\scriptsize] at (0.65,0) {$4\text{ cm}$};
+    \node[below, font=\scriptsize] at (1.95,0) {$4\text{ cm}$};
+    \node[below, font=\scriptsize] at (3.25,0) {$4\text{ cm}$};
+    \node[left, font=\scriptsize] at (0,0.9) {$9\text{ cm}$};
+    \node[right, font=\scriptsize] at (3.9,1.6) {$16\text{ cm}$};
+\end{tikzpicture}
+\end{center}
+\begin{opcionescols}[4]
+    \item $56\text{ cm}$
+    \item $49\text{ cm}$
+    \item $44\text{ cm}$
+    \item $63\text{ cm}$
+\end{opcionescols}
+
+\pregunta{7}{Propuesto \textbar\ Representar} En el cuadrado $ABCD$ de lado $10\text{ cm}$ adjunto, el punto $E$ pertenece al lado $\overline{CD}$. ¿Cuál es el área total de la región sombreada (fuera del $\triangle ABE$), en $\text{cm}^2$?
+\begin{center}
+\begin{tikzpicture}[scale=0.72]
+    \fill[demreblue!22] (0,0) rectangle (3.2,3.2);
+    \fill[white] (0,0) -- (3.2,0) -- (2.2,3.2) -- cycle;
+    \draw[thick, demreblue] (0,0) rectangle (3.2,3.2);
+    \draw[thick, demreblue] (0,0) -- (2.2,3.2) -- (3.2,0);
+    \node[below left, font=\scriptsize] at (0,0) {$A$};
+    \node[below right, font=\scriptsize] at (3.2,0) {$B$};
+    \node[above right, font=\scriptsize] at (3.2,3.2) {$C$};
+    \node[above left, font=\scriptsize] at (0,3.2) {$D$};
+    \node[above, font=\scriptsize] at (2.2,3.2) {$E$};
+    \node[below, font=\scriptsize] at (1.6,0) {$10\text{ cm}$};
+\end{tikzpicture}
+\end{center}
+\begin{opcionescols}[4]
+    \item $25\text{ cm}^2$
+    \item $50\text{ cm}^2$
+    \item $75\text{ cm}^2$
+    \item Falta conocer la posición de $E$
+\end{opcionescols}
+
+\pregunta{8}{Propuesto \textbar\ Resolver Problemas} El perímetro de un rectángulo mide $54\text{ cm}$ y su largo supera en $5\text{ cm}$ a su ancho. ¿Cuál es su área?
+\begin{opcionescols}[4]
+    \item $110\text{ cm}^2$
+    \item $160\text{ cm}^2$
+    \item $176\text{ cm}^2$
+    \item $270\text{ cm}^2$
+\end{opcionescols}
+
+\pregunta{9}{Propuesto \textbar\ Modelar} Un jardín rectangular de $12\text{ m}$ de largo por $8\text{ m}$ de ancho está rodeado exteriormente por un sendero de ancho constante igual a $1\text{ m}$. ¿Cuál es el área únicamente del sendero?
+\begin{center}
+\begin{tikzpicture}[scale=0.72]
+    \filldraw[fill=estrategaorange!20, draw=estrategaorange, thick] (-0.75,-0.75) rectangle (5.35,3.25);
+    \filldraw[fill=softgreen!25, draw=softgreen!85!black, thick] (0,0) rectangle (4.6,2.5);
+    \node[font=\footnotesize\bfseries, softgreen!90!black] at (2.3,1.25) {Jardín $12\text{ m} \times 8\text{ m}$};
+    \draw[<->, thick, darkgray] (4.6,1.25) -- (5.35,1.25) node[midway, above=2pt, font=\scriptsize] {$1\text{ m}$};
+\end{tikzpicture}
+\end{center}
+\begin{opcionescols}[4]
+    \item $40\text{ m}^2$
+    \item $44\text{ m}^2$
+    \item $96\text{ m}^2$
+    \item $140\text{ m}^2$
+\end{opcionescols}
+
+\pregunta{10}{Propuesto \textbar\ Argumentar} Si la medida de cada lado de un cuadrado se duplica, entonces respecto a la figura original su perímetro y su área, respectivamente:
+\begin{opciones}
+    \item ambos se duplican.
+    \item el perímetro se cuadruplica y el área se duplica.
+    \item el perímetro aumenta en $2$ unidades y el área en $4$ unidades.
+    \item el perímetro se duplica y el área se cuadruplica.
+\end{opciones}
+
+\seccionMuno{Parte II: Teorema de Pitágoras, Círculo y Sector Circular (Clase 16)}
+
+\pregunta{11}{Propuesto \textbar\ Mecanización} Los catetos de un triángulo rectángulo miden $5\text{ cm}$ y $12\text{ cm}$. ¿Cuánto mide su hipotenusa?
+\begin{opcionescols}[4]
+    \item $\sqrt{17}\text{ cm}$
+    \item $11\text{ cm}$
+    \item $13\text{ cm}$
+    \item $17\text{ cm}$
+\end{opcionescols}
+
+\pregunta{12}{Propuesto \textbar\ Mecanización} La hipotenusa de un triángulo rectángulo mide $10\text{ cm}$ y uno de sus catetos mide $6\text{ cm}$. ¿Cuál es el área de dicho triángulo?
+\begin{opcionescols}[4]
+    \item $16\text{ cm}^2$
+    \item $24\text{ cm}^2$
+    \item $30\text{ cm}^2$
+    \item $48\text{ cm}^2$
+\end{opcionescols}
+
+\pregunta{13}{Oficial DEMRE \textbar\ Forma 4828313} Se tiene una servilleta en forma de triángulo equilátero de lado $6\text{ cm}$. ¿Cuál es la altura de dicho triángulo?
+\begin{opcionescols}[4]
+    \item $3\sqrt{3}\text{ cm}$
+    \item $3\sqrt{5}\text{ cm}$
+    \item $6\sqrt{3}\text{ cm}$
+    \item $6\sqrt{5}\text{ cm}$
+\end{opcionescols}
+
+\pregunta{14}{Oficial DEMRE \textbar\ PAES Invierno 2027} En la parte superior de un poste de $3\text{ m}$ perpendicular al suelo se atan dos cuerdas tensas de $4\text{ m}$ cada una, hasta el suelo a distancia $x$ del poste. Para hallar $x$ se realiza este procedimiento:
+\begin{center}
+\begin{tikzpicture}[scale=0.68]
+    \draw[thick, darkgray] (-2.6,0) -- (2.6,0);
+    \draw[ultra thick, demreblue] (0,0) -- (0,2.2) node[pos=0.40, left=2pt, font=\scriptsize\bfseries] {$3\text{ m}$};
+    \draw[thick, estrategaorange] (0,2.2) -- (-2.0,0) node[midway, above left, font=\scriptsize] {$4\text{ m}$};
+    \draw[thick, estrategaorange] (0,2.2) -- (2.0,0) node[midway, above right, font=\scriptsize] {$4\text{ m}$};
+    \draw (0,0.28) -- (0.28,0.28) -- (0.28,0);
+    \node[below, font=\scriptsize] at (1.0,0) {$x$};
+\end{tikzpicture}
+\end{center}
+\textbf{Paso 1:} $x^2 + 3^2 = 4^2$ \quad \textbf{Paso 2:} $x^2 + 9 = 16$ \quad \textbf{Paso 3:} $x = \sqrt{16 + 9}$ \quad \textbf{Paso 4:} $x = 5\text{ m}$.\\
+¿En qué paso se cometió el error?
+\begin{opcionescols}[4]
+    \item Paso 1
+    \item Paso 2
+    \item Paso 3
+    \item Paso 4
+\end{opcionescols}
+
+\pregunta{15}{Oficial DEMRE \textbar\ PAES Invierno 2027} Un proyector emite una imagen rectangular con proporción $9 : 16$ entre su altura (lado menor) y su ancho, alcanzando una diagonal de $100$ pulgadas. Para hallar la altura se plantea $(9x)^2 + (16x)^2 = 100^2$. ¿Qué representa $16x$ en el modelo?
+\begin{opcionescols}[2]
+    \item El factor de proporcionalidad
+    \item El ancho del rectángulo de proyección
+    \item La altura del rectángulo de proyección
+    \item La distancia del proyector a la pared
+\end{opcionescols}
+
+\pregunta{16}{Oficial DEMRE \textbar\ Forma 4828313} Constanza apoya una escalera de $\sqrt{7}\text{ m}$ contra una pared vertical, poniendo su base a $\sqrt{3}\text{ m}$ del muro. Si necesita que la escalera alcance $\frac{1}{2}\text{ m}$ más arriba de la altura actual, ¿a qué distancia de la pared quedará apoyada su base?
+\begin{opcionescols}[4]
+    \item $\dfrac{1}{2}\text{ m}$
+    \item $\dfrac{\sqrt{3}}{2}\text{ m}$
+    \item $1\text{ m}$
+    \item $\sqrt{3}\text{ m}$
+\end{opcionescols}
+
+\pregunta{17}{Propuesto \textbar\ Mecanización} ¿Cuál es el \textbf{perímetro completo} de un semicírculo cuyo diámetro mide $12\text{ cm}$?
+\begin{opcionescols}[4]
+    \item $6\pi\text{ cm}$
+    \item $12\pi\text{ cm}$
+    \item $(12\pi + 12)\text{ cm}$
+    \item $(6\pi + 12)\text{ cm}$
+\end{opcionescols}
+
+\pregunta{18}{Oficial DEMRE \textbar\ Forma 4828313} En la figura adjunta, $AC = 20\text{ cm}$ y $AO = 1{,}5 \cdot BP$, siendo $O$ y $P$ los centros de los respectivos semicírculos contiguos sobre $\overline{AC}$. ¿Cuál es la suma de las áreas de ambos semicírculos?
+\begin{center}
+\begin{tikzpicture}[scale=0.65]
+    \fill[demreblue!18] (0,0) arc (180:0:2.4) -- cycle;
+    \fill[estrategaorange!18] (4.8,0) arc (180:0:1.6) -- cycle;
+    \draw[thick, demreblue] (0,0) arc (180:0:2.4);
+    \draw[thick, estrategaorange] (4.8,0) arc (180:0:1.6);
+    \draw[thick, darkgray] (0,0) -- (8.0,0);
+    \foreach \x/\lbl in {0/A, 2.4/O, 4.8/B, 6.4/P, 8.0/C} {
+        \filldraw[darkgray] (\x,0) circle (2pt) node[below=2pt, font=\scriptsize] {$\lbl$};
+    }
+\end{tikzpicture}
+\end{center}
+\begin{opcionescols}[4]
+    \item $26\pi\text{ cm}^2$
+    \item $32\pi\text{ cm}^2$
+    \item $46\pi\text{ cm}^2$
+    \item $52\pi\text{ cm}^2$
+\end{opcionescols}
+
+\pregunta{19}{Oficial DEMRE \textbar\ Forma 4828313} En la figura se muestran tres cuadrados contiguos en los que se han trazado cuartos de circunferencia desde $A$ hasta $G$. Si $EF = 2 \cdot CD$, $CD = 2 \cdot AB$ y el perímetro del cuadrado mayor de lado $EF$ es $32\text{ cm}$, ¿cuál es la longitud total de la curva desde $A$ hasta $G$?
+\begin{center}
+\begin{tikzpicture}[scale=0.38]
+    \draw[gray!65] (0,0) rectangle (2,2);
+    \draw[gray!65] (2,2) rectangle (6,6);
+    \draw[gray!65] (6,6) rectangle (14,14);
+    \draw[very thick, demreblue] (0,0) arc (-90:0:2) arc (180:90:4) arc (-90:0:8);
+    \filldraw[demreblue] (0,0) circle (4pt) node[below left, font=\scriptsize] {$A$};
+    \node[below, font=\scriptsize] at (2,0) {$B$};
+    \filldraw[demreblue] (2,2) circle (4pt) node[above left, font=\scriptsize] {$C$};
+    \node[below, font=\scriptsize] at (6,2) {$D$};
+    \filldraw[demreblue] (6,6) circle (4pt) node[above left, font=\scriptsize] {$E$};
+    \node[below, font=\scriptsize] at (14,6) {$F$};
+    \filldraw[demreblue] (14,14) circle (4pt) node[above right, font=\scriptsize] {$G$};
+\end{tikzpicture}
+\end{center}
+\begin{opcionescols}[4]
+    \item $5\pi\text{ cm}$
+    \item $7\pi\text{ cm}$
+    \item $14\pi\text{ cm}$
+    \item $28\pi\text{ cm}$
+\end{opcionescols}
+
+\pregunta{20}{Propuesto \textbar\ Resolver Problemas} En una plazoleta circular de radio $6\text{ m}$ se destina un sector circular de ángulo central $60^\circ$ para construir una jardinera. ¿Cuál es el área destinada a la jardinera?
+\begin{center}
+\begin{tikzpicture}[scale=0.62]
+    \draw[thick, darkgray] (0,0) circle (2.2);
+    \filldraw[fill=softgreen!25, draw=softgreen!85!black, thick] (0,0) -- (2.2,0) arc (0:60:2.2) -- cycle;
+    \node[below, font=\scriptsize] at (1.1,0) {$6\text{ m}$};
+    \node[font=\scriptsize\bfseries, softgreen!90!black] at (0.85,0.45) {$60^\circ$};
+\end{tikzpicture}
+\end{center}
+\begin{opcionescols}[4]
+    \item $2\pi\text{ m}^2$
+    \item $3\pi\text{ m}^2$
+    \item $6\pi\text{ m}^2$
+    \item $12\pi\text{ m}^2$
+\end{opcionescols}
+
+\end{document}

@@ -1,0 +1,198 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{paes_estilo}
+
+\setencabezadoMdos{PAES M2 \textbar\ Geometría}{Guía 06: Homotecia y Semejanza}
+
+\begin{document}
+
+\portadaMdos{GUÍA DE EJERCICIOS PAES M2 \textbar\ MÓDULO 06}{Homotecia y Semejanza}{17 ejercicios PAES M2: razón directa/inversa, plano cartesiano, áreas y suficiencia}
+
+\begin{instrucciones}
+Esta guía contiene \textbf{17 ejercicios} bajo el formato PAES M2 (15 de selección múltiple y \textbf{2 de Suficiencia de Datos}), integrando problemas clásicos de coordenadas, rectas homotéticas, escalamiento de áreas/volúmenes y modelamiento con proyector. Las soluciones están en el solucionario separado.
+\end{instrucciones}
+
+\begin{suficienciabox}
+En las preguntas de Suficiencia de Datos no se pide calcular el valor final, sino decidir si los datos del enunciado junto con \textbf{(1)} y/o \textbf{(2)} bastan para responder. Evalúa siempre \textbf{(1)} por sí sola y luego \textbf{(2)} por separado antes de juntarlas.
+\end{suficienciabox}
+
+\seccionMdos{Parte I: Concepto, Razón de Homotecia y Plano Cartesiano (Preguntas 1 a 8)}
+
+\preguntaMdos{1}{Propuesto \textbar\ Resolver Problemas} A un trazo $\overline{AB}$ de longitud $8\text{ cm}$ se le aplica una homotecia con centro $O$ y razón $k = 3$. Los puntos $O$, $A$ y $A'$ están alineados en ese orden con $OA = 4\text{ cm}$.
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+    \draw[thick, demreblue] (0,0) -- (6.2,0);
+    \fill[darkgray] (0,0) circle (2pt) node[below=2pt, font=\scriptsize\bfseries] {$O$};
+    \fill[demreblue] (2.1,0) circle (2pt) node[below=2pt, font=\scriptsize\bfseries] {$A$};
+    \fill[m2purple] (6.2,0) circle (2pt) node[below=2pt, font=\scriptsize\bfseries] {$A'$};
+    \draw[decorate, decoration={brace, amplitude=4pt}, demreblue] (0,0.22) -- (2.1,0.22) node[midway, above=5pt, font=\scriptsize] {$4\text{ cm}$};
+    \node[right=4pt, font=\scriptsize\bfseries, estrategaorange!90!black] at (6.2,0) {$k = 3$};
+\end{tikzpicture}
+\end{center}
+¿Cuáles son las medidas de $\overline{OA'}$ y $\overline{A'B'}$, respectivamente?
+\begin{opcionescols}[4]
+    \item $12\text{ cm}$ y $24\text{ cm}$
+    \item $12\text{ cm}$ y $8\text{ cm}$
+    \item $7\text{ cm}$ y $11\text{ cm}$
+    \item $24\text{ cm}$ y $12\text{ cm}$
+\end{opcionescols}
+
+\preguntaMdos{2}{Propuesto \textbar\ Mecanización} Los vértices de un triángulo en el plano cartesiano son $A(2, -4)$, $B(6, 0)$ y $C(-2, 8)$. Si se aplica una homotecia centrada en el origen $(0, 0)$ de razón $k = -\dfrac{1}{2}$, las coordenadas de $A'$, $B'$ y $C'$ son:
+\begin{opcionescols}[2]
+    \item $A'(1, -2)$, $B'(3, 0)$, $C'(-1, 4)$
+    \item $A'(-1, 2)$, $B'(-3, 0)$, $C'(1, -4)$
+    \item $A'(-4, 8)$, $B'(-12, 0)$, $C'(4, -16)$
+    \item $A'(-1, -2)$, $B'(-3, 0)$, $C'(-1, 4)$
+\end{opcionescols}
+
+\preguntaMdos{3}{Propuesto \textbar\ Resolver Problemas} Un rectángulo $R_1$ posee un área de $36\text{ cm}^2$ y un perímetro de $26\text{ cm}$. Se le aplica una homotecia de razón $k = -2{,}5$, obteniéndose $R_2$. ¿Cuál es el perímetro y el área de $R_2$?
+\begin{opcionescols}[2]
+    \item Perímetro $65\text{ cm}$ y Área $225\text{ cm}^2$
+    \item Perímetro $65\text{ cm}$ y Área $90\text{ cm}^2$
+    \item Perímetro $-65\text{ cm}$ y Área $225\text{ cm}^2$
+    \item Perímetro $26\text{ cm}$ y Área $-225\text{ cm}^2$
+\end{opcionescols}
+
+\preguntaMdos{4}{Propuesto \textbar\ Resolver Problemas} Se aplica una homotecia de centro $O$ tal que $A$, $O$ y $A'$ son colineales y el centro $O$ queda ubicado entre $A$ y $A'$. Si $OA = 6\text{ cm}$ y $AA' = 15\text{ cm}$, ¿cuál es la razón de homotecia $k$?
+\begin{opcionescols}[4]
+    \item $-\dfrac{5}{2}$
+    \item $\dfrac{3}{2}$
+    \item $-\dfrac{3}{2}$
+    \item $-\dfrac{2}{3}$
+\end{opcionescols}
+
+\preguntaMdos{5}{Propuesto \textbar\ Mecanización} Al punto $P(5, 1)$ se le aplica una homotecia con centro $O(1, 3)$ y razón $k = 3$. ¿Cuáles son las coordenadas de la imagen $P'$?
+\begin{opcionescols}[4]
+    \item $(15,\; 3)$
+    \item $(11,\; -3)$
+    \item $(13,\; 9)$
+    \item $(13,\; -3)$
+\end{opcionescols}
+
+\preguntaMdos{6}{Propuesto \textbar\ Resolver Problemas} El punto $A(5, 1)$ se transforma en $A'(-4, 7)$ mediante una homotecia de razón $k = -2$. ¿Cuáles son las coordenadas del centro de homotecia $O$?
+\begin{opcionescols}[4]
+    \item $(2,\; 3)$
+    \item $(3,\; 2)$
+    \item $(1,\; 4)$
+    \item $(-2,\; 5)$
+\end{opcionescols}
+
+\preguntaMdos{7}{Propuesto \textbar\ Argumentar} Con respecto a una homotecia de centro $O$ y razón $k \in \R\setminus\{0\}$, ¿cuál de las siguientes afirmaciones es \textbf{SIEMPRE} verdadera?
+\begin{opciones}
+    \item Si $k < -1$, la figura imagen es de menor tamaño que la original.
+    \item Si $k = -1$, la homotecia equivale a una rotación de $180^\circ$ en torno a $O$.
+    \item Si $-1 < k < 0$, la figura imagen conserva su orientación y aumenta de tamaño.
+    \item Si $0 < k < 1$, los vértices imagen se ubican al lado opuesto de $O$ respecto a los originales.
+\end{opciones}
+
+\preguntaMdos{8}{Propuesto \textbar\ Representar} Un proyector ubicado en el origen $(0, 0)$ proyecta sobre una pantalla la imagen del triángulo de vértices $A(2, 4)$, $B(4, 4)$ y $C(2, 8)$ mediante una homotecia de razón $k = 2{,}5$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=5.0cm, height=3.6cm,
+    axis lines=middle, xmin=0, xmax=5.2, ymin=0, ymax=9.5,
+    xtick={2,4}, ytick={4,8}, tick label style={font=\tiny}
+]
+    \addplot[thick, demreblue, fill=demreblue!15] coordinates {(2,4) (4,4) (2,8) (2,4)};
+    \node[below left, font=\tiny\bfseries] at (axis cs:2,4) {$A$};
+    \node[below right, font=\tiny\bfseries] at (axis cs:4,4) {$B$};
+    \node[above right, font=\tiny\bfseries] at (axis cs:2,8) {$C$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+¿Cuál es la longitud del segmento homólogo $\overline{A'B'}$?
+\begin{opcionescols}[4]
+    \item $2$
+    \item $2{,}5$
+    \item $4$
+    \item $5$
+\end{opcionescols}
+
+\seccionMdos{Parte II: Rectas, Áreas, Volúmenes y Modelos (Preguntas 9 a 15)}
+
+\preguntaMdos{9}{Propuesto \textbar\ Resolver Problemas} En el plano cartesiano, a la recta $L_1: y = 2x - 3$ se le aplica una homotecia de centro $O(1, 1)$ y razón $k = -4$, obteniéndose la recta $L_2$. ¿Cuál es la ecuación de $L_2$?
+\begin{opcionescols}[4]
+    \item $y = 2x + 3$
+    \item $y = -8x + 7$
+    \item $y = 2x + 7$
+    \item $y = 2x - 12$
+\end{opcionescols}
+
+\preguntaMdos{10}{Propuesto \textbar\ Resolver Problemas} Dos polígonos semejantes $F_1$ y $F_2$ tienen áreas de $20\text{ cm}^2$ y $180\text{ cm}^2$, respectivamente. ¿Cuántas veces mide cada lado de $F_2$ en comparación con el lado homólogo de $F_1$?
+\begin{opcionescols}[4]
+    \item $9$ veces
+    \item $81$ veces
+    \item $\sqrt{3}$ veces
+    \item $3$ veces
+\end{opcionescols}
+
+\preguntaMdos{11}{Propuesto \textbar\ Resolver Problemas} A un polígono $P_1$ cuyo lado base mide $12\text{ cm}$ se le aplican dos homotecias sucesivas con el mismo centro $O$: primero con razón $k_1 = \dfrac{2}{3}$ y luego sobre la imagen resultante con razón $k_2 = -\dfrac{9}{4}$. ¿Cuál es la longitud final del lado homólogo y la razón neta $k_{\text{neta}}$?
+\begin{opcionescols}[2]
+    \item $8\text{ cm}$ y $k_{\text{neta}} = -\dfrac{2}{3}$
+    \item $18\text{ cm}$ y $k_{\text{neta}} = -\dfrac{3}{2}$
+    \item $18\text{ cm}$ y $k_{\text{neta}} = \dfrac{3}{2}$
+    \item $27\text{ cm}$ y $k_{\text{neta}} = -\dfrac{9}{4}$
+\end{opcionescols}
+
+\preguntaMdos{12}{Propuesto \textbar\ Representar} Dado un punto $A(a, b)$, se le aplica una homotecia de centro $C(h, k)$ y razón $m$. ¿Cuáles son las coordenadas generales de su imagen $A'$?
+\begin{opcionescols}[2]
+    \item $(ma + h,\; mb + k)$
+    \item $(ma - h,\; mb - k)$
+    \item $(ma + (1 - m)h,\; mb + (1 - m)k)$
+    \item $((1 - m)a + mh,\; (1 - m)b + mk)$
+\end{opcionescols}
+
+\preguntaMdos{13}{PAES M2 Regular 2026 (Adaptada) \textbar\ Modelar} Un lente de un proyector se ubica a $1{,}2\text{ m}$ de un muro y proyecta una imagen rectangular de $0{,}8\text{ m}$ de ancho por $0{,}6\text{ m}$ de alto. Si el muro mide exactamente $2{,}4\text{ m}$ de ancho por $1{,}8\text{ m}$ de alto y la proyección permanece centrada desde el punto focal del lente, ¿cuál es la distancia máxima a la que puede ubicarse el proyector respecto del muro sin excederlo?
+\begin{center}
+\begin{tikzpicture}[scale=0.76]
+    \fill[m2purple] (0,0.9) circle (2.2pt) node[left=3pt, font=\scriptsize\bfseries] {Lente};
+    \draw[dashed, gray] (0,0.9) -- (3.0,1.5) -- (5.4,1.98);
+    \draw[dashed, gray] (0,0.9) -- (3.0,0.3) -- (5.4,-0.18);
+    \fill[demreblue!18] (3.0,0.3) rectangle (3.12,1.5);
+    \draw[thick, demreblue] (3.0,0.3) -- (3.0,1.5);
+    \node[above=6pt, font=\scriptsize\bfseries, demreblue] at (2.8,1.5) {Img: $0{,}8\times 0{,}6\text{ m}$};
+    \draw[very thick, estrategaorange] (5.4,-0.18) -- (5.4,1.98);
+    \node[above=3pt, font=\scriptsize\bfseries, estrategaorange!90!black] at (5.4,1.98) {Muro: $2{,}4\times 1{,}8\text{ m}$};
+    \draw[<->, darkgray] (0,-0.45) -- (3.0,-0.45) node[midway, below=2pt, font=\scriptsize] {$1{,}2\text{ m}$};
+    \draw[<->, estrategaorange!90!black] (0,-1.05) -- (5.4,-1.05) node[midway, below=2pt, font=\scriptsize\bfseries] {$d_{\text{máx}}$};
+\end{tikzpicture}
+\end{center}
+\begin{opcionescols}[4]
+    \item $6\text{ m}$
+    \item $4{,}8\text{ m}$
+    \item $4\text{ m}$
+    \item $3{,}6\text{ m}$
+\end{opcionescols}
+
+\preguntaMdos{14}{Propuesto \textbar\ Resolver Problemas} A un cubo sólido de arista $2\text{ cm}$ se le aplica una homotecia espacial con razón $k = -2$. ¿Cuál es el volumen del nuevo cubo imagen?
+\begin{opcionescols}[4]
+    \item $16\text{ cm}^3$
+    \item $32\text{ cm}^3$
+    \item $64\text{ cm}^3$
+    \item $8\text{ cm}^3$
+\end{opcionescols}
+
+\par\needspace{6\baselineskip}\preguntaMdos{15}{Propuesto \textbar\ Argumentar} Si a un polígono se le aplica una homotecia tal que su perímetro aumenta en un $50\,\%$, ¿en qué porcentaje aumenta su área respecto del área original?
+\begin{opcionescols}[4]
+    \item $50\,\%$
+    \item $125\,\%$
+    \item $150\,\%$
+    \item $225\,\%$
+\end{opcionescols}
+
+\seccionMdos{Parte III: Suficiencia de Datos PAES M2 (Preguntas 16 y 17)}
+
+\preguntaMdos{16}{Propuesto \textbar\ Argumentar} Mediante una homotecia centrada en $O$, un punto $A$ se transforma en $A'$. Se puede determinar el valor exacto (con su signo) de la razón de homotecia $k$, si se sabe que:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+    \item $OA = 5\text{ cm}$ y $OA' = 10\text{ cm}$.
+    \item $A'$ se encuentra en el lado opuesto de $O$ respecto del punto $A$.
+\end{enumerate}
+\opcionesSuficiencia
+
+\preguntaMdos{17}{Propuesto \textbar\ Argumentar} A un triángulo $T$ de área conocida $24\text{ cm}^2$ se le aplica una homotecia de centro $O$ y razón $k \neq 0$, obteniéndose un triángulo $T'$. Se puede calcular el área exacta de $T'$, si se sabe que:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+    \item $k^2 = 9$
+    \item $k < 0$
+\end{enumerate}
+\opcionesSuficiencia
+
+\end{document}

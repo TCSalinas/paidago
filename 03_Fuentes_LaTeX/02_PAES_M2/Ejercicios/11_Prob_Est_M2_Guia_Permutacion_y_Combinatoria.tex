@@ -1,0 +1,158 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{paes_estilo}
+
+\setencabezadoMdos{PAES M2 \textbar\ Prob. y Est.}{Guía 11: Conteo y Combinatoria}
+
+\begin{document}
+
+\portadaMdos{GUÍA DE EJERCICIOS PAES M2 \textbar\ MÓDULO 11}{Permutación y Combinatoria}{17 ejercicios PAES M2: permutaciones, variaciones, combinaciones, probabilidades y suficiencia}
+
+\begin{instrucciones}
+Esta guía reúne \textbf{17 ejercicios} estilo PAES M2 que evalúan principios de conteo, permutaciones con restricciones, circulares y con repetición, variaciones, combinaciones, probabilidad combinatoria y \textbf{2 ítems de Suficiencia de Datos}. Consulta el solucionario separado para revisar claves y desarrollos.
+\end{instrucciones}
+
+\begin{suficienciabox}
+En las preguntas de Suficiencia de Datos no se pide calcular el valor final, sino decidir si los datos del enunciado junto con \textbf{(1)} y/o \textbf{(2)} bastan para responder. Evalúa siempre \textbf{(1)} por sí sola y luego \textbf{(2)} por separado antes de juntarlas.
+\end{suficienciabox}
+
+\seccionMdos{Parte I: Principios de Conteo, Permutaciones y Variaciones (Preguntas 1 a 7)}
+
+\preguntaMdos{1}{Propuesto \textbar\ Mecanización} Un estudiante tiene en su clóset $4$ camisas, $3$ pantalones y $2$ pares de zapatos, todos distintos. ¿De cuántas maneras diferentes puede vestirse eligiendo una camisa, un pantalón y un par de zapatos?
+\begin{opcionescols}[4]
+    \item $9$
+    \item $12$
+    \item $24$
+    \item $48$
+\end{opcionescols}
+
+\preguntaMdos{2}{Propuesto \textbar\ Mecanización} ¿De cuántas maneras distintas se pueden ordenar $5$ libros diferentes en una repisa uno al lado del otro?
+\begin{opcionescols}[4]
+    \item $120$
+    \item $25$
+    \item $60$
+    \item $24$
+\end{opcionescols}
+
+\preguntaMdos{3}{Propuesto \textbar\ Resolver Problemas} Cinco amigos hacen una fila para entrar al cine, pero Sofía y Tomás insisten en quedar siempre juntos uno al lado del otro. ¿De cuántas formas distintas pueden formarse los cinco amigos?
+\begin{opcionescols}[4]
+    \item $24$
+    \item $48$
+    \item $60$
+    \item $120$
+\end{opcionescols}
+
+\preguntaMdos{4}{Propuesto \textbar\ Resolver Problemas} Seis personas se sientan alrededor de una mesa circular. Considerando solo la posición relativa de unos respecto a otros, ¿de cuántas maneras distintas pueden ubicarse?
+\begin{opcionescols}[4]
+    \item $720$
+    \item $600$
+    \item $240$
+    \item $120$
+\end{opcionescols}
+
+\preguntaMdos{5}{Propuesto \textbar\ Resolver Problemas} ¿Cuántas palabras distintas, con o sin sentido, se pueden formar ordenando todas las letras de la palabra \texttt{BANANA}?
+\begin{opcionescols}[4]
+    \item $60$
+    \item $120$
+    \item $360$
+    \item $720$
+\end{opcionescols}
+
+\preguntaMdos{6}{Propuesto \textbar\ Resolver Problemas} En un curso con $7$ postulantes se deben elegir $3$ personas para ocupar los cargos distintos de Presidente, Secretario y Tesorero. ¿De cuántas maneras posibles puede conformarse la directiva?
+\begin{opcionescols}[4]
+    \item $35$
+    \item $105$
+    \item $210$
+    \item $343$
+\end{opcionescols}
+
+\preguntaMdos{7}{Propuesto \textbar\ Mecanización} ¿Cuántas claves numéricas distintas de $4$ dígitos pueden formarse usando únicamente el conjunto $\{1, 2, 3, 4, 5\}$, si los dígitos \textbf{sí} pueden repetirse?
+\begin{opcionescols}[4]
+    \item $120$
+    \item $625$
+    \item $20$
+    \item $1.024$
+\end{opcionescols}
+
+\seccionMdos{Parte II: Combinaciones, Ecuaciones y Probabilidad (Preguntas 8 a 15)}
+
+\preguntaMdos{8}{Propuesto \textbar\ Mecanización} De un grupo de $8$ voluntarios se debe formar una comisión de $3$ integrantes (sin distinción de cargos). ¿Cuántas comisiones diferentes se pueden formar?
+\begin{opcionescols}[4]
+    \item $336$
+    \item $168$
+    \item $24$
+    \item $56$
+\end{opcionescols}
+
+\preguntaMdos{9}{Propuesto \textbar\ Resolver Problemas} Un club cuenta con $6$ mujeres y $5$ hombres. Se desea formar una comisión mixta integrada por exactamente $2$ mujeres y $2$ hombres. ¿De cuántas formas diferentes puede armarse dicha comisión?
+\begin{opcionescols}[4]
+    \item $150$
+    \item $25$
+    \item $300$
+    \item $330$
+\end{opcionescols}
+
+\preguntaMdos{10}{Propuesto \textbar\ Representar} Sobre una circunferencia se marcan $7$ puntos distintos. ¿Cuántos cuadriláteros convexos distintos se pueden trazar tomando sus vértices entre esos $7$ puntos?
+\begin{opcionescols}[4]
+    \item $21$
+    \item $35$
+    \item $210$
+    \item $840$
+\end{opcionescols}
+
+\preguntaMdos{11}{Propuesto \textbar\ Resolver Problemas} En un mazo reducido hay $4$ cartas rojas y $3$ cartas negras, todas diferentes. Si se eligen $3$ cartas sin orden, ¿cuántos tríos distintos contienen \textbf{al menos una} carta negra?
+\begin{opcionescols}[4]
+    \item $4$
+    \item $12$
+    \item $31$
+    \item $35$
+\end{opcionescols}
+
+\preguntaMdos{12}{Propuesto \textbar\ Resolver Problemas} Sabiendo que el número combinatorio $\dbinom{n}{2} = 21$ (con $n \ge 2$), ¿cuál es el valor de $n$?
+\begin{opcionescols}[4]
+    \item $5$
+    \item $6$
+    \item $8$
+    \item $7$
+\end{opcionescols}
+
+\preguntaMdos{13}{Propuesto \textbar\ Resolver Problemas} En un equipo hay $6$ hombres y $4$ mujeres. Si se seleccionan $2$ personas al azar para asistir a un congreso, ¿cuál es la probabilidad de que ambas sean mujeres?
+\begin{opcionescols}[4]
+    \item $\dfrac{2}{15}$
+    \item $\dfrac{4}{25}$
+    \item $\dfrac{1}{15}$
+    \item $\dfrac{6}{25}$
+\end{opcionescols}
+
+\preguntaMdos{14}{Propuesto \textbar\ Modelar} Las patentes internas de una bodega constan de $2$ vocales distintas seguidas de $2$ dígitos distintos (elegidos entre las $5$ vocales y los dígitos del $0$ al $9$). ¿Cuántas patentes diferentes existen?
+\begin{opcionescols}[4]
+    \item $900$
+    \item $2.500$
+    \item $1.800$
+    \item $2.250$
+\end{opcionescols}
+
+\preguntaMdos{15}{Propuesto \textbar\ Resolver Problemas} ¿Cuántos números enteros \textbf{pares} de $3$ cifras distintas se pueden formar utilizando únicamente los dígitos del conjunto $\{1, 2, 3, 4, 5\}$?
+\begin{opcionescols}[4]
+    \item $12$
+    \item $24$
+    \item $36$
+    \item $60$
+\end{opcionescols}
+
+\seccionMdos{Parte III: Suficiencia de Datos PAES M2 (Preguntas 16 y 17)}
+
+\preguntaMdos{16}{Propuesto \textbar\ Argumentar} De un grupo de personas se quiere calcular de cuántas maneras diferentes se puede escoger un trío sin importar el orden. Se puede determinar dicho número de maneras, si se sabe que:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+    \item el grupo tiene exactamente $10$ integrantes en total.
+    \item el grupo está compuesto por $6$ hombres y $4$ mujeres.
+\end{enumerate}
+\opcionesSuficiencia
+
+\preguntaMdos{17}{Propuesto \textbar\ Argumentar} Una clave de acceso consta de $3$ dígitos impares (de entre $\{1, 3, 5, 7, 9\}$) seguidos de $2$ letras de un alfabeto restringido. Se puede determinar el número total de claves posibles, si se sabe que:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+    \item los dígitos impares no se pueden repetir dentro de la clave.
+    \item el alfabeto restringido posee $4$ letras disponibles que sí se pueden repetir.
+\end{enumerate}
+\opcionesSuficiencia
+
+\end{document}

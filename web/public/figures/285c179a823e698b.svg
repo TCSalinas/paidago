@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-41.6 -78.1 586.5 141.1" width="586" height="141" role="img">
+<defs><marker id="arr-285c179a82-132238" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#132238"/></marker></defs>
+<text x="524.7" y="0.0" fill="#132238" font-size="11.0" font-weight="600" font-style="normal" text-anchor="start" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">ℝ</text>
+<path d="M -24.1 -0.0 L 516.8 -0.0" fill="none" stroke="#132238" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-285c179a82-132238)"/>
+<path d="M 0.0 -7.7 L 0.0 7.7" fill="none" stroke="#132238" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="0.0" y="23.5" fill="#132238" font-size="11.0" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">0</text>
+<text x="0.0" y="42.4" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">(√0)</text>
+<path d="M 96.6 -7.7 L 96.6 7.7" fill="none" stroke="#132238" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="96.6" y="23.5" fill="#132238" font-size="11.0" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">1</text>
+<text x="96.6" y="42.4" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">(√1)</text>
+<path d="M 193.2 -7.7 L 193.2 7.7" fill="none" stroke="#132238" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="193.2" y="23.5" fill="#132238" font-size="11.0" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">2</text>
+<text x="193.2" y="42.4" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">(√4)</text>
+<path d="M 289.8 -7.7 L 289.8 7.7" fill="none" stroke="#132238" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="289.8" y="23.5" fill="#132238" font-size="11.0" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">3</text>
+<text x="289.8" y="42.4" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">(√9)</text>
+<path d="M 386.4 -7.7 L 386.4 7.7" fill="none" stroke="#132238" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="386.4" y="23.5" fill="#132238" font-size="11.0" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">4</text>
+<text x="386.4" y="42.4" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">(√16)</text>
+<path d="M 483.0 -7.7 L 483.0 7.7" fill="none" stroke="#132238" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="483.0" y="23.5" fill="#132238" font-size="11.0" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">5</text>
+<text x="483.0" y="42.4" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">(√25)</text>
+<circle cx="136.6" cy="-0.0" r="4.41" fill="#c8431a" stroke="none" stroke-width="1.1"/>
+<path d="M 136.6 -3.9 L 136.6 -32.8" fill="none" stroke="#c8431a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="99.9" y="-46.7" width="73.4" height="27.8" rx="3.0" fill="#ffffff" stroke="none" stroke-width="1.1"/>
+<text x="136.6" y="-43.7" fill="#132238" font-size="11.0" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">√2 ≈ 1,41</text>
+<circle cx="216.0" cy="-0.0" r="4.41" fill="#1a6348" stroke="none" stroke-width="1.1"/>
+<path d="M 216.0 -3.9 L 216.0 -46.4" fill="none" stroke="#1a6348" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="179.3" y="-60.3" width="73.4" height="27.8" rx="3.0" fill="#ffffff" stroke="none" stroke-width="1.1"/>
+<text x="216.0" y="-57.2" fill="#132238" font-size="11.0" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">√5 ≈ 2,24</text>
+<circle cx="334.6" cy="-0.0" r="4.41" fill="#007ba8" stroke="none" stroke-width="1.1"/>
+<path d="M 334.6 -3.9 L 334.6 -27.0" fill="none" stroke="#007ba8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="274.8" y="-40.9" width="119.6" height="27.8" rx="3.0" fill="#ffffff" stroke="none" stroke-width="1.1"/>
+<text x="334.6" y="-37.9" fill="#132238" font-size="11.0" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">2√3 = √12 ≈ 3,46</text>
+<circle cx="432.0" cy="-0.0" r="4.41" fill="#b4232c" stroke="none" stroke-width="1.1"/>
+<path d="M 432.0 -3.9 L 432.0 -46.4" fill="none" stroke="#b4232c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="392.0" y="-60.3" width="80.0" height="27.8" rx="3.0" fill="#ffffff" stroke="none" stroke-width="1.1"/>
+<text x="432.0" y="-57.2" fill="#132238" font-size="11.0" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">√20 ≈ 4,47</text>
+</svg>

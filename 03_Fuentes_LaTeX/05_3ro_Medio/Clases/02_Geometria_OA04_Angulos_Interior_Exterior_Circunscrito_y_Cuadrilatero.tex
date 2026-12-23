@@ -1,0 +1,189 @@
+\documentclass[11pt]{article}
+\usepackage{../../estilo_3ro_medio}
+
+\setencabezado{Matemática 3° Medio — Geometría (OA 4)}{Módulo 2: Interior, Exterior y Circunscrito}
+
+\begin{document}
+
+\portada{Matemática 3° Medio · Geometría · OA 4}{Ángulos Interior, Exterior, Circunscrito y Cuadrilátero Inscrito}{Semisuma y semidiferencia de arcos, ángulos opuestos suplementarios y cuadro resumen}
+
+\begin{panorama}
+Al finalizar este módulo serás capaz de:
+\begin{itemize}
+    \item Calcular medidas de ángulos y arcos usando el teorema del \textbf{ángulo interior} (semisuma de arcos).
+    \item Aplicar el teorema del \textbf{ángulo exterior} (dos secantes o secante-tangente) y del \textbf{ángulo circunscrito} (dos tangentes) mediante la semidiferencia de arcos.
+    \item Resolver problemas con \textbf{cuadriláteros inscritos} utilizando la propiedad de ángulos opuestos suplementarios.
+    \item Distinguir con seguridad cuál de los seis teoremas angulares corresponde a cada configuración geométrica.
+\end{itemize}
+\end{panorama}
+
+\seccion{1. Ángulo Interior}
+
+\begin{definicion}{Teorema del Ángulo Interior}
+Un \textbf{ángulo interior} tiene su vértice $P$ en un punto interior de la circunferencia (no necesariamente el centro) y sus lados son dos segmentos de cuerdas que se cortan en $P$. Su medida equivale a la \textbf{semisuma} de los arcos comprendidos entre sus lados y las prolongaciones de sus lados:
+\[\ang{APB} = \frac{\arco{AB} + \arco{CD}}{2}.\]
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+    \def\R{1.6}
+    \coordinate (A) at (-42:\R);
+    \coordinate (B) at (42:\R);
+    \coordinate (C) at (145:\R);
+    \coordinate (D) at (215:\R);
+    \draw[thick,azulinst!85!black] (0,0) circle (\R);
+    \draw[line width=2pt,naranjainst] (-42:\R) arc (-42:42:\R);
+    \draw[line width=2pt,naranjainst] (145:\R) arc (145:215:\R);
+    \path[name path=c1] (A) -- (C);
+    \path[name path=c2] (B) -- (D);
+    \path[name intersections={of=c1 and c2, by=P}];
+    \draw[thick] (A) -- (C) (B) -- (D);
+    \node[azulluz] at ($(P)+(0:0.46)$) {\footnotesize $\alpha$};
+    \foreach \p/\pos in {A/below right,B/above right,C/above left,D/below left}{\fill (\p) circle (1.5pt) node[\pos=1pt] {\footnotesize $\p$};}
+    \fill (P) circle (1.5pt) node[above=3pt] {\footnotesize $P$};
+\end{tikzpicture}
+\end{center}
+
+\begin{ejemplo}{Cálculo de un ángulo interior}
+Dos cuerdas $\seg{AC}$ y $\seg{BD}$ se cortan en el punto interior $P$. Si $\arco{AB} = 118^\circ$ y $\arco{CD} = 64^\circ$, determina la medida de $\ang{APB}$.
+
+\textbf{Desarrollo:} Como $P$ es un punto interior formado por dos cuerdas, aplicamos el teorema del ángulo interior:
+\[\ang{APB} = \frac{\arco{AB} + \arco{CD}}{2} = \frac{118^\circ + 64^\circ}{2} = \frac{182^\circ}{2} = 91^\circ.\]
+\end{ejemplo}
+
+\seccion{2. Ángulo Exterior y Ángulo Circunscrito}
+
+\begin{definicion}{Teorema del Ángulo Exterior y del Ángulo Circunscrito}
+Un \textbf{ángulo exterior} tiene su vértice $P$ fuera de la circunferencia y sus lados pueden ser: dos secantes, una secante y una tangente, o dos tangentes (en este último caso suele llamarse también \textbf{ángulo circunscrito}). En los tres casos, su medida equivale a la \textbf{semidiferencia} entre el arco mayor y el arco menor comprendidos entre sus lados:
+\[\alpha = \frac{\arco{\text{mayor}} - \arco{\text{menor}}}{2}.\]
+En el caso particular del \textbf{ángulo circunscrito} (dos tangentes), como los dos arcos completan $360^\circ$, también se cumple la relación rápida:
+\[\alpha + \arco{\text{menor}} = 180^\circ.\]
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.78]
+    % Caso 1: Dos secantes
+    \begin{scope}[xshift=-5.3cm]
+        \def\R{1.45}
+        \coordinate (P) at (-3.0,0);
+        \coordinate (B) at (50:\R);
+        \coordinate (A) at (-50:\R);
+        \draw[thick,azulinst!85!black,name path=circ1] (0,0) circle (\R);
+        \path[name path=s1] (P) -- (B);
+        \path[name path=s2] (P) -- (A);
+        \path[name intersections={of=circ1 and s1, by={C,B1}}];
+        \path[name intersections={of=circ1 and s2, by={D,A1}}];
+        \draw[line width=2pt,naranjainst] (-50:\R) arc (-50:50:\R);
+        \draw[line width=2pt,verdeinst] (142:\R) arc (142:218:\R);
+        \draw[thick] (P) -- (B) (P) -- (A);
+        \node[azulluz] at ($(P)+(0:0.62)$) {\footnotesize $\alpha$};
+        \fill (P) circle (1.6pt) node[left=1pt] {\footnotesize $P$};
+        \fill (B) circle (1.5pt) node[above right=1pt] {\footnotesize $B$};
+        \fill (A) circle (1.5pt) node[below right=1pt] {\footnotesize $A$};
+        \node[below=1.85cm,darkgray] at (-0.5,0) {\footnotesize Dos secantes};
+    \end{scope}
+
+    % Caso 2: Secante y tangente
+    \begin{scope}[xshift=0.2cm]
+        \def\R{1.45}
+        \coordinate (P) at (-2.9,\R);
+        \coordinate (T) at (90:\R);
+        \coordinate (A) at (-35:\R);
+        \draw[thick,azulinst!85!black] (0,0) circle (\R);
+        \draw[line width=2pt,naranjainst] (-35:\R) arc (-35:90:\R);
+        \draw[line width=2pt,verdeinst] (90:\R) arc (90:192:\R);
+        \draw[thick] (P) -- (1.1,\R);
+        \draw[thick] (P) -- (A);
+        \node[azulluz] at ($(P)+(-16:0.75)$) {\footnotesize $\alpha$};
+        \fill (P) circle (1.6pt) node[left=1pt] {\footnotesize $P$};
+        \fill (T) circle (1.5pt) node[above=1pt] {\footnotesize $T$};
+        \fill (A) circle (1.5pt) node[below right=1pt] {\footnotesize $A$};
+        \node[below=1.85cm,darkgray] at (-0.5,0) {\footnotesize Tangente y secante};
+    \end{scope}
+
+    % Caso 3: Dos tangentes (circunscrito)
+    \begin{scope}[xshift=5.6cm]
+        \def\R{1.45}
+        \coordinate (P) at (-2.9,0);
+        \coordinate (A) at (120:\R);
+        \coordinate (B) at (240:\R);
+        \draw[thick,azulinst!85!black] (0,0) circle (\R);
+        \draw[line width=2pt,naranjainst] (-120:\R) arc (-120:120:\R);
+        \draw[line width=2pt,verdeinst] (120:\R) arc (120:240:\R);
+        \draw[thick] (P) -- (A) (P) -- (B);
+        \node[azulluz] at ($(P)+(0:0.62)$) {\footnotesize $\alpha$};
+        \fill (P) circle (1.6pt) node[left=1pt] {\footnotesize $P$};
+        \fill (A) circle (1.5pt) node[above=1pt] {\footnotesize $A$};
+        \fill (B) circle (1.5pt) node[below=1pt] {\footnotesize $B$};
+        \node[below=1.85cm,darkgray] at (-0.5,0) {\footnotesize Dos tangentes (circunscrito)};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{ojoerror}
+¡No confundas \textbf{semisuma} con \textbf{semidiferencia}!
+\begin{itemize}
+    \item Vértice \textbf{dentro} de la circunferencia (ángulo interior) $\implies$ \textbf{SUMA}: $\frac{\arco{AB} + \arco{CD}}{2}$.
+    \item Vértice \textbf{fuera} de la circunferencia (ángulo exterior o circunscrito) $\implies$ \textbf{RESTA}: $\frac{\arco{\text{mayor}} - \arco{\text{menor}}}{2}$.
+\end{itemize}
+Por ejemplo, si dos secantes desde $P$ determinan arcos de $150^\circ$ y $50^\circ$, el ángulo exterior es $\frac{150^\circ - 50^\circ}{2} = 50^\circ$ (y \textbf{no} $\frac{150^\circ + 50^\circ}{2} = 100^\circ$).
+\end{ojoerror}
+
+\begin{ejemplo}{Ángulo circunscrito}
+Desde un punto exterior $P$ se trazan dos tangentes $\seg{PA}$ y $\seg{PB}$ a una circunferencia. Si el arco menor $\arco{AB}$ mide $120^\circ$, calcula $\ang{APB}$.
+
+\textbf{Desarrollo:}
+\begin{enumerate}
+    \item El arco mayor mide $360^\circ - 120^\circ = 240^\circ$.
+    \item Por el teorema del ángulo circunscrito (semidiferencia):
+    \[\ang{APB} = \frac{240^\circ - 120^\circ}{2} = \frac{120^\circ}{2} = 60^\circ.\]
+    \item \textit{Verificación rápida:} $60^\circ + 120^\circ = 180^\circ$.
+\end{enumerate}
+\end{ejemplo}
+
+\seccion{3. Cuadrilátero Inscrito en una Circunferencia}
+
+\begin{definicion}{Propiedad del Cuadrilátero Inscrito}
+Si los cuatro vértices de un cuadrilátero $ABCD$ pertenecen a una misma circunferencia, entonces sus \textbf{ángulos opuestos son suplementarios} (suman $180^\circ$):
+\[\ang{A} + \ang{C} = 180^\circ \qquad \text{y} \qquad \ang{B} + \ang{D} = 180^\circ.\]
+\end{definicion}
+
+\textbf{¿Por qué ocurre esto?} Porque $\ang{A}$ y $\ang{C}$ son ángulos inscritos cuyos arcos subtendidos juntos completan toda la circunferencia ($360^\circ$). Al dividir por $2$, su suma es siempre $\frac{360^\circ}{2} = 180^\circ$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+    \def\R{1.55}
+    \coordinate (A) at (150:\R);
+    \coordinate (B) at (45:\R);
+    \coordinate (C) at (-35:\R);
+    \coordinate (D) at (235:\R);
+    \draw[thick,azulinst!85!black] (0,0) circle (\R);
+    \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+    \node[azulluz] at ($(A)+(-35:0.45)$) {\footnotesize $\alpha$};
+    \node[azulluz] at ($(C)+(140:0.45)$) {\footnotesize $\gamma$};
+    \node[verdeinst] at ($(B)+(225:0.45)$) {\footnotesize $\beta$};
+    \node[verdeinst] at ($(D)+(45:0.45)$) {\footnotesize $\delta$};
+    \foreach \p/\pos in {A/above left,B/above right,C/below right,D/below left}{\fill (\p) circle (1.5pt) node[\pos=1pt] {\footnotesize $\p$};}
+    \node[right=2.2cm,darkgray] at (0,0) {\small $\alpha + \gamma = 180^\circ$ \quad y \quad $\beta + \delta = 180^\circ$};
+\end{tikzpicture}
+\end{center}
+
+\seccion{4. Cuadro Resumen de Ángulos en la Circunferencia}
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Tipo de ángulo} & \textbf{Ubicación del vértice} & \textbf{Lados del ángulo} & \textbf{Fórmula} \\
+\midrule
+Del centro & En el centro $O$ & Dos radios & $\alpha = \arco{AB}$ \\
+Inscrito & Sobre la circunferencia & Dos cuerdas & $\alpha = \frac{\arco{AB}}{2}$ \\
+Semiinscrito & Sobre la circunferencia & Una cuerda y una tangente & $\alpha = \frac{\arco{AB}}{2}$ \\
+Interior & Punto interior & Dos segmentos de cuerdas & $\alpha = \frac{\arco{AB} + \arco{CD}}{2}$ \\
+Exterior & Punto exterior & Dos secantes o secante y tangente & $\alpha = \frac{\arco{\text{mayor}} - \arco{\text{menor}}}{2}$ \\
+Circunscrito & Punto exterior & Dos tangentes & $\alpha = \frac{\arco{\text{mayor}} - \arco{\text{menor}}}{2} = 180^\circ - \arco{\text{menor}}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}

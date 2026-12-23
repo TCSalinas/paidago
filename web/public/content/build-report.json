@@ -1,0 +1,17 @@
+{
+  "processedTexFiles": 108,
+  "totalTexOnDisk": 108,
+  "unprocessedTexFiles": [],
+  "totalQuestions": 786,
+  "questionTypes": {
+    "multiple_choice": 666,
+    "data_sufficiency": 32,
+    "graph_choice": 3,
+    "open_ended": 85
+  },
+  "totalFigures": 144,
+  "uniqueFigures": 141,
+  "figureTiers": {
+    "tier2a_transpiler": 144
+  }
+}

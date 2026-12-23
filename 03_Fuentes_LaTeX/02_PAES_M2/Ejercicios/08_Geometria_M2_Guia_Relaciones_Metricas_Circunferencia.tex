@@ -1,0 +1,192 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{paes_estilo}
+
+\setencabezadoMdos{PAES M2 \textbar\ Geometría}{Guía 08: Circunferencia}
+
+\begin{document}
+
+\portadaMdos{GUÍA DE EJERCICIOS PAES M2 \textbar\ MÓDULO 08}{Relaciones Métricas en la Circunferencia}{17 ejercicios PAES M2: ángulos, cuerdas, secantes, tangentes y suficiencia de datos}
+
+\begin{instrucciones}
+Esta guía contiene \textbf{17 ejercicios} bajo el estándar PAES M2 sobre relaciones métricas y angulares en la circunferencia, incluyendo teoremas de cuerdas, secantes, tangente-secante, propiedades de tangentes exteriores y \textbf{2 ítems finales de Suficiencia de Datos}. Las soluciones están en el solucionario separado.
+\end{instrucciones}
+
+\begin{suficienciabox}
+En las preguntas de Suficiencia de Datos no se pide calcular el valor final, sino decidir si los datos del enunciado junto con \textbf{(1)} y/o \textbf{(2)} bastan para responder. Evalúa siempre \textbf{(1)} por sí sola y luego \textbf{(2)} por separado antes de juntarlas.
+\end{suficienciabox}
+
+\seccionMdos{Parte I: Ángulos en la Circunferencia y Cuadriláteros Inscritos (Preguntas 1 a 6)}
+
+\preguntaMdos{1}{Propuesto \textbar\ Mecanización} En una circunferencia de centro $O$, el ángulo del centro $\measuredangle AOB$ mide $84^\circ$. Si $C$ es un punto del arco mayor $\widehat{AB}$, ¿cuánto mide el ángulo inscrito $\measuredangle ACB$?
+\begin{opcionescols}[4]
+    \item $21^\circ$
+    \item $42^\circ$
+    \item $84^\circ$
+    \item $168^\circ$
+\end{opcionescols}
+
+\preguntaMdos{2}{Propuesto \textbar\ Resolver Problemas} El triángulo $ABC$ está inscrito en una circunferencia de diámetro $\overline{AC}$. Si $\measuredangle CAB = 32^\circ$, ¿cuánto mide $\measuredangle BCA$?
+\begin{opcionescols}[4]
+    \item $32^\circ$
+    \item $48^\circ$
+    \item $58^\circ$
+    \item $64^\circ$
+\end{opcionescols}
+
+\preguntaMdos{3}{Propuesto \textbar\ Argumentar} El cuadrilátero $ABCD$ se encuentra inscrito en una circunferencia. Si $\measuredangle BAD = 75^\circ$ y $\measuredangle ABC = 110^\circ$, ¿cuál es la medida de $\measuredangle BCD$?
+\begin{opcionescols}[4]
+    \item $70^\circ$
+    \item $75^\circ$
+    \item $110^\circ$
+    \item $105^\circ$
+\end{opcionescols}
+
+\preguntaMdos{4}{Propuesto \textbar\ Representar} Dos cuerdas se intersectan en el interior de una circunferencia determinando arcos opuestos de $110^\circ$ y $50^\circ$. ¿Cuánto mide el ángulo $x$ comprendido entre ellas frente a dichos arcos?
+\begin{opcionescols}[4]
+    \item $80^\circ$
+    \item $60^\circ$
+    \item $30^\circ$
+    \item $160^\circ$
+\end{opcionescols}
+
+\preguntaMdos{5}{Propuesto \textbar\ Mecanización} Desde un punto exterior $P$ se trazan dos secantes a una circunferencia, encerrando un arco mayor de $130^\circ$ y un arco menor de $40^\circ$. ¿Cuál es la medida del ángulo exterior en $P$?
+\begin{opcionescols}[4]
+    \item $85^\circ$
+    \item $90^\circ$
+    \item $45^\circ$
+    \item $35^\circ$
+\end{opcionescols}
+
+\preguntaMdos{6}{Propuesto \textbar\ Resolver Problemas} En la circunferencia de centro $O$, la recta tangente en $A$ forma con la cuerda $\overline{AB}$ un ángulo semiinscrito de $54^\circ$. ¿Cuánto mide el ángulo central $\measuredangle AOB$ que subtiende el mismo arco menor $\widehat{AB}$?
+\begin{opcionescols}[4]
+    \item $27^\circ$
+    \item $54^\circ$
+    \item $90^\circ$
+    \item $108^\circ$
+\end{opcionescols}
+
+\seccionMdos{Parte II: Teoremas de Cuerdas, Secantes y Tangentes (Preguntas 7 a 15)}
+
+\preguntaMdos{7}{Propuesto \textbar\ Representar} En la circunferencia adjunta, las cuerdas $\overline{AB}$ y $\overline{CD}$ se intersectan en el punto interior $P$, tal que $PA = 4\text{ cm}$, $PB = 10\text{ cm}$ y $PD = 5\text{ cm}$.
+\begin{center}
+\begin{tikzpicture}[scale=0.82]
+    \draw[thick, demreblue] (0,0) circle (1.35cm);
+    \coordinate (A) at (-1.316,0.30);
+    \coordinate (B) at (1.316,0.30);
+    \coordinate (C) at (0.5,1.254);
+    \coordinate (D) at (-0.9,-1.006);
+    \coordinate (P) at (-0.091,0.30);
+    \draw[thick, estrategaorange] (A) -- (B);
+    \draw[thick, m2purple] (C) -- (D);
+    \fill[darkgray] (P) circle (1.8pt) node[above left=1pt, font=\tiny\bfseries] {$P$};
+    \node[left, font=\tiny\bfseries] at (A) {$A$};
+    \node[right, font=\tiny\bfseries] at (B) {$B$};
+    \node[above right, font=\tiny\bfseries] at (C) {$C$};
+    \node[below left, font=\tiny\bfseries] at (D) {$D$};
+\end{tikzpicture}
+\end{center}
+¿Cuál es la longitud del segmento $\overline{PC}$?
+\begin{opcionescols}[4]
+    \item $6\text{ cm}$
+    \item $8\text{ cm}$
+    \item $12{,}5\text{ cm}$
+    \item $20\text{ cm}$
+\end{opcionescols}
+
+\preguntaMdos{8}{Propuesto \textbar\ Resolver Problemas} Dos cuerdas $\overline{AB}$ y $\overline{CD}$ se cortan en $P$ de manera que $PA = x\text{ cm}$, $PB = (x + 3)\text{ cm}$, $PC = 2\text{ cm}$ y $PD = 9\text{ cm}$. ¿Cuál es la longitud total de la cuerda $\overline{AB}$?
+\begin{opcionescols}[4]
+    \item $9\text{ cm}$
+    \item $3\text{ cm}$
+    \item $6\text{ cm}$
+    \item $12\text{ cm}$
+\end{opcionescols}
+
+\preguntaMdos{9}{MINEDUC 4° Medio (Adaptada) \textbar\ Modelar} Desde un radar $P$ exterior a una rotonda circular parten dos líneas secantes hacia la rotonda. La primera mide en total $PB = 24\text{ m}$ con tramo exterior $PC = 8\text{ m}$, mientras que la segunda secante $\overline{PA}$ tiene tramo exterior $PD = 6\text{ m}$. ¿Cuál es la longitud total de $\overline{PA}$?
+\begin{opcionescols}[4]
+    \item $18\text{ m}$
+    \item $24\text{ m}$
+    \item $32\text{ m}$
+    \item $48\text{ m}$
+\end{opcionescols}
+
+\preguntaMdos{10}{Propuesto \textbar\ Resolver Problemas} Desde un punto exterior $P$ se trazan dos secantes a una circunferencia: una corta en $A$ y $B$ con tramo exterior $PA = 6\text{ cm}$ y cuerda interior $AB = 10\text{ cm}$; la otra corta en $C$ y $D$ con tramo exterior $PC = 4\text{ cm}$. ¿Cuánto mide la cuerda interior $\overline{CD}$?
+\begin{opcionescols}[4]
+    \item $15\text{ cm}$
+    \item $24\text{ cm}$
+    \item $16\text{ cm}$
+    \item $20\text{ cm}$
+\end{opcionescols}
+
+\preguntaMdos{11}{Propuesto \textbar\ Representar} En la figura, $\overline{PT}$ es tangente en $T$ y la secante $\overline{PB}$ corta a la circunferencia en $A$ y $B$. Si $PA = 4\text{ cm}$ y $AB = 5\text{ cm}$, ¿cuánto mide el segmento tangente $\overline{PT}$?
+\begin{center}
+\begin{tikzpicture}[scale=0.82]
+    \draw[thick, demreblue] (0,0) circle (1.35cm);
+    \coordinate (P) at (2.45,-0.2);
+    \coordinate (T) at (0.831,1.064);
+    \coordinate (A) at (1.325,-0.259);
+    \coordinate (B) at (-1.291,-0.396);
+    \draw[thick, m2purple] (P) -- (T);
+    \draw[thick, estrategaorange] (P) -- (B);
+    \fill[darkgray] (P) circle (1.8pt) node[right, font=\tiny\bfseries] {$P$};
+    \fill[m2purple] (T) circle (1.6pt) node[above right, font=\tiny\bfseries] {$T$};
+    \fill[estrategaorange] (A) circle (1.4pt) node[below right=-1pt, font=\tiny\bfseries] {$A$};
+    \fill[estrategaorange] (B) circle (1.4pt) node[left, font=\tiny\bfseries] {$B$};
+\end{tikzpicture}
+\end{center}
+\begin{opcionescols}[4]
+    \item $\sqrt{20}\text{ cm}$
+    \item $6\text{ cm}$
+    \item $9\text{ cm}$
+    \item $36\text{ cm}$
+\end{opcionescols}
+
+\preguntaMdos{12}{Propuesto \textbar\ Resolver Problemas} Desde un punto $P$ exterior a una circunferencia de diámetro $10\text{ cm}$ se traza una tangente $\overline{PT}$ de longitud $12\text{ cm}$ y una secante que pasa por el centro $O$ de la circunferencia. ¿Cuánto mide el segmento exterior de esa secante desde $P$ hasta el primer punto de corte?
+\begin{opcionescols}[4]
+    \item $8\text{ cm}$
+    \item $6\text{ cm}$
+    \item $10\text{ cm}$
+    \item $12\text{ cm}$
+\end{opcionescols}
+
+\preguntaMdos{13}{Propuesto \textbar\ Resolver Problemas} Desde un punto exterior $P$ se trazan dos segmentos tangentes a una circunferencia en $A$ y $B$, tales que $PA = (3x - 5)\text{ cm}$ y $PB = (x + 7)\text{ cm}$. ¿Cuál es la longitud exacta de cada segmento tangente?
+\begin{opcionescols}[4]
+    \item $6\text{ cm}$
+    \item $7\text{ cm}$
+    \item $11\text{ cm}$
+    \item $13\text{ cm}$
+\end{opcionescols}
+
+\preguntaMdos{14}{Propuesto \textbar\ Resolver Problemas} Una circunferencia está inscrita dentro de un triángulo $ABC$ de lados $AB = 8\text{ cm}$, $BC = 10\text{ cm}$ y $AC = 12\text{ cm}$, tocando a $\overline{AB}$ en $P$, a $\overline{BC}$ en $Q$ y a $\overline{AC}$ en $R$. ¿Cuánto mide el segmento $\overline{AP}$?
+\begin{opcionescols}[4]
+    \item $3\text{ cm}$
+    \item $4\text{ cm}$
+    \item $5\text{ cm}$
+    \item $6\text{ cm}$
+\end{opcionescols}
+
+\preguntaMdos{15}{Propuesto \textbar\ Resolver Problemas} En una circunferencia, una cuerda de $16\text{ cm}$ de longitud se encuentra ubicada a una distancia perpendicular de $6\text{ cm}$ del centro. ¿Cuánto mide el radio de esta circunferencia?
+\begin{opcionescols}[4]
+    \item $8\text{ cm}$
+    \item $10\text{ cm}$
+    \item $12\text{ cm}$
+    \item $14\text{ cm}$
+\end{opcionescols}
+
+\seccionMdos{Parte III: Suficiencia de Datos PAES M2 (Preguntas 16 y 17)}
+
+\par\needspace{12\baselineskip}
+\preguntaMdos{16}{PAES M2 Regular 2026 (Adaptada) \textbar\ Argumentar} En una circunferencia, dos cuerdas $\overline{AB}$ y $\overline{CD}$ se intersectan en el punto interior $E$, cumpliéndose $CE = 3\text{ cm}$ y $ED = 12\text{ cm}$. Se puede determinar la medida exacta de la cuerda completa $\overline{AB}$, si se sabe que:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+    \item $AE = EB$
+    \item $AE = 6\text{ cm}$
+\end{enumerate}
+\opcionesSuficiencia
+
+\preguntaMdos{17}{Propuesto \textbar\ Argumentar} Desde un punto exterior $P$ a una circunferencia se traza una tangente $\overline{PT}$ y una secante que corta primero en $A$ y luego en $B$. Se puede calcular la longitud exacta de $\overline{PT}$, si se sabe que:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+    \item $PA = 4\text{ cm}$
+    \item $AB = 5\text{ cm}$
+\end{enumerate}
+\opcionesSuficiencia
+
+\end{document}

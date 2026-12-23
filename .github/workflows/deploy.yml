@@ -1,0 +1,68 @@
+name: Deploy Paidago to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify repo hygiene
+        run: npm run hygiene:check
+
+      - name: Build & validate LaTeX content (KaTeX strict)
+        run: npm run content:build
+
+      - name: Typecheck and build web app for GitHub Pages
+        env:
+          VITE_BASE_PATH: "/${{ github.event.repository.name }}/"
+          VITE_SITE_URL: "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}"
+          VITE_API_URL: ${{ vars.VITE_API_URL }}
+          VITE_PDF_BASE_URL: ${{ vars.VITE_PDF_BASE_URL }}
+        run: |
+          npm --workspace=web run typecheck
+          npm --workspace=web run build
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

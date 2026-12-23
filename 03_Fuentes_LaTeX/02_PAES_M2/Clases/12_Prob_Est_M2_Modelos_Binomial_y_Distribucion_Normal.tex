@@ -1,0 +1,131 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{paes_estilo}
+
+\setencabezadoMdos{PAES M2 \textbar\ Prob. y Est.}{Módulo 12: Binomial y Normal}
+
+\begin{document}
+
+\portadaMdos{PAES M2 -- EJE PROBABILIDAD Y ESTADÍSTICA \textbar\ MÓDULO 12}{Modelos Binomial y Distribución Normal}{Ensayos de Bernoulli $B(n,p)$, campana de Gauss $N(\mu,\sigma)$ y estandarización $Z$}
+
+\begin{estratega}[Mentalidad del Estratega M2: Discreto ($B$) vs. Continuo ($N$)]
+En PAES M2 dominas los dos modelos probabilísticos cumbres: el \textbf{Binomial $X\sim B(n, p)$} (variable discreta que cuenta $k$ éxitos en $n$ repeticiones independientes) y la \textbf{Distribución Normal $X\sim N(\mu, \sigma)$} (variable continua simétrica con campana de Gauss). Recuerda que en toda variable continua $P(X = c) = 0$ y solo tienen probabilidad no nula los \textbf{intervalos} (estandarizando con $Z = \frac{X - \mu}{\sigma}$).
+\end{estratega}
+
+\begin{definicion}{1. Distribución Binomial: $X \sim B(n,\; p)$}
+Se aplica cuando repites un ensayo \textbf{independiente} exactamente $\mathbf{n}$ veces con solo dos resultados (éxito con probabilidad $\mathbf{p}$, fracaso con $\mathbf{1 - p}$):
+\[
+    \mathbf{P(X = k) = \binom{n}{k}\cdot p^k \cdot (1 - p)^{n - k}} \qquad (k = 0, 1, \dots, n)
+\]
+\begin{minipage}[t]{0.55\textwidth}
+\vspace{0pt}
+\begin{itemize}[leftmargin=1.2em]
+    \item \textbf{Esperanza (promedio esperado):} $\mathbf{\mu = n \cdot p}$.
+    \item \textbf{Varianza:} $\mathbf{\sigma^2 = n \cdot p \cdot (1 - p)}$.
+    \item \textbf{Desviación estándar:} $\mathbf{\sigma = \sqrt{n \cdot p \cdot (1 - p)}}$.
+    \item \textbf{Acumuladas («al menos 1»):} $P(X \ge 1) = 1 - P(X = 0) = 1 - (1 - p)^n$.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}
+\vspace{0pt}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    ybar, bar width=7pt, width=5.6cm, height=3.4cm,
+    ymin=0, ymax=0.45,
+    xtick={0,1,2,3,4}, xlabel={$k$ ($X \sim B(4,\,0{,}5)$)},
+    ylabel={$P(X=k)$}, label style={font=\tiny}, tick label style={font=\tiny}
+]
+    \addplot[draw=m2purple, fill=m2purple!35] coordinates {(0,0.0625) (1,0.25) (2,0.375) (3,0.25) (4,0.0625)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+\end{definicion}
+
+\begin{definicion}{2. Distribución Normal $X \sim N(\mu,\; \sigma)$ y Estandarización $Z \sim N(0,\; 1)$}
+\begin{minipage}[t]{0.60\textwidth}
+\vspace{0pt}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=8.6cm, height=4.2cm,
+    axis lines=middle, xmin=-3.4, xmax=3.4, ymin=0, ymax=0.48,
+    xtick={-2,-1,0,1,2},
+    xticklabels={$\mu-2\sigma$, $\mu-\sigma$, $\mu$, $\mu+\sigma$, $\mu+2\sigma$},
+    ytick=\empty, tick label style={font=\tiny}
+]
+    \addplot[domain=-1:1, samples=40, fill=demreblue!20, draw=none] {0.3989*exp(-0.5*x^2)} \closedcycle;
+    \addplot[domain=-3.3:3.3, samples=75, very thick, m2purple] {0.3989*exp(-0.5*x^2)};
+    \node[font=\tiny\bfseries, demreblue] at (axis cs:0,0.22) {$68{,}3\,\%$};
+    \node[font=\tiny, darkgray, fill=white, fill opacity=0.88, text opacity=1, inner sep=1pt] at (axis cs:0,0.07) {$95{,}4\,\%$ en $[-2\sigma,+2\sigma]$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\textbf{Estandarización y Regla Empírica ($68{,}3$--$95{,}4$--$99{,}7$):}\par
+\begin{itemize}[leftmargin=1.2em, itemsep=2pt]
+    \item Transforma cualquier normal a estándar mediante $\mathbf{Z = \frac{X - \mu}{\sigma}}$.
+    \item \textbf{Simetría total respecto de $0$:} $P(Z \le 0) = 0{,}5$; \ $\mathbf{P(Z \le -z) = P(Z \ge z) = 1 - P(Z \le z)}$.
+    \item \textbf{Efecto de parámetros:} cambiar $\mu$ traslada horizontalmente la campana; disminuir $\sigma$ la vuelve más \textbf{alta y estrecha} (menos dispersa).
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.37\textwidth}
+\vspace{0pt}
+\begin{center}
+\textbf{\scriptsize Tabla Oficial DEMRE ($Z \sim N(0,1)$)}\\[3pt]
+\scriptsize
+\begin{tabular}{cc}
+\toprule
+$z$ & $P(Z \le z)$ \\
+\midrule
+$0{,}67$ & $0{,}749$ \\
+$0{,}99$ & $0{,}839$ \\
+$1{,}00$ & $0{,}841$ \\
+$1{,}15$ & $0{,}875$ \\
+$1{,}28$ & $0{,}900$ \\
+$1{,}64$ & $0{,}950$ \\
+$1{,}96$ & $0{,}975$ \\
+$2{,}00$ & $0{,}977$ \\
+$2{,}17$ & $0{,}985$ \\
+$2{,}32$ & $0{,}990$ \\
+$2{,}58$ & $0{,}995$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}
+\end{definicion}
+
+\newpage
+\begin{atajo}[Los 3 Movimientos Clave con la Tabla Oficial DEMRE]
+\begin{enumerate}[leftmargin=1.4em]
+    \item \textbf{Cola derecha $P(Z > z)$:} $1 - P(Z \le z)$ (la tabla siempre acumula desde $-\infty$ hasta $z$).
+    \item \textbf{Valor negativo $P(Z \le -z)$:} Por simetría es igual a la cola derecha de $+z$, es decir $\mathbf{1 - P(Z \le z)}$.
+    \item \textbf{Intervalo simétrico $P(-z \le Z \le z)$:} Equivale a $\mathbf{2\cdot P(Z \le z) - 1}$ (ej. para $z = 1{,}96$: $2(0{,}975) - 1 = 0{,}950 = 95\,\%$).
+\end{enumerate}
+\end{atajo}
+
+\begin{ejemplo}{1. Binomial PAES M2, estandarización y despeje inverso desde percentil}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item \textbf{Modelo Binomial:} Se responde al azar una prueba de $10$ preguntas Verdadero/Falso ($p = \frac{1}{2}$). ¿Probabilidad de acertar exactamente $6$?
+    \[
+        \mathbf{P(X = 6) = \binom{10}{6}\left(\frac{1}{2}\right)^6\left(\frac{1}{2}\right)^4}.
+    \]
+
+    \item \textbf{Cola negativa en tabla DEMRE:} Si $X \sim N(500,\; 100)$, calcula $P(X \le 372)$.
+    \begin{align*}
+        z &= \frac{372 - 500}{100} = -1{,}28 \\
+        P(Z \le -1{,}28) &= 1 - P(Z \le 1{,}28) = 1 - 0{,}900 = \mathbf{0{,}100}\;\;(10\,\%).
+    \end{align*}
+
+    \item \textbf{Despeje inverso de puntaje límite:} En $X \sim N(500,\; 50)$, ¿qué puntaje mínimo exige estar en el $10\,\%$ superior?\\
+    Acumular $90\,\%$ a la izquierda da $P(Z \le z) = 0{,}900 \implies z = 1{,}28$:
+    \[
+        X = \mu + z\cdot\sigma = 500 + 1{,}28\cdot 50 = \mathbf{564\text{ puntos}}.
+    \]
+\end{enumerate}
+\end{ejemplo}
+
+\begin{demretip}[¿Conviene usar $68{,}3\,\%$ o la Tabla Oficial?]
+Cuando el enunciado te entregue valores exactos de $z$ en la tabla oficial (como $z = 1{,}00 \to 0{,}841$, o $z = 2{,}00 \to 0{,}977$), utiliza siempre los decimales de la tabla ($84{,}1\,\%$ o $97{,}7\,\%$). Si te piden aproximación rápida para $\mu \pm k\sigma$, reconoce los referentes $68{,}3\,\%$, $95{,}4\,\%$ y $99{,}7\,\%$.
+\end{demretip}
+
+\end{document}

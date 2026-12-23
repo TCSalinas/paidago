@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-27.8 -254.6 279.0 288.6" width="279" height="289" role="img">
+
+<rect x="0.0" y="-31.9" width="31.9" height="31.9" rx="0.0" fill="none" stroke="#9aa5b4" stroke-width="1.1"/>
+<rect x="31.9" y="-95.8" width="63.8" height="63.8" rx="0.0" fill="none" stroke="#9aa5b4" stroke-width="1.1"/>
+<rect x="95.8" y="-223.4" width="127.7" height="127.7" rx="0.0" fill="none" stroke="#9aa5b4" stroke-width="1.1"/>
+<path d="M 0.0 -0.0 L 2.3 -0.1 L 4.5 -0.3 L 6.8 -0.7 L 9.0 -1.3 L 11.2 -2.0 L 13.3 -2.9 L 15.3 -3.9 L 17.3 -5.1 L 19.1 -6.4 L 20.9 -7.8 L 22.6 -9.3 L 24.1 -11.0 L 25.6 -12.8 L 26.9 -14.7 L 28.0 -16.6 L 29.0 -18.7 L 29.9 -20.8 L 30.6 -22.9 L 31.2 -25.1 L 31.6 -27.4 L 31.8 -29.6 L 31.9 -31.9" fill="none" stroke="#133565" stroke-width="2.1" stroke-linecap="round"/>
+<path d="M 31.9 -31.9 L 32.1 -36.5 L 32.6 -41.0 L 33.4 -45.5 L 34.5 -49.9 L 35.9 -54.2 L 37.7 -58.4 L 39.7 -62.5 L 42.1 -66.4 L 44.7 -70.2 L 47.5 -73.7 L 50.6 -77.1 L 54.0 -80.2 L 57.5 -83.0 L 61.2 -85.6 L 65.2 -88.0 L 69.2 -90.0 L 73.5 -91.7 L 77.8 -93.2 L 82.2 -94.3 L 86.7 -95.1 L 91.2 -95.6 L 95.8 -95.8" fill="none" stroke="#133565" stroke-width="2.1" stroke-linecap="round"/>
+<path d="M 95.8 -95.8 L 104.9 -96.1 L 113.9 -97.1 L 122.9 -98.7 L 131.7 -100.9 L 140.4 -103.8 L 148.8 -107.3 L 157.0 -111.4 L 164.8 -116.0 L 172.3 -121.2 L 179.4 -126.9 L 186.0 -133.2 L 192.3 -139.8 L 198.0 -146.9 L 203.2 -154.4 L 207.8 -162.2 L 211.9 -170.4 L 215.4 -178.8 L 218.3 -187.5 L 220.5 -196.3 L 222.1 -205.3 L 223.1 -214.3 L 223.4 -223.4" fill="none" stroke="#133565" stroke-width="2.1" stroke-linecap="round"/>
+<circle cx="0.0" cy="-0.0" r="2.24" fill="#133565" stroke="#133565" stroke-width="1.1"/>
+<text x="-7.9" y="13.4" fill="#133565" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">A</text>
+<text x="31.9" y="13.4" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">B</text>
+<circle cx="31.9" cy="-31.9" r="2.24" fill="#133565" stroke="#133565" stroke-width="1.1"/>
+<text x="24.0" y="-42.5" fill="#133565" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">C</text>
+<text x="95.8" y="-18.5" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">D</text>
+<circle cx="95.8" cy="-95.8" r="2.24" fill="#133565" stroke="#133565" stroke-width="1.1"/>
+<text x="87.9" y="-106.4" fill="#133565" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">E</text>
+<text x="223.4" y="-82.3" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">F</text>
+<circle cx="223.4" cy="-223.4" r="2.24" fill="#133565" stroke="#133565" stroke-width="1.1"/>
+<text x="231.3" y="-234.0" fill="#133565" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">G</text>
+</svg>

@@ -1,0 +1,151 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{paes_estilo}
+
+\setencabezadoMdos{PAES M2 \textbar\ Prob. y Est.}{Solucionario 11: Conteo y Combinatoria}
+
+\begin{document}
+
+\portadaMdos{SOLUCIONARIO DETALLADO PAES M2 \textbar\ MÓDULO 11}{Permutación y Combinatoria}{Claves oficiales y desarrollos paso a paso para los 17 ejercicios}
+
+\begin{center}
+\textbf{\color{m2purple}TABLA MAESTRA DE RESPUESTAS CORRECTAS}\\[4pt]
+\small
+\begin{tabular}{ccccccccc}
+\toprule
+\textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} \\
+\color{m2purple}\textbf{C} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{A} \\
+\midrule
+\textbf{10} & \textbf{11} & \textbf{12} & \textbf{13} & \textbf{14} & \textbf{15} & \textbf{16} & \textbf{17} & -- \\
+\color{m2purple}\textbf{B} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{C} & -- \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\seccionMdos{Resoluciones Paso a Paso}
+
+\begin{solucionMdos}{1}{C}
+\metadatosol{Mecanización}{Propuesto}
+Por Principio Multiplicativo: $4 \cdot 3 \cdot 2 = \mathbf{24}$ tenidas distintas.
+\end{solucionMdos}
+
+\begin{solucionMdos}{2}{A}
+\metadatosol{Mecanización}{Propuesto}
+Ordenar $5$ elementos distintos en línea recta es permutación simple:
+\[
+    P_5 = 5! = 5\cdot 4\cdot 3\cdot 2\cdot 1 = \mathbf{120}.
+\]
+\end{solucionMdos}
+
+\begin{solucionMdos}{3}{B}
+\metadatosol{Resolver Problemas}{Propuesto}
+Unimos a Sofía y Tomás en un bloque $[ST]$: ordenamos $4$ elementos ($3$ amigos sueltos más el bloque) de $4! = 24$ formas, y multiplicamos por $2! = 2$ formas internas ($ST$ o $TS$): $24 \cdot 2 = \mathbf{48}$.
+\end{solucionMdos}
+
+\begin{solucionMdos}{4}{D}
+\metadatosol{Resolver Problemas}{Propuesto}
+Permutación circular de $6$ elementos: fijamos una posición de referencia y permutamos las otras $5$:
+\[
+    P_{\text{circ}}(6) = (6 - 1)! = 5! = \mathbf{120}.
+\]
+\end{solucionMdos}
+
+\begin{solucionMdos}{5}{A}
+\metadatosol{Resolver Problemas}{Propuesto}
+\texttt{BANANA} tiene $6$ letras ($A$ aparece $3$ veces y $N$ aparece $2$ veces):
+\[
+    PR_6^{3,2} = \frac{6!}{3!\cdot 2!} = \frac{720}{6\cdot 2} = \mathbf{60}.
+\]
+\end{solucionMdos}
+
+\begin{solucionMdos}{6}{C}
+\metadatosol{Resolver Problemas}{Propuesto}
+Al ser cargos distintos, el orden \textbf{sí} importa (Variación sin repetición):
+\[
+    V_3^7 = 7 \cdot 6 \cdot 5 = \mathbf{210}.
+\]
+\end{solucionMdos}
+
+\begin{solucionMdos}{7}{B}
+\metadatosol{Mecanización}{Propuesto}
+Cada uno de los $4$ casilleros admite cualquiera de los $5$ dígitos con repetición: $5\cdot 5\cdot 5\cdot 5 = 5^4 = \mathbf{625}$.
+\end{solucionMdos}
+
+\begin{solucionMdos}{8}{D}
+\metadatosol{Mecanización}{Propuesto}
+Sin jerarquía de cargos no importa el orden (Combinación):
+\[
+    C_3^8 = \binom{8}{3} = \frac{8 \cdot 7 \cdot 6}{3 \cdot 2 \cdot 1} = \mathbf{56}.
+\]
+\end{solucionMdos}
+
+\begin{solucionMdos}{9}{A}
+\metadatosol{Resolver Problemas}{Propuesto}
+Combinamos elecciones independientes y multiplicamos:
+\[
+    \binom{6}{2}\cdot\binom{5}{2} = \frac{6\cdot 5}{2}\cdot\frac{5\cdot 4}{2} = 15 \cdot 10 = \mathbf{150}.
+\]
+\end{solucionMdos}
+
+\begin{solucionMdos}{10}{B}
+\metadatosol{Representar}{Propuesto}
+Cada subconjunto de $4$ puntos sobre la circunferencia define un único cuadrilátero convexo (no hay tres puntos colineales):
+\[
+    \binom{7}{4} = \binom{7}{3} = \frac{7\cdot 6\cdot 5}{6} = \mathbf{35}.
+\]
+\end{solucionMdos}
+
+\begin{solucionMdos}{11}{C}
+\metadatosol{Resolver Problemas}{Propuesto}
+Por complemento: Total de tríos menos los que tienen solo cartas rojas ($0$ negras):
+\[
+    \binom{7}{3} - \binom{4}{3} = 35 - 4 = \mathbf{31}.
+\]
+\end{solucionMdos}
+
+\begin{solucionMdos}{12}{D}
+\metadatosol{Resolver Problemas}{Propuesto}
+Desarrollamos la definición del número combinatorio ($n \ge 2$):
+\[
+    \frac{n(n - 1)}{2} = 21 \implies n(n - 1) = 42 = 7\cdot 6 \implies \mathbf{n = 7}.
+\]
+\end{solucionMdos}
+
+\begin{solucionMdos}{13}{A}
+\metadatosol{Resolver Problemas}{Propuesto}
+Dividimos casos favorables ($\binom{4}{2} = 6$) por casos totales ($\binom{10}{2} = 45$):
+\[
+    P = \frac{6}{45} = \mathbf{\frac{2}{15}}.
+\]
+\end{solucionMdos}
+
+\begin{solucionMdos}{14}{C}
+\metadatosol{Modelar}{Propuesto}
+$2$ vocales distintas: $5\cdot 4 = 20$ opciones. $2$ dígitos distintos: $10\cdot 9 = 90$ opciones. Total de patentes: $20 \cdot 90 = \mathbf{1.800}$.
+\end{solucionMdos}
+
+\begin{solucionMdos}{15}{B}
+\metadatosol{Resolver Problemas}{Propuesto}
+Para que sea par, la última cifra tiene $2$ opciones ($2$ o $4$). Para las centenas quedan $4$ dígitos y para las decenas $3$ restantes: $4\cdot 3\cdot 2 = \mathbf{24}$ números.
+\end{solucionMdos}
+
+\begin{solucionMdos}{16}{D}
+\metadatosol{Argumentar}{Propuesto}
+Al no haber restricciones por sexo, solo necesitamos conocer el tamaño total $n$ del grupo para aplicar $\binom{n}{3}$.
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{(1) por sí sola:} Da $n = 10 \implies \binom{10}{3} = 120$. \textbf{Suficiente.}
+    \item \textbf{(2) por sí sola:} Da $n = 6 + 4 = 10 \implies \binom{10}{3} = 120$. \textbf{Suficiente.}
+\end{itemize}
+\textbf{Conclusión:} \textbf{Cada una por sí sola, (1) ó (2)}.
+\end{solucionMdos}
+
+\begin{solucionMdos}{17}{C}
+\metadatosol{Argumentar}{Propuesto}
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{(1) por sí sola:} Aclara que los $3$ dígitos impares no se repiten ($5\cdot 4\cdot 3$), pero falta la cantidad de letras del alfabeto restringido. \textbf{Insuficiente.}
+    \item \textbf{(2) por sí sola:} Entrega las $4^2$ opciones de letras, pero falta saber si los dígitos se repiten. \textbf{Insuficiente.}
+    \item \textbf{Ambas juntas (1) y (2):} $(5\cdot 4\cdot 3)\cdot 4^2 = 960$ claves.
+\end{itemize}
+\textbf{Conclusión:} \textbf{Ambas juntas, (1) y (2)}.
+\end{solucionMdos}
+
+\end{document}

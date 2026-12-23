@@ -1,0 +1,180 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{estilo_1ro_medio}
+
+\setencabezado{1° Medio \textbar\ Prob. y Estadística}{Solucionario 06: Tablas y Nubes de Puntos}
+
+\begin{document}
+
+\portada{SOLUCIONARIO DETALLADO 1° MEDIO \textbar\ MÓDULO 06}{Tablas de Doble Entrada y Nubes de Puntos}{Respuestas clave y desarrollo escrito paso a paso (Preguntas 1 a 20)}
+
+\begin{center}
+\textbf{\color{azulinst}RESUMEN DE RESPUESTAS Y CLAVES}\\[4pt]
+\small
+\begin{tabular}{cccccccccc}
+\toprule
+\multicolumn{10}{c}{\textbf{Parte II: Selección Única (Preguntas 11 a 20)}} \\
+\midrule
+\textbf{11} & \textbf{12} & \textbf{13} & \textbf{14} & \textbf{15} & \textbf{16} & \textbf{17} & \textbf{18} & \textbf{19} & \textbf{20} \\
+\color{azulinst}\textbf{B} & \color{azulinst}\textbf{B} & \color{azulinst}\textbf{B} & \color{azulinst}\textbf{C} & \color{azulinst}\textbf{C} & \color{azulinst}\textbf{B} & \color{azulinst}\textbf{D} & \color{azulinst}\textbf{B} & \color{azulinst}\textbf{C} & \color{azulinst}\textbf{D} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\seccion{Parte I: Desarrollo Escrito Paso a Paso (Ejercicios 1 a 10)}
+
+\begin{solucion}{1}{Relación lineal positiva; punto aislado $(8, 50)$}
+\metadatosol{Construcción de nube de puntos y punto aislado}{OA 12}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Gráfico de los $8$ puntos:
+    \begin{center}
+    \begin{tikzpicture}[scale=0.56, >=Stealth]
+        \draw[step=1, softgray!90!gray, very thin] (0,0) grid (8.5,5.0);
+        \draw[->, thick, darkgray] (0,0) -- (8.8,0) node[right, font=\scriptsize] {Horas ($x$)};
+        \draw[->, thick, darkgray] (0,0) -- (0,5.2) node[above, font=\scriptsize] {Puntaje ($y$)};
+        \foreach \x in {1,2,3,4,5,6,7,8} {\node[below, font=\scriptsize] at (\x,0) {\x};}
+        \foreach \y/\lbl in {1/20, 2/40, 3/60, 4/80, 5/100} {\node[left, font=\scriptsize] at (0,\y) {\lbl};}
+        % y/20 en el eje vertical
+        \foreach \x/\y in {1/2.25, 2/2.6, 3/3.0, 4/3.3, 5/3.75, 6/4.0, 7/4.4} {\fill[azulinst] (\x,\y) circle (2.8pt);}
+        \draw[alerta, thick] (8,2.5) circle (6pt);
+        \fill[alerta] (8,2.5) circle (2.8pt);
+        \node[above left, font=\tiny\bfseries, alerta] at (8,2.2) {$(8, 50)$};
+    \end{tikzpicture}
+    \end{center}
+    \item La mayoría de los primeros $7$ estudiantes describe una \textbf{relación lineal positiva} (a más horas de estudio, mayor puntaje). El punto $\mathbf{(8, 50)}$ es un \textbf{punto aislado} porque rompe claramente la tendencia creciente esperada para alguien que estudió $8$ horas.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{2}{I: Lineal negativa; II: Nula; III: Lineal positiva; IV: No lineal}
+\metadatosol{Identificar tipo de relación en nube de puntos}{OA 12}
+\begin{itemize}
+    \item \textbf{Gráfico I:} Relación \textbf{lineal negativa} (cuando $x$ crece, $y$ decrece en línea casi recta).
+    \item \textbf{Gráfico II:} \textbf{Sin relación / nula} (puntos dispersos sin tendencia definida).
+    \item \textbf{Gráfico III:} Relación \textbf{lineal positiva} (cuando $x$ crece, $y$ crece alineado).
+    \item \textbf{Gráfico IV:} Relación \textbf{no lineal (curvilínea)} ($y$ sube hasta un máximo central y luego desciende).
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{3}{a) V; \; b) F; \; c) V; \; d) F}
+\metadatosol{Veracidad de aseveraciones desde nube de puntos}{OA 12}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item \textbf{Verdadera:} $7$ de los $8$ modelos bajan de forma alineada desde $(1, 18)$ hasta $(5, 6)$.
+    \item \textbf{Falsa:} solo \textbf{un} modelo tiene cilindrada mayor que $4\text{ L}$, ubicado en $x = 5\text{ L}$ (los puntos en $4\text{ L}$ son iguales a $4$, no mayores).
+    \item \textbf{Verdadera:} el punto rojo en $(4, 16)$ se escapa por arriba de la línea descendente general.
+    \item \textbf{Falsa:} el automóvil de $(5, 6)$ rinde $6\text{ km/L}$, valor menor que $8\text{ km/L}$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{4}{Ambas suben; grupo azul supera al naranjo; recta separadora $\approx y = 4x + 11$}
+\metadatosol{Comparación de dos poblaciones y recta separadora}{OA 13}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item \textbf{Similitud:} en ambas poblaciones existe relación lineal positiva (más horas implican mayor puntaje). \textbf{Diferencia:} para una misma cantidad de horas de práctica, el grupo con tutoría (azul) obtiene sistemáticamente unos $15$ puntos más que el grupo sin tutoría (naranjo).
+    \item Una recta intermedia pasa aproximadamente por $(1, 15)$ y $(6, 35)$ (en escala de puntaje real): su pendiente es $m = \frac{35 - 15}{6 - 1} = \frac{20}{5} = 4$, y su ecuación intuitiva es $\mathbf{y = 4x + 11}$ (deja todos los puntos azules arriba y todos los naranjos abajo).
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{5}{Pendiente $m = 4$; ecuación $y = 4x + 8$; estimación $40$ mil pesos}
+\metadatosol{Recta que mejor interpreta los datos}{OA 13}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Al unir $(1, 12)$ y $(6, 32)$, la recta pasa por el centro de toda la nube: los puntos $(2, 16)$ y $(4, 24)$ quedan sobre la recta y $(3, 19)$, $(5, 27)$ quedan $1$ unidad bajo ella.
+    \item Pendiente: $m = \dfrac{32 - 12}{6 - 1} = \dfrac{20}{5} = \mathbf{4}$. Como pasa por $(1, 12)$: $12 = 4(1) + n \implies n = 8$. Ecuación: $\mathbf{y = 4x + 8}$. \\
+    Estimación para $x = 8$ lotes: $y = 4(8) + 8 = \mathbf{40}$ ($\$40.000$).
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{6}{a) $A=18,\; B=18,\; C=28,\; D=46$; \; b) $35\,\%$; \; c) $46{,}\overline{6}\,\%$}
+\metadatosol{Tablas de doble entrada}{OA 13}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Fila Mañana: $A = 60 - (24 + 18) = \mathbf{18}$. \\
+    Columna Robótica: $B = 42 - 24 = \mathbf{18}$. \\
+    Fila Tarde: $C = 60 - (18 + 14) = \mathbf{28}$. \\
+    Total Deporte: $D = 18 + 28 = \mathbf{46}$ (comprobación: $42 + 32 + 46 = 120$ $\checkmark$).
+    \item Porcentaje de Robótica sobre el total: $\dfrac{42}{120} \cdot 100\,\% = \dfrac{7}{20} \cdot 100\,\% = \mathbf{35\,\%}$.
+    \item Porcentaje de Deporte dentro de la Tarde: $\dfrac{28}{60} \cdot 100\,\% = \dfrac{7}{15} \cdot 100\,\% = \mathbf{46{,}\overline{6}\,\%}$ ($\approx 46{,}7\,\%$).
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{7}{Relación lineal positiva ($m \approx 0{,}32$); predicción $\approx 8{,}8\text{ m}$}
+\metadatosol{Paso de tabla bivariada a nube de puntos y tendencia}{OA 12--13}
+Al graficar los seis puntos se observa una tendencia lineal positiva muy estrecha. Tomando aproximadamente los extremos $(6;\; 3{,}0)$ y $(20;\; 7{,}5)$:
+\[
+    m \approx \frac{7{,}5 - 3{,}0}{20 - 6} = \frac{4{,}5}{14} \approx 0{,}32\text{ m/cm}.
+\]
+Sumando $4\text{ cm}$ más desde $x = 20$ hasta $x = 24$, la altura sube aprox.\ $4 \cdot 0{,}32 \approx 1{,}28\text{ m}$, resultando una altura estimada cercana a $\mathbf{8{,}8\text{ m}}$ (aceptable entre $8{,}6\text{ m}$ y $9{,}0\text{ m}$).
+\end{solucion}
+
+\begin{solucion}{8}{Solo lectura $60\,\%$; Guías y resúmenes $80\,\%$}
+\metadatosol{Comparación mediante tablas de doble entrada}{OA 13}
+\begin{itemize}
+    \item Aprobación con «Solo lectura»: $\dfrac{24}{40} \cdot 100\,\% = \mathbf{60\,\%}$.
+    \item Aprobación con «Guías y resúmenes»: $\dfrac{48}{60} \cdot 100\,\% = \mathbf{80\,\%}$.
+\end{itemize}
+El método de \textbf{guías y resúmenes} mostró un porcentaje de aprobación $20$ puntos porcentuales superior en la muestra.
+\end{solucion}
+
+\begin{solucion}{9}{$P$ sobre la recta (Especie 1); $Q$ bajo la recta (Especie 2)}
+\metadatosol{Recta separadora en el plano}{OA 13}
+Evaluamos $y_{\text{recta}} = 0{,}5x + 10$:
+\begin{itemize}
+    \item Para $P(10, 18)$: $y_{\text{recta}} = 0{,}5(10) + 10 = 15$. Como $18 > 15$, $P$ queda \textbf{por encima} de la recta $\implies$ \textbf{Especie 1}.
+    \item Para $Q(20, 15)$: $y_{\text{recta}} = 0{,}5(20) + 10 = 20$. Como $15 < 20$, $Q$ queda \textbf{por debajo} de la recta $\implies$ \textbf{Especie 2}.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{10}{Asociación no implica causalidad (variable oculta: verano/calor)}
+\metadatosol{Análisis crítico de correlación}{OA 12}
+Que ambas variables suban juntas no significa que los helados causen accidentes. Existe una tercera variable oculta —la \textbf{temporada de verano / temperatura alta}— que provoca simultáneamente mayor asistencia a la playa (aumentando los rescates) y mayor consumo de helados.
+\end{solucion}
+
+\seccion{Parte II: Desarrollo de Selección Única (Preguntas 11 a 20)}
+
+\begin{solucion}{11}{B}
+\metadatosol{Tipo de relación en nubes de puntos}{OA 12}
+En el Gráfico B los puntos descienden alineados de izquierda a derecha, mostrando una correlación lineal negativa fuerte (A es positiva, C nula y D curvilínea).
+\end{solucion}
+
+\begin{solucion}{12}{B}
+\metadatosol{Aseveraciones y punto aislado}{OA 12}
+Los $9$ puntos siguen una relación lineal positiva ($y = 2x + 5$), mientras que $(9, 6)$ se aparta de la zona esperada ($2(9)+5 = 23$), por lo que es un punto aislado.
+\end{solucion}
+
+\begin{solucion}{13}{B}
+\metadatosol{Correlación negativa en contexto}{OA 12}
+Al aumentar la altitud sobre el nivel del mar, la temperatura del aire tiende a disminuir (relación negativa). Las otras tres alternativas describen relaciones positivas.
+\end{solucion}
+
+\begin{solucion}{14}{C}
+\metadatosol{Recta separadora}{OA 13}
+La frontera exacta entre la región $y > x + 2$ y la región $y < x + 2$ es la recta $\mathbf{y = x + 2}$.
+\end{solucion}
+
+\begin{solucion}{15}{C}
+\metadatosol{Estimación desde recta de ajuste}{OA 13}
+Evaluando $x = 5$ en $y = 3x + 8$: $y = 3(5) + 8 = 15 + 8 = \mathbf{23\,^\circ\text{C}}$.
+\end{solucion}
+
+\begin{solucion}{16}{B}
+\metadatosol{Porcentaje respecto al total en tabla}{OA 13}
+Hombres que prefieren café: $24$ de un total general de $80$ personas: $\dfrac{24}{80} \cdot 100\,\% = \dfrac{3}{10}\cdot 100\,\% = \mathbf{30\,\%}$.
+\end{solucion}
+
+\begin{solucion}{17}{D}
+\metadatosol{Porcentaje condicional por columna}{OA 13}
+Total de personas que prefieren Té $= 40$, de las cuales $28$ son mujeres: $\dfrac{28}{40}\cdot 100\,\% = \dfrac{7}{10}\cdot 100\,\% = \mathbf{70\,\%}$.
+\end{solucion}
+
+\begin{solucion}{18}{B}
+\metadatosol{Comparación de dos poblaciones}{OA 13}
+Para un mismo rango de edades, toda la nube Roja ($25$ a $35$) se ubica por encima de la nube Azul ($19$ a $24$).
+\end{solucion}
+
+\begin{solucion}{19}{C}
+\metadatosol{Ausencia de relación}{OA 12}
+Una nube amorfa distribuida uniformemente indica ausencia de asociación lineal entre ambas variables.
+\end{solucion}
+
+\begin{solucion}{20}{D}
+\metadatosol{Completar tabla de doble entrada}{OA 13}
+Si hay $18$ defectuosos en total y $12$ son de noche, en el Turno Día hay $18 - 12 = 6$ defectuosos. Como en el Turno Día se produjeron $85$ artículos en total, los buenos del Turno Día son $85 - 6 = \mathbf{79}$.
+\end{solucion}
+
+\end{document}

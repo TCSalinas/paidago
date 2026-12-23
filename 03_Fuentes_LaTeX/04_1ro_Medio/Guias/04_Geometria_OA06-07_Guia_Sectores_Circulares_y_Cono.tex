@@ -1,0 +1,160 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{estilo_1ro_medio}
+
+\setencabezado{Matemática 1° Medio \textbar\ Eje Geometría}{Guía 04: Sectores Circulares y Cono (OA 6 y OA 7)}
+
+\begin{document}
+
+\portada{GUÍA DE ESTUDIO 1° MEDIO \textbar\ MÓDULO 04}{Sectores, Segmentos Circulares y Cono}{10 preguntas de desarrollo escrito y 10 preguntas de selección única (20 ejercicios en total)}
+
+\begin{instrucciones}
+Revisa atentamente en cada ejercicio si debes dejar $\pi$ expresado o utilizar la aproximación $\pi = 3$. En la \textbf{Parte I (Desarrollo)} anota la fórmula utilizada, sustituye los datos con unidades y muestra cada paso hasta el resultado final.
+\end{instrucciones}
+
+\seccion{Parte I: Preguntas de Desarrollo Escrito}
+
+\pregunta{1}{OA 6 \textbar\ Sector circular con $\pi$ exacto} Calcula la longitud del arco, el \textbf{perímetro completo} y el área de un sector circular de radio $r = 12\text{ cm}$ y ángulo central $\alpha = 60^\circ$. Deja tu respuesta expresada en términos de $\pi$.
+
+\pregunta{2}{OA 6 \textbar\ Problema de perímetro y área usando $\pi = 3$} En un parque se construye un jardín con forma de sector circular de diámetro $20\text{ m}$ y ángulo central de $90^\circ$. Considerando $\pi = 3$:
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item ¿Cuántos metros de reja se necesitan para cercar \textbf{todo el contorno} del jardín (incluyendo los dos tramos rectos)?
+    \item ¿Cuál es la superficie de pasto del jardín en $\text{m}^2$?
+\end{enumerate}
+
+\pregunta{3}{OA 6 \textbar\ Segmento circular y cuerda} En el círculo de radio $r = 6\text{ cm}$ adjunto se ha sombreado el segmento circular limitado por la cuerda $\overline{AB}$ y un ángulo central de $90^\circ$:
+\begin{center}
+\begin{tikzpicture}[scale=0.68]
+    \draw[dashed, gray] (0,0) circle (2.0);
+    \draw[thick, azulinst] (0,0) -- (2.0,0) (0,0) -- (0,2.0);
+    \filldraw[fill=azulinst!22, draw=azulinst, thick] (2.0,0) arc (0:90:2.0) -- cycle;
+    \draw[azulinst] (0,0.32) -- (0.32,0.32) -- (0.32,0);
+    \node[below left, font=\scriptsize] at (0,0) {$O$};
+    \node[right, font=\scriptsize] at (2.0,0) {$A$};
+    \node[above, font=\scriptsize] at (0,2.0) {$B$};
+    \node[below, font=\scriptsize] at (1.0,0) {$6\text{ cm}$};
+    \node[left, font=\scriptsize] at (0,1.0) {$6\text{ cm}$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Calcula la longitud exacta de la cuerda $\overline{AB}$.
+    \item Calcula el área del segmento circular dejando $\pi$ expresado, y luego aproxímala usando $\pi = 3$.
+\end{enumerate}
+
+\pregunta{4}{OA 6 \textbar\ Problema cotidiano con sectores usando $\pi = 3$} Un limpiaparabrisas barre un ángulo de $120^\circ$ sobre un vidrio. La goma limpiadora cubre desde una distancia de $10\text{ cm}$ hasta $40\text{ cm}$ respecto del pivote de giro. Considerando $\pi = 3$, calcula el área del vidrio limpiada en una pasada.
+
+\pregunta{5}{OA 7 \textbar\ Superficie y volumen de cono con $\pi$ exacto} Un cono circular recto tiene radio basal $r = 6\text{ cm}$ y altura $h = 8\text{ cm}$. Dejando $\pi$ expresado, calcula paso a paso:
+\[
+    \text{a) Generatriz } g \qquad\quad \text{b) Área lateral} \qquad\quad \text{c) Área total} \qquad\quad \text{d) Volumen}
+\]
+
+\pregunta{6}{OA 7 \textbar\ Red plana del cono} Para confeccionar un gorro cónico de cartulina (sin base inferior) se recorta un sector circular de radio $g = 12\text{ cm}$ y ángulo central $\theta = 120^\circ$.
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Calcula el largo del arco del sector en función de $\pi$.
+    \item Al unir los dos radios rectos del sector para cerrar el cono, el arco pasa a ser el perímetro de la base. Determina el radio $r$ de la base del gorro.
+    \item Calcula el área de cartulina utilizada en el manto dejando $\pi$ expresado y también usando $\pi = 3$.
+\end{enumerate}
+
+\pregunta{7}{OA 7 \textbar\ Volumen del cono en contexto usando $\pi = 3$} Un montón de ripio formado al descargar un camión adopta forma cónica de $8\text{ m}$ de diámetro en el suelo y $3\text{ m}$ de altura. Usando $\pi = 3$:
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item ¿Cuántos metros cúbicos de ripio contiene el montón?
+    \item Si un trabajador retira el ripio con una carretilla de capacidad $0{,}25\text{ m}^3$ por viaje, ¿cuántos viajes completos necesita para mover todo el montón?
+\end{enumerate}
+
+\pregunta{8}{OA 7 \textbar\ Comparación entre cilindro y cono} Un envase cilíndrico y un envase cónico tienen ambos igual radio basal $r = 5\text{ cm}$ e igual altura $h = 12\text{ cm}$. Dejando $\pi$ expresado:
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Calcula el volumen de cada cuerpo y la diferencia entre ambos volúmenes.
+    \item Determina la generatriz del cono y su área lateral.
+\end{enumerate}
+
+\pregunta{9}{OA 7 \textbar\ Cálculo inverso de altura usando $\pi = 3$} Se desea fabricar un embudo cónico (abierto arriba y sellado en la punta) cuyo radio superior mide $r = 10\text{ cm}$, de modo que su capacidad total sea exactamente de $1\text{ litro}$ ($1.000\text{ cm}^3$). Usando $\pi = 3$, calcula qué altura $h$ debe tener el embudo.
+
+\pregunta{10}{OA 7 \textbar\ Variación de radio y altura en el volumen} Un cono tiene radio $r$ y altura $h$. Demuestra algebraicamente qué ocurre con su volumen $V = \frac{1}{3}\pi r^2 h$ en cada caso:
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Si el radio se duplica y la altura se reduce a la mitad.
+    \item Si el radio se reduce a la mitad y la altura se cuadruplica.
+\end{enumerate}
+
+\newpage
+\seccion{Parte II: Preguntas de Selección Única}
+
+\pregunta{11}{OA 6 \textbar\ Área de sector circular} ¿Cuál es el área de un sector circular de radio $6\text{ cm}$ y ángulo central $120^\circ$?
+\begin{opcionescols}[4]
+    \item $4\pi\text{ cm}^2$
+    \item $6\pi\text{ cm}^2$
+    \item $12\pi\text{ cm}^2$
+    \item $24\pi\text{ cm}^2$
+\end{opcionescols}
+
+\pregunta{12}{OA 6 \textbar\ Perímetro de un sector} Usando $\pi = 3$, ¿cuál es el \textbf{perímetro total} de un sector circular de radio $8\text{ cm}$ y ángulo central $90^\circ$?
+\begin{opcionescols}[4]
+    \item $12\text{ cm}$
+    \item $20\text{ cm}$
+    \item $28\text{ cm}$
+    \item $48\text{ cm}$
+\end{opcionescols}
+
+\pregunta{13}{OA 6 \textbar\ Propiedad proporcional en sectores} Si en un mismo círculo se duplica el ángulo central $\alpha$ de un sector circular (manteniendo $2\alpha \le 360^\circ$), ¿cuál de las siguientes magnitudes \textbf{también se duplica siempre}?
+\begin{opciones}
+    \item El perímetro total del sector circular.
+    \item El área del sector circular.
+    \item La longitud de la cuerda que une los extremos del arco.
+    \item El área del triángulo formado por los dos radios y la cuerda.
+\end{opciones}
+
+\pregunta{14}{OA 6 \textbar\ Segmento circular de $60^\circ$} En una circunferencia de radio $6\text{ cm}$, se traza un ángulo central de $60^\circ$. ¿Cuál es el área exacta del segmento circular comprendido entre la cuerda y el arco?
+\begin{opcionescols}[2]
+    \item $(6\pi - 9\sqrt{3})\text{ cm}^2$
+    \item $(12\pi - 9\sqrt{3})\text{ cm}^2$
+    \item $(6\pi - 18\sqrt{3})\text{ cm}^2$
+    \item $(6\pi - 18)\text{ cm}^2$
+\end{opcionescols}
+
+\pregunta{15}{OA 6 \textbar\ Ángulo central desde el área} En un círculo cuya área total es $72\text{ cm}^2$, un sector circular tiene un área de $12\text{ cm}^2$. ¿Cuánto mide su ángulo central?
+\begin{opcionescols}[4]
+    \item $30^\circ$
+    \item $45^\circ$
+    \item $60^\circ$
+    \item $72^\circ$
+\end{opcionescols}
+
+\pregunta{16}{OA 7 \textbar\ Volumen del cono con $\pi = 3$} Usando $\pi = 3$, ¿cuál es el volumen de un cono de radio basal $3\text{ cm}$ y altura $10\text{ cm}$?
+\begin{opcionescols}[4]
+    \item $30\text{ cm}^3$
+    \item $90\text{ cm}^3$
+    \item $180\text{ cm}^3$
+    \item $270\text{ cm}^3$
+\end{opcionescols}
+
+\pregunta{17}{OA 7 \textbar\ Área total del cono} Un cono circular recto tiene altura $12\text{ cm}$ y radio basal $5\text{ cm}$. ¿Cuál es su \textbf{área total} de superficie?
+\begin{opcionescols}[4]
+    \item $60\pi\text{ cm}^2$
+    \item $65\pi\text{ cm}^2$
+    \item $85\pi\text{ cm}^2$
+    \item $90\pi\text{ cm}^2$
+\end{opcionescols}
+
+\pregunta{18}{OA 7 \textbar\ Ángulo del manto en la red del cono} Se quiere construir un cono cerrado cuyo radio basal mide $3\text{ cm}$ y cuya generatriz mide $9\text{ cm}$. Al dibujar su red plana, ¿qué ángulo central debe tener el sector circular del manto?
+\begin{opcionescols}[4]
+    \item $90^\circ$
+    \item $120^\circ$
+    \item $135^\circ$
+    \item $150^\circ$
+\end{opcionescols}
+
+\pregunta{19}{OA 7 \textbar\ Relación cilindro–cono} Un recipiente cilíndrico y uno cónico tienen exactamente el mismo radio basal y la misma altura. Si la capacidad del cilindro es $270\text{ cm}^3$, ¿cuál es la capacidad del cono?
+\begin{opcionescols}[4]
+    \item $45\text{ cm}^3$
+    \item $90\text{ cm}^3$
+    \item $135\text{ cm}^3$
+    \item $810\text{ cm}^3$
+\end{opcionescols}
+
+\pregunta{20}{OA 7 \textbar\ Lona de carpa cónica con $\pi = 3$} Una carpa con forma de cono tiene un radio basal de $3\text{ m}$ y una generatriz de $5\text{ m}$. Si se confecciona con lona únicamente su superficie lateral (sin piso) y se considera $\pi = 3$, ¿cuántos $\text{m}^2$ de lona se utilizan?
+\begin{opcionescols}[4]
+    \item $36\text{ m}^2$
+    \item $45\text{ m}^2$
+    \item $72\text{ m}^2$
+    \item $90\text{ m}^2$
+\end{opcionescols}
+
+\end{document}

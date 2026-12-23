@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-27.2 -174.1 517.8 233.8" width="518" height="234" role="img">
+<defs><marker id="arr-fb48493383-334155" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155"/></marker></defs>
+<text x="213.0" y="0.0" fill="#334155" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">x</text>
+<path d="M -9.3 -0.0 L 205.1 -0.0" fill="none" stroke="#334155" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-fb48493383-334155)"/>
+<text x="0.0" y="-153.6" fill="#334155" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">y</text>
+<path d="M 0.0 9.3 L 0.0 -143.0" fill="none" stroke="#334155" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-fb48493383-334155)"/>
+<text x="31.1" y="12.7" fill="#132238" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">1</text>
+<text x="62.2" y="12.7" fill="#132238" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">2</text>
+<text x="93.2" y="12.7" fill="#132238" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">3</text>
+<text x="124.3" y="12.7" fill="#132238" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">4</text>
+<text x="155.4" y="12.7" fill="#132238" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">5</text>
+<text x="186.5" y="12.7" fill="#132238" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">6</text>
+<text x="-7.9" y="-31.1" fill="#132238" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">1</text>
+<text x="-7.9" y="-62.2" fill="#132238" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">2</text>
+<text x="-7.9" y="-93.2" fill="#132238" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">3</text>
+<text x="-7.9" y="-124.3" fill="#132238" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">4</text>
+<path d="M 0.0 -31.1 L 62.2 -0.0" fill="none" stroke="#1b6e4b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="54.5" y="-14.0" fill="#1b6e4b" font-size="9.5" font-weight="600" font-style="normal" text-anchor="start" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">c = 2</text>
+<path d="M 0.0 -62.2 L 124.3 -0.0" fill="none" stroke="#133565" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="94.9" y="-26.4" fill="#133565" font-size="9.5" font-weight="600" font-style="normal" text-anchor="start" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">c = 4</text>
+<path d="M 0.0 -93.2 L 186.5 -0.0" fill="none" stroke="#c8431a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="135.3" y="-38.9" fill="#c8431a" font-size="9.5" font-weight="600" font-style="normal" text-anchor="start" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">c = 6</text>
+<text x="99.5" y="34.2" fill="#133565" font-size="9.2" font-weight="600" font-style="normal" text-anchor="middle" font-family="IBM Plex Sans, system-ui, sans-serif"><tspan x="99.5" dy="0.0">Haz de paralelas: f(x,y)=x+2y=c</tspan><tspan x="99.5" dy="11.5">Pendiente común m = -a/b = -1/2</tspan></text>
+<rect x="298.4" y="-127.4" width="174.0" height="118.1" rx="0.0" fill="none" stroke="#334155" stroke-width="1.5"/>
+<path d="M 320.1 -15.5 L 320.1 -121.2" fill="none" stroke="#133565" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 341.9 -15.5 L 341.9 -121.2" fill="none" stroke="#133565" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 363.6 -15.5 L 363.6 -121.2" fill="none" stroke="#133565" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 413.4 -15.5 L 413.4 -121.2" fill="none" stroke="#b4232c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 422.7 -15.5 L 422.7 -121.2" fill="none" stroke="#b4232c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 432.0 -15.5 L 432.0 -121.2" fill="none" stroke="#b4232c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 441.3 -15.5 L 441.3 -121.2" fill="none" stroke="#b4232c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 450.7 -15.5 L 450.7 -121.2" fill="none" stroke="#b4232c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 460.0 -15.5 L 460.0 -121.2" fill="none" stroke="#b4232c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="341.9" y="-71.5" fill="#133565" font-size="10.5" font-weight="600" font-style="normal" text-anchor="middle" font-family="IBM Plex Sans, system-ui, sans-serif"><tspan x="341.9" dy="0.0">Líneas</tspan><tspan x="341.9" dy="13.1">espaciadas</tspan></text>
+<text x="436.7" y="-71.5" fill="#b4232c" font-size="10.5" font-weight="600" font-style="normal" text-anchor="middle" font-family="IBM Plex Sans, system-ui, sans-serif"><tspan x="436.7" dy="0.0">Líneas</tspan><tspan x="436.7" dy="13.1">juntas</tspan></text>
+<text x="341.9" y="0.0" fill="#133565" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">Pendiente suave</text>
+<text x="436.7" y="0.0" fill="#b4232c" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">Mayor pendiente</text>
+<text x="385.4" y="34.2" fill="#334155" font-size="9.2" font-weight="600" font-style="normal" text-anchor="middle" font-family="IBM Plex Sans, system-ui, sans-serif"><tspan x="385.4" dy="0.0">Lectura de líneas de nivel</tspan><tspan x="385.4" dy="11.5">(igual desnivel Δ c)</tspan></text>
+</svg>

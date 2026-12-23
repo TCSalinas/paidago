@@ -1,0 +1,342 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{paes_estilo}
+
+\setencabezadoMdos{PAES M2 \textbar\ Estudio Express}{Guía Selección Clases 06 a 12}
+
+\begin{document}
+
+\portadaMdos{ESTUDIO EXPRESS PAES M2 \textbar\ CLASES 06 A 12}{Selección de Alto Rendimiento: Homotecia a Distribución Normal}{30 ejercicios clave (23 selección múltiple + 7 Suficiencia de Datos, incluyendo 6 oficiales PAES M2 2026)}
+
+\begin{instrucciones}
+Esta guía condensa los \textbf{30 mejores ejercicios} de las clases \textbf{06 a 12} de PAES M2 (desde Homotecia y Semejanza hasta Modelos Binomial y Distribución Normal), seleccionados por su alto peso en la prueba real, variedad de estrategias y trampas clásicas DEMRE. Resuelve sin calculadora en un bloque de \textbf{75 a 90 minutos} (o en dos bloques: Geometría 1--16 y Probabilidad/Estadística 17--30) y corrige con el solucionario separado.
+\end{instrucciones}
+
+\begin{suficienciabox}
+En las preguntas de Suficiencia de Datos no se pide calcular el valor final, sino decidir si los datos del enunciado junto con \textbf{(1)} y/o \textbf{(2)} bastan para responder. Evalúa siempre \textbf{(1)} por sí sola y luego \textbf{(2)} por separado antes de juntarlas.
+\end{suficienciabox}
+
+% ============================================================================
+% PARTE I: GEOMETRÍA M2 (CLASES 06 A 09)
+% ============================================================================
+\seccionMdos{Clase 06: Homotecia y Semejanza (Preguntas 1 a 4)}
+
+\preguntaMdos{1}{M06 \textbar\ Resolver Problemas} El punto $A(5, 1)$ se transforma en $A'(-4, 7)$ mediante una homotecia de razón $k = -2$. ¿Cuáles son las coordenadas del centro de homotecia $O$?
+\begin{opcionescols}[4]
+    \item $(2,\; 3)$
+    \item $(3,\; 2)$
+    \item $(1,\; 4)$
+    \item $(-2,\; 5)$
+\end{opcionescols}
+
+\par\needspace{12\baselineskip}
+\preguntaMdos{2}{M06 \textbar\ PAES M2 Regular 2026 (Adaptada)} Un lente de un proyector se ubica a $1{,}2\text{ m}$ de un muro y proyecta una imagen rectangular de $0{,}8\text{ m}$ de ancho por $0{,}6\text{ m}$ de alto. Si el muro mide exactamente $2{,}4\text{ m}$ de ancho por $1{,}8\text{ m}$ de alto y la proyección permanece centrada desde el punto focal del lente, ¿cuál es la distancia máxima a la que puede ubicarse el proyector respecto del muro sin excederlo?
+\begin{center}
+\begin{tikzpicture}[scale=0.76]
+    \fill[m2purple] (0,0.9) circle (2.2pt) node[left=3pt, font=\scriptsize\bfseries] {Lente};
+    \draw[dashed, gray] (0,0.9) -- (3.0,1.5) -- (5.4,1.98);
+    \draw[dashed, gray] (0,0.9) -- (3.0,0.3) -- (5.4,-0.18);
+    \fill[demreblue!18] (3.0,0.3) rectangle (3.12,1.5);
+    \draw[thick, demreblue] (3.0,0.3) -- (3.0,1.5);
+    \node[above=6pt, font=\scriptsize\bfseries, demreblue] at (2.8,1.5) {Img: $0{,}8\times 0{,}6\text{ m}$};
+    \draw[very thick, estrategaorange] (5.4,-0.18) -- (5.4,1.98);
+    \node[above=3pt, font=\scriptsize\bfseries, estrategaorange!90!black] at (5.4,1.98) {Muro: $2{,}4\times 1{,}8\text{ m}$};
+    \draw[<->, darkgray] (0,-0.45) -- (3.0,-0.45) node[midway, below=2pt, font=\scriptsize] {$1{,}2\text{ m}$};
+    \draw[<->, estrategaorange!90!black] (0,-1.05) -- (5.4,-1.05) node[midway, below=2pt, font=\scriptsize\bfseries] {$d_{\text{máx}}$};
+\end{tikzpicture}
+\end{center}
+\begin{opcionescols}[4]
+    \item $6\text{ m}$
+    \item $4{,}8\text{ m}$
+    \item $4\text{ m}$
+    \item $3{,}6\text{ m}$
+\end{opcionescols}
+
+\preguntaMdos{3}{M06 \textbar\ Argumentar} Si a un polígono se le aplica una homotecia tal que su perímetro aumenta en un $50\,\%$, ¿en qué porcentaje aumenta su área respecto del área original?
+\begin{opcionescols}[4]
+    \item $50\,\%$
+    \item $125\,\%$
+    \item $150\,\%$
+    \item $225\,\%$
+\end{opcionescols}
+
+\par\needspace{10\baselineskip}
+\preguntaMdos{4}{M06 \textbar\ Suficiencia de Datos} Mediante una homotecia centrada en $O$, un punto $A$ se transforma en $A'$. Se puede determinar el valor exacto (con su signo) de la razón de homotecia $k$, si se sabe que:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+    \item $OA = 5\text{ cm}$ y $OA' = 10\text{ cm}$.
+    \item $A'$ se encuentra en el lado opuesto de $O$ respecto del punto $A$.
+\end{enumerate}
+\opcionesSuficiencia
+
+% ----------------------------------------------------------------------------
+\seccionMdos{Clase 07: Razones Trigonométricas en Triángulo Rectángulo (Preguntas 5 a 8)}
+
+\preguntaMdos{5}{M07 \textbar\ Resolver Problemas} Si $\alpha$ es un ángulo agudo tal que $\cos(\alpha) = \dfrac{3}{5}$, ¿cuál es el valor de $\sen(\alpha) + \tan(\alpha)$?
+\begin{opcionescols}[4]
+    \item $\dfrac{7}{5}$
+    \item $\dfrac{32}{15}$
+    \item $\dfrac{16}{15}$
+    \item $\dfrac{4}{3}$
+\end{opcionescols}
+
+\par\needspace{11\baselineskip}
+\preguntaMdos{6}{M07 \textbar\ Resolver Problemas} Desde lo alto de un faro de $30\sqrt{3}\text{ m}$ de altura sobre el nivel del mar, se divisa un bote con un ángulo de depresión de $30^\circ$.
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+    \draw[thick, demreblue] (0,0) -- (4.8,0);
+    \draw[very thick, darkgray] (0,0) -- (0,2.2) node[midway, left, font=\tiny\bfseries] {$30\sqrt{3}\text{ m}$};
+    \draw[dashed, gray] (0,2.2) -- (3.0,2.2);
+    \draw[thick, estrategaorange] (0,2.2) -- (4.5,0);
+    \fill[m2purple] (4.5,0) circle (2pt) node[above right, font=\tiny\bfseries] {Bote};
+    \draw[thick, m2purple] (1.1,2.2) arc (0:-26:1.1) node[midway, right=2pt, font=\tiny\bfseries] {$30^\circ$};
+    \node[below, font=\tiny] at (2.25,0) {$d$};
+\end{tikzpicture}
+\end{center}
+¿A qué distancia horizontal $d$ de la base del faro se encuentra el bote?
+\begin{opcionescols}[4]
+    \item $30\text{ m}$
+    \item $30\sqrt{3}\text{ m}$
+    \item $60\text{ m}$
+    \item $90\text{ m}$
+\end{opcionescols}
+
+\preguntaMdos{7}{M07 \textbar\ Resolver Problemas} Desde un punto $A$ en terreno plano se observa la cima de una torre con elevación de $30^\circ$. Al caminar $40\text{ m}$ en línea recta hacia la base hasta el punto $B$, el nuevo ángulo de elevación es $60^\circ$. ¿Cuál es la altura de la torre?
+\begin{opcionescols}[4]
+    \item $20\text{ m}$
+    \item $40\sqrt{3}\text{ m}$
+    \item $20\sqrt{3}\text{ m}$
+    \item $10\sqrt{3}\text{ m}$
+\end{opcionescols}
+
+\par\needspace{10\baselineskip}
+\preguntaMdos{8}{M07 \textbar\ Suficiencia de Datos} En un triángulo rectángulo $ABC$, recto en $C$, uno de sus ángulos agudos mide $\alpha$. Se puede calcular el valor numérico exacto de $\cos(\alpha)$, si se conoce que:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+    \item $\sen(\alpha) = \dfrac{5}{13}$
+    \item la hipotenusa $\overline{AB}$ mide $26\text{ cm}$.
+\end{enumerate}
+\opcionesSuficiencia
+
+% ----------------------------------------------------------------------------
+\seccionMdos{Clase 08: Relaciones Métricas en la Circunferencia (Preguntas 9 a 12)}
+
+\preguntaMdos{9}{M08 \textbar\ Resolver Problemas} En la circunferencia de centro $O$, la recta tangente en $A$ forma con la cuerda $\overline{AB}$ un ángulo semiinscrito de $54^\circ$. ¿Cuánto mide el ángulo central $\measuredangle AOB$ que subtiende el mismo arco menor $\widehat{AB}$?
+\begin{opcionescols}[4]
+    \item $27^\circ$
+    \item $54^\circ$
+    \item $90^\circ$
+    \item $108^\circ$
+\end{opcionescols}
+
+\preguntaMdos{10}{M08 \textbar\ Resolver Problemas} Desde un punto exterior $P$ se trazan dos secantes a una circunferencia: una corta en $A$ y $B$ con tramo exterior $PA = 6\text{ cm}$ y cuerda interior $AB = 10\text{ cm}$; la otra corta en $C$ y $D$ con tramo exterior $PC = 4\text{ cm}$. ¿Cuánto mide la cuerda interior $\overline{CD}$?
+\begin{opcionescols}[4]
+    \item $15\text{ cm}$
+    \item $24\text{ cm}$
+    \item $16\text{ cm}$
+    \item $20\text{ cm}$
+\end{opcionescols}
+
+\preguntaMdos{11}{M08 \textbar\ Resolver Problemas} Desde un punto $P$ exterior a una circunferencia de diámetro $10\text{ cm}$ se traza una tangente $\overline{PT}$ de longitud $12\text{ cm}$ y una secante que pasa por el centro $O$ de la circunferencia. ¿Cuánto mide el segmento exterior de esa secante desde $P$ hasta el primer punto de corte?
+\begin{opcionescols}[4]
+    \item $8\text{ cm}$
+    \item $6\text{ cm}$
+    \item $10\text{ cm}$
+    \item $12\text{ cm}$
+\end{opcionescols}
+
+\par\needspace{10\baselineskip}
+\preguntaMdos{12}{M08 \textbar\ PAES M2 Regular 2026 (Adaptada) \textbar\ Suficiencia} En una circunferencia, dos cuerdas $\overline{AB}$ y $\overline{CD}$ se intersectan en el punto interior $E$, cumpliéndose $CE = 3\text{ cm}$ y $ED = 12\text{ cm}$. Se puede determinar la medida exacta de la cuerda completa $\overline{AB}$, si se sabe que:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+    \item $AE = EB$
+    \item $AE = 6\text{ cm}$
+\end{enumerate}
+\opcionesSuficiencia
+
+% ----------------------------------------------------------------------------
+\seccionMdos{Clase 09: Esferas y Rectas en el Plano (Preguntas 13 a 16)}
+
+\preguntaMdos{13}{M09 \textbar\ Argumentar} Si el radio de una esfera se duplica, ¿en qué porcentajes aumentan respectivamente su superficie y su volumen respecto de los originales?
+\begin{opcionescols}[2]
+    \item $200\,\%$ y $400\,\%$
+    \item $400\,\%$ y $800\,\%$
+    \item $300\,\%$ y $700\,\%$
+    \item $100\,\%$ y $300\,\%$
+\end{opcionescols}
+
+\preguntaMdos{14}{M09 \textbar\ Modelar} Un estanque industrial está formado por un cilindro recto de radio $2\text{ m}$ y altura $5\text{ m}$, cerrado en ambos extremos por dos casquetes semiesféricos de radio $2\text{ m}$. ¿Cuál es la capacidad volumétrica total del estanque?
+\begin{opcionescols}[4]
+    \item $\dfrac{92\pi}{3}\text{ m}^3$
+    \item $\dfrac{64\pi}{3}\text{ m}^3$
+    \item $28\pi\text{ m}^3$
+    \item $\dfrac{80\pi}{3}\text{ m}^3$
+\end{opcionescols}
+
+\preguntaMdos{15}{M09 \textbar\ Resolver Problemas} ¿Cuál es la ecuación principal de la recta perpendicular a $2x - 3y = 6$ que pasa por el punto $(4, 1)$?
+\begin{opcionescols}[4]
+    \item $y = \dfrac{2}{3}x - \dfrac{5}{3}$
+    \item $y = -\dfrac{3}{2}x + 1$
+    \item $y = -\dfrac{3}{2}x + 7$
+    \item $y = \dfrac{3}{2}x - 5$
+\end{opcionescols}
+
+\preguntaMdos{16}{M09 \textbar\ Resolver Problemas} ¿A qué distancia del origen $(0, 0)$ se encuentra el punto de intersección de las rectas $y = 2x + 1$ e $y = -x + 7$?
+\begin{opcionescols}[4]
+    \item $7$
+    \item $\sqrt{21}$
+    \item $\sqrt{27}$
+    \item $\sqrt{29}$
+\end{opcionescols}
+
+% ============================================================================
+% PARTE II: PROBABILIDAD Y ESTADÍSTICA M2 (CLASES 10 A 12)
+% ============================================================================
+\seccionMdos{Clase 10: Medidas de Dispersión y Probabilidad Condicional (Preguntas 17 a 21)}
+
+\preguntaMdos{17}{M10 \textbar\ Resolver Problemas} La desviación estándar de una variable $X$ es $\sigma_X = 3$. Si se define la nueva variable $Y = -2X + 10$, ¿cuáles son respectivamente la desviación estándar ($\sigma_Y$) y la varianza ($\sigma_Y^2$) de $Y$?
+\begin{opcionescols}[4]
+    \item $-6$ y $36$
+    \item $16$ y $256$
+    \item $6$ y $36$
+    \item $6$ y $18$
+\end{opcionescols}
+
+\preguntaMdos{18}{M10 \textbar\ Argumentar} Una empresa compara los sueldos de dos departamentos: en \textbf{Finanzas}, el promedio es $\$50.000$ semanales con desviación estándar $\$5.000$; en \textbf{Logística}, el promedio es $\$100.000$ con desviación estándar $\$8.000$. ¿Qué departamento presenta sueldos más homogéneos (menor variabilidad relativa)?
+\begin{opciones}
+    \item Finanzas, porque su desviación estándar absoluta es menor.
+    \item Ambos son igual de homogéneos al tener promedios distintos.
+    \item Finanzas, porque su coeficiente de variación es $0{,}20$.
+    \item Logística, porque su coeficiente de variación ($0{,}08$) es menor que el de Finanzas ($0{,}10$).
+\end{opciones}
+
+\preguntaMdos{19}{M10 \textbar\ PAES M2 Regular 2026} De acuerdo con una encuesta realizada a $3.000$ personas, $1.830$ de ellas manifiestan estar conformes con una política comunal, mientras que el resto manifiesta no estar conforme. Si se seleccionan al azar dos personas distintas de las encuestadas, ¿cuál es la probabilidad de que \textbf{solo una} de ellas esté conforme?
+\begin{opcionescols}[4]
+    \item $\dfrac{1.830}{3.000}$
+    \item $\dfrac{1.830}{3.000} \cdot \dfrac{1.170}{3.000}$
+    \item $\dfrac{1.830}{3.000} \cdot \dfrac{1.170}{2.999}$
+    \item $\dfrac{3.660}{3.000} \cdot \dfrac{1.170}{2.999}$
+\end{opcionescols}
+
+\preguntaMdos{20}{M10 \textbar\ Modelar} En una fábrica, la máquina $M_1$ produce el $60\,\%$ de las piezas con un $5\,\%$ de defectuosas, mientras que la máquina $M_2$ produce el $40\,\%$ restante con un $10\,\%$ de defectuosas. Si se selecciona una pieza al azar y resulta ser defectuosa, ¿cuál es la probabilidad de que haya sido fabricada por $M_2$?
+\begin{opcionescols}[4]
+    \item $\dfrac{3}{7}$
+    \item $\dfrac{4}{7}$
+    \item $\dfrac{1}{10}$
+    \item $\dfrac{2}{5}$
+\end{opcionescols}
+
+\par\needspace{10\baselineskip}
+\preguntaMdos{21}{M10 \textbar\ PAES M2 Regular 2026 \textbar\ Suficiencia} Se puede determinar que el promedio de un grupo de datos positivos $A$ es mayor que el promedio de un grupo de datos $B$, si se sabe que:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+    \item la varianza de los datos de $A$ es mayor que la varianza de los datos de $B$.
+    \item el grupo de datos $A$ está formado por el triple de cada uno de los datos del grupo $B$.
+\end{enumerate}
+\opcionesSuficiencia
+
+% ----------------------------------------------------------------------------
+\seccionMdos{Clase 11: Permutación y Combinatoria (Preguntas 22 a 25)}
+
+\preguntaMdos{22}{M11 \textbar\ Resolver Problemas} Cinco amigos hacen una fila para entrar al cine, pero Sofía y Tomás insisten en quedar siempre juntos uno al lado del otro. ¿De cuántas formas distintas pueden formarse los cinco amigos?
+\begin{opcionescols}[4]
+    \item $24$
+    \item $48$
+    \item $60$
+    \item $120$
+\end{opcionescols}
+
+\preguntaMdos{23}{M11 \textbar\ Resolver Problemas} En un mazo reducido hay $4$ cartas rojas y $3$ cartas negras, todas diferentes. Si se eligen $3$ cartas sin orden, ¿cuántos tríos distintos contienen \textbf{al menos una} carta negra?
+\begin{opcionescols}[4]
+    \item $4$
+    \item $12$
+    \item $31$
+    \item $35$
+\end{opcionescols}
+
+\preguntaMdos{24}{M11 \textbar\ Resolver Problemas} ¿Cuántos números enteros \textbf{pares} de $3$ cifras distintas se pueden formar utilizando únicamente los dígitos del conjunto $\{1, 2, 3, 4, 5\}$?
+\begin{opcionescols}[4]
+    \item $12$
+    \item $24$
+    \item $36$
+    \item $60$
+\end{opcionescols}
+
+\par\needspace{10\baselineskip}
+\preguntaMdos{25}{M11 \textbar\ Suficiencia de Datos} De un grupo de personas se quiere calcular de cuántas maneras diferentes se puede escoger un trío sin importar el orden. Se puede determinar dicho número de maneras, si se sabe que:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+    \item el grupo tiene exactamente $10$ integrantes en total.
+    \item el grupo está compuesto por $6$ hombres y $4$ mujeres.
+\end{enumerate}
+\opcionesSuficiencia
+
+% ----------------------------------------------------------------------------
+\seccionMdos{Clase 12: Modelos Binomial y Distribución Normal (Preguntas 26 a 30)}
+
+\begin{center}
+\textbf{\footnotesize Tabla de Referencia Oficial PAES M2: Distribución Normal Estándar ($Z \sim N(0,\; 1)$)}\\[4pt]
+\scriptsize
+\begin{tabular}{cccccccccccc}
+\toprule
+$z$ & $0{,}67$ & $0{,}99$ & $1{,}00$ & $1{,}15$ & $1{,}28$ & $1{,}64$ & $1{,}96$ & $2{,}00$ & $2{,}17$ & $2{,}32$ & $2{,}58$ \\
+\midrule
+$P(Z \le z)$ & $0{,}749$ & $0{,}839$ & $0{,}841$ & $0{,}875$ & $0{,}900$ & $0{,}950$ & $0{,}975$ & $0{,}977$ & $0{,}985$ & $0{,}990$ & $0{,}995$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\preguntaMdos{26}{M12 \textbar\ PAES M2 Regular 2026} Al responder al azar una pregunta de verdadero o falso, la probabilidad de contestarla correctamente es $\dfrac{1}{2}$. Si se contestan al azar y de manera independiente $10$ preguntas de este tipo, ¿cuál es la probabilidad de obtener exactamente $6$ respuestas correctas?
+\begin{opcionescols}[4]
+    \item $\dbinom{10}{6}\left(\dfrac{1}{2}\right)^6\left(\dfrac{1}{2}\right)^4$
+    \item $\dbinom{10}{4}\left(\dfrac{1}{2}\right)^{10}\left(\dfrac{1}{2}\right)^4$
+    \item $\left(\dfrac{1}{2}\right)^{10}\left(\dfrac{1}{2}\right)^4$
+    \item $\left(\dfrac{1}{2}\right)^6\left(\dfrac{1}{2}\right)^4$
+\end{opcionescols}
+
+\preguntaMdos{27}{M12 \textbar\ Resolver Problemas} En un control de calidad independiente de $3$ artículos, cada artículo falla con probabilidad $0{,}2$. ¿Cuál es la probabilidad de encontrar \textbf{a lo más $1$} artículo defectuoso?
+\begin{opcionescols}[4]
+    \item $0{,}512$
+    \item $0{,}896$
+    \item $0{,}384$
+    \item $0{,}928$
+\end{opcionescols}
+
+\par\needspace{12\baselineskip}
+\preguntaMdos{28}{M12 \textbar\ PAES M2 Regular 2026 (Adaptada)} Sea $f$ la función densidad normal con media $\mu$ y desviación estándar $\theta$, y sea $g$ la función densidad normal con media $\mu + 0{,}3$ y desviación estándar $\theta$. ¿Cuál gráfico representa mejor a $f$ (sólida) y $g$ (segmentada)?
+\begin{center}
+\begin{tikzpicture}
+\node[font=\tiny\bfseries] at (1.5,2.45) {A)};
+\begin{axis}[at={(0,0)}, width=3.9cm, height=2.9cm, axis lines=left, xmin=-2.2, xmax=2.8, ymin=0, ymax=0.75, xtick=\empty, ytick=\empty]
+    \addplot[domain=-2.1:2.1, samples=50, thick, demreblue] {0.66*exp(-((x+0.35)^2)/0.72)};
+    \addplot[domain=-2.1:2.6, samples=50, thick, dashed, m2purple] {0.66*exp(-((x-0.35)^2)/0.72)};
+\end{axis}
+\node[font=\tiny\bfseries] at (5.6,2.45) {B)};
+\begin{axis}[at={(4.1cm,0)}, width=3.9cm, height=2.9cm, axis lines=left, xmin=-2.2, xmax=2.8, ymin=0, ymax=0.95, xtick=\empty, ytick=\empty]
+    \addplot[domain=-2.1:2.6, samples=50, thick, demreblue] {0.55*exp(-((x-0.2)^2)/0.9)};
+    \addplot[domain=-2.1:2.6, samples=50, thick, dashed, m2purple] {0.82*exp(-((x-0.2)^2)/0.4)};
+\end{axis}
+\node[font=\tiny\bfseries] at (9.7,2.45) {C)};
+\begin{axis}[at={(8.2cm,0)}, width=3.9cm, height=2.9cm, axis lines=left, xmin=-2.2, xmax=2.8, ymin=0, ymax=0.75, xtick=\empty, ytick=\empty]
+    \addplot[domain=-2.1:2.6, samples=50, thick, demreblue] {0.66*exp(-((x-0.35)^2)/0.72)};
+    \addplot[domain=-2.1:2.1, samples=50, thick, dashed, m2purple] {0.66*exp(-((x+0.35)^2)/0.72)};
+\end{axis}
+\node[font=\tiny\bfseries] at (13.8,2.45) {D)};
+\begin{axis}[at={(12.3cm,0)}, width=3.9cm, height=2.9cm, axis lines=left, xmin=-2.2, xmax=2.8, ymin=0, ymax=0.75, xtick=\empty, ytick=\empty]
+    \addplot[domain=-2.1:2.6, samples=50, thick, demreblue] {0.66*exp(-((x+0.3)^2)/0.65)};
+    \addplot[domain=-2.1:2.6, samples=50, thick, dashed, m2purple] {0.42*exp(-((x-0.45)^2)/1.4)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\preguntaMdos{29}{M12 \textbar\ Modelar} Una beca se asigna únicamente al $10\,\%$ superior de una prueba cuyos puntajes distribuyen según $N(500,\; 50)$. De acuerdo con la tabla estándar adjunta, ¿cuál es el puntaje mínimo requerido para obtener la beca?
+\begin{opcionescols}[4]
+    \item $550$ puntos
+    \item $560$ puntos
+    \item $582$ puntos
+    \item $564$ puntos
+\end{opcionescols}
+
+\par\needspace{10\baselineskip}
+\preguntaMdos{30}{M12 \textbar\ Suficiencia de Datos} Sea $X$ una variable aleatoria continua con distribución normal $X \sim N(\mu, \sigma)$, con $\sigma > 0$. Se puede determinar el valor exacto de $P(X \le 80)$, si se conoce que:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+    \item la media de la distribución es $\mu = 80$.
+    \item la desviación estándar es $\sigma = 10$.
+\end{enumerate}
+\opcionesSuficiencia
+
+\end{document}

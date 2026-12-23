@@ -1,0 +1,245 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{paes_estilo}
+
+\setencabezado{PAES Matemática M1 · Guía de Ejercicios}{Módulo 02: Potencias y Raíces Enésimas}
+
+\begin{document}
+
+\portadaMuno{Eje Temático: Números · Clases 3 y 4}{Guía de Ejercicios: Potencias y Raíces Enésimas}{20 preguntas estilo PAES M1 (4 opciones) · Habilidades: Resolver problemas, Modelar, Representar y Argumentar}
+
+\begin{instrucciones}
+Resuelve los siguientes $20$ ejercicios \textbf{sin calculadora}, procurando terminar la guía en aproximadamente $40$ a $45$ minutos. Los ejercicios $1$ al $10$ corresponden a la Clase 3 (Potencias y modelos discretos) y los ejercicios $11$ al $20$ a la Clase 4 (Raíces enésimas, racionalización y orden). Revisa tus claves y desarrollos en el Solucionario únicamente después de haber intentado todas las preguntas.
+\end{instrucciones}
+
+% ============================================================================
+% PARTE I: POTENCIAS
+% ============================================================================
+\seccionMuno{Parte I: Potencias de Base Racional y Modelos Exponenciales}
+
+\pregunta{1}{Mecanización · Resolver problemas}
+¿Cuál es el valor numérico de $\left(\dfrac{1}{3}\right)^{-2} + 2^{-3} \cdot 16$?
+\begin{opcionescols}[4]
+    \item $7$
+    \item $11$
+    \item $\dfrac{19}{9}$
+    \item $17$
+\end{opcionescols}
+
+\pregunta{2}{Mecanización · Resolver problemas}
+¿Cuál es el valor de $(-4)^2 - 4^2 + (-2)^3$?
+\begin{opcionescols}[4]
+    \item $-40$
+    \item $8$
+    \item $24$
+    \item $-8$
+\end{opcionescols}
+
+\pregunta{3}{Mecanización · Resolver problemas}
+¿Cuál de las siguientes expresiones equivale a $\dfrac{5^6 \cdot 5^{-2}}{5^4}$?
+\begin{opcionescols}[4]
+    \item $1$
+    \item $5$
+    \item $5^{-8}$
+    \item $5^8$
+\end{opcionescols}
+
+\pregunta{4}{Estilo DEMRE · Resolver problemas}
+Si $3^n = 9 \cdot 9 \cdot 9$, ¿cuál es el valor de $n$?
+\begin{opcionescols}[4]
+    \item $3$
+    \item $6$
+    \item $9$
+    \item $12$
+\end{opcionescols}
+
+\pregunta{5}{Propuesto · Representar}
+Para todo $x \in \Z$, ¿cuál de las siguientes expresiones es equivalente a $4^x + 4^x + 4^x + 4^x$?
+\begin{opcionescols}[4]
+    \item $4^{4x}$
+    \item $16^x$
+    \item $4^{x+1}$
+    \item $16^{4x}$
+\end{opcionescols}
+
+\pregunta{6}{Propuesto · Resolver problemas}
+Un microorganismo tiene una masa aproximada de $2{,}4 \cdot 10^{-5}\text{ g}$, mientras que un grano de polvo fino tiene una masa de $3 \cdot 10^{-8}\text{ g}$. ¿Cuál es la razón entre la masa del microorganismo y la masa del grano de polvo, expresada en notación científica?
+\begin{opcionescols}[4]
+    \item $8 \cdot 10^{-13}$
+    \item $8 \cdot 10^{-3}$
+    \item $8 \cdot 10^3$
+    \item $8 \cdot 10^2$
+\end{opcionescols}
+
+\pregunta{7}{Oficial DEMRE · Representar}
+Un \textit{Gúgol} es un número muy grande cuyos dígitos son un $1$ seguido por cien ceros. Por otra parte, un \textit{Gúgoplex} es un número inmensamente más grande que el anterior cuyos dígitos son un $1$ seguido por un Gúgol de ceros. ¿Cuál de las siguientes expresiones equivale a un Gúgoplex?
+\begin{opcionescols}[4]
+    \item $10^{10^{100}}$
+    \item $10^{100} \cdot 10^{100}$
+    \item $2 \cdot 10^{100}$
+    \item $10^{10^{99}}$
+\end{opcionescols}
+
+\pregunta{8}{Oficial DEMRE · Modelar}
+En un laboratorio, a partir de un estudio bajo ciertas condiciones, se determinó que un tipo de bacteria se duplica cada $4$ minutos (a los $0\text{ min}$ hay $1$ bacteria; a los $4\text{ min}$ hay $2$; a los $8\text{ min}$ hay $4$; a los $12\text{ min}$ hay $8$, y así sucesivamente).
+
+Si en un instante inicial ($0$ minutos) se tenía una de estas bacterias, ¿cuánto tiempo transcurrió para tener $64$ de esas bacterias?
+\begin{opcionescols}[4]
+    \item $5$ minutos
+    \item $6$ minutos
+    \item $20$ minutos
+    \item $24$ minutos
+\end{opcionescols}
+
+\pregunta{9}{Oficial DEMRE · Argumentar}
+El crecimiento de una población de bacterias se modela utilizando la expresión $F = P(1+r)^t$, tal que $F$ es la cantidad final de bacterias transcurrido un tiempo $t$ en horas, $P$ es la cantidad inicial de bacterias y $r$ es la tasa de crecimiento por hora. Para calcular la cantidad de bacterias que habrá transcurridas $2$ horas, en un cultivo en que inicialmente hay $100$ bacterias y tiene una tasa de crecimiento de $\frac{1}{2}$ por hora, se realiza el siguiente procedimiento cometiéndose un error:
+\begin{itemize}
+    \item \textbf{Paso 1:} se reemplazan los valores de $P$, $t$ y $r$, obteniéndose $F = 100\left(1 + \dfrac{1}{2}\right)^2$.
+    \item \textbf{Paso 2:} se calcula la suma dentro del paréntesis, obteniéndose $F = 100\left(\dfrac{3}{2}\right)^2$.
+    \item \textbf{Paso 3:} se resuelve la potencia, obteniéndose $F = 100 \cdot \dfrac{6}{4}$.
+    \item \textbf{Paso 4:} se resuelve el producto, obteniéndose $F = 150$.
+\end{itemize}
+¿En cuál de los pasos se cometió el error?
+\begin{opcionescols}[4]
+    \item En el Paso 1
+    \item En el Paso 2
+    \item En el Paso 3
+    \item En el Paso 4
+\end{opcionescols}
+
+\pregunta{10}{Estilo DEMRE · Argumentar}
+¿Cuál de las siguientes afirmaciones es \textbf{siempre verdadera}?
+\begin{opciones}
+    \item Cualquier potencia de base racional y exponente cero es igual a uno.
+    \item Una potencia con exponente negativo siempre da un resultado positivo.
+    \item Toda potencia de base uno y exponente racional es igual a uno.
+    \item Para calcular la potencia de una potencia, $(a^n)^m$, se conserva la base $a$ y se suman los exponentes $n$ y $m$.
+\end{opciones}
+
+% ============================================================================
+% PARTE II: RAICES ENESIMAS
+% ============================================================================
+\seccionMuno{Parte II: Raíces Enésimas, Racionalización y Orden}
+
+\pregunta{11}{Oficial DEMRE · Resolver problemas}
+¿Cuál es el valor de $2 \cdot (2\sqrt{3}) \cdot \sqrt{3}$?
+\begin{opcionescols}[4]
+    \item $12$
+    \item $4\sqrt{18}$
+    \item $12\sqrt{3}$
+    \item $24$
+\end{opcionescols}
+
+\pregunta{12}{Mecanización · Representar}
+Si $x > 0$, ¿cuál de las siguientes expresiones es equivalente a $\sqrt[3]{x^2} \cdot \sqrt{x}$?
+\begin{opcionescols}[4]
+    \item $x^{\frac{7}{6}}$
+    \item $x^{\frac{5}{6}}$
+    \item $x^{\frac{3}{5}}$
+    \item $x^{\frac{2}{6}}$
+\end{opcionescols}
+
+\pregunta{13}{Estilo DEMRE · Resolver problemas}
+¿Cuál es el valor de $7\sqrt{32} - 2\sqrt{50}$?
+\begin{opcionescols}[4]
+    \item $40\sqrt{2}$
+    \item $18\sqrt{2}$
+    \item $20$
+    \item $12$
+\end{opcionescols}
+
+\pregunta{14}{Mecanización · Resolver problemas}
+Al simplificar la expresión $\dfrac{12}{\sqrt{3}} + \sqrt{27}$, se obtiene:
+\begin{opcionescols}[4]
+    \item $5\sqrt{3}$
+    \item $7\sqrt{3}$
+    \item $12\sqrt{3}$
+    \item $7\sqrt{6}$
+\end{opcionescols}
+
+\pregunta{15}{Mecanización · Resolver problemas}
+¿Cuál es el valor de $\sqrt[3]{-64} + \sqrt{(-5)^2} - \sqrt[4]{16}$?
+\begin{opcionescols}[4]
+    \item $-11$
+    \item $3$
+    \item $-1$
+    \item $7$
+\end{opcionescols}
+
+\pregunta{16}{Propuesto · Representar}
+En la recta numérica adjunta se han ubicado los puntos $P$, $Q$, $R$ y $S$ entre los números enteros $0$ y $5$:
+
+\begin{center}
+\begin{tikzpicture}[scale=2.2, >=Stealth]
+    \draw[thick, ->, color=darkgray] (-0.2,0) -- (5.35,0);
+    \foreach \x in {0,1,2,3,4,5} {
+        \draw[thick, color=darkgray] (\x,0.08) -- (\x,-0.08);
+        \node[below, font=\footnotesize\bfseries, color=demreblue] at (\x,-0.10) {$\x$};
+    }
+    \fill[estrategaorange] (1.732,0) circle (1.3pt) node[above=4pt, font=\small\bfseries, color=estrategaorange]{$P$};
+    \fill[estrategaorange] (2.449,0) circle (1.3pt) node[above=4pt, font=\small\bfseries, color=estrategaorange]{$Q$};
+    \fill[estrategaorange] (3.464,0) circle (1.3pt) node[above=4pt, font=\small\bfseries, color=estrategaorange]{$R$};
+    \fill[estrategaorange] (4.472,0) circle (1.3pt) node[above=4pt, font=\small\bfseries, color=estrategaorange]{$S$};
+\end{tikzpicture}
+\end{center}
+
+¿A cuál de los puntos marcados puede corresponder el número $2\sqrt{5}$?
+\begin{opcionescols}[4]
+    \item Al punto $P$
+    \item Al punto $Q$
+    \item Al punto $R$
+    \item Al punto $S$
+\end{opcionescols}
+
+\pregunta{17}{Estilo DEMRE · Resolver problemas}
+¿Cuál es el orden, de menor a mayor, de los siguientes números?
+\[
+    T = \frac{1}{5\sqrt{3}}, \qquad P = \frac{1}{9}, \qquad Q = \frac{1}{6\sqrt{2}}, \qquad M = \frac{1}{4\sqrt{5}}
+\]
+\begin{opcionescols}[4]
+    \item $P, M, T, Q$
+    \item $M, T, Q, P$
+    \item $P, Q, M, T$
+    \item $Q, T, M, P$
+\end{opcionescols}
+
+\pregunta{18}{Propuesto · Modelar}
+En la figura adjunta se muestran dos cuadrados cuyas áreas miden $50\text{ cm}^2$ y $18\text{ cm}^2$, respectivamente.
+
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize]
+    % Cuadrado 1: lado ~ sqrt(50)*0.36 = 2.546 cm
+    \draw[thick, fill=demrecyan!10, draw=demreblue] (0,0) rectangle (2.55,2.55);
+    \node[align=center, font=\small\bfseries, color=demreblue] at (1.275,1.275) {Área\\$50\text{ cm}^2$};
+    % Cuadrado 2: lado ~ sqrt(18)*0.36 = 1.527 cm
+    \draw[thick, fill=estrategaorange!10, draw=estrategaorange!85!black] (3.35,0) rectangle (4.88,1.53);
+    \node[align=center, font=\small\bfseries, color=estrategaorange!85!black] at (4.115,0.765) {Área\\$18\text{ cm}^2$};
+\end{tikzpicture}
+\end{center}
+
+¿Cuánto mide la diferencia entre los perímetros de ambos cuadrados?
+\begin{opcionescols}[4]
+    \item $2\sqrt{2}\text{ cm}$
+    \item $4\sqrt{2}\text{ cm}$
+    \item $8\sqrt{2}\text{ cm}$
+    \item $32\text{ cm}$
+\end{opcionescols}
+
+\pregunta{19}{Propuesto · Modelar}
+En física, la rapidez $v$ (en $\text{m/s}$) que alcanza un cuerpo en caída libre desde una altura $h$ (en metros) se modela mediante la expresión $v = \sqrt{2gh}$, donde $g = 10\text{ m/s}^2$ es la aceleración de gravedad. Si un objeto cae desde una altura de $3{,}6\text{ m}$, ¿cuál es su rapidez $v$ al llegar al suelo?
+\begin{opcionescols}[4]
+    \item $36\text{ m/s}$
+    \item $6\sqrt{2}\text{ m/s}$
+    \item $12\sqrt{2}\text{ m/s}$
+    \item $18\sqrt{2}\text{ m/s}$
+\end{opcionescols}
+
+\pregunta{20}{Propuesto · Argumentar}
+Si $a$ y $b$ son números reales, ¿cuál de las siguientes afirmaciones es \textbf{siempre verdadera}?
+\begin{opciones}
+    \item Para todo $a \in \R$, se cumple que $\sqrt{a^2} = a$.
+    \item Si $a > 0$ y $b > 0$, entonces $\sqrt{a + b} = \sqrt{a} + \sqrt{b}$.
+    \item Si $a < 0$, entonces $\sqrt[3]{a}$ no corresponde a un número real.
+    \item Si $a > 0$ y $b > 0$, entonces $\sqrt[3]{a^3 \cdot b} = a\sqrt[3]{b}$.
+\end{opciones}
+
+\end{document}

@@ -1,0 +1,256 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{estilo_1ro_medio}
+
+\setencabezado{Matemática 1° Medio \textbar\ Eje Números}{Solucionario 01: Racionales y Potencias (OA 1 y OA 2)}
+
+\begin{document}
+
+\portada{SOLUCIONARIO DETALLADO 1° MEDIO \textbar\ MÓDULO 01}{Números Racionales, Orden, Consecutivos y Potencias}{Respuestas clave y desarrollo escrito paso a paso (Preguntas 1 a 20)}
+
+\begin{center}
+\textbf{\color{azulinst}RESUMEN DE RESPUESTAS Y CLAVES}\\[4pt]
+\small
+\begin{tabular}{cccccccccc}
+\toprule
+\multicolumn{10}{c}{\textbf{Parte II: Selección Única (Preguntas 11 a 20)}} \\
+\midrule
+\textbf{11} & \textbf{12} & \textbf{13} & \textbf{14} & \textbf{15} & \textbf{16} & \textbf{17} & \textbf{18} & \textbf{19} & \textbf{20} \\
+\color{azulinst}\textbf{B} & \color{azulinst}\textbf{B} & \color{azulinst}\textbf{B} & \color{azulinst}\textbf{B} & \color{azulinst}\textbf{A} & \color{azulinst}\textbf{A} & \color{azulinst}\textbf{C} & \color{azulinst}\textbf{B} & \color{azulinst}\textbf{A} & \color{azulinst}\textbf{C} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\seccion{Parte I: Desarrollo Escrito Paso a Paso (Ejercicios 1 a 10)}
+
+\begin{solucion}{1}{Clasificación numérica}
+\metadatosol{Determinar pertenencia a $\N, \Z, \Q$}{OA 1}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item $-\dfrac{24}{6} = -4$: pertenece a $\mathbf{\Z}$ (entero negativo; por inclusión, también está en $\Q$).
+    \item $1{,}2\overline{3} = \dfrac{123 - 12}{90} = \dfrac{111}{90} = \dfrac{37}{30}$: pertenece a $\mathbf{\Q \setminus \Z}$ porque es un decimal infinito semiperiódico que equivale a una fracción no entera.
+    \item $\dfrac{3^2 - 1}{2} = \dfrac{9 - 1}{2} = \dfrac{8}{2} = 4$: pertenece a $\mathbf{\N}$ (y por lo tanto también a $\Z$ y $\Q$).
+    \item $\sqrt{7}$: \textbf{no pertenece a $\Q$} (es irracional), pues $7$ no es cuadrado perfecto y su desarrollo decimal es infinito no periódico.
+    \item $\dfrac{5}{4 - 2^2} = \dfrac{5}{4 - 4} = \dfrac{5}{0}$: \textbf{no pertenece a $\Q$} (ni a $\R$), porque la división por cero no está definida.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{2}{$x = 4 \in \N$; $x = -4 \in \Z^{-}$; $x = \frac{1}{2} \in \Q \setminus \Z$; No}
+\metadatosol{Pertenencia de soluciones racionales}{OA 1}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item $4x + 5 = 21 \implies 4x = 16 \implies x = \dfrac{16}{4} = \mathbf{4 \in \N}$.
+    \item $3x + 17 = 5 \implies 3x = 5 - 17 = -12 \implies x = \dfrac{-12}{3} = \mathbf{-4 \in \Z^{-}}$.
+    \item $6x + 4 = 7 \implies 6x = 3 \implies x = \dfrac{3}{6} = \mathbf{\dfrac{1}{2} \in \Q \setminus \Z}$.
+    \item \textbf{No puede ser entero.} En $ax + b = c$, al despejar resulta $x = \dfrac{c - b}{a} = -\dfrac{b - c}{a}$. Como $(b - c)$ no es múltiplo de $a$, la división $\frac{b - c}{a}$ deja resto distinto de cero, por lo que $x$ es un racional negativo no entero ($x \in \Q \setminus \Z$).
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{3}{$-1{,}8 = -\frac{9}{5} < -\frac{7}{4} < \frac{3}{5} < 0{,}\overline{6}$}
+\metadatosol{Ordenar números racionales}{OA 1}
+Convertimos todos los números a decimal o a denominador común $20$ (excepto $0{,}\overline{6}$):
+\[
+    -\frac{7}{4} = -1{,}75, \qquad 0{,}\overline{6} = 0{,}666\dots, \qquad -1{,}8, \qquad \frac{3}{5} = 0{,}60, \qquad -\frac{9}{5} = -1{,}80.
+\]
+Notamos que $-\dfrac{9}{5} = -1{,}8$ representan exactamente el mismo número racional. Entre los negativos, $-1{,}80 < -1{,}75$, ya que $-1{,}80$ queda más a la izquierda del cero. Así:
+\[
+    \mathbf{-1{,}8 = -\frac{9}{5} < -\frac{7}{4} < \frac{3}{5} < 0{,}\overline{6}}.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=1.25, >=Stealth]
+    \draw[<->, thick, darkgray] (-2.8,0) -- (2.2,0);
+    \foreach \x in {-2,-1,0,1} {
+        \draw (\x*1.2,-0.08) -- (\x*1.2,0.08);
+        \node[below=3pt, font=\footnotesize] at (\x*1.2,0) {$\x$};
+    }
+    \filldraw[alerta] (-1.8*1.2,0) circle (2pt);
+    \node[above=5pt, font=\scriptsize\bfseries, alerta] at (-1.8*1.2,0) {$-1{,}8 = -\frac{9}{5}$};
+    \filldraw[naranjainst] (-1.75*1.2,0) circle (2pt);
+    \node[below=15pt, font=\scriptsize\bfseries, naranjainst] at (-1.75*1.2,0) {$-\frac{7}{4}$};
+    \draw[thin, naranjainst] (-1.75*1.2,-0.06) -- (-1.75*1.2,-0.48);
+
+    \filldraw[verdeinst] (0.6*1.2,0) circle (2pt);
+    \node[below=15pt, font=\scriptsize\bfseries, verdeinst] at (0.6*1.2,0) {$\frac{3}{5}$};
+    \draw[thin, verdeinst] (0.6*1.2,-0.06) -- (0.6*1.2,-0.48);
+    \filldraw[azulinst] (0.667*1.2,0) circle (2pt);
+    \node[above=5pt, font=\scriptsize\bfseries, azulinst] at (0.667*1.2,0) {$0{,}\overline{6}$};
+\end{tikzpicture}
+\end{center}
+\end{solucion}
+
+\begin{solucion}{4}{$-\frac{17}{6}$}
+\metadatosol{Operatoria combinada en $\Q$}{OA 1}
+Convertimos decimales y números mixtos a fracción:
+\[
+    1{,}\overline{3} = \frac{13 - 1}{9} = \frac{12}{9} = \frac{4}{3}, \qquad -0{,}25 = -\frac{1}{4}, \qquad -1\frac{1}{4} = -\frac{5}{4}.
+\]
+Resolvemos respetando PAPOMUDAS:
+\begin{align*}
+    \text{Paréntesis:} &\quad \frac{4}{3} - \frac{5}{6} = \frac{8 - 5}{6} = \frac{3}{6} = \frac{1}{2}. \\
+    \text{División y producto:} &\quad \frac{1}{2} \div \left(-\frac{1}{4}\right) + \frac{2}{3} \cdot \left(-\frac{5}{4}\right)
+    = \left(\frac{1}{2} \cdot (-4)\right) + \left(-\frac{5}{6}\right)
+    = -2 - \frac{5}{6} = \frac{-12 - 5}{6} = \mathbf{-\frac{17}{6}}.
+\end{align*}
+\end{solucion}
+
+\begin{solucion}{5}{Los pares son $24$, $26$ y $28$}
+\metadatosol{Problemas no rutinarios con consecutivos}{OA 1}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Sea $2k$ el menor par entero (con $k \in \Z$). Entonces los tres pares consecutivos son:
+    \[
+        2k, \qquad 2k + 2, \qquad 2k + 4.
+    \]
+    \item Planteamos la ecuación: «suma de los tres = cuádruple del menor disminuido en $18$»:
+    \begin{align*}
+        2k + (2k + 2) + (2k + 4) &= 4(2k) - 18 \\
+        6k + 6 &= 8k - 18 \\
+        6 + 18 &= 8k - 6k \implies 2k = 24 \implies k = 12.
+    \end{align*}
+    Así, el menor número es $2(12) = 24$ y los tres pares consecutivos son $\mathbf{24,\; 26\text{ y }28}$. Comprobación: $24 + 26 + 28 = 78$ y $4(24) - 18 = 96 - 18 = 78$. $\checkmark$
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{6}{$(n-2)$, $(n+2)$, $(2n-1)$; diferencia $= 8n$}
+\metadatosol{Problemas no rutinarios con antecesores y sucesores}{OA 1}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Antecesor impar de $n$: $\mathbf{n - 2}$ (ya que al restar $2$ se mantiene impar). \\
+    Sucesor impar de $n$: $\mathbf{n + 2}$. \\
+    Antecesor del doble de $n$: $\mathbf{2n - 1}$.
+    \item Calculamos la diferencia de cuadrados pedida:
+    \begin{align*}
+        (n + 2)^2 - (n - 2)^2 &= (n^2 + 4n + 4) - (n^2 - 4n + 4) \\
+        &= n^2 + 4n + 4 - n^2 + 4n - 4 \\
+        &= \mathbf{8n}.
+    \end{align*}
+    Como $n \in \Z$, el producto $8n$ contiene al factor $8$, lo que demuestra que la diferencia siempre es múltiplo de $8$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{7}{a) $\left(\frac{3}{2}\right)^4 = \frac{81}{16}$; \; b) $\frac{16}{9}$}
+\metadatosol{Propiedades de potencias en $\Q$}{OA 2}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Invertimos las bases de exponente negativo $\left(\frac{2}{3}\right)^{-1} = \frac{3}{2}$ y reducimos a base común $\frac{3}{2}$:
+    \[
+        \frac{\left(\frac{3}{2}\right)^3 \cdot \left(\frac{3}{2}\right)^5}{\left(\frac{3}{2}\right)^4}
+        = \frac{\left(\frac{3}{2}\right)^8}{\left(\frac{3}{2}\right)^4}
+        = \left(\frac{3}{2}\right)^{8 - 4}
+        = \mathbf{\left(\frac{3}{2}\right)^4 = \frac{81}{16}}.
+    \]
+    \item Convertimos cada potencia de exponente negativo (no se suman exponentes al haber adición):
+    \[
+        \frac{3^{-2} + 3^{-1}}{2^{-2}}
+        = \frac{\frac{1}{9} + \frac{1}{3}}{\frac{1}{4}}
+        = \frac{\frac{1 + 3}{9}}{\frac{1}{4}}
+        = \frac{4}{9} \cdot \frac{4}{1}
+        = \mathbf{\frac{16}{9}}.
+    \]
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{8}{$-\frac{1}{8}$}
+\metadatosol{Potencias de base negativa y simplificación}{OA 2}
+Calculamos cada potencia respetando estrictamente si el signo está dentro o fuera del paréntesis:
+\begin{itemize}
+    \item $(-2)^4 = 16$, \quad $4^{-2} = \frac{1}{16}$, \quad $\left(-\frac{1}{3}\right)^{-2} = (-3)^2 = 9$.
+    \item $-3^2 = -9$ (el signo queda fuera del cuadrado), \quad $\left(\frac{1}{2}\right)^{-3} = 2^3 = 8$.
+\end{itemize}
+Reemplazamos y simplificamos:
+\[
+    \frac{16 \cdot \frac{1}{16} \cdot 9}{-9 \cdot 8} = \frac{1 \cdot 9}{-9 \cdot 8} = \mathbf{-\frac{1}{8}}.
+\]
+\end{solucion}
+
+\begin{solucion}{9}{a) $P(t) = 400 \cdot 2^{2t}$; \; b) $25.600$; \; c) $4$ horas ($8$ períodos)}
+\metadatosol{Modelar crecimiento con potencias}{OA 2}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item En $1$ hora hay $2$ períodos de $30$ minutos, por lo que en $t$ horas hay $2t$ duplicaciones:
+    \[
+        \mathbf{P(t) = 400 \cdot 2^{2t}}.
+    \]
+    \item Para $t = 3$ horas ($2t = 6$ períodos):
+    \[
+        P(3) = 400 \cdot 2^6 = 400 \cdot 64 = \mathbf{25.600\text{ microorganismos}}.
+    \]
+    \item Buscamos el menor $n$ (períodos de $30$ min) tal que $400 \cdot 2^n > 100.000 \iff 2^n > 250$. Como $2^7 = 128 < 250$ y $2^8 = 256 > 250$, ocurre tras $n = 8$ períodos, es decir, a las $\frac{8}{2} = \mathbf{4\text{ horas}}$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{10}{a) $V(n) = 1.250.000 \cdot \left(\frac{4}{5}\right)^n$; \; b) $\$640.000$}
+\metadatosol{Modelar decrecimiento con potencias}{OA 2}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Si pierde el $20\,\%$, conserva el $80\,\% = \frac{80}{100} = \frac{4}{5}$ del valor cada año:
+    \[
+        \mathbf{V(n) = 1.250.000 \cdot \left(\frac{4}{5}\right)^n}.
+    \]
+    \item Para $n = 3$ años:
+    \[
+        V(3) = 1.250.000 \cdot \left(\frac{4}{5}\right)^3 = 1.250.000 \cdot \frac{64}{125} = 10.000 \cdot 64 = \mathbf{\$640.000}.
+    \]
+\end{enumerate}
+\end{solucion}
+
+\seccion{Parte II: Desarrollo de Selección Única (Preguntas 11 a 20)}
+
+\begin{solucion}{11}{B}
+\metadatosol{Pertenencia en $\N, \Z, \Q$}{OA 1}
+La suma de dos negativos siempre es negativa (no puede ser natural); el cociente de naturales puede dar fracción no entera (ej. $1 \div 2 = 0{,}5 \notin \Z$); y $0{,}1010010001\dots$ es infinito no periódico (irracional). Todo entero negativo $z \in \Z$ se escribe $\frac{z}{1} \in \Q$, por lo que \textbf{B} es siempre verdadera.
+\end{solucion}
+
+\begin{solucion}{12}{B}
+\metadatosol{Ordenar números racionales}{OA 1}
+Convertimos a decimal: $a = -\frac{5}{6} = -0{,}8333\dots$, $b = -0{,}\overline{8} = -0{,}8888\dots$ y $c = -\frac{7}{8} = -0{,}8750$. En los negativos, el más alejado del $0$ es el menor: $-0{,}8888\dots < -0{,}8750 < -0{,}8333\dots$, luego $\mathbf{b < c < a}$.
+\end{solucion}
+
+\begin{solucion}{13}{B}
+\metadatosol{Conversión decimal-fracción y operatoria}{OA 1}
+\begin{align*}
+    \text{Numerador:} &\quad 0{,}\overline{6} - 0{,}5 = \frac{2}{3} - \frac{1}{2} = \frac{4 - 3}{6} = \frac{1}{6}. \\
+    \text{Denominador:} &\quad 1{,}2 - 0{,}\overline{2} = \frac{6}{5} - \frac{2}{9} = \frac{54 - 10}{45} = \frac{44}{45}. \\
+    \text{Cociente:} &\quad \frac{1}{6} \div \frac{44}{45} = \frac{1}{6} \cdot \frac{45}{44} = \frac{15}{2 \cdot 44} = \mathbf{\frac{15}{88}}.
+\end{align*}
+\end{solucion}
+
+\begin{solucion}{14}{B}
+\metadatosol{Antecesores y sucesores}{OA 1}
+Traducimos el enunciado: $2(m - 1) = (3m + 1) - 7 \implies 2m - 2 = 3m - 6 \implies m = 4$. Cuidado con la pregunta final: piden el \textbf{sucesor} de $m$, que es $4 + 1 = \mathbf{5}$.
+\end{solucion}
+
+\begin{solucion}{15}{A}
+\metadatosol{Problemas no rutinarios con consecutivos}{OA 1}
+Sea $n$ el número central de los cinco consecutivos: $(n-2) + (n-1) + n + (n+1) + (n+2) = 5n = 205 \implies n = 41$. Los números son $39, 40, 41, 42, 43$. El menor es $39$, su antecesor es $38$ y el mayor es $43$:
+\[
+    38 \cdot 43 = 38(40 + 3) = 1.520 + 114 = \mathbf{1.634}.
+\]
+\end{solucion}
+
+\begin{solucion}{16}{A}
+\metadatosol{Potencias de exponente entero negativo}{OA 2}
+\[
+    \left(\frac{2}{5}\right)^{-2} - \left(-\frac{1}{2}\right)^{-3} = \left(\frac{5}{2}\right)^2 - (-2)^3 = \frac{25}{4} - (-8) = \frac{25}{4} + \frac{32}{4} = \mathbf{\frac{57}{4}}.
+\]
+\end{solucion}
+
+\begin{solucion}{17}{C}
+\metadatosol{Suma de potencias de igual base}{OA 2}
+Sumar tres veces la misma cantidad es multiplicar por $3$: $3^5 + 3^5 + 3^5 = 3 \cdot 3^5 = 3^{1 + 5} = \mathbf{3^6}$.
+\end{solucion}
+
+\begin{solucion}{18}{B}
+\metadatosol{Propiedades de potencias}{OA 2}
+Expresamos todo en base común $\frac{b}{a}$ usando $\left(\frac{a}{b}\right)^k = \left(\frac{b}{a}\right)^{-k}$:
+\[
+    \left(\frac{b}{a}\right)^3 \cdot \left(\frac{b}{a}\right)^5 \div \left(\frac{b}{a}\right)^{-2} = \left(\frac{b}{a}\right)^{3 + 5 - (-2)} = \mathbf{\left(\frac{b}{a}\right)^{10}}.
+\]
+\end{solucion}
+
+\begin{solucion}{19}{A}
+\metadatosol{Modelamiento de decrecimiento exponencial}{OA 2}
+Si cada día se extrae $\frac{1}{3}$, queda el factor $\frac{2}{3}$ diario:
+\[
+    V(4) = 2.430 \cdot \left(\frac{2}{3}\right)^4 = 2.430 \cdot \frac{16}{81} = 30 \cdot 16 = \mathbf{480\text{ L}}.
+\]
+\end{solucion}
+
+\begin{solucion}{20}{C}
+\metadatosol{Modelamiento de crecimiento exponencial}{OA 2}
+Tras $6$ dobleces, el grosor es $0{,}1 \cdot 2^6 = 0{,}1 \cdot 64 = \mathbf{6{,}4\text{ mm}}$.
+\end{solucion}
+
+\end{document}

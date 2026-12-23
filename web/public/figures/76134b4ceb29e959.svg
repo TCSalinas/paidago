@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-29.4 -116.3 344.2 154.1" width="344" height="154" role="img">
+
+<path d="M 0.0 -0.0 L 131.0 -0.0 L 78.6 -85.2 Z" fill="none" stroke="#133565" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 31.4 -34.1 L 110.1 -34.1" fill="none" stroke="#c8431a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="78.6" y="-95.8" fill="#132238" font-size="10.5" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">A</text>
+<text x="-9.5" y="0.0" fill="#132238" font-size="10.5" font-weight="600" font-style="normal" text-anchor="end" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">B</text>
+<text x="140.6" y="0.0" fill="#132238" font-size="10.5" font-weight="600" font-style="normal" text-anchor="start" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">C</text>
+<text x="23.6" y="-44.7" fill="#b6401d" font-size="10.5" font-weight="600" font-style="normal" text-anchor="end" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">D</text>
+<text x="118.0" y="-44.7" fill="#b6401d" font-size="10.5" font-weight="600" font-style="normal" text-anchor="start" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">E</text>
+<text x="65.5" y="18.0" fill="#334155" font-size="9.2" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">Si DE ∥ BC ⇒ ADE ABC</text>
+<text x="190.0" y="-49.1" fill="#132238" font-size="9.2" font-weight="normal" font-style="normal" text-anchor="middle" font-family="IBM Plex Sans, system-ui, sans-serif"><tspan x="190.0" dy="0.0">Proporciones de Thales (lados completos):</tspan><tspan x="190.0" dy="11.5">[3pt]</tspan><tspan x="190.0" dy="11.5"> AD/AB = AE/AC = DE/BC = k y AD/DB = AE/EC.</tspan><tspan x="190.0" dy="11.5">[4pt]</tspan><tspan x="190.0" dy="11.5"> ¡Trampa clásica!: Si DE compara</tspan><tspan x="190.0" dy="11.5"></tspan><tspan x="190.0" dy="11.5"> con BC, usa el lado entero AB = AD + DB,</tspan><tspan x="190.0" dy="11.5"></tspan><tspan x="190.0" dy="11.5"> nunca solo el segmento cortado DB.</tspan></text>
+</svg>

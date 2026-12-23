@@ -1,0 +1,163 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{estilo_1ro_medio}
+
+\setencabezado{Matemática 1° Medio \textbar\ Eje Álgebra y Funciones}{Guía 02: Productos Notables y Factorización (OA 3)}
+
+\begin{document}
+
+\portada{GUÍA DE ESTUDIO 1° MEDIO \textbar\ MÓDULO 02}{Productos Notables, Cubos y Factorización}{10 preguntas de desarrollo escrito y 10 preguntas de selección única (20 ejercicios en total)}
+
+\begin{instrucciones}
+En la \textbf{Parte I (Desarrollo)} muestra paso a paso cada desarrollo, completación de cuadrado o factorización hasta su mínima expresión. En la \textbf{Parte II (Selección Única)} elige la única alternativa correcta.
+\end{instrucciones}
+
+\seccion{Parte I: Preguntas de Desarrollo Escrito}
+
+\pregunta{1}{OA 3 \textbar\ Productos notables básicos y reducción} Desarrolla y reduce términos semejantes paso a paso:
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item $(3x - 4)^2 - (x + 5)(x - 5)$
+    \item $(x - 7)(x + 4) + 2(x + 1)^2$
+\end{enumerate}
+
+\pregunta{2}{OA 3 \textbar\ Cubo de binomio} Desarrolla completamente aplicando la identidad de $(a \pm b)^3$:
+\[
+    \text{a) } (x + 4)^3 \qquad\qquad \text{b) } (2m - 3)^3 \qquad\qquad \text{c) } \left(a + \frac{1}{2}\right)^3
+\]
+
+\pregunta{3}{OA 3 \textbar\ Cubo de binomio en variación de volumen} Se tiene un depósito cúbico de arista $x\text{ cm}$ y se construye otro depósito cúbico cuya arista mide $(x + 2)\text{ cm}$.
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Expresa el volumen agregado $V_{\text{extra}} = (x + 2)^3 - x^3$ como un polinomio reducido en $x$.
+    \item Evalúa tu expresión para $x = 3\text{ cm}$ y verifica calculando ambos cubos directamente.
+\end{enumerate}
+
+\pregunta{4}{OA 3 \textbar\ Completación del cuadrado de binomio} Reescribe cada expresión completando el cuadrado de binomio a la forma $(x + p)^2 + q$:
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item $x^2 + 6x + 5$
+    \item $x^2 - 10x + 28$ (indica además el menor valor posible que toma esta expresión y para qué $x$ ocurre).
+\end{enumerate}
+
+\pregunta{5}{OA 3 \textbar\ Factorización clásica} Factoriza completamente las siguientes expresiones:
+\[
+    \text{a) } 6x^3y - 9x^2y^2 + 3xy \qquad\quad \text{b) } ax + ay - bx - by \qquad\quad \text{c) } x^2 - 5x - 24 \qquad\quad \text{d) } 2x^2 + 7x + 3
+\]
+
+\pregunta{6}{OA 3 \textbar\ Factorización de suma y diferencia de cubos} Factoriza completamente identificando primero cada base cúbica (y factor común cuando exista):
+\[
+    \text{a) } x^3 + 27 \qquad\quad \text{b) } 8a^3 - 125 \qquad\quad \text{c) } 27m^3 + 64n^3 \qquad\quad \text{d) } 2x^3 - 16y^3
+\]
+
+\pregunta{7}{OA 3 \textbar\ Problema de área por aumento de lado} Un terreno cuadrado de lado $a\text{ metros}$ se amplía agregando una franja de $3\text{ metros}$ en dos de sus bordes contiguos hasta formar un cuadrado mayor de lado $(a + 3)\text{ metros}$, como muestra la figura:
+\begin{center}
+\begin{tikzpicture}[scale=0.68]
+    \filldraw[fill=azulinst!14, draw=azulinst, thick] (0,1.2) rectangle (2.6,3.8);
+    \node[font=\small\bfseries, azulinst] at (1.3,2.5) {$a^2$};
+    \filldraw[fill=verdeinst!18, draw=verdeinst, thick] (2.6,1.2) rectangle (3.8,3.8);
+    \filldraw[fill=verdeinst!18, draw=verdeinst, thick] (0,0) rectangle (2.6,1.2);
+    \filldraw[fill=naranjainst!20, draw=naranjainst, thick] (2.6,0) rectangle (3.8,1.2);
+    \node[left, font=\footnotesize] at (0,2.5) {$a$};
+    \node[left, font=\footnotesize] at (0,0.6) {$3\text{ m}$};
+    \node[below, font=\footnotesize] at (1.3,0) {$a$};
+    \node[below, font=\footnotesize] at (3.2,0) {$3\text{ m}$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Expresa algebraicamente el área agregada (región fuera de $a^2$) en forma desarrollada.
+    \item Evalúa el área agregada cuando $a = 5\text{ m}$ y $a = 6\text{ m}$. ¿En cuántos $\text{m}^2$ cambia el área agregada cada vez que $a$ crece en $1\text{ m}$? Justifica usando tu expresión algebraica.
+\end{enumerate}
+
+\pregunta{8}{OA 3 \textbar\ Áreas algebraicas compuestas} Una lámina rectangular mide $(2x + 5)\text{ cm}$ de largo y $(2x - 1)\text{ cm}$ de ancho (con $x > 1$). De su centro se recorta un agujero cuadrado de lado $(x - 1)\text{ cm}$. Expresa el área de la lámina restante como un polinomio reducido en $x$.
+
+\pregunta{9}{OA 3 \textbar\ Identidades algebraicas indirectas} Sabiendo que $a + b = 7$ y $a \cdot b = 10$, calcula sin encontrar los valores individuales de $a$ y $b$:
+\[
+    \text{a) } a^2 + b^2 \qquad\qquad \text{b) } (a - b)^2 \qquad\qquad \text{c) } a^3 + b^3
+\]
+
+\pregunta{10}{OA 3 \textbar\ Cálculo numérico rápido con identidades} Calcula el valor exacto sin realizar multiplicaciones largas, mostrando el producto notable o factorización que utilizas en cada caso:
+\[
+    \text{a) } 103^2 \qquad\qquad \text{b) } 98 \cdot 102 \qquad\qquad \text{c) } \frac{75^2 - 25^2}{50} \qquad\qquad \text{d) } \frac{12^3 + 8^3}{20}
+\]
+
+\newpage
+\seccion{Parte II: Preguntas de Selección Única}
+
+\pregunta{11}{OA 3 \textbar\ Cuadrado de binomio} Al desarrollar $(2x - 3y)^2$ se obtiene:
+\begin{opcionescols}[2]
+    \item $4x^2 - 9y^2$
+    \item $4x^2 - 6xy + 9y^2$
+    \item $4x^2 - 12xy + 9y^2$
+    \item $2x^2 - 12xy + 3y^2$
+\end{opcionescols}
+
+\pregunta{12}{OA 3 \textbar\ Cubo de binomio} ¿Cuál es el desarrollo completo de $(x + 2)^3$?
+\begin{opcionescols}[2]
+    \item $x^3 + 8$
+    \item $x^3 + 6x^2 + 12x + 8$
+    \item $x^3 + 3x^2 + 6x + 8$
+    \item $x^3 + 6x^2 + 6x + 8$
+\end{opcionescols}
+
+\pregunta{13}{OA 3 \textbar\ Coeficiente en cubo de binomio} En el desarrollo ordenado de $(3a - 2)^3$, ¿cuál es el coeficiente numérico que acompaña al término $a^2$?
+\begin{opcionescols}[4]
+    \item $-54$
+    \item $-18$
+    \item $36$
+    \item $-27$
+\end{opcionescols}
+
+\pregunta{14}{OA 3 \textbar\ Diferencia de cubos} ¿Cuál es la factorización correcta de $8x^3 - 27$?
+\begin{opciones}
+    \item $(2x - 3)^3$
+    \item $(2x - 3)(4x^2 - 6x + 9)$
+    \item $(2x - 3)(4x^2 + 6x + 9)$
+    \item $(2x + 3)(4x^2 - 6x + 9)$
+\end{opciones}
+
+\pregunta{15}{OA 3 \textbar\ Suma de cubos} Al factorizar la suma de cubos $64a^3 + 125b^3$ se obtiene:
+\begin{opciones}
+    \item $(4a + 5b)(16a^2 - 20ab + 25b^2)$
+    \item $(4a + 5b)(16a^2 + 20ab + 25b^2)$
+    \item $(4a - 5b)(16a^2 + 20ab + 25b^2)$
+    \item $(4a + 5b)(16a^2 - 40ab + 25b^2)$
+\end{opciones}
+
+\pregunta{16}{OA 3 \textbar\ Áreas algebraicas} Si al área de un cuadrado de lado $(x + 5)$ se le resta el área de un cuadrado de lado $(x - 5)$ (con $x > 5$), la diferencia de áreas es siempre igual a:
+\begin{opcionescols}[4]
+    \item $50$
+    \item $20x$
+    \item $10x + 50$
+    \item $2x^2 + 50$
+\end{opcionescols}
+
+\pregunta{17}{OA 3 \textbar\ Completar cuadrado} Al completar el cuadrado de binomio en la expresión $x^2 - 8x + 11$, esta queda equivalente a:
+\begin{opcionescols}[4]
+    \item $(x - 4)^2 - 5$
+    \item $(x - 4)^2 + 27$
+    \item $(x - 8)^2 - 53$
+    \item $(x - 4)^2 + 5$
+\end{opcionescols}
+
+\pregunta{18}{OA 3 \textbar\ Factorización múltiple} La factorización completa de $3x^2 - 75$ es:
+\begin{opcionescols}[2]
+    \item $3(x - 5)^2$
+    \item $(3x + 15)(x - 5)$
+    \item $3(x + 5)(x - 5)$
+    \item $3(x^2 - 25)$
+\end{opcionescols}
+
+\pregunta{19}{OA 3 \textbar\ Factorización aplicada a geometría} Un rectángulo tiene área $(x^2 - 2x - 8)\text{ cm}^2$ y su ancho mide $(x - 4)\text{ cm}$ (con $x > 4$). ¿Qué expresión representa el \textbf{perímetro} del rectángulo?
+\begin{opcionescols}[4]
+    \item $(2x - 2)\text{ cm}$
+    \item $(4x - 4)\text{ cm}$
+    \item $(4x + 4)\text{ cm}$
+    \item $(4x - 12)\text{ cm}$
+\end{opcionescols}
+
+\pregunta{20}{OA 3 \textbar\ Diferencia de cubos indirecta} Si $p - q = 4$ y $p^2 + pq + q^2 = 19$, ¿cuál es el valor numérico de $p^3 - q^3$?
+\begin{opcionescols}[4]
+    \item $23$
+    \item $64$
+    \item $76$
+    \item $84$
+\end{opcionescols}
+
+\end{document}

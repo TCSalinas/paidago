@@ -1,0 +1,245 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{paes_estilo}
+
+\setencabezado{PAES M1 \textbar\ Probabilidad y Estadística}{Guía 10: Datos, Posición, Probabilidad y Táctica}
+
+\begin{document}
+
+\portadaMuno{EJERCICIOS PROPUESTOS PAES M1 \textbar\ MÓDULO 10}{Datos, Posición, Probabilidad y Táctica PAES}{20 ejercicios progresivos: estadística, diagramas de cajón, azar, preguntas DEMRE y táctica}
+
+\begin{instrucciones}
+Resuelve sin calculadora aplicando orden previo para medidas de posición, diferencia precisa entre «Y» (multiplicar) y «O» (sumar restando intersección), y el filtro anti-trampas antes de elegir alternativa. Verifica todas tus respuestas en el solucionario separado del Módulo 10.
+\end{instrucciones}
+
+\seccionMuno{Parte I: Datos, Medidas de Posición y Probabilidad (Clase 19)}
+
+\pregunta{1}{Propuesto \textbar\ Mecanización} Las notas obtenidas por $5$ estudiantes en un control fueron: $6$, $4$, $7$, $5$ y $3$. ¿Cuál es la mediana de estas notas?
+\begin{opcionescols}[4]
+    \item $4$
+    \item $5$
+    \item $6$
+    \item $7$
+\end{opcionescols}
+
+\pregunta{2}{Propuesto \textbar\ Mecanización} La tabla adjunta resume la cantidad de goles anotados por un equipo durante $10$ partidos. ¿Cuál es el promedio de goles por partido?
+\begin{center}
+\small
+\begin{tabular}{cc}
+\toprule
+\textbf{Goles por partido} & \textbf{Frecuencia (partidos)} \\
+\midrule
+$0$ & $2$ \\
+$1$ & $5$ \\
+$2$ & $3$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{opcionescols}[4]
+    \item $1{,}1$
+    \item $1{,}0$
+    \item $1{,}5$
+    \item $2{,}3$
+\end{opcionescols}
+
+\pregunta{3}{Oficial DEMRE \textbar\ Forma 4828313} Un club de baloncesto anotó $95$, $105$, $123$, $87$ y $x$ puntos en sus últimos $5$ partidos. ¿Cuál debe ser el valor de $x$ para que su promedio exacto sea de $100$ puntos por partido?
+\begin{opcionescols}[4]
+    \item $80$
+    \item $85$
+    \item $90$
+    \item $95$
+\end{opcionescols}
+
+\pregunta{4}{Propuesto \textbar\ Representar} El siguiente gráfico de barras muestra las notas obtenidas por un grupo de estudiantes en un taller:
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    ybar, bar width=18pt,
+    width=0.45\linewidth, height=3.8cm,
+    xlabel={Nota}, ylabel={Estudiantes},
+    ymin=0, ymax=3,
+    xtick={4,5,6}, ytick={0,1,2},
+    enlarge x limits=0.35,
+    grid=major, grid style={dashed, gray!30}
+]
+\addplot[fill=demreblue!35, draw=demreblue, thick] coordinates {(4,2) (5,2) (6,1)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+¿Cuál es el promedio final del grupo?
+\begin{opcionescols}[4]
+    \item $5{,}0$
+    \item $4{,}8$
+    \item $5{,}2$
+    \item $4{,}5$
+\end{opcionescols}
+
+\pregunta{5}{Propuesto \textbar\ Mecanización} En medidas de posición de una distribución, el Percentil $25$ ($P_{25}$) equivale exactamente a:
+\begin{opcionescols}[2]
+    \item La Mediana
+    \item El Tercer Cuartil ($Q_3$)
+    \item El Primer Cuartil ($Q_1$)
+    \item La Media aritmética
+\end{opcionescols}
+
+\pregunta{6}{Oficial DEMRE \textbar\ Forma 4828313} Una encuesta en el centro de una ciudad consulta a $220$ personas por su hora habitual de almuerzo, resumiéndose en la tabla:
+\begin{center}
+\small
+\begin{tabular}{cc}
+\toprule
+\textbf{Hora de almuerzo (PM)} & \textbf{N° de personas} \\
+\midrule
+$[1, 2[$ & $59$ \\
+$[2, 3[$ & $63$ \\
+$[3, 4[$ & $47$ \\
+$[4, 5[$ & $51$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+¿En qué horario se ubica el primer $25\,\%$ de las personas encuestadas?
+\begin{opcionescols}[2]
+    \item Entre las $1$ y las $2$ de la tarde.
+    \item Entre las $2$ y las $3$ de la tarde.
+    \item Entre las $3$ y las $4$ de la tarde.
+    \item Entre las $4$ y las $5$ de la tarde.
+\end{opcionescols}
+
+\pregunta{7}{Oficial DEMRE \textbar\ Forma 4828313} Considere un grupo de $200$ datos numéricos. Si $C$ es el tercer cuartil ($Q_3$) de estos datos, ¿cuál de las siguientes afirmaciones se puede deducir \textbf{siempre}?
+\begin{opciones}
+    \item El percentil $99$ de estos datos es estrictamente mayor que $C$.
+    \item El percentil $25$ es igual a la tercera parte de $C$.
+    \item En la muestra hay al menos $50$ datos estrictamente mayores que $C$.
+    \item En la muestra hay al menos $50$ datos menores o iguales que $C$.
+\end{opciones}
+
+\pregunta{8}{Propuesto \textbar\ Representar} El diagrama de cajón representa las edades de $120$ asistentes a un congreso:
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+    \draw[<->, thick, darkgray] (0,0) -- (9.5,0);
+    \draw[thick, darkgray] (1.0,0.45) -- (1.0,0.95) (1.0,0.7) -- (2.6,0.7);
+    \filldraw[fill=demreblue!15, draw=demreblue, thick] (2.6,0.35) rectangle (5.4,1.05);
+    \draw[ultra thick, alertred] (4.3,0.35) -- (4.3,1.05);
+    \draw[thick, darkgray] (5.4,0.7) -- (8.5,0.7) (8.5,0.45) -- (8.5,0.95);
+    \foreach \x/\lbl in {1.0/15, 2.6/22, 4.3/30, 5.4/35, 8.5/58} {
+        \draw (\x,-0.1) -- (\x,0.1);
+        \node[below=2pt, font=\scriptsize\bfseries] at (\x,0) {$\lbl$};
+    }
+\end{tikzpicture}
+\end{center}
+¿Cuál de las siguientes afirmaciones es \textbf{siempre} verdadera?
+\begin{opciones}
+    \item Hay más asistentes entre $22$ y $30$ años que entre $30$ y $35$ años.
+    \item Hay exactamente $30$ asistentes que tienen $30$ años.
+    \item El $50\,\%$ de los asistentes tiene $30$ años o menos (y al menos la mitad tiene $30$ o más).
+    \item El promedio de edad de los asistentes es necesariamente $30$ años.
+\end{opciones}
+
+\pregunta{9}{Propuesto \textbar\ Mecanización} Se lanza un dado común de $6$ caras. ¿Cuál es la probabilidad de obtener un $2$ \textbf{o} un $5$?
+\begin{opcionescols}[4]
+    \item $\dfrac{1}{36}$
+    \item $\dfrac{1}{3}$
+    \item $\dfrac{5}{6}$
+    \item $\dfrac{1}{12}$
+\end{opcionescols}
+
+\pregunta{10}{Oficial DEMRE \textbar\ Forma 4828313} En una caja hay $7$ bolitas numeradas del $1$ al $7$. Si se extrae una bolita al azar, ¿cuál es la probabilidad de que su número sea par \textbf{o} mayor que $5$?
+\begin{opcionescols}[4]
+    \item $\dfrac{1}{7}$
+    \item $\dfrac{2}{7}$
+    \item $\dfrac{4}{7}$
+    \item $\dfrac{5}{7}$
+\end{opcionescols}
+
+\pregunta{11}{Propuesto \textbar\ Resolver Problemas} Una urna contiene $4$ fichas rojas y $6$ fichas azules. Se extrae una ficha al azar, \textbf{se devuelve} a la urna y luego se extrae una segunda ficha. ¿Cuál es la probabilidad de obtener una roja \textbf{y} luego una azul?
+\begin{opcionescols}[4]
+    \item $1{,}00$
+    \item $0{,}27$
+    \item $0{,}24$
+    \item $0{,}16$
+\end{opcionescols}
+
+\pregunta{12}{Oficial DEMRE \textbar\ Forma 4828313} Una prueba consta de $10$ preguntas: las primeras $4$ tienen $5$ alternativas cada una, y las últimas $6$ son de Verdadero o Falso ($2$ opciones). Si alguien responde todo al azar, ¿cuál expresión representa la probabilidad de acertar las $10$ preguntas?
+\begin{opcionescols}[4]
+    \item $\left(\dfrac{1}{5}\right)^4 \cdot \left(\dfrac{1}{2}\right)^6$
+    \item $\left(\dfrac{1}{5}\right)^4 + \left(\dfrac{1}{2}\right)^6$
+    \item $\left(\dfrac{1}{5}\right)^6 \cdot \left(\dfrac{1}{2}\right)^4$
+    \item $\left(\dfrac{1}{7}\right)^{10}$
+\end{opcionescols}
+
+\pregunta{13}{Propuesto \textbar\ Resolver Problemas} Al lanzar tres monedas comunes al aire, ¿cuál es la probabilidad de obtener \textbf{al menos} una cara?
+\begin{opcionescols}[4]
+    \item $\dfrac{1}{8}$
+    \item $\dfrac{3}{8}$
+    \item $\dfrac{3}{4}$
+    \item $\dfrac{7}{8}$
+\end{opcionescols}
+
+\pregunta{14}{Oficial DEMRE \textbar\ Adaptado Invierno 2027} Una ruleta está dividida en $9$ sectores congruentes numerados del $1$ al $9$. Al girarla, ¿cuál es la probabilidad de que la flecha apunte a un múltiplo de $3$ \textbf{o} a un número mayor que $7$?
+\begin{center}
+\begin{tikzpicture}[scale=0.72]
+    \draw[thick, demreblue, fill=demreblue!5] (0,0) circle (1.6);
+    \foreach \i in {1,...,9} {
+        \draw[darkgray] (0,0) -- ({(\i-1)*40}:1.6);
+        \node[font=\scriptsize\bfseries, demreblue] at ({(\i-0.5)*40}:1.12) {$\i$};
+    }
+    \filldraw[estrategaorange] (0,0) circle (2.5pt);
+\end{tikzpicture}
+\end{center}
+\begin{opcionescols}[4]
+    \item $\dfrac{5}{9}$
+    \item $\dfrac{4}{9}$
+    \item $\dfrac{3}{9}$
+    \item $\dfrac{2}{9}$
+\end{opcionescols}
+
+\newpage
+\seccionMuno{Parte II: Táctica de Guerra y Lectura Crítica PAES (Clase 20)}
+
+\pregunta{15}{Propuesto \textbar\ Argumentar} Un problema de geometría describe un triángulo de lados $5\text{ cm}$, $12\text{ cm}$ y $13\text{ cm}$, sin dibujar el símbolo de ángulo recto. Para calcular su área de inmediato, un estudiante aplicando estrategia PAES debe:
+\begin{opciones}
+    \item declarar que faltan datos porque no se entrega la altura.
+    \item suponer que es isósceles de base $13\text{ cm}$.
+    \item reconocer el trío pitagórico $(5, 12, 13)$, confirmar ángulo recto y calcular $\frac{5\cdot 12}{2} = 30\text{ cm}^2$.
+    \item multiplicar los tres lados para obtener el área.
+\end{opciones}
+
+\pregunta{16}{Propuesto \textbar\ Resolver Problemas} Para terminar una faena en $10$ horas se utilizan $6$ máquinas idénticas. Si ahora la empresa necesita terminarla en solo $6$ horas al mismo ritmo, ¿cuántas máquinas \textbf{adicionales} debe incorporar?
+\begin{opcionescols}[4]
+    \item $3$
+    \item $4$
+    \item $6$
+    \item $10$
+\end{opcionescols}
+
+\pregunta{17}{Propuesto \textbar\ Resolver Problemas} Al lanzar dos dados comunes de $6$ caras, utilizando el truco del complemento, ¿cuál es la probabilidad de que la suma de sus puntos sea estrictamente \textbf{mayor que $3$}?
+\begin{opcionescols}[4]
+    \item $\dfrac{3}{36}$
+    \item $\dfrac{5}{6}$
+    \item $\dfrac{10}{12}$
+    \item $\dfrac{11}{12}$
+\end{opcionescols}
+
+\pregunta{18}{Propuesto \textbar\ Argumentar} Un producto que cuesta $\$20.000$ aumenta primero en un $10\,\%$ y, posteriormente, al nuevo precio resultante se le aplica un descuento del $10\,\%$. ¿Cuál es el precio final?
+\begin{opcionescols}[4]
+    \item $\$20.000$
+    \item $\$19.800$
+    \item $\$19.600$
+    \item $\$20.200$
+\end{opcionescols}
+
+\pregunta{19}{Propuesto \textbar\ Modelar} Un estudiante tiene como máximo $\$15.000$ para comprar cuadernos por internet. Si el envío cuesta $\$2.500$ fijos y cada cuaderno cuesta $\$1.200$, ¿qué inecuación modela cuántos cuadernos $x$ puede adquirir?
+\begin{opcionescols}[2]
+    \item $2.500 + 1.200x \le 15.000$
+    \item $2.500 + 1.200x < 15.000$
+    \item $2.500x + 1.200 \le 15.000$
+    \item $(2.500 + 1.200)x \le 15.000$
+\end{opcionescols}
+
+\pregunta{20}{Propuesto \textbar\ Argumentar} Al resolver correctamente un sistema $2\times 2$ en un ensayo obtienes $x = 12$ e $y = 4$. Si la pregunta solicita exactamente \textbf{el doble de la diferencia positiva entre ambas variables}, ¿qué número debes marcar para evitar un error de lectura?
+\begin{opcionescols}[4]
+    \item $8$
+    \item $12$
+    \item $32$
+    \item $16$
+\end{opcionescols}
+
+\end{document}

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3.5 -96.0 374.8 115.6" width="375" height="116" role="img">
+<defs><marker id="arr-cdfeb2dc44-132238" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#132238"/></marker></defs>
+<path d="M 39.3 -68.8 L 353.8 -68.8" fill="none" stroke="#132238" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-cdfeb2dc44-132238)"/>
+<text x="65.5" y="-59.3" fill="#132238" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">2</text>
+<path d="M 65.5 -65.5 L 65.5 -72.1" fill="none" stroke="#132238" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="65.5" cy="-76.0" r="2.88" fill="#2b4c7e" stroke="none" stroke-width="1.1"/>
+<text x="131.0" y="-59.3" fill="#132238" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">4</text>
+<path d="M 131.0 -65.5 L 131.0 -72.1" fill="none" stroke="#132238" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="131.0" cy="-76.0" r="2.88" fill="#2b4c7e" stroke="none" stroke-width="1.1"/>
+<text x="196.6" y="-59.3" fill="#132238" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">6</text>
+<path d="M 196.6 -65.5 L 196.6 -72.1" fill="none" stroke="#132238" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="196.6" cy="-76.0" r="2.88" fill="#2b4c7e" stroke="none" stroke-width="1.1"/>
+<text x="262.1" y="-59.3" fill="#132238" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">8</text>
+<path d="M 262.1 -65.5 L 262.1 -72.1" fill="none" stroke="#132238" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="262.1" cy="-76.0" r="2.88" fill="#2b4c7e" stroke="none" stroke-width="1.1"/>
+<text x="327.6" y="-59.3" fill="#132238" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">10</text>
+<path d="M 327.6 -65.5 L 327.6 -72.1" fill="none" stroke="#132238" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="327.6" cy="-76.0" r="2.88" fill="#2b4c7e" stroke="none" stroke-width="1.1"/>
+<text x="28.2" y="-73.7" fill="#2b4c7e" font-size="10.5" font-weight="600" font-style="normal" text-anchor="end" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">M₁:</text>
+<path d="M 39.3 -9.8 L 353.8 -9.8" fill="none" stroke="#132238" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-cdfeb2dc44-132238)"/>
+<text x="163.8" y="-0.4" fill="#132238" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">5</text>
+<path d="M 163.8 -6.6 L 163.8 -13.1" fill="none" stroke="#132238" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="196.6" y="-0.4" fill="#132238" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">6</text>
+<path d="M 196.6 -6.6 L 196.6 -13.1" fill="none" stroke="#132238" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="229.3" y="-0.4" fill="#132238" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">7</text>
+<path d="M 229.3 -6.6 L 229.3 -13.1" fill="none" stroke="#132238" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="163.8" cy="-17.0" r="2.88" fill="#133565" stroke="none" stroke-width="1.1"/>
+<circle cx="196.6" cy="-17.0" r="2.88" fill="#133565" stroke="none" stroke-width="1.1"/>
+<circle cx="196.6" cy="-26.9" r="2.88" fill="#133565" stroke="none" stroke-width="1.1"/>
+<circle cx="196.6" cy="-36.7" r="2.88" fill="#133565" stroke="none" stroke-width="1.1"/>
+<circle cx="229.3" cy="-17.0" r="2.88" fill="#133565" stroke="none" stroke-width="1.1"/>
+<text x="28.2" y="-17.0" fill="#133565" font-size="10.5" font-weight="600" font-style="normal" text-anchor="end" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">M₂:</text>
+</svg>

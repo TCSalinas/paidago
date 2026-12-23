@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-75.7 -74.6 151.5 142.0" width="151" height="142" role="img">
+
+<circle cx="0.0" cy="-0.0" r="49.94" fill="none" stroke="#13325e" stroke-width="1.5"/>
+<path d="M -49.9 -0.0 L 49.9 -0.0 L -21.9 -44.9 Z" fill="none" stroke="#132238" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="-29.2" y="-8.4" fill="#0076a8" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">32°</text>
+<text x="30.9" y="-6.2" fill="#b4232c" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">x</text>
+<circle cx="0.0" cy="-0.0" r="1.82" fill="none" stroke="none" stroke-width="1.1"/>
+<text x="0.0" y="11.6" fill="#132238" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">O</text>
+<circle cx="-49.9" cy="-0.0" r="1.82" fill="none" stroke="none" stroke-width="1.1"/>
+<text x="-55.3" y="-0.0" fill="#132238" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">A</text>
+<circle cx="49.9" cy="-0.0" r="1.82" fill="none" stroke="none" stroke-width="1.1"/>
+<text x="55.3" y="0.0" fill="#132238" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">B</text>
+<circle cx="-21.9" cy="-44.9" r="1.82" fill="none" stroke="none" stroke-width="1.1"/>
+<text x="-21.9" y="-53.4" fill="#132238" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">C</text>
+</svg>

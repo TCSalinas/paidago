@@ -1,0 +1,115 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{paes_estilo}
+
+\setencabezadoMdos{PAES M2 \textbar\ Álgebra}{Módulo 03: Sistemas $2\times 2$}
+
+\begin{document}
+
+\portadaMdos{PAES M2 -- EJE ÁLGEBRA \textbar\ MÓDULO 03}{Análisis Cualitativo de Sistemas $2\times 2$}{Condiciones de solución única, infinitas soluciones e incompatibilidad mediante parámetros}
+
+\begin{estratega}[Mentalidad del Estratega M2: La Geometría detrás del Álgebra]
+En PAES M1 te pedían \textit{resolver} un sistema ($x$ e $y$). En PAES M2 la pregunta cambia: ahora los sistemas traen parámetros ($k, p, a, m$) y te piden determinar cuándo el sistema tiene \textbf{solución única}, \textbf{infinitas soluciones} o \textbf{no tiene solución}. Antes de calcular nada, piensa en dos rectas en el plano: o se cruzan, o son la misma recta, o corren paralelas sin tocarse.
+\end{estratega}
+
+\begin{definicion}{1. Criterio Algebraico y Visual para el Sistema Ordenado}
+Dado un sistema ordenado con coeficientes reales no nulos en el denominador:
+\[
+    \begin{cases}
+        a_1 x + b_1 y = c_1 \\
+        a_2 x + b_2 y = c_2
+    \end{cases}
+    \qquad\text{(Recuerda: siempre alinea $x$, $y$ y el término libre al lado derecho).}
+\]
+\begin{center}
+\begin{tikzpicture}[scale=0.88]
+% Panel 1: Secantes
+\begin{axis}[
+    at={(0,0)}, width=5.2cm, height=4.2cm,
+    axis lines=middle, xmin=-2.5, xmax=3.5, ymin=-2.5, ymax=3.5,
+    xtick=\empty, ytick=\empty,
+    title={\textbf{\color{demreblue}1. Solución Única (Secantes)}},
+    title style={font=\scriptsize}
+]
+    \addplot[domain=-2:3, thick, demreblue] {x + 0.5};
+    \addplot[domain=-2:3, thick, estrategaorange] {-0.8*x + 2.3};
+    \fill[m2purple] (axis cs:1,1.5) circle (2.5pt);
+\end{axis}
+\node[font=\scriptsize, align=center] at (1.8,-0.65) {$\dfrac{a_1}{a_2} \neq \dfrac{b_1}{b_2}$ \ ($a_1 b_2 - a_2 b_1 \neq 0$)\\Pendientes distintas\\($m_1 \neq m_2$)};
+
+% Panel 2: Coincidentes
+\begin{axis}[
+    at={(5.3cm,0)}, width=5.2cm, height=4.2cm,
+    axis lines=middle, xmin=-2.5, xmax=3.5, ymin=-2.5, ymax=3.5,
+    xtick=\empty, ytick=\empty,
+    title={\textbf{\color{m2purple}2. Infinitas Soluciones (Coincidentes)}},
+    title style={font=\scriptsize}
+]
+    \addplot[domain=-2:3, line width=2.8pt, m2purple!40] {0.7*x + 0.8};
+    \addplot[domain=-2:3, thick, dashed, m2purple] {0.7*x + 0.8};
+\end{axis}
+\node[font=\scriptsize, align=center] at (7.1,-0.65) {$\dfrac{a_1}{a_2} = \dfrac{b_1}{b_2} = \dfrac{c_1}{c_2}$\\Igual pendiente,\\mismo intercepto};
+
+% Panel 3: Paralelas
+\begin{axis}[
+    at={(10.6cm,0)}, width=5.2cm, height=4.2cm,
+    axis lines=middle, xmin=-2.5, xmax=3.5, ymin=-2.5, ymax=3.5,
+    xtick=\empty, ytick=\empty,
+    title={\textbf{\color{alertred}3. Sin Solución (Paralelas)}},
+    title style={font=\scriptsize}
+]
+    \addplot[domain=-2:3, thick, alertred] {0.7*x + 1.4};
+    \addplot[domain=-2:3, thick, demreblue] {0.7*x - 0.6};
+\end{axis}
+\node[font=\scriptsize, align=center] at (12.4,-0.65) {$\dfrac{a_1}{a_2} = \dfrac{b_1}{b_2} \neq \dfrac{c_1}{c_2}$\\Igual pendiente,\\distinto intercepto};
+\end{tikzpicture}
+\end{center}
+\end{definicion}
+
+\begin{atajo}[El Protocolo de Seguridad en 3 Pasos (Antitrampas DEMRE)]
+\begin{enumerate}[leftmargin=1.5em]
+    \item \textbf{Ordena antes de dividir:} Si el sistema dice $5y - 2x = 10$ y $4x - ky = -20$, reescríbelo alineado como $-2x + 5y = 10$ y $4x - ky = -20$. \textbf{Nunca} dividas $x$ con $y$.
+    \item \textbf{Verifica la desigualdad $\neq \frac{c_1}{c_2}$:} Al buscar «sin solución», suele aparecer una ecuación cuadrática (como $k^2 = 4 \implies k = \pm 2$). \textbf{SIEMPRE evalúa ambos candidatos:} uno puede volver igual las tres razones (infinitas soluciones) y el otro ser el único incompatible.
+    \item \textbf{Si hay ceros en los coeficientes:} Usa el determinante $\Delta = a_1 b_2 - a_2 b_1$ para verificar paralelismo ($m_1 = m_2 \iff \Delta = 0$) sin dividir por cero.
+\end{enumerate}
+\end{atajo}
+
+\newpage
+\begin{ejemplo}{1. Análisis completo con parámetro cuadrático y sistema desordenado}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item \textbf{Infinitas soluciones:} Determina $k$ para que el sistema $\begin{cases} 2x + ky = 8 \\ x + 2y = 4 \end{cases}$ tenga infinitas soluciones.
+    \[
+        \frac{2}{1} = \frac{k}{2} = \frac{8}{4} = 2 \implies \frac{k}{2} = 2 \implies \mathbf{k = 4}.
+    \]
+
+    \item \textbf{La prueba de verificación en ecuación cuadrática:} Considera el sistema $\begin{cases} kx + 4y = 12 \\ x + ky = 6 \end{cases}$. ¿Para qué valor de $k$ el sistema \textbf{NO} tiene solución?
+    \[
+        \frac{k}{1} = \frac{4}{k} \implies k^2 = 4 \implies k = 2 \;\text{ o }\; k = -2.
+    \]
+    Evaluamos respecto a la razón del término libre $\frac{12}{6} = 2$:
+    \begin{itemize}[leftmargin=1.3em]
+        \item Si $k = 2$: las tres razones valen $\frac{2}{1} = \frac{4}{2} = \frac{12}{6} = 2$ (rectas coincidentes $\to$ infinitas soluciones).
+        \item Si $k = -2$: $\frac{-2}{1} = \frac{4}{-2} = -2 \neq \frac{12}{6}$ (rectas paralelas distintas $\to$ \textbf{sin solución}).
+    \end{itemize}
+    Respuesta: $\mathbf{k = -2}$.
+
+    \item \textbf{Sistemas homogéneos ($c_1 = c_2 = 0$):} Un sistema $\begin{cases} a_1 x + b_1 y = 0 \\ a_2 x + b_2 y = 0 \end{cases}$ siempre admite al menos $(0, 0)$ porque ambas rectas pasan por el origen; por tanto, \textbf{jamás} puede ser incompatible (o tiene solución única $(0,0)$, o infinitas soluciones si es la misma recta).
+\end{enumerate}
+\end{ejemplo}
+
+\begin{demretip}[Vocabulario PAES M2 que debes traducir al instante]
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Frase del enunciado DEMRE} & \textbf{Significado matemático} \\
+\midrule
+«Compatible determinado» / «se intersectan» & Solución única: $\frac{a_1}{a_2} \neq \frac{b_1}{b_2}$ ($a_1 b_2 - a_2 b_1 \neq 0$) \\
+«Compatible indeterminado» / «misma recta» & Infinitas soluciones: $\frac{a_1}{a_2} = \frac{b_1}{b_2} = \frac{c_1}{c_2}$ \\
+«Sistema incompatible» / «solución vacía» & Sin solución (paralelas): $\frac{a_1}{a_2} = \frac{b_1}{b_2} \neq \frac{c_1}{c_2}$ \\
+«Rectas perpendiculares» & $m_1 \cdot m_2 = -1$ \ ($a_1 a_2 + b_1 b_2 = 0$) \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{demretip}
+
+\end{document}

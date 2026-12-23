@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-66.9 -194.5 373.7 228.5" width="374" height="228" role="img">
+<defs><marker id="arr-aab8328706-334155" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155"/></marker></defs>
+<text x="210.5" y="0.0" fill="#334155" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">Cilindrada (L)</text>
+<path d="M 0.0 -0.0 L 202.6 -0.0" fill="none" stroke="#334155" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-aab8328706-334155)"/>
+<text x="0.0" y="-173.9" fill="#334155" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">Rendimiento (km/L)</text>
+<path d="M 0.0 -0.0 L 0.0 -163.3" fill="none" stroke="#334155" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-aab8328706-334155)"/>
+<text x="30.2" y="13.4" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">1</text>
+<text x="60.5" y="13.4" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">2</text>
+<text x="90.7" y="13.4" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">3</text>
+<text x="121.0" y="13.4" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">4</text>
+<text x="151.2" y="13.4" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">5</text>
+<text x="181.4" y="13.4" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">6</text>
+<text x="-7.9" y="-30.2" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">4</text>
+<text x="-7.9" y="-60.5" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">8</text>
+<text x="-7.9" y="-90.7" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">12</text>
+<text x="-7.9" y="-121.0" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">16</text>
+<text x="-7.9" y="-151.2" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">20</text>
+<circle cx="30.2" cy="-136.1" r="2.98" fill="#133565" stroke="none" stroke-width="1.1"/>
+<circle cx="45.4" cy="-121.0" r="2.98" fill="#133565" stroke="none" stroke-width="1.1"/>
+<circle cx="60.5" cy="-105.8" r="2.98" fill="#133565" stroke="none" stroke-width="1.1"/>
+<circle cx="75.6" cy="-90.7" r="2.98" fill="#133565" stroke="none" stroke-width="1.1"/>
+<circle cx="90.7" cy="-75.6" r="2.98" fill="#133565" stroke="none" stroke-width="1.1"/>
+<circle cx="121.0" cy="-60.5" r="2.98" fill="#133565" stroke="none" stroke-width="1.1"/>
+<circle cx="151.2" cy="-45.4" r="2.98" fill="#133565" stroke="none" stroke-width="1.1"/>
+<circle cx="121.0" cy="-121.0" r="2.98" fill="#b4232c" stroke="none" stroke-width="1.1"/>
+</svg>

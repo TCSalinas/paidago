@@ -1,0 +1,163 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{paes_estilo}
+
+\setencabezadoMdos{PAES M2 \textbar\ Números}{Solucionario 02: Reales y Finanzas}
+
+\begin{document}
+
+\portadaMdos{SOLUCIONARIO DETALLADO PAES M2 \textbar\ MÓDULO 02}{Números Reales y Matemática Financiera}{Claves oficiales y desarrollos completos paso a paso para los 18 ejercicios}
+
+\begin{center}
+\textbf{\color{m2purple}TABLA MAESTRA DE RESPUESTAS CORRECTAS}\\[4pt]
+\small
+\begin{tabular}{ccccccccc}
+\toprule
+\textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} \\
+\color{m2purple}\textbf{C} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{B} \\
+\midrule
+\textbf{10} & \textbf{11} & \textbf{12} & \textbf{13} & \textbf{14} & \textbf{15} & \textbf{16} & \textbf{17} & \textbf{18} \\
+\color{m2purple}\textbf{B} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{C} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\seccionMdos{Resoluciones Paso a Paso}
+
+\begin{solucionMdos}{1}{C}
+\metadatosol{Argumentar}{Propuesto}
+La suma de un racional $q$ y un irracional $r$ jamás puede resultar racional (si $q + r = s \in \Q$, entonces $r = s - q \in \Q$, contradicción). Contraejemplos para las demás: $\sqrt{2} + (-\sqrt{2}) = 0 \in \Q$; $\sqrt{2}\cdot\sqrt{8} = 4 \in \Q$; $(\sqrt{2})^2 = 2 \in \Q$.
+\end{solucionMdos}
+
+\begin{solucionMdos}{2}{A}
+\metadatosol{Mecanización}{Propuesto}
+Multiplicamos por el conjugado $(\sqrt{5}+\sqrt{3})$:
+\[
+    \frac{2(\sqrt{5}+\sqrt{3})}{(\sqrt{5}-\sqrt{3})(\sqrt{5}+\sqrt{3})} = \frac{2(\sqrt{5}+\sqrt{3})}{5 - 3} = \mathbf{\sqrt{5} + \sqrt{3}}.
+\]
+\end{solucionMdos}
+
+\begin{solucionMdos}{3}{B}
+\metadatosol{Mecanización}{Propuesto}
+Desarrollamos ambos cuadrados de binomio:
+\[
+    (3 + 2\sqrt{6} + 2) - (3 - 2\sqrt{6} + 2) = 5 + 2\sqrt{6} - 5 + 2\sqrt{6} = \mathbf{4\sqrt{6}}.
+\]
+\end{solucionMdos}
+
+\begin{solucionMdos}{4}{A}
+\metadatosol{Resolver Problemas}{Propuesto}
+Agrupamos $x$, despejamos y racionalizamos por $(\sqrt{2}+1)$:
+\begin{align*}
+    x(\sqrt{2} - 1) &= 2 \implies x = \frac{2}{\sqrt{2} - 1} \\
+    x &= \frac{2(\sqrt{2}+1)}{2 - 1} = \mathbf{2(\sqrt{2}+1)}.
+\end{align*}
+\end{solucionMdos}
+
+\begin{solucionMdos}{5}{B}
+\metadatosol{Mecanización}{Propuesto}
+Descomponemos las raíces del numerador ($\sqrt{12} = 2\sqrt{3}$ y $\sqrt{8} = 2\sqrt{2}$) y simplificamos:
+\[
+    \frac{2(\sqrt{3}-\sqrt{2})}{\sqrt{3}-\sqrt{2}} = \mathbf{2}.
+\]
+\end{solucionMdos}
+
+\begin{solucionMdos}{6}{D}
+\metadatosol{Argumentar}{Propuesto}
+Como $p \in \Q$ y $p > 0$ (no nulo), multiplicar $p$ por un irracional $q$ siempre produce un irracional. En cambio $p\cdot 0 = 0$, $q - q = 0$ y $p^2 \in \Q$ son todos racionales.
+\end{solucionMdos}
+
+\begin{solucionMdos}{7}{C}
+\metadatosol{Mecanización}{Propuesto}
+Sumamos fracciones con denominador suma por diferencia:
+\[
+    \frac{(3 - \sqrt{8}) + (3 + \sqrt{8})}{3^2 - (\sqrt{8})^2} = \frac{6}{9 - 8} = \mathbf{6}.
+\]
+\end{solucionMdos}
+
+\begin{solucionMdos}{8}{A}
+\metadatosol{Argumentar}{Propuesto}
+Racionalizamos $y$:
+\[
+    y = \frac{1}{\sqrt{3}+\sqrt{2}} \cdot \frac{\sqrt{3}-\sqrt{2}}{\sqrt{3}-\sqrt{2}} = \frac{\sqrt{3}-\sqrt{2}}{3-2} = x.
+\]
+Además $0 < \sqrt{3}-\sqrt{2} < 1 < \sqrt{5}$, luego $\mathbf{x = y < z}$.
+\end{solucionMdos}
+
+\begin{solucionMdos}{9}{B}
+\metadatosol{Modelar}{Propuesto}
+Con tasa $i = 4\,\%$, el factor es $1 + \frac{4}{100} = 1{,}04$. En $t$ años compuestos: $\mathbf{C_f = \$50.000 \cdot (1{,}04)^t}$.
+\end{solucionMdos}
+
+\begin{solucionMdos}{10}{B}
+\metadatosol{Resolver Problemas}{Propuesto}
+Calculamos ambos montos tras $2$ años y restamos:
+\begin{align*}
+    C_{\text{simple}} &= P(1 + 0{,}1\cdot 2) = 1{,}20P \\
+    C_{\text{compuesto}} &= P(1{,}1)^2 = 1{,}21P \\
+    \text{Diferencia} &= 1{,}21P - 1{,}20P = \mathbf{\$0{,}01P}.
+\end{align*}
+\end{solucionMdos}
+
+\begin{solucionMdos}{11}{C}
+\metadatosol{Modelar}{Propuesto}
+Depreciar $20\,\%$ anual equivale a retener el $80\,\%$ cada año: $1 - 0{,}20 = 0{,}8$. Modelo tras $n$ años: $\mathbf{\$M \cdot (0{,}8)^n}$.
+\end{solucionMdos}
+
+\begin{solucionMdos}{12}{D}
+\metadatosol{Modelar}{Propuesto}
+La tasa es semestral ($5\,\%$), por lo que $3$ años equivalen a $t = 3 \cdot 2 = 6$ semestres: $\mathbf{\$200.000 \cdot (1{,}05)^6}$.
+\end{solucionMdos}
+
+\begin{solucionMdos}{13}{C}
+\metadatosol{Modelar}{PAES M2 Regular 2026 (P14)}
+En $1$ año ($12$ meses): el interés ganado en $P$ es $M(1{,}005)^{12} - M$, y en $Q$ es $M(1{,}05)^1 - M$. Al restarlos, $-M$ se cancela y queda $\mathbf{M(1{,}005^{12} - 1{,}05)}$.
+\end{solucionMdos}
+
+\begin{solucionMdos}{14}{B}
+\metadatosol{Resolver Problemas}{Propuesto}
+Planteamos el interés compuesto a $2$ años y sacamos raíz positiva:
+\[
+    1.000.000(1 + r)^2 = 1.440.000 \implies (1 + r)^2 = 1{,}44 \implies 1 + r = 1{,}2 \implies \mathbf{r = 20\,\%}.
+\]
+\end{solucionMdos}
+
+\begin{solucionMdos}{15}{D}
+\metadatosol{Resolver Problemas}{MINEDUC 4° Medio}
+Calculamos sueldo imponible, descuento total y sueldo líquido:
+\begin{align*}
+    \text{Imponible} &= \$500.000 + \$125.000 = \$625.000 \\
+    \text{Descuento } (19{,}04\,\%) &= 625.000 \cdot 0{,}1904 = \$119.000 \\
+    \text{Líquido} &= \$625.000 - \$119.000 = \mathbf{\$506.000}.
+\end{align*}
+\end{solucionMdos}
+
+\begin{solucionMdos}{16}{A}
+\metadatosol{Argumentar}{PAES M2 Regular 2026 (P51)}
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{(1) por sí sola:} De $p^2 = q^2$ y $p \neq q$, necesariamente $p = -q$. Entonces $p + q = 0 \implies (p + q)^2 = 0 \in \Q$. \textbf{Suficiente.}
+    \item \textbf{(2) por sí sola:} Si $p = \sqrt{2}$ y $q = \sqrt{3}$, $(p+q)^2 = 5 + 2\sqrt{6} \notin \Q$, mientras que si $q = -\sqrt{2}$ da $0 \in \Q$. \textbf{Insuficiente.}
+\end{itemize}
+\textbf{Conclusión:} \textbf{(1) por sí sola}.
+\end{solucionMdos}
+
+\begin{solucionMdos}{17}{C}
+\metadatosol{Argumentar}{Propuesto}
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{(1) por sí sola:} No conocemos $b$ (puede ser $1$ o $\sqrt{2}$). \textbf{Insuficiente.}
+    \item \textbf{(2) por sí sola:} No conocemos $a$. \textbf{Insuficiente.}
+    \item \textbf{Ambas juntas (1) y (2):} $a\cdot b = \sqrt{8}\cdot\sqrt{2} = \sqrt{16} = 4 \in \Q$.
+\end{itemize}
+\textbf{Conclusión:} \textbf{Ambas juntas, (1) y (2)}.
+\end{solucionMdos}
+
+\begin{solucionMdos}{18}{C}
+\metadatosol{Argumentar}{Propuesto}
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{(1) por sí sola:} Entrega $r = 0{,}04$ (y $t = 4$ semestres), pero falta el capital inicial $C_i$. \textbf{Insuficiente.}
+    \item \textbf{(2) por sí sola:} Entrega $C_i = \$500.000$, pero falta la tasa $r$. \textbf{Insuficiente.}
+    \item \textbf{Ambas juntas (1) y (2):} Quedan definidos $C_i$, $r$ y $t$ en $C_f = C_i(1+r)^t$.
+\end{itemize}
+\textbf{Conclusión:} \textbf{Ambas juntas, (1) y (2)}.
+\end{solucionMdos}
+
+\end{document}

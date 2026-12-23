@@ -1,0 +1,234 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{paes_estilo}
+
+\setencabezado{PAES Matemática M1 · Solucionario}{Módulo 02: Potencias y Raíces Enésimas}
+
+\begin{document}
+
+\portadaMuno{Eje Temático: Números · Clases 3 y 4}{Solucionario: Potencias y Raíces Enésimas}{Tabla Maestra de Claves y Resoluciones Estratégicas Completas (Preguntas 1 a 20)}
+
+\begin{center}
+\textbf{\color{demreblue}TABLA MAESTRA DE RESPUESTAS CORRECTAS}\\[4pt]
+\small
+\begin{tabular}{ccccccccccc}
+\toprule
+\textbf{N°} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{10} \\
+\midrule
+\textbf{Clave} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{D} & \color{demreblue}\textbf{A} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{D} & \color{demreblue}\textbf{A} & \color{demreblue}\textbf{D} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{C} \\
+\midrule
+\textbf{N°} & \textbf{11} & \textbf{12} & \textbf{13} & \textbf{14} & \textbf{15} & \textbf{16} & \textbf{17} & \textbf{18} & \textbf{19} & \textbf{20} \\
+\midrule
+\textbf{Clave} & \color{demreblue}\textbf{A} & \color{demreblue}\textbf{A} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{D} & \color{demreblue}\textbf{A} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{D} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ============================================================================
+% PARTE I: POTENCIAS
+% ============================================================================
+\seccionMuno{Parte I: Potencias de Base Racional y Modelos Exponenciales}
+
+\begin{solucion}{1}{B}
+\metadatosol{Resolver problemas}{Propuesto}
+\begin{align*}
+    \left(\frac{1}{3}\right)^{-2} + 2^{-3} \cdot 16
+    &= 3^2 + \frac{1}{8} \cdot 16 && \text{(invierte exponentes negativos)} \\
+    &= 9 + 2 = \mathbf{11}.
+\end{align*}
+\end{solucion}
+
+\begin{solucion}{2}{D}
+\metadatosol{Resolver problemas}{Propuesto}
+\begin{align*}
+    (-4)^2 - 4^2 + (-2)^3
+    &= 16 - 16 + (-8) && \text{(con paréntesis } (-4)^2=16;\text{ sin paréntesis } -4^2=-16\text{)} \\
+    &= \mathbf{-8}.
+\end{align*}
+\end{solucion}
+
+\begin{solucion}{3}{A}
+\metadatosol{Resolver problemas}{Propuesto}
+\begin{align*}
+    \frac{5^6 \cdot 5^{-2}}{5^4}
+    &= \frac{5^{6 + (-2)}}{5^4} = \frac{5^4}{5^4} = 5^{4 - 4} = 5^0 = \mathbf{1}.
+\end{align*}
+\end{solucion}
+
+\begin{solucion}{4}{B}
+\metadatosol{Resolver problemas}{Estilo DEMRE (Forma 4828313)}
+Expresamos cada $9$ en base $3$ ($9 = 3^2$):
+\[
+    3^n = 3^2 \cdot 3^2 \cdot 3^2 = 3^{2 + 2 + 2} = 3^6 \implies \mathbf{n = 6}.
+\]
+\end{solucion}
+
+\begin{solucion}{5}{C}
+\metadatosol{Representar}{Propuesto}
+Como los cuatro sumandos son idénticos, factorizamos contando cuántas veces se repite $4^x$:
+\[
+    4^x + 4^x + 4^x + 4^x = 4 \cdot 4^x = 4^1 \cdot 4^x = \mathbf{4^{x + 1}}.
+\]
+\textit{Trampa DEMRE:} sumar los exponentes ($4^{4x}$, A) o multiplicar las bases ($16^x$, B) es inválido en sumas.
+\end{solucion}
+
+\begin{solucion}{6}{D}
+\metadatosol{Resolver problemas}{Propuesto}
+\begin{align*}
+    \frac{2{,}4 \cdot 10^{-5}}{3 \cdot 10^{-8}}
+    &= \frac{2{,}4}{3} \cdot 10^{-5 - (-8)} \\
+    &= 0{,}8 \cdot 10^3 \\
+    &= (8 \cdot 10^{-1}) \cdot 10^3 = \mathbf{8 \cdot 10^2} && \text{(ajusta la mantisa a } 1 \le m < 10\text{)}.
+\end{align*}
+\end{solucion}
+
+\begin{solucion}{7}{A}
+\metadatosol{Representar}{Oficial DEMRE (Invierno 2027)}
+Un $1$ seguido de $k$ ceros equivale a $10^k$:
+\begin{align*}
+    \text{Gúgol (} 100 \text{ ceros):} &\quad 10^{100} \\
+    \text{Gúgoplex (un Gúgol de ceros):} &\quad \mathbf{10^{10^{100}}}.
+\end{align*}
+\end{solucion}
+
+\begin{solucion}{8}{D}
+\metadatosol{Modelar}{Oficial DEMRE (Invierno 2027)}
+Cada $4$ minutos la cantidad de bacterias se multiplica por $2$. Tras $n$ períodos habrá $1 \cdot 2^n$ bacterias:
+\begin{align*}
+    2^n &= 64 = 2^6 \implies n = 6\text{ períodos de duplicación} \\
+    \text{Tiempo total:} &\quad 6 \cdot 4 = \mathbf{24\text{ minutos}}.
+\end{align*}
+\textit{Trampa DEMRE:} marcar $6$ minutos (B) confunde el número de períodos con los minutos transcurridos.
+\end{solucion}
+
+\begin{solucion}{9}{C}
+\metadatosol{Argumentar}{Oficial DEMRE (Invierno 2027)}
+Revisamos la secuencia de pasos:
+\begin{itemize}
+    \item \textbf{Paso 1 y 2:} Reemplaza bien $F = 100\left(1 + \frac{1}{2}\right)^2 = 100\left(\frac{3}{2}\right)^2$.
+    \item \textbf{Paso 3 (Error):} Al calcular $\left(\frac{3}{2}\right)^2$, multiplicó $3 \cdot 2 = 6$ en lugar de elevar al cuadrado ($\frac{3^2}{2^2} = \frac{9}{4}$).
+\end{itemize}
+El error se cometió \textbf{en el Paso 3}.
+\end{solucion}
+
+\begin{solucion}{10}{C}
+\metadatosol{Argumentar}{Estilo DEMRE (Forma 4828313)}
+\begin{itemize}
+    \item \textbf{A) Falsa:} $0 \in \Q$, pero $0^0$ no está definido.
+    \item \textbf{B) Falsa:} $(-2)^{-3} = -\frac{1}{8} < 0$.
+    \item \textbf{C) Verdadera:} $1^q = 1$ para todo exponente racional $q \in \Q$.
+    \item \textbf{D) Falsa:} $(a^n)^m = a^{n\cdot m}$ (se multiplican, no se suman).
+\end{itemize}
+\end{solucion}
+
+% ============================================================================
+% PARTE II: RAICES ENESIMAS
+% ============================================================================
+\seccionMuno{Parte II: Raíces Enésimas, Racionalización y Orden}
+
+\begin{solucion}{11}{A}
+\metadatosol{Resolver problemas}{Oficial DEMRE (Invierno 2027)}
+\[
+    2 \cdot (2\sqrt{3}) \cdot \sqrt{3} = (2 \cdot 2) \cdot (\sqrt{3} \cdot \sqrt{3}) = 4 \cdot 3 = \mathbf{12}.
+\]
+\end{solucion}
+
+\begin{solucion}{12}{A}
+\metadatosol{Representar}{Propuesto}
+\begin{align*}
+    \sqrt[3]{x^2} \cdot \sqrt{x}
+    &= x^{\frac{2}{3}} \cdot x^{\frac{1}{2}} \\
+    &= x^{\frac{2}{3} + \frac{1}{2}} = x^{\frac{4 + 3}{6}} = \mathbf{x^{\frac{7}{6}}}.
+\end{align*}
+\end{solucion}
+
+\begin{solucion}{13}{B}
+\metadatosol{Resolver problemas}{Estilo DEMRE (Forma 4828313)}
+Descomponemos cada raíz buscando el mayor cuadrado perfecto:
+\begin{align*}
+    7\sqrt{32} - 2\sqrt{50}
+    &= 7\sqrt{16 \cdot 2} - 2\sqrt{25 \cdot 2} \\
+    &= 7(4\sqrt{2}) - 2(5\sqrt{2}) \\
+    &= 28\sqrt{2} - 10\sqrt{2} = \mathbf{18\sqrt{2}}.
+\end{align*}
+\end{solucion}
+
+\begin{solucion}{14}{B}
+\metadatosol{Resolver problemas}{Propuesto}
+\begin{align*}
+    \frac{12}{\sqrt{3}} + \sqrt{27}
+    &= \frac{12}{\sqrt{3}}\cdot\frac{\sqrt{3}}{\sqrt{3}} + \sqrt{9 \cdot 3} \\
+    &= \frac{12\sqrt{3}}{3} + 3\sqrt{3} = 4\sqrt{3} + 3\sqrt{3} = \mathbf{7\sqrt{3}}.
+\end{align*}
+\end{solucion}
+
+\begin{solucion}{15}{C}
+\metadatosol{Resolver problemas}{Propuesto}
+\begin{align*}
+    \sqrt[3]{-64} + \sqrt{(-5)^2} - \sqrt[4]{16}
+    &= -4 + |-5| - 2 && \text{(en índice par } \sqrt{(-5)^2} = +5\text{)} \\
+    &= -4 + 5 - 2 = \mathbf{-1}.
+\end{align*}
+\textit{Trampa DEMRE:} escribir $\sqrt{(-5)^2} = -5$ lleva al distractor $-11$ (A).
+\end{solucion}
+
+\begin{solucion}{16}{D}
+\metadatosol{Representar}{Propuesto}
+Introducimos el $2$ dentro de la raíz y acotamos entre cuadrados perfectos consecutivos:
+\[
+    2\sqrt{5} = \sqrt{2^2 \cdot 5} = \sqrt{20}, \qquad 16 < 20 < 25 \implies 4 < 2\sqrt{5} < 5.
+\]
+El único punto ubicado entre $4$ y $5$ es \textbf{$S$}:
+\begin{center}
+\begin{tikzpicture}[scale=2.1, >=Stealth]
+    \draw[thick, ->, color=darkgray] (2.7,0) -- (5.35,0);
+    \foreach \x/\r in {3/9, 4/16, 5/25} {
+        \draw[thick, color=darkgray] (\x,0.08) -- (\x,-0.08);
+        \node[below, font=\footnotesize\bfseries, color=demreblue] at (\x,-0.10) {$\x = \sqrt{\r}$};
+    }
+    \fill[darkgray!50] (3.464,0) circle (1.1pt) node[above=3pt, font=\footnotesize, color=darkgray]{$R$};
+    \fill[alertred] (4.472,0) circle (1.4pt);
+    \draw[alertred, thick] (4.472,0.05) -- (4.472,0.34);
+    \node[above, font=\footnotesize\bfseries, color=alertred] at (4.472,0.34) {$S = \sqrt{20} \approx 4{,}47$};
+\end{tikzpicture}
+\end{center}
+\end{solucion}
+
+\begin{solucion}{17}{A}
+\metadatosol{Resolver problemas}{Estilo DEMRE (Forma 4828313)}
+Como todos los numeradores son $1$, comparamos los denominadores introduciendo los factores en la raíz:
+\begin{align*}
+    5\sqrt{3} &= \sqrt{75}, \quad 9 = \sqrt{81}, \quad 6\sqrt{2} = \sqrt{72}, \quad 4\sqrt{5} = \sqrt{80} \\
+    \sqrt{72} &< \sqrt{75} < \sqrt{80} < \sqrt{81} && \text{(denominadores de menor a mayor)} \\
+    \frac{1}{9} &< \frac{1}{4\sqrt{5}} < \frac{1}{5\sqrt{3}} < \frac{1}{6\sqrt{2}} \implies \mathbf{P < M < T < Q} && \text{(al invertir, se invierte el orden)}.
+\end{align*}
+\end{solucion}
+
+\begin{solucion}{18}{C}
+\metadatosol{Modelar}{Propuesto}
+El lado de cada cuadrado es la raíz cuadrada de su área:
+\begin{align*}
+    \ell_1 &= \sqrt{50} = \sqrt{25\cdot 2} = 5\sqrt{2}\text{ cm} \implies P_1 = 4(5\sqrt{2}) = 20\sqrt{2}\text{ cm} \\
+    \ell_2 &= \sqrt{18} = \sqrt{9\cdot 2} = 3\sqrt{2}\text{ cm} \implies P_2 = 4(3\sqrt{2}) = 12\sqrt{2}\text{ cm} \\
+    P_1 - P_2 &= 20\sqrt{2} - 12\sqrt{2} = \mathbf{8\sqrt{2}\text{ cm}}.
+\end{align*}
+\end{solucion}
+
+\begin{solucion}{19}{B}
+\metadatosol{Modelar}{Propuesto}
+Sustituimos $g = 10$ y $h = 3{,}6$ en $v = \sqrt{2gh}$:
+\[
+    v = \sqrt{2 \cdot 10 \cdot 3{,}6} = \sqrt{2 \cdot 36} = \sqrt{36}\cdot\sqrt{2} = \mathbf{6\sqrt{2}\text{ m/s}}.
+\]
+\end{solucion}
+
+\begin{solucion}{20}{D}
+\metadatosol{Argumentar}{Propuesto}
+\begin{itemize}
+    \item \textbf{A) Falsa:} para $a = -3$, $\sqrt{(-3)^2} = 3 \neq -3$ (lo correcto es $|a|$).
+    \item \textbf{B) Falsa:} la raíz no se distribuye en sumas ($\sqrt{16+9} = 5 \neq 4 + 3$).
+    \item \textbf{C) Falsa:} las raíces de índice impar existen para todo real ($\sqrt[3]{-8} = -2$).
+    \item \textbf{D) Verdadera:} con $a, b > 0$, $\sqrt[3]{a^3 \cdot b} = \sqrt[3]{a^3}\cdot\sqrt[3]{b} = a\sqrt[3]{b}$.
+\end{itemize}
+\end{solucion}
+
+\end{document}

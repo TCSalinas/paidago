@@ -1,0 +1,141 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{estilo_1ro_medio}
+
+\setencabezado{1° Medio \textbar\ Prob. y Estadística}{Módulo 07: Árbol, Reglas y Galton (OA 14 y 15)}
+
+\begin{document}
+
+\portada{Matemática 1° Medio -- Eje Probabilidad y Estadística \textbar\ OA 14 y OA 15}{Diagramas de Árbol, Reglas Aditiva y Multiplicativa, Tabla de Galton y Azar}{Construcción de árboles, intersección y unión de eventos, paseos aleatorios y resultados esperados}
+
+\begin{panorama}[Objetivos de Aprendizaje e Indicadores del Módulo]
+\begin{itemize}
+    \item \textbf{OA 14:} Desarrollar y aplicar diagramas de árbol y las reglas de probabilidad —\textbf{aditiva}, \textbf{multiplicativa} y su combinación— en experimentos con y sin reposición.
+    \item \textbf{OA 15:} Comprender el azar mediante la \textbf{tabla de Galton}, caminos en árboles y paseos aleatorios, frecuencias relativas y determinación de \textbf{resultados esperados} al repetir muchas veces un experimento.
+\end{itemize}
+\end{panorama}
+
+\seccion{1. Diagrama de Árbol, Regla Multiplicativa y Regla Aditiva (OA 14)}
+
+\begin{definicion}{Reglas Fundamentales de Probabilidad}
+Para todo suceso $A$, la probabilidad cumple $0 \le P(A) \le 1$, y con sucesos equiprobables se aplica la Regla de Laplace $P(A) = \frac{\text{casos favorables}}{\text{casos totales}}$.
+\begin{itemize}
+    \item \textbf{Regla Multiplicativa («Y», intersección $A \cap B$, a lo largo de una rama):}
+    \begin{itemize}
+        \item \textbf{Sucesos independientes} (ej.\ lanzar moneda y dado, o extraer \emph{con reposición}): $P(A \cap B) = P(A) \cdot P(B)$.
+        \item \textbf{Sucesos dependientes} (extraer \emph{sin reposición}): se multiplica paso a paso actualizando las cantidades restantes en la segunda etapa: $P(A \cap B) = P(A) \cdot P(B \mid A)$.
+    \end{itemize}
+    \item \textbf{Regla Aditiva («O», unión $A \cup B$, sumar ramas o casos):}
+    \[
+        P(A \cup B) = P(A) + P(B) - P(A \cap B).
+    \]
+    Si $A$ y $B$ son \textbf{mutuamente excluyentes} (no pueden ocurrir juntos, como ramas distintas de un árbol), entonces $P(A \cap B) = 0$ y simplemente se suman: $P(A \cup B) = P(A) + P(B)$.
+    \item \textbf{Regla del Complemento:} $P(\text{al menos uno}) = 1 - P(\text{ninguno})$.
+\end{itemize}
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.88, >=Stealth]
+    \node[font=\footnotesize\bfseries, azulinst] at (4.5, 2.35) {Ejemplo de árbol: Urna con $3$ rojas ($R$) y $2$ azules ($A$), \textbf{sin reposición} ($2$ extracciones)};
+    \coordinate (O) at (0,0);
+    \coordinate (R1) at (3.2,0.95);
+    \coordinate (A1) at (3.2,-0.95);
+    \coordinate (RR) at (6.6,1.45);
+    \coordinate (RA) at (6.6,0.45);
+    \coordinate (AR) at (6.6,-0.45);
+    \coordinate (AA) at (6.6,-1.45);
+
+    \draw[thick, alerta] (O) -- (R1) node[midway, above left=-1pt, font=\scriptsize\bfseries] {$\frac{3}{5}$};
+    \draw[thick, azulinst] (O) -- (A1) node[midway, below left=-1pt, font=\scriptsize\bfseries] {$\frac{2}{5}$};
+
+    \draw[thick, alerta] (R1) -- (RR) node[midway, above, font=\scriptsize] {$\frac{2}{4}$};
+    \draw[thick, azulinst] (R1) -- (RA) node[midway, below, font=\scriptsize] {$\frac{2}{4}$};
+    \draw[thick, alerta] (A1) -- (AR) node[midway, above, font=\scriptsize] {$\frac{3}{4}$};
+    \draw[thick, azulinst] (A1) -- (AA) node[midway, below, font=\scriptsize] {$\frac{1}{4}$};
+
+    \fill[darkgray] (O) circle (2pt);
+    \node[fill=white, draw=alerta, circle, inner sep=1.5pt, font=\scriptsize\bfseries, text=alerta] at (R1) {$R$};
+    \node[fill=white, draw=azulinst, circle, inner sep=1.5pt, font=\scriptsize\bfseries, text=azulinst] at (A1) {$A$};
+
+    \node[right, font=\scriptsize] at (RR) {$RR \;\longrightarrow\; \frac{3}{5}\cdot\frac{2}{4} = \frac{6}{20}$};
+    \node[right, font=\scriptsize] at (RA) {$RA \;\longrightarrow\; \frac{3}{5}\cdot\frac{2}{4} = \frac{6}{20}$};
+    \node[right, font=\scriptsize] at (AR) {$AR \;\longrightarrow\; \frac{2}{5}\cdot\frac{3}{4} = \frac{6}{20}$};
+    \node[right, font=\scriptsize] at (AA) {$AA \;\longrightarrow\; \frac{2}{5}\cdot\frac{1}{4} = \frac{2}{20}$};
+\end{tikzpicture}
+\end{center}
+Observa cómo funciona la combinación de ambas reglas en este árbol:
+\begin{itemize}
+    \item A lo largo de cada camino multiplicas (\textbf{regla multiplicativa}): $P(RR) = \frac{3}{5}\cdot\frac{2}{4} = \frac{6}{20}$.
+    \item Para juntar caminos distintos favorables, sumas (\textbf{regla aditiva}): $P(\text{mismo color}) = P(RR) + P(AA) = \frac{6}{20} + \frac{2}{20} = \frac{8}{20} = \frac{2}{5}$.
+\end{itemize}
+
+\seccion{2. Tabla de Galton, Paseos Aleatorios y Resultados Esperados (OA 15)}
+
+\begin{definicion}{Tabla de Galton, Triángulo de Pascal y Acumulación Central}
+Una \textbf{tabla (o diagrama) de Galton} consiste en una pirámide de obstáculos (clavos) por donde cae una bolita. En cada nivel equilibrado, la bolita se desvía a la izquierda ($I$) o a la derecha ($D$) con probabilidad $\frac{1}{2}$ cada lado. Para una tabla de $n$ niveles (con $n + 1$ casillas finales numeradas $0, 1, \dots, n$):
+\begin{itemize}
+    \item Cada trayectoria completa específica (ej.\ $I, D, I, D$) tiene exactamente la \textbf{misma probabilidad}: $(1/2)^n = 1/2^n$.
+    \item Sin embargo, a los extremos ($0$ o $n$) llega \textbf{un solo camino} (todo izquierda o todo derecha), mientras que a las casillas centrales llegan \textbf{muchos caminos distintos} (contados sumando los dos números superiores según el \textbf{Triángulo de Pascal}).
+    \item Probabilidad de caer en la casilla $k$: $P(\text{casilla } k) = \dfrac{\text{caminos hacia } k}{2^n}$.
+\end{itemize}
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.76, >=Stealth]
+    % Tabla de Galton de 4 niveles (caminos Pascal: 1, 4, 6, 4, 1)
+    \node[font=\footnotesize\bfseries, azulinst] at (0, 3.25) {Tabla de Galton de $4$ niveles ($2^4 = 16$ caminos totales)};
+    % Fila 0 (clavo superior): 1
+    \fill[azulinst] (0,2.5) circle (3pt);
+    % Fila 1: 2 clavos
+    \foreach \x in {-0.65, 0.65} {\fill[azulinst] (\x, 1.8) circle (3pt);}
+    % Fila 2: 3 clavos
+    \foreach \x in {-1.3, 0, 1.3} {\fill[azulinst] (\x, 1.1) circle (3pt);}
+    % Fila 3: 4 clavos
+    \foreach \x in {-1.95, -0.65, 0.65, 1.95} {\fill[azulinst] (\x, 0.4) circle (3pt);}
+
+    % Caminos de malla en gris tenue
+    \draw[gray!55, thin] (0,2.5) -- (-0.65,1.8) (0,2.5) -- (0.65,1.8);
+    \draw[gray!55, thin] (-0.65,1.8) -- (-1.3,1.1) (-0.65,1.8) -- (0,1.1) (0.65,1.8) -- (0,1.1) (0.65,1.8) -- (1.3,1.1);
+    \draw[gray!55, thin] (-1.3,1.1) -- (-1.95,0.4) (-1.3,1.1) -- (-0.65,0.4) (0,1.1) -- (-0.65,0.4) (0,1.1) -- (0.65,0.4) (1.3,1.1) -- (0.65,0.4) (1.3,1.1) -- (1.95,0.4);
+    \draw[gray!55, thin] (-1.95,0.4) -- (-2.6,-0.3) (-1.95,0.4) -- (-1.3,-0.3)
+                         (-0.65,0.4) -- (-1.3,-0.3) (-0.65,0.4) -- (0,-0.3)
+                         (0.65,0.4) -- (0,-0.3) (0.65,0.4) -- (1.3,-0.3)
+                         (1.95,0.4) -- (1.3,-0.3) (1.95,0.4) -- (2.6,-0.3);
+
+    % Casillas inferiores y conteos
+    \foreach \x/\cnt/\prob/\lbl in {-2.6/1/\frac{1}{16}/C_0, -1.3/4/\frac{4}{16}/C_1, 0/6/\frac{6}{16}/C_2, 1.3/4/\frac{4}{16}/C_3, 2.6/1/\frac{1}{16}/C_4} {
+        \draw[thick, azulinst] (\x-0.48,-0.3) rectangle (\x+0.48,-1.05);
+        \node[font=\footnotesize\bfseries, azulinst] at (\x,-0.67) {$\cnt$};
+        \node[below, font=\scriptsize, darkgray] at (\x,-1.12) {$\lbl$};
+        \node[below, font=\scriptsize\bfseries, verdeinst] at (\x,-1.52) {$\prob$};
+    }
+    \node[left, font=\scriptsize, darkgray] at (-3.3,-0.67) {Caminos (Pascal):};
+    \node[left, font=\scriptsize, verdeinst] at (-3.3,-1.72) {Probabilidad:};
+\end{tikzpicture}
+\end{center}
+
+\begin{procedimiento}[Frecuencia Relativa y Resultados Esperados en $N$ Repeticiones]
+Si repetimos un mismo experimento aleatorio $N$ veces bajo las mismas condiciones y conocemos la probabilidad teórica $P(A)$ de un evento $A$:
+\begin{itemize}
+    \item \textbf{Frecuencia relativa observada:} $f_r(A) = \dfrac{\text{cantidad de veces que ocurrió } A}{N}$. Al aumentar mucho $N$, $f_r(A)$ tiende a estabilizarse cerca de $P(A)$.
+    \item \textbf{Resultado (o frecuencia) esperado:} es la cantidad promedio de ocurrencias que se proyecta en $N$ repeticiones:
+    \[
+        \mathbf{E = N \cdot P(A)}.
+    \]
+\end{itemize}
+\end{procedimiento}
+
+\begin{ejemplo}{Tabla de Galton y cantidad esperada de bolitas}
+En la tabla de Galton de $4$ niveles dibujada arriba, si se lanzan $480$ bolitas una por una:
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item \textbf{¿Cuántas bolitas se espera que caigan en la casilla central $C_2$?}
+    \[
+        P(C_2) = \frac{6}{16} = \frac{3}{8} \implies E(C_2) = 480 \cdot \frac{3}{8} = 60 \cdot 3 = \mathbf{180\text{ bolitas}}.
+    \]
+    \item \textbf{¿Cuántas se espera que caigan en las dos casillas de los bordes ($C_0$ o $C_4$)?}
+    \[
+        P(C_0 \cup C_4) = \frac{1}{16} + \frac{1}{16} = \frac{2}{16} = \frac{1}{8} \implies E = 480 \cdot \frac{1}{8} = \mathbf{60\text{ bolitas}}.
+    \]
+\end{enumerate}
+\end{ejemplo}
+
+\end{document}

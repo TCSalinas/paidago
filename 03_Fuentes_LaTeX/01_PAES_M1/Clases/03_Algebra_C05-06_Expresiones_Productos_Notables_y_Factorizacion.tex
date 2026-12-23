@@ -1,0 +1,212 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{paes_estilo}
+
+\setencabezado{PAES M1 \textbar\ Álgebra y Funciones}{Módulo 03: Productos Notables y Factorización}
+
+\begin{document}
+
+\portadaMuno{PAES M1 -- Eje Álgebra y Funciones \textbar\ Clases 05 y 06}{Expresiones Algebraicas, Productos Notables y Factorización}{Lenguaje algebraico, demostraciones geométricas por área y factorización estratégica}
+
+\seccionMuno{Clase 5: Lenguaje Algebraico y Productos Notables}
+
+\begin{estratega}
+En la PAES M1 el álgebra no se trata de multiplicar paréntesis eternos término a término, sino de \textbf{reconocer estructuras geométricas y patrones algebraicos}. Si entiendes cada producto notable como el área de un cuadrado o un rectángulo, nunca olvidarás el doble producto $2ab$ y resolverás identidades indirectas (como hallar $a^2+b^2$ sabiendo $a+b$ y $ab$) en menos de 20 segundos.
+\end{estratega}
+
+\begin{definicion}{1. Lenguaje Algebraico, Evaluación y Paréntesis}
+Una \textbf{expresión algebraica} combina números reales y variables mediante operaciones aritméticas.
+\begin{itemize}
+    \item \textbf{Términos semejantes:} Tienen exactamente la misma parte literal (mismas letras con iguales exponentes). Solo se suman o restan sus coeficientes numéricos: $5x^2y - 2x^2y = 3x^2y$.
+    \item \textbf{Paréntesis con signo menos:} Un signo negativo delante de un paréntesis \textbf{cambia el signo de absolutamente todos los términos} de su interior:
+    \[
+        -(a - b + c) = -a + b - c.
+    \]
+    \item \textbf{Evaluación con números negativos:} Al reemplazar una variable por un número negativo en una potencia o producto, protégelo siempre entre paréntesis: si $a = -3$, entonces $a^2 = (-3)^2 = 9$ (no $-9$).
+\end{itemize}
+
+\medskip
+\begin{center}
+\footnotesize
+\begin{tabular}{ll}
+\toprule
+\textbf{Comparación verbal clásica vs.\ trampa} & \textbf{Expresión} \\
+\midrule
+«El doble de $x$, aumentado en $3$» \;\textbar\; vs.\ «El doble de: $x$ aumentado en $3$» & $2x + 3 \;\text{\textbar}\; 2(x+3)$ \\
+«El antecesor del triple de $n$» \;\textbar\; vs.\ «El triple del antecesor de $n$» & $3n - 1 \;\text{\textbar}\; 3(n-1)$ \\
+«Diferencia de los cuadrados» \;\textbar\; vs.\ «Cuadrado de la diferencia» & $a^2 - b^2 \;\text{\textbar}\; (a-b)^2$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{definicion}
+
+\begin{definicion}{2. Productos Notables y Demostración Geométrica por Áreas}
+\begin{center}
+\small
+\begin{tabular}{ll}
+\toprule
+\textbf{Producto Notable} & \textbf{Identidad Algebraica} \\
+\midrule
+Cuadrado de binomio & $(a + b)^2 = a^2 + 2ab + b^2 \qquad\text{y}\qquad (a - b)^2 = a^2 - 2ab + b^2$ \\
+Suma por su diferencia & $(a + b)(a - b) = a^2 - b^2$ \\
+Binomios con término común & $(x + p)(x + q) = x^2 + (p + q)x + p \cdot q$ \\
+Cubo de binomio (referencia) & $(a \pm b)^3 = a^3 \pm 3a^2b + 3ab^2 \pm b^3$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.76, >=Stealth]
+    % --- Panel A: Cuadrado de binomio ---
+    \begin{scope}[shift={(0,0)}]
+        \node[font=\footnotesize\bfseries, demreblue] at (2.1, 4.75) {A) Cuadrado de binomio: $(a+b)^2$};
+        \filldraw[fill=demreblue!18, draw=demreblue, thick] (0,1.4) rectangle (2.8,4.2);
+        \node[font=\bfseries, demreblue] at (1.4,2.8) {$a^2$};
+        \filldraw[fill=estrategaorange!20, draw=estrategaorange, thick] (2.8,1.4) rectangle (4.2,4.2);
+        \node[font=\bfseries, estrategaorange!90!black] at (3.5,2.8) {$ab$};
+        \filldraw[fill=estrategaorange!20, draw=estrategaorange, thick] (0,0) rectangle (2.8,1.4);
+        \node[font=\bfseries, estrategaorange!90!black] at (1.4,0.7) {$ab$};
+        \filldraw[fill=softgreen!24, draw=softgreen!85!black, thick] (2.8,0) rectangle (4.2,1.4);
+        \node[font=\bfseries, softgreen!90!black] at (3.5,0.7) {$b^2$};
+
+        \draw[decorate, decoration={brace, amplitude=4pt, mirror}, thick, darkgray] (0,-0.25) -- (2.8,-0.25) node[midway, below=4pt, font=\footnotesize] {$a$};
+        \draw[decorate, decoration={brace, amplitude=4pt, mirror}, thick, darkgray] (2.8,-0.25) -- (4.2,-0.25) node[midway, below=4pt, font=\footnotesize] {$b$};
+        \draw[decorate, decoration={brace, amplitude=4pt}, thick, darkgray] (-0.25,1.4) -- (-0.25,4.2) node[midway, left=4pt, font=\footnotesize] {$a$};
+        \draw[decorate, decoration={brace, amplitude=4pt}, thick, darkgray] (-0.25,0) -- (-0.25,1.4) node[midway, left=4pt, font=\footnotesize] {$b$};
+        \node[font=\footnotesize, darkgray] at (2.1, -1.15) {Área total $= a^2 + 2ab + b^2$};
+    \end{scope}
+
+    % --- Panel B: Suma por diferencia (a^2 - b^2 = (a+b)(a-b)) ---
+    \begin{scope}[shift={(6.8,0.5)}]
+        \node[font=\footnotesize\bfseries, demreblue] at (4.6, 4.25) {B) Suma por diferencia: $a^2 - b^2 = (a+b)(a-b)$};
+        % Izquierda: cuadrado a x a con esquina b x b recortada
+        \filldraw[fill=demreblue!18, draw=demreblue, thick] (0,1.0) rectangle (3.0,3.0);
+        \node[font=\footnotesize\bfseries, demreblue] at (1.5,2.0) {$a(a-b)$};
+        \filldraw[fill=demrecyan!22, draw=demrecyan, thick] (0,0) rectangle (2.0,1.0);
+        \node[font=\footnotesize\bfseries, demrecyan!90!black] at (1.0,0.5) {$b(a-b)$};
+        \filldraw[fill=alertred!10, draw=alertred, dashed, thick] (2.0,0) rectangle (3.0,1.0);
+        \node[font=\scriptsize\bfseries, alertred] at (2.5,0.5) {$-b^2$};
+
+        \draw[decorate, decoration={brace, amplitude=4pt}, thick, darkgray] (0,3.15) -- (3.0,3.15) node[midway, above=4pt, font=\footnotesize] {$a$};
+        \draw[decorate, decoration={brace, amplitude=4pt}, thick, darkgray] (-0.2,1.0) -- (-0.2,3.0) node[midway, left=4pt, font=\footnotesize] {$a-b$};
+        \draw[decorate, decoration={brace, amplitude=4pt}, thick, darkgray] (-0.2,0) -- (-0.2,1.0) node[midway, left=4pt, font=\footnotesize] {$b$};
+
+        % Flecha de corte y rotación
+        \draw[->, very thick, estrategaorange] (3.45,1.5) -- (4.45,1.5) node[midway, above=2pt, font=\scriptsize\bfseries] {girar};
+
+        % Derecha: rectángulo (a+b) x (a-b)
+        \filldraw[fill=demreblue!18, draw=demreblue, thick] (4.9,0.5) rectangle (7.9,2.5);
+        \node[font=\footnotesize\bfseries, demreblue] at (6.4,1.5) {$a(a-b)$};
+        \filldraw[fill=demrecyan!22, draw=demrecyan, thick] (7.9,0.5) rectangle (8.9,2.5);
+        \node[font=\scriptsize\bfseries, demrecyan!90!black, rotate=90] at (8.4,1.5) {$b(a-b)$};
+
+        \draw[decorate, decoration={brace, amplitude=4pt, mirror}, thick, darkgray] (4.9,0.3) -- (7.9,0.3) node[midway, below=4pt, font=\footnotesize] {$a$};
+        \draw[decorate, decoration={brace, amplitude=4pt, mirror}, thick, darkgray] (7.9,0.3) -- (8.9,0.3) node[midway, below=4pt, font=\footnotesize] {$b$};
+        \draw[decorate, decoration={brace, amplitude=4pt, mirror}, thick, darkgray] (9.1,0.5) -- (9.1,2.5) node[midway, right=4pt, font=\footnotesize] {$a-b$};
+        \node[font=\footnotesize, darkgray] at (6.9, -0.75) {Área final $= (a+b)(a-b)$};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+\end{definicion}
+
+\begin{demretip}[Las 3 Trampas Clásicas en Expresiones y Productos Notables]
+\begin{enumerate}
+    \item \textbf{El exponente NO se distribuye en sumas ni restas:} $(a + b)^2 \neq a^2 + b^2$ y $(a - b)^2 \neq a^2 - b^2$. Siempre existe el doble producto $\pm 2ab$.
+    \item \textbf{El cuadrado del segundo término en $(a-b)^2$ es SIEMPRE positivo:} $(x - 5)^2 = x^2 - 10x + 25$ (jamás $-25$).
+    \item \textbf{El signo menos delante de un producto notable:} en $10 - (x + 2)^2$, primero desarrolla dentro del paréntesis $10 - (x^2 + 4x + 4)$ y recién después cambia los tres signos: $10 - x^2 - 4x - 4 = 6 - 4x - x^2$.
+\end{enumerate}
+\end{demretip}
+
+\begin{ejemplo}{1. Reducción limpia y evaluación con negativos}
+Reduce la expresión $E = 2(a - 3b) - (4a - b + 5)$ y evalúa su resultado para $a = -2$ y $b = 1$.
+\begin{align*}
+    E &= 2a - 6b - 4a + b - 5 = -2a - 5b - 5 \\
+    E(-2, 1) &= -2(-2) - 5(1) - 5 = 4 - 5 - 5 = \mathbf{-6}.
+\end{align*}
+\end{ejemplo}
+
+\begin{ejemplo}{2. Área de una figura por diferencia de cuadrados}
+Un patio cuadrado de lado $(x + 4)\text{ m}$ contiene en su interior una piscina cuadrada de lado $(x - 2)\text{ m}$ ($x > 2$). ¿Qué expresión representa el área libre de cerámica que rodea a la piscina?
+\begin{align*}
+    A_{\text{libre}} &= (x + 4)^2 - (x - 2)^2 \\
+    &= (x^2 + 8x + 16) - (x^2 - 4x + 4) \\
+    &= x^2 + 8x + 16 - x^2 + 4x - 4 = \mathbf{12x + 12}.
+\end{align*}
+\textit{Atajo por suma por diferencia:} $\bigl[(x+4)+(x-2)\bigr]\bigl[(x+4)-(x-2)\bigr] = (2x + 2)\cdot 6 = 12x + 12$.
+\end{ejemplo}
+
+\begin{ejemplo}{3. Truco PAES: Identidad indirecta}
+Si $x + y = 10$ y $x \cdot y = 21$, ¿cuál es el valor de $x^2 + y^2$?
+\begin{align*}
+    (x + y)^2 &= x^2 + 2xy + y^2 \\
+    10^2 &= (x^2 + y^2) + 2(21) \\
+    100 - 42 &= x^2 + y^2 \implies x^2 + y^2 = \mathbf{58}.
+\end{align*}
+\end{ejemplo}
+
+\newpage
+\seccionMuno{Clase 6: Factorización Estratégica y Simplificación}
+
+\begin{estratega}
+Factorizar es \textbf{leer un producto notable en reversa} para convertir sumas y restas en una multiplicación de factores. En la PAES M1, esta habilidad te permite simplificar fracciones algebraicas, calcular restas numéricas gigantes en segundos y despejar incógnitas combinadas sin necesidad de resolver ecuaciones cuadráticas largas.
+\end{estratega}
+
+\begin{definicion}{1. Protocolo de Decisión para Factorizar Sin Dudar}
+Sigue siempre este orden jerárquico frente a cualquier expresión polinomial:
+\begin{enumerate}
+    \item \textbf{Paso obligatorio — Factor común:} verifica primero si todos los términos comparten un factor numérico o literal: $ab + ac = a(b + c)$.
+    \item \textbf{Si quedan $2$ términos:} revisa si es diferencia de cuadrados: $A^2 - B^2 = (A + B)(A - B)$.
+    \item \textbf{Si quedan $3$ términos ($x^2 + bx + c$):} busca dos números $p, q$ tales que $p + q = b$ y $p \cdot q = c$: $(x + p)(x + q)$.
+    \item \textbf{Si hay $4$ términos o trinomio $ax^2 + bx + c$:} agrupa por pares en común o amplifica y divide por $a$.
+\end{enumerate}
+\end{definicion}
+
+\begin{atajo}[Tácticas Rápidas y Simplificación Algebraica]
+\begin{itemize}
+    \item \textbf{Aritmética veloz con $a^2 - b^2$:} Para calcular $99^2 - 1^2$ o $52 \cdot 48$, usa suma por diferencia:
+    \[
+        99^2 - 1^2 = (99 + 1)(99 - 1) = 100 \cdot 98 = 9.800; \qquad 52 \cdot 48 = (50 + 2)(50 - 2) = 50^2 - 2^2 = 2.496.
+    \]
+    \item \textbf{Trinomio Cuadrado Perfecto (TCP):} Si los extremos tienen raíz cuadrada exacta ($A^2$ y $B^2$) y el término central es exactamente $\pm 2AB$, factoriza directo como $(A \pm B)^2$.
+    \item \textbf{Factorización de $ax^2 + bx + c$ ($a \neq 1$):} Ejemplo $2x^2 + 7x + 3$. Buscamos dos números cuyo producto sea $a\cdot c = 2 \cdot 3 = 6$ y cuya suma sea $b = 7$ ($6$ y $1$). Luego amplificamos y dividimos por $2$:
+    \[
+        2x^2 + 7x + 3 = \frac{(2x + 6)(2x + 1)}{2} = (x + 3)(2x + 1).
+    \]
+\end{itemize}
+\end{atajo}
+
+\begin{demretip}[Prohibido Simplificar Sumandos Sueltos]
+En una fracción algebraica, \textbf{solo se pueden cancelar factores que están multiplicando} a todo el numerador y a todo el denominador:
+\[
+    \frac{x^2 + 5}{x} \neq x + 5 \quad \text{(¡ERROR GRAVE!)}, \qquad \text{pero} \qquad \frac{\cancel{(x - 3)}(x + 3)}{\cancel{(x - 3)}(x + 1)} = \frac{x + 3}{x + 1} \;\;(x \neq 3, -1).
+\]
+Además, recuerda que todo denominador debe ser distinto de cero ($x \neq -1$ y $x \neq 3$ en la expresión original).
+\end{demretip}
+
+\begin{ejemplo}{1. Factorización en cascada (Factor común + Diferencia de cuadrados)}
+Factoriza completamente la expresión $3x^3 - 27x$.
+\begin{align*}
+    3x^3 - 27x &= 3x(x^2 - 9) && \text{(factor común } 3x\text{)} \\
+    &= \mathbf{3x(x + 3)(x - 3)}. && \text{(diferencia de cuadrados)}
+\end{align*}
+\end{ejemplo}
+
+\begin{ejemplo}{2. Simplificación de expresión algebraica racional}
+Simplifica la expresión $\dfrac{x^2 - 9}{x^2 + 5x + 6}$ para $x \notin \{-3, -2\}$.
+\[
+    \frac{x^2 - 9}{x^2 + 5x + 6} = \frac{\cancel{(x + 3)}(x - 3)}{\cancel{(x + 3)}(x + 2)} = \mathbf{\frac{x - 3}{x + 2}}.
+\]
+\end{ejemplo}
+
+\begin{ejemplo}{3. Pregunta Clásica DEMRE (Sin despejar las variables)}
+Si $a + b = 16$ y $a^2 - b^2 = 48$, ¿cuál es el valor de $a - b$?
+\begin{align*}
+    a^2 - b^2 &= (a + b)(a - b) = 48 \\
+    16 \cdot (a - b) &= 48 \implies a - b = \frac{48}{16} = \mathbf{3}.
+\end{align*}
+\end{ejemplo}
+
+\begin{puenteMdos}{Módulos 03 y 04 M2: Ecuaciones, Sistemas Paramétricos y Funciones}
+En PAES M2, el dominio fluido de la factorización y los productos notables será tu herramienta silenciosa para analizar \textbf{sistemas $2\times 2$ con parámetros algebraicos} como $k^2 - 4 = 0$ (Módulo 03 M2), simplificar expresiones racionales y hallar los ceros o intersecciones de funciones \textbf{potencia, exponenciales y logarítmicas} por cambio de variable (Módulo 04 M2).
+\end{puenteMdos}
+
+\end{document}

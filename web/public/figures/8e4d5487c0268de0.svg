@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-73.7 -72.8 356.0 151.0" width="356" height="151" role="img">
+
+<circle cx="0.0" cy="-0.0" r="55.33" fill="none" stroke="#13325e" stroke-width="1.5"/>
+<path d="M -47.9 -27.7 L 39.1 -39.1 L 45.3 31.7 L -31.7 45.3 Z" fill="none" stroke="#132238" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="-34.8" y="-18.5" fill="#0076a8" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">α</text>
+<text x="33.0" y="21.4" fill="#0076a8" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">γ</text>
+<text x="27.8" y="-27.8" fill="#1b6e4b" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">β</text>
+<text x="-20.4" y="34.0" fill="#1b6e4b" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">δ</text>
+<circle cx="-47.9" cy="-27.7" r="1.88" fill="none" stroke="none" stroke-width="1.1"/>
+<text x="-53.3" y="-36.2" fill="#132238" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">A</text>
+<circle cx="39.1" cy="-39.1" r="1.88" fill="none" stroke="none" stroke-width="1.1"/>
+<text x="44.5" y="-47.7" fill="#132238" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">B</text>
+<circle cx="45.3" cy="31.7" r="1.88" fill="none" stroke="none" stroke-width="1.1"/>
+<text x="50.7" y="43.4" fill="#132238" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">C</text>
+<circle cx="-31.7" cy="45.3" r="1.88" fill="none" stroke="none" stroke-width="1.1"/>
+<text x="-37.1" y="57.0" fill="#132238" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">D</text>
+<text x="94.4" y="0.0" fill="#334155" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">α + γ = 180° y β + δ = 180°</text>
+</svg>

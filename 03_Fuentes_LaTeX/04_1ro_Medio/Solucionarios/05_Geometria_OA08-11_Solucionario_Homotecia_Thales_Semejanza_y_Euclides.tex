@@ -1,0 +1,193 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{estilo_1ro_medio}
+
+\setencabezado{Matemática 1° Medio \textbar\ Eje Geometría}{Solucionario 05: Homotecia, Thales y Euclides (OA 8 a 11)}
+
+\begin{document}
+
+\portada{SOLUCIONARIO DETALLADO 1° MEDIO \textbar\ MÓDULO 05}{Homotecia, Teorema de Thales, Semejanza y Euclides}{Respuestas clave y desarrollo escrito paso a paso (Preguntas 1 a 22)}
+
+\begin{center}
+\textbf{\color{azulinst}RESUMEN DE RESPUESTAS Y CLAVES}\\[4pt]
+\small
+\begin{tabular}{cccccccccc}
+\toprule
+\multicolumn{10}{c}{\textbf{Parte II: Selección Única (Preguntas 13 a 22)}} \\
+\midrule
+\textbf{13} & \textbf{14} & \textbf{15} & \textbf{16} & \textbf{17} & \textbf{18} & \textbf{19} & \textbf{20} & \textbf{21} & \textbf{22} \\
+\color{azulinst}\textbf{B} & \color{azulinst}\textbf{A} & \color{azulinst}\textbf{B} & \color{azulinst}\textbf{C} & \color{azulinst}\textbf{C} & \color{azulinst}\textbf{C} & \color{azulinst}\textbf{A} & \color{azulinst}\textbf{B} & \color{azulinst}\textbf{B} & \color{azulinst}\textbf{C} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\seccion{Parte I: Desarrollo Escrito Paso a Paso (Ejercicios 1 a 12)}
+
+\begin{solucion}{1}{a) $k = 3$; \; b) $A'B' = 15\text{ cm}$, paralelos; \; c) $90\text{ cm}^2$}
+\metadatosol{Identificar homotecia y calcular razón y áreas}{OA 8}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Como $A$ y $A'$ están al mismo lado respecto de $O$, la homotecia es directa ($k > 0$) y $OA' = OA + AA' = 4 + 8 = 12\text{ cm}$. Luego:
+    \[
+        k = \frac{OA'}{OA} = \frac{12}{4} = \mathbf{3}.
+    \]
+    \item $A'B' = |k| \cdot AB = 3 \cdot 5 = \mathbf{15\text{ cm}}$. Además, toda homotecia conserva las direcciones, por lo que $\mathbf{\overline{AB} \parallel \overline{A'B'}}$.
+    \item Las áreas se multiplican por $k^2$: $A_{\triangle A'B'C'} = 3^2 \cdot 10 = 9 \cdot 10 = \mathbf{90\text{ cm}^2}$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{2}{a) $k = -2{,}5$; \; b) $PP' = 21\text{ cm}$; \; c) $P' = 50\text{ cm}$, $A' = 150\text{ cm}^2$}
+\metadatosol{Homotecia inversa}{OA 8}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Como $O$ está entre $P$ y $P'$, el factor es negativo: $k = -\dfrac{OP'}{OP} = -\dfrac{15}{6} = \mathbf{-\dfrac{5}{2} = -2{,}5}$.
+    \item $PP' = OP + OP' = 6 + 15 = \mathbf{21\text{ cm}}$.
+    \item Perímetro: $P' = |-2{,}5|\cdot 20 = \mathbf{50\text{ cm}}$. Área: $A' = (-2{,}5)^2 \cdot 24 = 6{,}25 \cdot 24 = \mathbf{150\text{ cm}^2}$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{3}{$A'(-4, 4)$, $B'(-12, 4)$, $C'(-8, -4)$}
+\metadatosol{Homotecia cartesiana y vectorial}{OA 11}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Aplicamos $P' = O + (-2)(P - O)$ con $O = (0, 2)$:
+    \begin{align*}
+        A' &= (0, 2) - 2(2 - 0,\; 1 - 2) = (0, 2) - 2(2, -1) = \mathbf{(-4, 4)} \\
+        B' &= (0, 2) - 2(6 - 0,\; 1 - 2) = (0, 2) - 2(6, -1) = \mathbf{(-12, 4)} \\
+        C' &= (0, 2) - 2(4 - 0,\; 5 - 2) = (0, 2) - 2(4, 3) = \mathbf{(-8, -4)}.
+    \end{align*}
+    \item $\overrightarrow{AB} = B - A = (6 - 2,\; 1 - 1) = (4, 0)$ y $\overrightarrow{A'B'} = B' - A' = (-12 - (-4),\; 4 - 4) = (-8, 0)$. Se verifica que $(-8, 0) = -2(4, 0) = k\,\overrightarrow{AB}$. $\checkmark$
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{4}{a) $k = -\frac{1}{60}$; \; b) $10\text{ cm}$, invertida}
+\metadatosol{Homotecia en cámara oscura}{OA 11}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Convertimos todo a centímetros: $12\text{ m} = 1.200\text{ cm}$ delante de $O$ y $20\text{ cm}$ detrás de $O$ (lados opuestos $\implies k < 0$):
+    \[
+        k = -\frac{20}{1.200} = \mathbf{-\frac{1}{60}}.
+    \]
+    \item Altura del árbol en centímetros: $6\text{ m} = 600\text{ cm}$. Luego la imagen mide $\dfrac{1}{60}\cdot 600 = \mathbf{10\text{ cm}}$, y como $k < 0$ aparece \textbf{invertida} (boca abajo).
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{5}{a) $k_{\text{neta}} = -3$, $\vec{u}'' = (-9, 12)$; \; b) $k = \sqrt{2}$}
+\metadatosol{Homotecia vectorial y escalado de áreas}{OA 11}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item $\vec{u}' = -2(3, -4) = (-6, 8)$ y luego $\vec{u}'' = 1{,}5(-6, 8) = \mathbf{(-9, 12)}$. El factor neto es $k_{\text{neta}} = k_1 \cdot k_2 = (-2)(1{,}5) = \mathbf{-3}$.
+    \item Si el área se multiplica por $2$, entonces $k^2 = 2$. Como se pide $k > 0$, resulta $\mathbf{k = \sqrt{2}}$ (el nuevo lado mide $4\sqrt{2}\text{ cm}$ y su área es $(4\sqrt{2})^2 = 32\text{ cm}^2$).
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{6}{a) $k = \frac{5}{3}$; \; b) $EC = 6\text{ cm}$, $DE = 9\text{ cm}$}
+\metadatosol{Thales mediante homotecia}{OA 9}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Con centro $A$, $AB = AD + DB = 6 + 4 = 10\text{ cm}$. Como $B$ y $D$ están al mismo lado de $A$, el factor de homotecia es $k = \dfrac{AB}{AD} = \dfrac{10}{6} = \mathbf{\dfrac{5}{3}}$.
+    \item Por Thales entre segmentos laterales: $\dfrac{AD}{DB} = \dfrac{AE}{EC} \implies \dfrac{6}{4} = \dfrac{9}{EC} \implies EC = \dfrac{36}{6} = \mathbf{6\text{ cm}}$. \\
+    Para la base paralela $\overline{DE}$ usamos tramos desde $A$: $\dfrac{AD}{AB} = \dfrac{DE}{BC} \implies \dfrac{6}{10} = \dfrac{DE}{15} \implies DE = \dfrac{90}{10} = \mathbf{9\text{ cm}}$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{7}{a) $CD = 15\text{ cm}$, $k = -2{,}5$; \; b) $x = 6$}
+\metadatosol{Teorema de Thales en reloj de arena y paralelas}{OA 9}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item $\dfrac{OA}{OC} = \dfrac{AB}{CD} \implies \dfrac{4}{10} = \dfrac{6}{CD} \implies CD = \dfrac{60}{4} = \mathbf{15\text{ cm}}$. Como $O$ está entre los segmentos homólogos, el factor es negativo: $k = -\dfrac{10}{4} = \mathbf{-2{,}5}$.
+    \item Por Thales entre paralelas: $\dfrac{x}{x + 3} = \dfrac{8}{12} = \dfrac{2}{3} \implies 3x = 2(x + 3) \implies 3x = 2x + 6 \implies \mathbf{x = 6}$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{8}{$c = 25\text{ cm}$; $h = 12\text{ cm}$; $a = 20\text{ cm}$, $b = 15\text{ cm}$}
+\metadatosol{Teorema de Euclides}{OA 10}
+\begin{align*}
+    \text{a) Hipotenusa:} &\quad c = p + q = 9 + 16 = \mathbf{25\text{ cm}}. \\
+    \text{b) Altura:} &\quad h^2 = p \cdot q = 9 \cdot 16 = 144 \implies h = \sqrt{144} = \mathbf{12\text{ cm}}. \\
+    \text{c) Catetos:} &\quad a^2 = c \cdot q = 25 \cdot 16 = 400 \implies \mathbf{a = 20\text{ cm}}; \quad b^2 = c \cdot p = 25 \cdot 9 = 225 \implies \mathbf{b = 15\text{ cm}}.
+\end{align*}
+\end{solucion}
+
+\begin{solucion}{9}{$c = 25\text{ cm}$; $p = 16\text{ cm}$; $b = 20\text{ cm}$, $h = 12\text{ cm}$}
+\metadatosol{Teorema de Euclides inverso}{OA 10}
+Aplicamos primero el teorema del cateto $a^2 = c \cdot q$:
+\begin{align*}
+    15^2 &= c \cdot 9 \implies 225 = 9c \implies \mathbf{c = 25\text{ cm}}. \\
+    p &= c - q = 25 - 9 = \mathbf{16\text{ cm}}. \\
+    b &= \sqrt{c \cdot p} = \sqrt{25 \cdot 16} = \mathbf{20\text{ cm}}, \qquad h = \sqrt{p \cdot q} = \sqrt{16 \cdot 9} = \mathbf{12\text{ cm}}.
+\end{align*}
+\end{solucion}
+
+\begin{solucion}{10}{Altura máxima $h = 4\text{ m}$}
+\metadatosol{Problema no rutinario con Teorema de Euclides}{OA 10}
+Como $\angle ACB = 90^\circ$ y el diámetro mide $AB = 10\text{ m}$, el camión situado a $p = 2\text{ m}$ de $A$ queda a $q = 10 - 2 = 8\text{ m}$ de $B$. Por el Teorema de Euclides de la altura:
+\[
+    h^2 = p \cdot q = 2 \cdot 8 = 16 \implies h = \sqrt{16} = \mathbf{4\text{ m}}.
+\]
+\end{solucion}
+
+\begin{solucion}{11}{a) $12\text{ m} \times 8\text{ m}$, $96\text{ m}^2$; \; b) Razón de áreas $200^2 = 40.000$}
+\metadatosol{Escala y proporcionalidad}{OA 10}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Largo real: $6\text{ cm} \cdot 200 = 1.200\text{ cm} = \mathbf{12\text{ m}}$. Ancho real: $4\text{ cm} \cdot 200 = 800\text{ cm} = \mathbf{8\text{ m}}$. Área real: $12 \cdot 8 = \mathbf{96\text{ m}^2}$.
+    \item Área en el plano: $6 \cdot 4 = 24\text{ cm}^2$. Área real en $\text{cm}^2$: $1.200 \cdot 800 = 960.000\text{ cm}^2$. Razón: $\dfrac{960.000}{24} = 40.000 = 200^2$. $\checkmark$
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{12}{Demostración por criterio AA}
+\metadatosol{Comprobar Teorema de Euclides por semejanza}{OA 10}
+En $\triangle ABC$, si llamamos $\alpha = \measuredangle CAD$ y $\beta = \measuredangle CBD$, entonces $\alpha + \beta = 90^\circ$. En $\triangle ACD$ (rectángulo en $D$), $\measuredangle ACD = 90^\circ - \alpha = \beta$. Luego $\triangle ACD$ y $\triangle CBD$ tienen ambos ángulos $\alpha$, $\beta$ y $90^\circ$, por lo que $\triangle ACD \sim \triangle CBD$ por criterio \textbf{AA}. Igualando la razón entre el cateto opuesto a $\beta$ y el opuesto a $\alpha$:
+\[
+    \frac{AD}{CD} = \frac{CD}{BD} \implies \frac{p}{h} = \frac{h}{q} \implies \mathbf{h^2 = p \cdot q}.
+\]
+\end{solucion}
+
+\seccion{Parte II: Desarrollo de Selección Única (Preguntas 13 a 22)}
+
+\begin{solucion}{13}{B}
+\metadatosol{Efecto del signo y magnitud de $k$}{OA 8}
+El signo negativo ubica la imagen al lado opuesto de $O$ (invertida), y $|{-3}| = 3$ triplica las dimensiones lineales.
+\end{solucion}
+
+\begin{solucion}{14}{A}
+\metadatosol{Escala de áreas bajo homotecia}{OA 8}
+$A' = k^2 \cdot A = \left(-\dfrac{1}{3}\right)^2 \cdot 18 = \dfrac{1}{9}\cdot 18 = \mathbf{2\text{ cm}^2}$.
+\end{solucion}
+
+\begin{solucion}{15}{B}
+\metadatosol{Homotecia cartesiana}{OA 11}
+$P' = (1, 3) + 2(5 - 1,\; -1 - 3) = (1, 3) + 2(4, -4) = (1 + 8,\; 3 - 8) = \mathbf{(9, -5)}$.
+\end{solucion}
+
+\begin{solucion}{16}{C}
+\metadatosol{Producto vector por escalar}{OA 11}
+$-\dfrac{3}{2}(-4, 6) = \left(-\frac{3}{2}(-4),\; -\frac{3}{2}(6)\right) = \mathbf{(6, -9)}$.
+\end{solucion}
+
+\begin{solucion}{17}{C}
+\metadatosol{Teorema de Thales con bases paralelas}{OA 9}
+El lado completo es $AB = AD + DB = 4 + 6 = 10\text{ cm}$. Por Thales: $\dfrac{AD}{AB} = \dfrac{DE}{BC} \implies \dfrac{4}{10} = \dfrac{6}{BC} \implies BC = \dfrac{60}{4} = \mathbf{15\text{ cm}}$.
+\end{solucion}
+
+\begin{solucion}{18}{C}
+\metadatosol{Paralelas cortadas por secantes}{OA 9}
+$\dfrac{3}{5} = \dfrac{6}{x} \implies 3x = 30 \implies \mathbf{x = 10\text{ cm}}$.
+\end{solucion}
+
+\begin{solucion}{19}{A}
+\metadatosol{Euclides: altura}{OA 10}
+$h = \sqrt{p \cdot q} = \sqrt{4 \cdot 9} = \sqrt{36} = \mathbf{6\text{ cm}}$.
+\end{solucion}
+
+\begin{solucion}{20}{B}
+\metadatosol{Euclides: cateto}{OA 10}
+$b^2 = c \cdot p = 20 \cdot 5 = 100 \implies b = \sqrt{100} = \mathbf{10\text{ cm}}$.
+\end{solucion}
+
+\begin{solucion}{21}{B}
+\metadatosol{Altura desde catetos}{OA 10}
+Por Pitágoras, la hipotenusa mide $c = \sqrt{6^2 + 8^2} = 10\text{ cm}$. Por área doble $a\cdot b = c\cdot h$:
+\[
+    h = \frac{6 \cdot 8}{10} = \frac{48}{10} = \mathbf{4{,}8\text{ cm}}.
+\]
+\end{solucion}
+
+\begin{solucion}{22}{C}
+\metadatosol{Modelos a escala}{OA 10}
+$14\text{ cm} \cdot 500 = 7.000\text{ cm} = \mathbf{70\text{ m}}$.
+\end{solucion}
+
+\end{document}

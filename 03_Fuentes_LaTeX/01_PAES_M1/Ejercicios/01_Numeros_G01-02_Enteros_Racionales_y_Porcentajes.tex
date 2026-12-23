@@ -1,0 +1,243 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{paes_estilo}
+
+\setencabezado{Guía de Ejercicios PAES M1 \textbar\ Números}{Módulo 01: Enteros, Racionales y Porcentajes}
+
+\begin{document}
+
+\portadaMuno{Ejercicios Propuestos PAES M1 \textbar\ Módulo 01}{Enteros, Racionales y Porcentajes}{20 ejercicios progresivos: mecanización ágil, preguntas oficiales DEMRE y modelamiento}
+
+\begin{instrucciones}
+Resuelve cada ejercicio sin usar calculadora, aplicando simplificación previa, conversión de decimales periódicos, bloques de porcentaje y multiplicadores directos. Las respuestas detalladas se encuentran en el solucionario separado del Módulo 01.
+\end{instrucciones}
+
+\seccionMuno{Parte I: Enteros y Racionales (Clase 1)}
+
+\pregunta{1}{Propuesto \textbar\ Mecanización}
+¿Cuál es el valor de $20 - 2 \cdot \bigl[5 - 3 \cdot (4 - 7)\bigr]$?
+\begin{opcionescols}[4]
+    \item $10$
+    \item $-8$
+    \item $-28$
+    \item $54$
+\end{opcionescols}
+
+\pregunta{2}{Propuesto \textbar\ Mecanización}
+¿Cuál es el valor exacto de $\dfrac{1}{2} + 0{,}\overline{3} \div \dfrac{2}{3}$?
+\begin{opcionescols}[4]
+    \item $\dfrac{1}{2}$
+    \item $1$
+    \item $\dfrac{5}{6}$
+    \item $\dfrac{5}{4}$
+\end{opcionescols}
+
+\pregunta{3}{Propuesto \textbar\ Representar}
+En la recta numérica adjunta se han ubicado de menor a mayor los números $P$, $Q$ y $R$ correspondientes a $-\dfrac{3}{4}$, $-0{,}\overline{7}$ y $-\dfrac{4}{5}$, en algún orden.
+\begin{center}
+\begin{tikzpicture}[scale=1.1, >=Stealth]
+    \draw[<->, thick, darkgray] (-3.2,0) -- (1.8,0);
+    \draw[thick, darkgray] (1.0,-0.1) -- (1.0,0.1) node[below=5pt, font=\small] {$0$};
+    \filldraw[demreblue] (-2.2,0) circle (2.3pt) node[above=5pt, font=\small\bfseries] {$P$};
+    \filldraw[demreblue] (-1.4,0) circle (2.3pt) node[above=5pt, font=\small\bfseries] {$Q$};
+    \filldraw[demreblue] (-0.6,0) circle (2.3pt) node[above=5pt, font=\small\bfseries] {$R$};
+\end{tikzpicture}
+\end{center}
+¿Cuál de las siguientes relaciones de orden corresponde a la ubicación en la recta?
+\begin{opcionescols}[2]
+    \item $P = -\dfrac{3}{4},\; Q = -0{,}\overline{7},\; R = -\dfrac{4}{5}$
+    \item $P = -0{,}\overline{7},\; Q = -\dfrac{4}{5},\; R = -\dfrac{3}{4}$
+    \item $P = -\dfrac{4}{5},\; Q = -0{,}\overline{7},\; R = -\dfrac{3}{4}$
+    \item $P = -\dfrac{4}{5},\; Q = -\dfrac{3}{4},\; R = -0{,}\overline{7}$
+\end{opcionescols}
+
+\pregunta{4}{Oficial DEMRE \textbar\ PAES Invierno 2027}
+En un juego de mesa se pueden obtener las siguientes tarjetas: Diamante suma $5$ puntos, Estrella suma $10$ puntos y Calavera resta $1$ punto. Al finalizar una partida, Claudio sacó $5$ Diamantes, $10$ Estrellas y $1$ Calavera; María sacó $3$ Diamantes, $10$ Estrellas y $0$ Calaveras; Angélica sacó $5$ Diamantes, $5$ Estrellas y $2$ Calaveras; Roberto sacó $8$ Diamantes, $5$ Estrellas y $1$ Calavera. ¿Cuál de los jugadores obtuvo el mayor puntaje en esta partida?
+\begin{opcionescols}[4]
+    \item Claudio
+    \item María
+    \item Angélica
+    \item Roberto
+\end{opcionescols}
+
+\pregunta{5}{Oficial DEMRE \textbar\ PAES Invierno 2027}
+Una persona compra manzanas en cajas de $24$ unidades para vender en su local. Si hace un pedido de $45$ de estas cajas, pero le llegaron solo $38$ cajas, ¿cuántas manzanas le faltaron en el pedido?
+\begin{opcionescols}[4]
+    \item $42$
+    \item $148$
+    \item $168$
+    \item $278$
+\end{opcionescols}
+
+\pregunta{6}{Oficial DEMRE \textbar\ PAES Invierno 2027}
+José tiene $90$ dulces y se quedará con $18$, repartiendo el resto en partes iguales entre ocho amigos. ¿Cuántos dulces recibirá cada amigo de José?
+\begin{opcionescols}[4]
+    \item $8$
+    \item $9$
+    \item $10$
+    \item $11$
+\end{opcionescols}
+
+\pregunta{7}{Oficial DEMRE \textbar\ PAES Invierno 2027}
+Considera dos botellas de agua con capacidades de $2\dfrac{1}{8}\text{ L}$ y $1\dfrac{1}{4}\text{ L}$, como se representa en la figura.
+\begin{center}
+\begin{tikzpicture}[scale=0.72]
+    % Botella 1
+    \draw[thick, demreblue, rounded corners=2pt] (0,0) rectangle (1.1,2.0);
+    \draw[thick, demreblue] (0.35,2.0) rectangle (0.75,2.35);
+    \fill[demrecyan!25] (0.04,0.04) rectangle (1.06,1.65);
+    \node[below=3pt, font=\footnotesize\bfseries, demreblue] at (0.55,0) {$2\frac{1}{8}\text{ L}$};
+    % Botella 2
+    \begin{scope}[xshift=2.4cm]
+        \draw[thick, estrategaorange, rounded corners=2pt] (0,0) rectangle (1.1,1.6);
+        \draw[thick, estrategaorange] (0.35,1.6) rectangle (0.75,1.95);
+        \fill[estrategaorange!20] (0.04,0.04) rectangle (1.06,1.25);
+        \node[below=3pt, font=\footnotesize\bfseries, estrategaorange!90!black] at (0.55,0) {$1\frac{1}{4}\text{ L}$};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+¿Cuál de las siguientes expresiones representa la diferencia positiva de capacidad entre ambas botellas, en litros?
+\begin{opcionescols}[2]
+    \item $(2 - 1) - \left(\dfrac{1}{4} + \dfrac{1}{8}\right)$
+    \item $(2 - 1) + \left(\dfrac{1}{4} - \dfrac{1}{8}\right)$
+    \item $(2 - 1) + \left(\dfrac{1}{8} - \dfrac{1}{4}\right)$
+    \item $(2 + 1) - \left(\dfrac{1}{8} + \dfrac{1}{4}\right)$
+\end{opcionescols}
+
+\pregunta{8}{Propuesto \textbar\ Modelar}
+Un estudiante gasta $\dfrac{1}{5}$ de su mesada en transporte y $\dfrac{1}{2}$ del resto en materiales. Si le sobran $\$20.000$, ¿de cuánto era su mesada original?
+\begin{opcionescols}[4]
+    \item $\$40.000$
+    \item $\$50.000$
+    \item $\$80.000$
+    \item $\$100.000$
+\end{opcionescols}
+
+\pregunta{9}{Propuesto \textbar\ Argumentar}
+Para calcular $1{,}2\overline{6} - \frac{1}{3}$, un estudiante realiza el siguiente procedimiento, cometiéndose un error:
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+    \item \textbf{Paso 1:} transforma el decimal semiperiódico a fracción obteniendo $1{,}2\overline{6} = \frac{126 - 1}{90} = \frac{125}{90}$.
+    \item \textbf{Paso 2:} simplifica la fracción por $5$, obteniendo $\frac{25}{18}$.
+    \item \textbf{Paso 3:} iguala denominadores amplificando $\frac{1}{3}$ por $6$, quedando $\frac{25}{18} - \frac{6}{18}$.
+    \item \textbf{Paso 4:} resta los numeradores, concluyendo que el resultado es $\frac{19}{18}$.
+\end{itemize}
+¿En cuál de los pasos se cometió el error?
+\begin{opcionescols}[4]
+    \item En el Paso 1
+    \item En el Paso 2
+    \item En el Paso 3
+    \item En el Paso 4
+\end{opcionescols}
+
+\pregunta{10}{Oficial DEMRE \textbar\ PAES Invierno 2027}
+Una persona preparará un postre de frutilla. La receta indica que por cada $500$ gramos de frutilla deberá usar $200$ gramos de azúcar. Para elaborar el postre utilizará $100$ gramos más de frutilla de lo indicado en la receta. ¿Cuántos gramos de azúcar en total deberá utilizar para mantener la proporción?
+\begin{opcionescols}[4]
+    \item $100$
+    \item $140$
+    \item $240$
+    \item $300$
+\end{opcionescols}
+
+\seccionMuno{Parte II: Porcentajes y Variaciones (Clase 2)}
+
+\pregunta{11}{Oficial DEMRE \textbar\ PAES Invierno 2027}
+¿Qué número corresponde al $15\,\%$ de $480$?
+\begin{opcionescols}[4]
+    \item $28{,}8$
+    \item $31{,}3$
+    \item $68$
+    \item $72$
+\end{opcionescols}
+
+\pregunta{12}{Propuesto \textbar\ Mecanización}
+Aplicando la propiedad conmutativa de los porcentajes, ¿cuál es el valor de $(16\,\% \text{ de } 25) + (12\,\% \text{ de } 50)$?
+\begin{opcionescols}[4]
+    \item $8$
+    \item $10$
+    \item $12$
+    \item $14$
+\end{opcionescols}
+
+\pregunta{13}{Oficial DEMRE \textbar\ PAES Invierno 2027}
+Una empresa de estacionamientos cobra una tarifa de $\$25$ por cada minuto de uso. Por un incremento en los costos, decide aumentar la tarifa por minuto en un $12\,\%$. ¿Cuánto se debe pagar por usar el estacionamiento $10$ minutos después del aumento?
+\begin{opcionescols}[4]
+    \item $\$370$
+    \item $\$300$
+    \item $\$280$
+    \item $\$120$
+\end{opcionescols}
+
+\pregunta{14}{Oficial DEMRE \textbar\ PAES Invierno 2027}
+En una corrida participaron $31.000$ corredores. Del total, un $25\,\%$ eran extranjeros y un $12\,\%$ de estos compitieron en la categoría $10\text{k}$. ¿Cuál de las siguientes expresiones representa la cantidad de corredores extranjeros que compitieron en $10\text{k}$?
+\begin{opcionescols}[2]
+    \item $25 \cdot 12 \cdot 31.000$
+    \item $(25 + 12) \cdot 31.000$
+    \item $0{,}25 \cdot 0{,}12 \cdot 31.000$
+    \item $(0{,}25 + 0{,}12) \cdot 31.000$
+\end{opcionescols}
+
+\par\needspace{9\baselineskip}\pregunta{15}{Oficial DEMRE \textbar\ PAES Invierno 2027}
+Para promocionar un negocio se contrata a un grupo de personas para que cada una capte un máximo de $20$ clientes por día. Si una persona logró captar $16$ clientes en un día, ¿qué porcentaje recibió del pago máximo diario (asociado a los $20$ clientes)?
+\begin{opcionescols}[4]
+    \item $16\,\%$
+    \item $20\,\%$
+    \item $80\,\%$
+    \item $84\,\%$
+\end{opcionescols}
+
+\par\needspace{10\baselineskip}\pregunta{16}{Propuesto \textbar\ Resolver Problemas}
+Un televisor tiene un precio normal de $\$300.000$. Por liquidación se aplica un descuento del $20\,\%$ y, sobre el precio ya rebajado, se aplica un descuento adicional del $10\,\%$ por pagar con tarjeta de la tienda. ¿Cuál es el precio final a pagar?
+\begin{opcionescols}[4]
+    \item $\$210.000$
+    \item $\$216.000$
+    \item $\$240.000$
+    \item $\$270.000$
+\end{opcionescols}
+
+\pregunta{17}{Propuesto \textbar\ Modelar}
+Un estanque de agua con capacidad máxima de $200\text{ litros}$ contiene actualmente $50\text{ litros}$.
+\begin{center}
+\begin{tikzpicture}[scale=0.72]
+    \draw[thick, demreblue] (0,0) rectangle (2.8,2.4);
+    \fill[demrecyan!28] (0.04,0.04) rectangle (2.76,0.62);
+    \draw[dashed, alertred, thick] (0,1.2) -- (2.8,1.2);
+    \node[right, font=\scriptsize\bfseries, alertred] at (2.9,1.2) {Meta: mitad ($100\text{ L}$)};
+    \node[right, font=\scriptsize, darkgray] at (2.9,2.4) {Capacidad: $200\text{ L}$};
+    \node[font=\scriptsize\bfseries, demreblue] at (1.4,0.32) {Actual: $50\text{ L}$};
+\end{tikzpicture}
+\end{center}
+¿En qué porcentaje debe aumentar la cantidad de agua que hay \textbf{actualmente} para llenar el estanque hasta la mitad de su capacidad máxima?
+\begin{opcionescols}[4]
+    \item $50\,\%$
+    \item $100\,\%$
+    \item $150\,\%$
+    \item $200\,\%$
+\end{opcionescols}
+
+\pregunta{18}{Propuesto \textbar\ Resolver Problemas}
+Después de aplicar un recargo del $25\,\%$ por servicio sobre el valor original, una factura queda en $\$45.000$. ¿Cuál era el valor original antes del recargo?
+\begin{opcionescols}[4]
+    \item $\$33.750$
+    \item $\$35.000$
+    \item $\$36.000$
+    \item $\$37.500$
+\end{opcionescols}
+
+\pregunta{19}{Oficial DEMRE \textbar\ PAES Invierno 2027}
+Para calcular el monto final $C_f$ mediante interés simple se utiliza $C_f = C_i\left(1 + \dfrac{i \cdot n}{100}\right)$, donde $C_i$ es el capital inicial, $i\,\%$ la tasa de interés por período y $n$ la cantidad de períodos. Considera una inversión inicial de $\$100.000$ con un interés simple mensual del $20\,\%$. ¿Cuánto dinero se tendrá transcurridos $5$ meses?
+\begin{opcionescols}[4]
+    \item $\$102.000$
+    \item $\$110.000$
+    \item $\$120.000$
+    \item $\$200.000$
+\end{opcionescols}
+
+\pregunta{20}{Propuesto \textbar\ Argumentar}
+Un trabajador recibe un aumento salarial del $20\,\%$ en enero y, debido a una reducción de jornada en febrero, su nuevo sueldo disminuye en un $20\,\%$. Respecto al sueldo que tenía antes de enero, ¿qué afirmación es verdadera?
+\begin{opciones}
+    \item Su sueldo final vuelve a ser exactamente el mismo ($0\,\%$ de variación).
+    \item Su sueldo final resulta $4\,\%$ mayor que el inicial.
+    \item Su sueldo final resulta $4\,\%$ menor que el inicial.
+    \item Su sueldo final resulta $2\,\%$ menor que el inicial.
+\end{opciones}
+
+\end{document}

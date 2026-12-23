@@ -1,0 +1,121 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{paes_estilo}
+
+\setencabezadoMdos{PAES M2 \textbar\ Funciones}{Módulo 04: Potencia, Exp. y Log.}
+
+\begin{document}
+
+\portadaMdos{PAES M2 -- EJE ÁLGEBRA Y FUNCIONES \textbar\ MÓDULO 04}{Funciones Potencia, Exponencial y Logarítmica}{Comportamiento gráfico, asíntotas, desplazamientos, concavidad y modelamiento}
+
+\begin{estratega}[Mentalidad del Estratega M2: Leer Curvas a través de sus Parámetros]
+En PAES M2 estas tres familias se evalúan de manera visual y comparativa: reconocer qué parámetro mueve la \textbf{asíntota}, qué signo invierte la gráfica respecto a los ejes, cómo actúa la base ($b > 1$ vs. $0 < b < 1$) y por qué $f(x) = b^x$ y $g(x) = \log_b(x)$ son simétricas respecto de la recta $y = x$.
+\end{estratega}
+
+\begin{definicion}{1. Función Potencia $f(x) = a\,(x - h)^n + k$ ($n \in \mathbb{N},\; n \ge 2$)}
+\begin{minipage}[t]{0.55\textwidth}
+\vspace{0pt}
+En $f(x) = a x^n$:
+\begin{itemize}[leftmargin=1.3em]
+    \item \textbf{Si $n$ es par ($x^2, x^4, \dots$):} Simétrica respecto al eje $Y$, forma de «U». Si $a > 0$ abre hacia arriba (recorrido $[0, +\infty[$); si $a < 0$ abre hacia abajo (recorrido \mbox{$]-\infty, 0]$}).
+    \item \textbf{Si $n$ es impar ($x^3, x^5, \dots$):} Simetría central respecto al origen, forma de «S». Recorrido siempre $\R$. Si $a > 0$ crece (cuadrantes I y III); si $a < 0$ decrece (II y IV).
+    \item \textbf{¡Trampa en $]0, 1[$!:} Entre $0$ y $1$, a mayor exponente $n$, menor valor: $x^2 > x^4$. Desde $x > 1$ ocurre al revés: $x^4 > x^2$.
+    \item \textbf{Traslación $(h, k)$:} $a(x - h)^n + k$ ubica el vértice o punto de inflexión en $(h, k)$.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}
+\vspace{0pt}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=5.8cm, height=4.4cm,
+    axis lines=middle, xmin=-1.7, xmax=1.7, ymin=-1.7, ymax=1.7,
+    xtick={-1,1}, ytick={-1,1},
+    label style={font=\tiny}, tick label style={font=\tiny},
+    legend style={at={(0.03,0.97)}, anchor=north west, font=\tiny, fill=white, fill opacity=0.9, draw=bordergray}
+]
+    \addplot[domain=-1.25:1.25, samples=50, thick, demreblue] {x^2};
+    \addlegendentry{$x^2$ ($n$ par)}
+    \addplot[domain=-1.18:1.18, samples=50, thick, estrategaorange] {x^3};
+    \addlegendentry{$x^3$ ($n$ impar)}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+\end{definicion}
+
+\begin{definicion}{2. Funciones Exponencial $f(x) = a\cdot b^x + k$ y Logarítmica $g(x) = \log_b(x - h) + k$}
+Para $b > 0$ y $b \neq 1$:
+\begin{center}
+\small
+\begin{tabular}{lll}
+\toprule
+\textbf{Característica} & \textbf{Exponencial ($f(x) = b^x$)} & \textbf{Logarítmica ($g(x) = \log_b(x)$)} \\
+\midrule
+Dominio & $\R$ & $]0, +\infty[$ ($x > 0$) \\
+Recorrido & $]0, +\infty[$ ($y > 0$) & $\R$ \\
+Punto pivote clásico & $(0, 1)$ & $(1, 0)$ \\
+Asíntota & \textbf{Horizontal:} $y = 0$ (en $+k \to y = k$) & \textbf{Vertical:} $x = 0$ (en $x - h \to x = h$) \\
+Comportamiento ($b > 1$) & Estrictamente creciente & Estrictamente creciente \\
+Comportamiento ($0 < b < 1$) & Estrictamente decreciente & Estrictamente decreciente \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=7.4cm, height=4.7cm,
+    axis lines=middle, xmin=-2.6, xmax=4.5, ymin=-2.6, ymax=4.5,
+    xtick={-2,-1,1,2,3,4}, ytick={-2,-1,1,2,3,4},
+    grid=major, grid style={dashed, gray!25},
+    tick label style={font=\tiny},
+    legend style={at={(0.98,0.04)}, anchor=south east, font=\tiny, fill=white, fill opacity=0.92, draw=bordergray}
+]
+    \addplot[domain=-2.5:4.2, dashed, darkgray] {x};
+    \addlegendentry{$y = x$}
+    \addplot[domain=-2.5:2.1, samples=50, very thick, demreblue] {2^x};
+    \addlegendentry{$2^x$}
+    \addplot[domain=0.18:4.4, samples=50, very thick, m2purple] {ln(x)/ln(2)};
+    \addlegendentry{$\log_2(x)$}
+    \fill[demreblue] (axis cs:0,1) circle (2pt) node[right, font=\tiny, xshift=1pt] {$(0,1)$};
+    \fill[m2purple] (axis cs:1,0) circle (2pt) node[below right, font=\tiny] {$(1,0)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{definicion}
+
+\begin{atajo}[Desplazamientos y Reflexiones Universales]
+Dada cualquier curva base $y = f(x)$:
+\begin{itemize}[leftmargin=1.4em]
+    \item $f(x - h)$ mueve la curva \textbf{$h$ unidades a la derecha}; $f(x + h)$ la mueve \textbf{$h$ a la izquierda} (¡el signo dentro del paréntesis actúa al revés!).
+    \item $f(x) + k$ la sube $k$ unidades (y mueve la asíntota horizontal a $y = k$).
+    \item $-f(x)$ la refleja respecto al \textbf{eje $X$}; \ $f(-x)$ la refleja respecto al \textbf{eje $Y$}.
+\end{itemize}
+\end{atajo}
+
+\begin{ejemplo}{1. Lectura de parámetros, dominio y modelamiento PAES M2}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item \textbf{Dominio y asíntota logarítmica:} Determina dominio y asíntota vertical de $f(x) = \log(2x - 6)$.
+    \[
+        2x - 6 > 0 \implies \mathbf{x > 3} \implies \text{Dom}(f) = ]3, +\infty[, \quad\text{asíntota vertical: }\mathbf{x = 3}.
+    \]
+
+    \item \textbf{Parámetros en gráfico exponencial (estilo PAES M2 2026):} La función $f(x) = a \cdot b^{x - 2}$ (con $a, b > 0$) pasa por $(2, 4)$ y $(3, 12)$. Halla la expresión de $f(x + 1)$.
+    \begin{align*}
+        f(2) &= a\cdot b^0 = 4 \implies a = 4 \\
+        f(3) &= 4\cdot b^1 = 12 \implies b = 3 \\
+        f(x + 1) &= 4\cdot 3^{(x + 1) - 2} = \mathbf{4\cdot 3^{x - 1}}.
+    \end{align*}
+
+    \item \textbf{Período distinto de $1$ en modelos exponenciales:} Un cultivo parte con $50$ bacterias y se triplica cada $2$ horas. ¿Cuál es el modelo tras $t$ horas?\\
+    Cada $2$ horas aparece un factor $3$, por lo que el exponente debe ser $t/2$: $\mathbf{P(t) = 50 \cdot 3^{t/2}}$ (verifica: en $t = 2$, $P(2) = 50\cdot 3^1 = 150$).
+\end{enumerate}
+\end{ejemplo}
+
+\begin{demretip}[Recorridos restringidos y reflexiones]
+\begin{itemize}[leftmargin=1.4em]
+    \item Si te piden el \textbf{recorrido} de $p(x) = -3x^2$ en el intervalo $[-2, 3]$, \textbf{NO evalúes solo los extremos}: incluye el vértice $(0, 0)$ porque $0 \in [-2, 3]$. Así $p(0)=0$ es el máximo y $p(3)=-27$ es el mínimo $\implies \text{Rec} = [-27, 0]$.
+    \item Al aumentar una función exponencial $f(x) = b^x$ en $x + 1$, el exponente gana $+1$; nunca multipliques el exponente fuera del paréntesis.
+\end{itemize}
+\end{demretip}
+
+\end{document}

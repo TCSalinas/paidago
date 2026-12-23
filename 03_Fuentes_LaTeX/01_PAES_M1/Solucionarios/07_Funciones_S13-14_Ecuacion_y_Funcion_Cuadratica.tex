@@ -1,0 +1,178 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{paes_estilo}
+
+\setencabezado{PAES M1 \textbar\ Álgebra y Funciones}{Solucionario 07: Ecuación y Función Cuadrática}
+
+\begin{document}
+
+\portadaMuno{SOLUCIONARIO DETALLADO PAES M1 \textbar\ MÓDULO 07}{Ecuación de Segundo Grado y Función Cuadrática}{Tabla Maestra de Claves y Desarrollo Paso a Paso (Preguntas 1 a 20)}
+
+\begin{center}
+\textbf{\color{demreblue}TABLA MAESTRA DE RESPUESTAS CORRECTAS}\\[4pt]
+\small
+\begin{tabular}{cccccccccc}
+\toprule
+\textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{10} \\
+\color{demreblue}\textbf{A} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{A} & \color{demreblue}\textbf{D} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{A} & \color{demreblue}\textbf{D} \\
+\midrule
+\textbf{11} & \textbf{12} & \textbf{13} & \textbf{14} & \textbf{15} & \textbf{16} & \textbf{17} & \textbf{18} & \textbf{19} & \textbf{20} \\
+\color{demreblue}\textbf{C} & \color{demreblue}\textbf{A} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{D} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{A} & \color{demreblue}\textbf{A} & \color{demreblue}\textbf{D} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\seccionMuno{Parte I: Ecuaciones de Segundo Grado y Discriminante (Preguntas 1 a 10)}
+
+\begin{solucion}{1}{A}
+\metadatosol{Resolver Problemas}{Propuesto}
+Buscamos dos números que sumen $-8$ y multipliquen $15$ ($-3$ y $-5$):
+\[
+x^2 - 8x + 15 = (x - 3)(x - 5) = 0 \implies x_1 = \mathbf{3}, \quad x_2 = \mathbf{5}.
+\]
+\end{solucion}
+
+\begin{solucion}{2}{C}
+\metadatosol{Resolver Problemas}{Propuesto}
+Ecuación incompleta sin término libre: sacamos factor común $2x$:
+\[
+2x^2 + 6x = 2x(x + 3) = 0 \implies x = \mathbf{0} \quad\text{o}\quad x = \mathbf{-3}.
+\]
+\end{solucion}
+
+\begin{solucion}{3}{C}
+\metadatosol{Resolver Problemas}{Propuesto}
+Despejamos $x^2 = 49 \implies x = \pm\sqrt{49} = \mathbf{7\text{ y }-7}$.
+\end{solucion}
+
+\begin{solucion}{4}{A}
+\metadatosol{Resolver Problemas}{Propuesto}
+Identificamos $a = 3$, $b = -5$, $c = 2$:
+\[
+\Delta = (-5)^2 - 4(3)(2) = 25 - 24 = \mathbf{1}.
+\]
+\end{solucion}
+
+\begin{solucion}{5}{D}
+\metadatosol{Argumentar}{Propuesto}
+\[
+\Delta = 4^2 - 4(1)(5) = 16 - 20 = -4 < 0 \implies \text{\textbf{no tiene soluciones reales}}.
+\]
+\end{solucion}
+
+\begin{solucion}{6}{B}
+\metadatosol{Argumentar}{Propuesto}
+Tiene una única solución real (raíz doble) cuando $\Delta = 0$ (Trinomio Cuadrado Perfecto):
+\[
+x^2 - 6x + 9 = (x - 3)^2 = 0 \implies x = 3\text{ (raíz doble)}.
+\]
+\end{solucion}
+
+\begin{solucion}{7}{B}
+\metadatosol{Resolver Problemas}{Propuesto}
+\[
+x^2 = 8 \implies x = \pm\sqrt{8} = \pm\sqrt{4\cdot 2} = \mathbf{\pm 2\sqrt{2}}.
+\]
+\end{solucion}
+
+\begin{solucion}{8}{B}
+\metadatosol{Argumentar}{Propuesto}
+Dividir por $x$ prohíbe el caso $x = 0$, descartando arbitrariamente la solución válida $x = 0$. Lo correcto es factorizar $x(x - 9) = 0$.
+\end{solucion}
+
+\begin{solucion}{9}{A}
+\metadatosol{Modelar}{Propuesto}
+Si el ancho es $x$ y el largo es $x + 2$, el área es:
+\[
+x(x + 2) = 24 \implies \mathbf{x^2 + 2x - 24 = 0}.
+\]
+\end{solucion}
+
+\begin{solucion}{10}{D}
+\metadatosol{Resolver Problemas}{Propuesto}
+Como $\Delta = (-7)^2 - 4(2)(-10) = 129 > 0$, existen dos raíces reales cuyo producto por Vieta es:
+\[
+x_1 \cdot x_2 = \frac{c}{a} = \frac{-10}{2} = \mathbf{-5}.
+\]
+\end{solucion}
+
+\seccionMuno{Parte II: La Función Cuadrática y la Parábola (Preguntas 11 a 20)}
+
+\begin{solucion}{11}{C}
+\metadatosol{Resolver Problemas}{Oficial DEMRE (PAES Invierno 2027)}
+\[
+f(-3) = 2(-3)^2 - 7(-3) + 1 = 2(9) + 21 + 1 = \mathbf{40}.
+\]
+\end{solucion}
+
+\begin{solucion}{12}{A}
+\metadatosol{Resolver Problemas}{Propuesto}
+\begin{align*}
+    x_v &= -\frac{-4}{2(1)} = 2 \\
+    y_v &= f(2) = 2^2 - 4(2) + 3 = 4 - 8 + 3 = -1 \implies \mathbf{V(2, -1)}.
+\end{align*}
+\end{solucion}
+
+\begin{solucion}{13}{B}
+\metadatosol{Representar}{Propuesto}
+\[
+x^2 - x - 6 = (x - 3)(x + 2) = 0 \implies x = 3 \text{ o } x = -2 \implies \mathbf{(-2, 0)\text{ y }(3, 0)}.
+\]
+\end{solucion}
+
+\begin{solucion}{14}{B}
+\metadatosol{Representar}{Propuesto}
+\[
+x_v = -\frac{b}{2a} = -\frac{12}{2(3)} = -\frac{12}{6} = \mathbf{-2}.
+\]
+\end{solucion}
+
+\begin{solucion}{15}{D}
+\metadatosol{Representar}{Oficial DEMRE (Forma 4828313)}
+En $h(x) = \bigl(x - (-3)\bigr)^2 + 4$, el vértice pasa de $(0,0)$ a $(-3, 4)$: se traslada \textbf{$4$ unidades hacia arriba y $3$ unidades hacia la izquierda}.
+\end{solucion}
+
+\begin{solucion}{16}{B}
+\metadatosol{Argumentar}{Propuesto}
+\begin{itemize}
+    \item Abre hacia abajo $\implies a < 0$ (\textbf{I verdadera}).
+    \item Corta al eje $Y$ bajo el origen $\implies c < 0$ (\textbf{II verdadera}).
+    \item No toca al eje $X$ $\implies \Delta = b^2 - 4ac < 0$ (\textbf{III falsa}).
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{17}{C}
+\metadatosol{Resolver Problemas}{Propuesto}
+\begin{align*}
+    t_v &= -\frac{20}{2(-5)} = 2\text{ s} \\
+    h(2) &= -5(4) + 20(2) + 2 = -20 + 40 + 2 = \mathbf{22\text{ metros}}.
+\end{align*}
+\end{solucion}
+
+\begin{solucion}{18}{A}
+\metadatosol{Modelar}{Oficial DEMRE (Forma 4828313)}
+Como parte desde el suelo ($t=0, f(0)=0$), $c = 0$ y $f(t) = at^2 + bt$:
+\begin{align*}
+    t_v = -\frac{b}{2a} = 10 &\implies b = -20a \implies f(t) = at^2 - 20at \\
+    f(2) = 4a - 40a = 40 &\implies -36a = 40 \implies a = -\frac{10}{9}, \quad b = -20\left(-\frac{10}{9}\right) = \frac{200}{9} \\
+    \mathbf{f(t)} &= \mathbf{-\frac{10}{9}t^2 + \frac{200}{9}t}.
+\end{align*}
+\end{solucion}
+
+\begin{solucion}{19}{A}
+\metadatosol{Modelar}{Propuesto}
+En $A(x) = -2x^2 + 20x$ ($a = -2 < 0$), el máximo ocurre en:
+\[
+x_v = -\frac{20}{2(-2)} = \frac{-20}{-4} = \mathbf{5\text{ metros}}.
+\]
+\end{solucion}
+
+\begin{solucion}{20}{D}
+\metadatosol{Representar}{Propuesto}
+\begin{align*}
+    x_v &= \frac{-1 + 5}{2} = 2 \\
+    f(x) &= a(x + 1)(x - 5), \quad f(0) = a(1)(-5) = -5 \implies a = 1 \\
+    y_v &= f(2) = 1(2 + 1)(2 - 5) = -9 \implies \mathbf{V(2, -9)}.
+\end{align*}
+\end{solucion}
+
+\end{document}

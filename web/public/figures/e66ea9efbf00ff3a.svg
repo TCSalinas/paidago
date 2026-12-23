@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-34.0 -145.9 229.8 183.9" width="230" height="184" role="img">
+<defs><clipPath id="clip-e66ea9efbf-0"><rect x="0.0" y="-117.9" width="163.8" height="117.9"/></clipPath><marker id="arr-e66ea9efbf-334155" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155"/></marker></defs>
+<line x1="0.0" y1="-0.0" x2="163.8" y2="-0.0" stroke="#334155" stroke-width="1.15" marker-end="url(#arr-e66ea9efbf-334155)"/>
+<line x1="0.0" y1="-0.0" x2="0.0" y2="-117.9" stroke="#334155" stroke-width="1.15" marker-end="url(#arr-e66ea9efbf-334155)"/>
+<line x1="63.0" y1="-3.0" x2="63.0" y2="3.0" stroke="#334155" stroke-width="0.9"/>
+<text x="63.0" y="13.0" fill="#475569" font-size="9.5" text-anchor="middle" font-family="IBM Plex Mono, monospace">2</text>
+<line x1="126.0" y1="-3.0" x2="126.0" y2="3.0" stroke="#334155" stroke-width="0.9"/>
+<text x="126.0" y="13.0" fill="#475569" font-size="9.5" text-anchor="middle" font-family="IBM Plex Mono, monospace">4</text>
+<line x1="-3.0" y1="-49.7" x2="3.0" y2="-49.7" stroke="#334155" stroke-width="0.9"/>
+<text x="-6.0" y="-46.7" fill="#475569" font-size="9.5" text-anchor="end" font-family="IBM Plex Mono, monospace">4</text>
+<line x1="-3.0" y1="-99.3" x2="3.0" y2="-99.3" stroke="#334155" stroke-width="0.9"/>
+<text x="-6.0" y="-96.3" fill="#475569" font-size="9.5" text-anchor="end" font-family="IBM Plex Mono, monospace">8</text>
+<text x="55.1" y="-36.9" fill="#132238" font-size="9.5" font-weight="600" font-style="normal" text-anchor="end" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">A</text>
+<text x="133.9" y="-36.9" fill="#132238" font-size="9.5" font-weight="600" font-style="normal" text-anchor="start" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">B</text>
+<text x="70.9" y="-109.5" fill="#132238" font-size="9.5" font-weight="600" font-style="normal" text-anchor="start" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">C</text>
+<g clip-path="url(#clip-e66ea9efbf-0)">
+<path d="M 63.0 -49.7 L 126.0 -49.7 L 63.0 -99.3 L 63.0 -49.7" fill="none" stroke="#133565" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

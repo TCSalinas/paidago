@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="220.6 -61.7 268.7 105.2" width="269" height="105" role="img">
+<defs><marker id="arr-f90b270e84-132238" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#132238"/></marker></defs>
+<path d="M 238.1 -0.0 L 471.9 -0.0" fill="none" stroke="#132238" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-f90b270e84-132238)"/>
+<path d="M 264.6 -7.1 L 264.6 7.1" fill="none" stroke="#132238" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="264.6" y="22.6" fill="#132238" font-size="11.0" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">3 = √9</text>
+<path d="M 352.8 -7.1 L 352.8 7.1" fill="none" stroke="#132238" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="352.8" y="22.6" fill="#132238" font-size="11.0" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">4 = √16</text>
+<path d="M 441.0 -7.1 L 441.0 7.1" fill="none" stroke="#132238" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="441.0" y="22.6" fill="#132238" font-size="11.0" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">5 = √25</text>
+<circle cx="305.5" cy="-0.0" r="3.41" fill="#99a0aa" stroke="none" stroke-width="1.1"/>
+<text x="305.5" y="-9.4" fill="#99a0aa" font-size="11.0" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">R</text>
+<circle cx="394.4" cy="-0.0" r="4.34" fill="#b4232c" stroke="none" stroke-width="1.1"/>
+<path d="M 394.4 -4.4 L 394.4 -30.0" fill="none" stroke="#b4232c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="394.4" y="-40.8" fill="#132238" font-size="11.0" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">S = √20 ≈ 4,47</text>
+</svg>

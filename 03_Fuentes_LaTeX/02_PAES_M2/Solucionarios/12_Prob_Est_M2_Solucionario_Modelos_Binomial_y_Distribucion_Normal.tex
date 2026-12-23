@@ -1,0 +1,151 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{paes_estilo}
+
+\setencabezadoMdos{PAES M2 \textbar\ Prob. y Est.}{Solucionario 12: Binomial y Normal}
+
+\begin{document}
+
+\portadaMdos{SOLUCIONARIO DETALLADO PAES M2 \textbar\ MÓDULO 12}{Modelos Binomial y Distribución Normal}{Claves oficiales y desarrollos paso a paso para los 17 ejercicios}
+
+\begin{center}
+\textbf{\color{m2purple}TABLA MAESTRA DE RESPUESTAS CORRECTAS}\\[4pt]
+\small
+\begin{tabular}{ccccccccc}
+\toprule
+\textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} \\
+\color{m2purple}\textbf{A} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{A} \\
+\midrule
+\textbf{10} & \textbf{11} & \textbf{12} & \textbf{13} & \textbf{14} & \textbf{15} & \textbf{16} & \textbf{17} & -- \\
+\color{m2purple}\textbf{C} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{A} & -- \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\seccionMdos{Resoluciones Paso a Paso}
+
+\begin{solucionMdos}{1}{A}
+\metadatosol{Modelar}{PAES M2 Regular 2026 (P49)}
+Con $n = 10$, $k = 6$ y $p = \frac{1}{2}$, aplicamos la fórmula binomial:
+\[
+    P(X = 6) = \binom{10}{6}\left(\frac{1}{2}\right)^6\left(\frac{1}{2}\right)^{10 - 6} = \mathbf{\binom{10}{6}\left(\frac{1}{2}\right)^6\left(\frac{1}{2}\right)^4}.
+\]
+\end{solucionMdos}
+
+\begin{solucionMdos}{2}{C}
+\metadatosol{Resolver Problemas}{Propuesto}
+En $X \sim B(3,\; 1/3)$:
+\[
+    P(X = 2) = \binom{3}{2}\left(\frac{1}{3}\right)^2\left(\frac{2}{3}\right)^1 = 3 \cdot \frac{1}{9} \cdot \frac{2}{3} = \frac{6}{27} = \mathbf{\frac{2}{9}}.
+\]
+\end{solucionMdos}
+
+\begin{solucionMdos}{3}{B}
+\metadatosol{Mecanización}{Propuesto}
+Esperanza $\mu = n\cdot p = 100 \cdot 0{,}2 = \mathbf{20}$. Varianza $\sigma^2 = 100 \cdot 0{,}2 \cdot 0{,}8 = 16 \implies$ Desviación estándar $\sigma = \sqrt{16} = \mathbf{4}$.
+\end{solucionMdos}
+
+\begin{solucionMdos}{4}{D}
+\metadatosol{Argumentar}{MINEDUC 4° Medio (Adaptada)}
+Calculamos ambas esperanzas: $\mu_1 = 9 \cdot 0{,}7 = 6{,}30$ balones y $\mu_2 = 7 \cdot 0{,}95 = 6{,}65$ balones. Conviene el \textbf{Set 2} por esperar más balones útiles.
+\end{solucionMdos}
+
+\begin{solucionMdos}{5}{B}
+\metadatosol{Resolver Problemas}{Propuesto}
+A lo más $1$ defectuoso significa $X = 0$ o $X = 1$ en $B(3,\; 0{,}2)$:
+\[
+    P(X \le 1) = (0{,}8)^3 + \binom{3}{1}(0{,}2)(0{,}8)^2 = 0{,}512 + 3(0{,}2)(0{,}64) = 0{,}512 + 0{,}384 = \mathbf{0{,}896}.
+\]
+\end{solucionMdos}
+
+\begin{solucionMdos}{6}{A}
+\metadatosol{Representar}{PAES M2 Regular 2026 (P50)}
+Como ambas comparten la misma desviación estándar $\theta$, las dos campanas tienen exactamente la misma forma, ancho y altura máxima. Al cambiar la media de $\mu$ a $\mu + 0{,}3$, la curva $g$ solo se traslada hacia la derecha, correspondiente a la opción \textbf{A}.
+\end{solucionMdos}
+
+\begin{solucionMdos}{7}{C}
+\metadatosol{Mecanización}{Propuesto}
+Notamos que $42 = 50 - 2(4) = \mu - 2\sigma$ y $58 = 50 + 2(4) = \mu + 2\sigma$. Por regla empírica, $[\mu - 2\sigma,\; \mu + 2\sigma]$ concentra aproximadamente $\mathbf{95{,}4\,\%}$ de los datos.
+\end{solucionMdos}
+
+\begin{solucionMdos}{8}{D}
+\metadatosol{Resolver Problemas}{Propuesto}
+Estandarizamos $115$ y usamos la tabla oficial ($P(Z \le 1{,}00) = 0{,}841$):
+\begin{align*}
+    z &= \frac{115 - 100}{15} = 1{,}00 \\
+    P(Z > 1{,}00) &= 1 - 0{,}841 = 0{,}159 = \mathbf{15{,}9\,\%}.
+\end{align*}
+\end{solucionMdos}
+
+\begin{solucionMdos}{9}{A}
+\metadatosol{Mecanización}{Propuesto}
+Estandarizamos $186\text{ cm}$ y leemos directamente en la tabla:
+\[
+    z = \frac{186 - 170}{8} = \frac{16}{8} = 2{,}00 \implies P(Z \le 2{,}00) = \mathbf{0{,}977}.
+\]
+\end{solucionMdos}
+
+\begin{solucionMdos}{10}{C}
+\metadatosol{Resolver Problemas}{Propuesto}
+Estandarizamos y aplicamos simetría de la campana normal:
+\[
+    z = \frac{372 - 500}{100} = -1{,}28 \implies P(Z \le -1{,}28) = 1 - P(Z \le 1{,}28) = 1 - 0{,}900 = \mathbf{0{,}100}.
+\]
+\end{solucionMdos}
+
+\begin{solucionMdos}{11}{B}
+\metadatosol{Resolver Problemas}{Propuesto}
+Estandarizamos ambos límites ($z_1 = \frac{404 - 600}{100} = -1{,}96$ y $z_2 = +1{,}96$). En tabla, $P(Z \le 1{,}96) = 0{,}975$:
+\begin{align*}
+    P(-1{,}96 \le Z \le 1{,}96) &= 2(0{,}975) - 1 = 0{,}950\;\;(95\,\%) \\
+    \text{Cantidad esperada} &= 0{,}950 \cdot 2.000 = \mathbf{1.900}.
+\end{align*}
+\end{solucionMdos}
+
+\begin{solucionMdos}{12}{D}
+\metadatosol{Modelar}{Propuesto}
+Estar en el $10\,\%$ superior equivale a dejar el $90\,\%$ ($0{,}900$) por debajo. En la tabla, $P(Z \le z) = 0{,}900 \implies z = 1{,}28$:
+\[
+    X = 500 + 1{,}28 \cdot 50 = 500 + 64 = \mathbf{564\text{ puntos}}.
+\]
+\end{solucionMdos}
+
+\begin{solucionMdos}{13}{A}
+\metadatosol{Argumentar}{Propuesto}
+Para toda variable aleatoria \textbf{continua}, la probabilidad en un punto aislado es exactamente cero ($P(X = 12) = 0$; lo que vale $0{,}5$ es el área acumulada $P(X \le 12)$). Por ello \textbf{A es falsa}.
+\end{solucionMdos}
+
+\begin{solucionMdos}{14}{C}
+\metadatosol{Argumentar}{Propuesto}
+Como el área total bajo toda función de densidad vale $1$, al reducir la desviación estándar ($\sigma_A < \sigma_B$) los datos se concentran más alrededor de la media $\mu$, volviendo la campana \textbf{más estrecha y más alta} en su centro.
+\end{solucionMdos}
+
+\begin{solucionMdos}{15}{B}
+\metadatosol{Resolver Problemas}{Propuesto}
+Estandarizamos ambos extremos ($z_1 = 0 \implies 0{,}500$; $z_2 = \frac{28{,}2 - 20}{5} = 1{,}64 \implies 0{,}950$) y restamos áreas:
+\[
+    P(0 \le Z \le 1{,}64) = 0{,}950 - 0{,}500 = \mathbf{0{,}450}.
+\]
+\end{solucionMdos}
+
+\begin{solucionMdos}{16}{C}
+\metadatosol{Argumentar}{Propuesto}
+Sabemos que $\sigma^2 = n p (1 - p)$ y $\mu = n p$.
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{(1) por sí sola:} Da $n = 25$, pero falta $p$. \textbf{Insuficiente.}
+    \item \textbf{(2) por sí sola:} Da $\mu = np = 10$, con dos incógnitas. \textbf{Insuficiente.}
+    \item \textbf{Ambas juntas (1) y (2):} $p = \frac{10}{25} = 0{,}4 \implies \sigma^2 = 25 \cdot 0{,}4 \cdot 0{,}6 = 6$.
+\end{itemize}
+\textbf{Conclusión:} \textbf{Ambas juntas, (1) y (2)}.
+\end{solucionMdos}
+
+\begin{solucionMdos}{17}{A}
+\metadatosol{Argumentar}{Propuesto}
+En toda normal $N(\mu, \sigma)$, la campana es perfectamente simétrica respecto de su media $\mu$.
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{(1) por sí sola:} Como $\mu = 80$, necesariamente $P(X \le 80) = P(X \le \mu) = 0{,}5$, sin importar $\sigma > 0$. \textbf{Suficiente.}
+    \item \textbf{(2) por sí sola:} Saber $\sigma = 10$ sin conocer $\mu$ no fija la posición respecto de $80$. \textbf{Insuficiente.}
+\end{itemize}
+\textbf{Conclusión:} \textbf{(1) por sí sola}.
+\end{solucionMdos}
+
+\end{document}

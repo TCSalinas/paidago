@@ -1,0 +1,223 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{estilo_1ro_medio}
+
+\setencabezado{Matemática 1° Medio \textbar\ Eje Geometría}{Guía 05: Homotecia, Thales y Euclides (OA 8 a 11)}
+
+\begin{document}
+
+\portada{GUÍA DE ESTUDIO 1° MEDIO \textbar\ MÓDULO 05}{Homotecia, Teorema de Thales, Semejanza y Euclides}{12 preguntas de desarrollo escrito y 10 preguntas de selección única (22 ejercicios en total)}
+
+\begin{instrucciones}
+Las figuras son esquemáticas; trabaja únicamente con los datos numéricos y marcas entregadas. En la \textbf{Parte I (Desarrollo)} justifica cada razón geométrica o teorema empleado.
+\end{instrucciones}
+
+\seccion{Parte I: Preguntas de Desarrollo Escrito}
+
+\pregunta{1}{OA 8 \textbar\ Identificar homotecia, razón $k$ y áreas} En la figura se aplica al $\triangle ABC$ una homotecia con centro $O$ que genera $\triangle A'B'C'$, donde $OA = 4\text{ cm}$, $AA' = 8\text{ cm}$ y $AB = 5\text{ cm}$:
+\begin{center}
+\begin{tikzpicture}[scale=0.72]
+    \coordinate (O) at (0,0);
+    \coordinate (A) at (1.8,0.4);
+    \coordinate (B) at (2.2,1.5);
+    \coordinate (C) at (1.2,1.6);
+    \coordinate (Ap) at (3.8,0.84);
+    \coordinate (Bp) at (4.65,3.16);
+    \coordinate (Cp) at (2.53,3.37);
+    \draw[dashed, gray] (O) -- (Ap) (O) -- (Bp) (O) -- (Cp);
+    \filldraw[fill=azulinst!14, draw=azulinst, thick] (A) -- (B) -- (C) -- cycle;
+    \draw[thick, verdeinst] (Ap) -- (Bp) -- (Cp) -- cycle;
+    \fill[darkgray] (O) circle (1.8pt) node[left, font=\scriptsize] {$O$};
+    \node[below, font=\scriptsize] at (A) {$A$};
+    \node[right, font=\scriptsize] at (B) {$B$};
+    \node[left, font=\scriptsize] at (C) {$C$};
+    \node[below, font=\scriptsize, verdeinst] at (Ap) {$A'$};
+    \node[right, font=\scriptsize, verdeinst] at (Bp) {$B'$};
+    \node[above, font=\scriptsize, verdeinst] at (Cp) {$C'$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Determina el factor de homotecia $k$.
+    \item Calcula la longitud del lado homólogo $A'B'$ y explica qué relación geométrica tienen $\overline{AB}$ y $\overline{A'B'}$.
+    \item Si el área del $\triangle ABC$ es $10\text{ cm}^2$, ¿cuál es el área del $\triangle A'B'C'$?
+\end{enumerate}
+
+\pregunta{2}{OA 8 \textbar\ Homotecia inversa} A un pentágono de perímetro $20\text{ cm}$ y área $24\text{ cm}^2$ se le aplica una homotecia con centro $O$ ubicado entre la figura original y su imagen. Para un vértice $P$ y su imagen $P'$, se cumple $OP = 6\text{ cm}$ y $OP' = 15\text{ cm}$. Determina:
+\[
+    \text{a) El factor } k \qquad\quad \text{b) La distancia } PP' \qquad\quad \text{c) El perímetro y el área de la imagen}
+\]
+
+\pregunta{3}{OA 11 \textbar\ Homotecia cartesiana y vectorial} El triángulo de vértices $A(2, 1)$, $B(6, 1)$ y $C(4, 5)$ se transforma mediante una homotecia con centro en el punto $O(0, 2)$ y razón $k = -2$.
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Calcula paso a paso las coordenadas de los vértices imágenes $A'$, $B'$ y $C'$.
+    \item Calcula el vector $\overrightarrow{AB}$ y el vector $\overrightarrow{A'B'}$, verificando que $\overrightarrow{A'B'} = k\,\overrightarrow{AB}$.
+\end{enumerate}
+
+\pregunta{4}{OA 11 \textbar\ Problema no rutinario: cámara oscura} En una cámara oscura de laboratorio, un árbol de $6\text{ m}$ de altura se ubica a $12\text{ m}$ delante del pequeño orificio $O$ (que actúa como centro de homotecia). La pantalla interior está situada a $20\text{ cm}$ detrás del orificio.
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Determina el factor de homotecia $k$ (expresado en fracción irreductible y con su signo correspondiente).
+    \item Calcula la altura (en centímetros) de la imagen proyectada sobre la pantalla e indica si se ve derecha o invertida.
+\end{enumerate}
+
+\pregunta{5}{OA 11 \textbar\ Vectores, composición y duplicar área}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Al vector $\vec{u} = (3, -4)$ se le aplica primero una homotecia de razón $k_1 = -2$ y luego al vector resultante se le aplica otra homotecia (con el mismo centro) de razón $k_2 = 1{,}5$. Halla el factor neto $k_{\text{neta}}$ y las coordenadas del vector final $\vec{u}''$.
+    \item Se quiere ampliar un cuadrado de lado $4\text{ cm}$ mediante homotecia para obtener un cuadrado de área exactamente igual al \textbf{doble} ($32\text{ cm}^2$). ¿Qué razón positiva $k$ debe aplicarse?
+\end{enumerate}
+
+\pregunta{6}{OA 9 \textbar\ Teorema de Thales mediante homotecia} En el $\triangle ABC$ adjunto, el segmento $\overline{DE}$ es paralelo al lado $\overline{BC}$, con $AD = 6\text{ cm}$, $DB = 4\text{ cm}$, $AE = 9\text{ cm}$ y $BC = 15\text{ cm}$:
+\begin{center}
+\begin{tikzpicture}[scale=0.72]
+    \coordinate (A) at (2.0,3.0);
+    \coordinate (B) at (0,0);
+    \coordinate (C) at (4.4,0);
+    \coordinate (D) at (0.8,1.2);
+    \coordinate (E) at (3.44,1.2);
+    \draw[thick, azulinst] (A) -- (B) -- (C) -- cycle;
+    \draw[very thick, verdeinst] (D) -- (E);
+    \node[above, font=\scriptsize] at (A) {$A$};
+    \node[below left, font=\scriptsize] at (B) {$B$};
+    \node[below right, font=\scriptsize] at (C) {$C$};
+    \node[left, font=\scriptsize] at (D) {$D$};
+    \node[right, font=\scriptsize] at (E) {$E$};
+    \node[above left, font=\tiny] at (1.4,2.1) {$6$};
+    \node[above left, font=\tiny] at (0.4,0.6) {$4$};
+    \node[above right, font=\tiny] at (2.7,2.1) {$9$};
+    \node[below, font=\tiny] at (2.2,0) {$15$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Identifica el factor de homotecia $k$ con centro en $A$ que transforma $\triangle ADE$ en $\triangle ABC$.
+    \item Usando el Teorema de Thales, calcula paso a paso las longitudes de $\overline{EC}$ y de $\overline{DE}$.
+\end{enumerate}
+
+\pregunta{7}{OA 9 \textbar\ Thales en reloj de arena y rectas paralelas}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Dos segmentos $\overline{AC}$ y $\overline{BD}$ se cortan en $O$, cumpliéndose $\overline{AB} \parallel \overline{CD}$. Si $OA = 4\text{ cm}$, $OC = 10\text{ cm}$ y $AB = 6\text{ cm}$, calcula el largo de $\overline{CD}$ e indica qué razón de homotecia con centro $O$ transforma $\triangle OAB$ en $\triangle OCD$.
+    \item Tres rectas paralelas $L_1 \parallel L_2 \parallel L_3$ intersectan a dos secantes determinando en la primera secante segmentos consecutivos de medidas $x$ y $x + 3$, y en la segunda secante sus correspondientes de medidas $8\text{ cm}$ y $12\text{ cm}$. Calcula el valor de $x$.
+\end{enumerate}
+
+\pregunta{8}{OA 10 \textbar\ Teorema de Euclides directo} En un $\triangle ABC$ rectángulo en $C$, la altura $\overline{CD}$ trazada sobre la hipotenusa la divide en las proyecciones $p = AD = 9\text{ cm}$ y $q = BD = 16\text{ cm}$. Calcula paso a paso:
+\[
+    \text{a) Hipotenusa } c \qquad\quad \text{b) Altura } h = CD \qquad\quad \text{c) Catetos } a = BC \text{ y } b = AC
+\]
+
+\pregunta{9}{OA 10 \textbar\ Teorema de Euclides con incógnita inversa} En un triángulo rectángulo en $C$, uno de sus catetos mide $a = 15\text{ cm}$ y su proyección sobre la hipotenusa mide $q = 9\text{ cm}$. Aplicando los teoremas de Euclides, determina paso a paso:
+\[
+    \text{a) La hipotenusa } c \qquad\quad \text{b) La proyección } p \qquad\quad \text{c) El cateto } b \text{ y la altura } h
+\]
+
+\pregunta{10}{OA 10 \textbar\ Problema no rutinario de Euclides: túnel semicircular} El techo de un túnel tiene sección semicircular de diámetro $AB = 10\text{ m}$ (por propiedad de la semicircunferencia, todo punto $C$ del arco forma un triángulo rectángulo $\triangle ACB$ con $\angle C = 90^\circ$). Se necesita determinar la altura máxima que puede tener la esquina superior de un camión que pasa a $p = 2\text{ m}$ del extremo izquierdo $A$:
+\begin{center}
+\begin{tikzpicture}[scale=0.68]
+    \fill[azulinst!8] (-2.5,0) -- (2.5,0) arc (0:180:2.5) -- cycle;
+    \draw[very thick, azulinst] (2.5,0) arc (0:180:2.5);
+    \draw[thick, darkgray] (-2.5,0) -- (2.5,0);
+    % p = 2 de 10 -> x = -2.5 + 1.0 = -1.5; y = sqrt(2.5^2 - 1.5^2) = 2.0
+    \coordinate (A) at (-2.5,0);
+    \coordinate (B) at (2.5,0);
+    \coordinate (H) at (-1.5,0);
+    \coordinate (C) at (-1.5,2.0);
+    \draw[dashed, azulinst] (A) -- (C) -- (B);
+    \draw[very thick, alerta] (H) -- (C) node[midway, right=2pt, font=\scriptsize\bfseries] {$h$};
+    \draw[alerta] (-1.5,0.28) -- (-1.22,0.28) -- (-1.22,0);
+    \node[left, font=\scriptsize] at (A) {$A$};
+    \node[right, font=\scriptsize] at (B) {$B$};
+    \node[above left, font=\scriptsize] at (C) {$C$};
+    \node[below, font=\scriptsize] at (-2.0,0) {$2\text{ m}$};
+    \node[below, font=\scriptsize] at (0.5,0) {$8\text{ m}$};
+\end{tikzpicture}
+\end{center}
+Plantea el Teorema de Euclides con los datos del dibujo y calcula exactamente la altura máxima $h$ en metros.
+
+\pregunta{11}{OA 10 \textbar\ Semejanza y modelos a escala} En un plano de arquitectura dibujado a escala $1 : 200$, un patio rectangular mide $6\text{ cm}$ de largo por $4\text{ cm}$ de ancho.
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Calcula las dimensiones reales del patio en metros y su área real en $\text{m}^2$.
+    \item Verifica que la razón entre el área real y el área en el plano (en $\text{cm}^2$) es igual a $200^2$.
+\end{enumerate}
+
+\pregunta{12}{OA 10 \textbar\ Justificación de Euclides por semejanza} En un $\triangle ABC$ rectángulo en $C$, se traza la altura $\overline{CD} \perp \overline{AB}$ ($D \in \overline{AB}$). Explica por qué $\triangle ACD \sim \triangle CBD$ (criterio AA) y deduce a partir de sus lados homólogos la relación $h^2 = p \cdot q$.
+
+\newpage
+\seccion{Parte II: Preguntas de Selección Única}
+
+\pregunta{13}{OA 8 \textbar\ Interpretación del factor $k$} Si a una figura plana se le aplica una homotecia con centro $O$ y razón $k = -3$, es correcto afirmar que la figura imagen:
+\begin{opciones}
+    \item queda al mismo lado del centro $O$ y mide el triple.
+    \item queda al lado opuesto del centro $O$, invertida y con lados de triple longitud.
+    \item queda al lado opuesto de $O$, invertida y reducida a la tercera parte.
+    \item conserva exactamente el mismo área que la figura original.
+\end{opciones}
+
+\pregunta{14}{OA 8 \textbar\ Área bajo homotecia} Un polígono tiene un área de $18\text{ cm}^2$. Si se le aplica una homotecia de razón $k = -\dfrac{1}{3}$, ¿cuál es el área del polígono resultante?
+\begin{opcionescols}[4]
+    \item $2\text{ cm}^2$
+    \item $6\text{ cm}^2$
+    \item $54\text{ cm}^2$
+    \item $162\text{ cm}^2$
+\end{opcionescols}
+
+\pregunta{15}{OA 11 \textbar\ Coordenadas con centro fuera del origen} Al punto $P(5, -1)$ se le aplica una homotecia con centro en $O(1, 3)$ y razón $k = 2$. ¿Cuáles son las coordenadas de la imagen $P'$?
+\begin{opcionescols}[4]
+    \item $(10, -2)$
+    \item $(9, -5)$
+    \item $(8, -4)$
+    \item $(9, -1)$
+\end{opcionescols}
+
+\pregunta{16}{OA 11 \textbar\ Homotecia de un vector} Al vector $\vec{v} = (-4, 6)$ se le aplica una homotecia vectorial con escalar $k = -\dfrac{3}{2}$. El vector transformado $k\vec{v}$ es:
+\begin{opcionescols}[4]
+    \item $(-6, 9)$
+    \item $(6, 9)$
+    \item $(6, -9)$
+    \item $(-6, -9)$
+\end{opcionescols}
+
+\pregunta{17}{OA 9 \textbar\ Teorema de Thales} En un $\triangle ABC$, se traza $\overline{DE} \parallel \overline{BC}$ con $D$ sobre $\overline{AB}$ y $E$ sobre $\overline{AC}$. Si $AD = 4\text{ cm}$, $DB = 6\text{ cm}$ y $DE = 6\text{ cm}$, ¿cuánto mide el lado $\overline{BC}$?
+\begin{opcionescols}[4]
+    \item $9\text{ cm}$
+    \item $12\text{ cm}$
+    \item $15\text{ cm}$
+    \item $18\text{ cm}$
+\end{opcionescols}
+
+\pregunta{18}{OA 9 \textbar\ Paralelas y secantes} Tres rectas paralelas cortan a dos rectas secantes. Si sobre una secante determinan segmentos de $3\text{ cm}$ y $5\text{ cm}$, y el segmento correspondiente al de $3\text{ cm}$ en la otra secante mide $6\text{ cm}$, ¿cuánto mide el segmento correspondiente al de $5\text{ cm}$?
+\begin{opcionescols}[4]
+    \item $8\text{ cm}$
+    \item $9\text{ cm}$
+    \item $10\text{ cm}$
+    \item $12\text{ cm}$
+\end{opcionescols}
+
+\pregunta{19}{OA 10 \textbar\ Euclides: altura} En un triángulo rectángulo, la altura correspondiente a la hipotenusa la divide en segmentos de $4\text{ cm}$ y $9\text{ cm}$. ¿Cuánto mide dicha altura?
+\begin{opcionescols}[4]
+    \item $6\text{ cm}$
+    \item $6{,}5\text{ cm}$
+    \item $13\text{ cm}$
+    \item $36\text{ cm}$
+\end{opcionescols}
+
+\pregunta{20}{OA 10 \textbar\ Euclides: cateto} En el $\triangle ABC$ rectángulo en $C$, la hipotenusa mide $c = 20\text{ cm}$ y la proyección del cateto $b$ sobre la hipotenusa mide $p = 5\text{ cm}$. ¿Cuánto mide el cateto $b$?
+\begin{opcionescols}[4]
+    \item $4\text{ cm}$
+    \item $10\text{ cm}$
+    \item $15\text{ cm}$
+    \item $25\text{ cm}$
+\end{opcionescols}
+
+\pregunta{21}{OA 10 \textbar\ Altura desde ambos catetos} Los catetos de un triángulo rectángulo miden $6\text{ cm}$ y $8\text{ cm}$. ¿Cuál es la medida de la altura trazada desde el vértice recto hacia la hipotenusa?
+\begin{opcionescols}[4]
+    \item $2{,}4\text{ cm}$
+    \item $4{,}8\text{ cm}$
+    \item $5\text{ cm}$
+    \item $7\text{ cm}$
+\end{opcionescols}
+
+\pregunta{22}{OA 10 \textbar\ Escala lineal} En un mapa confeccionado a escala $1 : 500$, una calle mide $14\text{ cm}$ de longitud. ¿Cuántos metros mide esa calle en la realidad?
+\begin{opcionescols}[4]
+    \item $7\text{ m}$
+    \item $35\text{ m}$
+    \item $70\text{ m}$
+    \item $700\text{ m}$
+\end{opcionescols}
+
+\end{document}

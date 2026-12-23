@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-45.4 -105.5 203.2 139.5" width="203" height="139" role="img">
+
+<rect x="0.0" y="-49.1" width="35.5" height="49.1" rx="0.0" fill="#d9ebf2" stroke="none" stroke-width="1.1"/>
+<rect x="35.5" y="-65.5" width="35.5" height="65.5" rx="0.0" fill="#bfdee9" stroke="none" stroke-width="1.1"/>
+<rect x="71.0" y="-87.4" width="35.5" height="87.4" rx="0.0" fill="#a6d1e1" stroke="none" stroke-width="1.1"/>
+<path d="M 0.0 -0.0 L 106.5 -0.0 L 106.5 -87.4 L 71.0 -87.4 L 71.0 -65.5 L 35.5 -65.5 L 35.5 -49.1 L 0.0 -49.1 Z" fill="none" stroke="#133565" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 35.5 -0.0 L 35.5 -49.1" fill="none" stroke="#64748b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,4"/>
+<path d="M 71.0 -0.0 L 71.0 -65.5" fill="none" stroke="#64748b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,4"/>
+<text x="17.7" y="13.4" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">4 cm</text>
+<text x="53.2" y="13.4" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">4 cm</text>
+<text x="88.7" y="13.4" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">4 cm</text>
+<text x="-7.9" y="-24.6" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">9 cm</text>
+<text x="114.3" y="-43.7" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">16 cm</text>
+</svg>

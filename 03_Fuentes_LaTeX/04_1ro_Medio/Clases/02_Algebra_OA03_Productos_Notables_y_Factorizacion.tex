@@ -1,0 +1,192 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{estilo_1ro_medio}
+
+\setencabezado{Matemática 1° Medio \textbar\ Eje Álgebra y Funciones}{Módulo 02: Productos Notables y Factorización (OA 3)}
+
+\begin{document}
+
+\portada{Matemática 1° Medio -- Eje Álgebra y Funciones \textbar\ OA 3}{Productos Notables, Cubo de Binomio, Factorización y Cubos}{Cuadrado y cubo de binomio, suma y diferencia de cubos, completación de cuadrado y áreas}
+
+\begin{panorama}[Objetivo de Aprendizaje e Indicadores del Módulo]
+\begin{itemize}
+    \item \textbf{OA 3:} Desarrollar los productos notables de manera concreta, pictórica y simbólica (transformando productos en sumas y viceversa, aplicando a áreas y situaciones concretas, completando el cuadrado de binomio y reduciendo expresiones).
+    \item \textbf{Alcance completo del módulo:} Cuadrado de binomio, cubo de binomio, suma por su diferencia, binomios con término común, factor común, agrupación, trinomios y \textbf{suma y diferencia de cubos}.
+\end{itemize}
+\end{panorama}
+
+\seccion{1. Lenguaje Algebraico y Productos Notables (OA 3)}
+
+\begin{definicion}{Tabla Maestra de Productos Notables}
+Toda multiplicación algebraica se obtiene aplicando distributividad término a término, pero memorizar la estructura de los \textbf{productos notables} permite pasar directo de producto a suma (desarrollar) y de suma a producto (factorizar):
+\begin{center}
+\small
+\begin{tabular}{ll}
+\toprule
+\textbf{Producto Notable} & \textbf{Identidad Simbólica} \\
+\midrule
+Cuadrado de binomio (suma) & $(a + b)^2 = a^2 + 2ab + b^2$ \\
+Cuadrado de binomio (resta) & $(a - b)^2 = a^2 - 2ab + b^2$ \\
+Suma por su diferencia & $(a + b)(a - b) = a^2 - b^2$ \\
+Binomios con término común & $(x + p)(x + q) = x^2 + (p + q)x + p \cdot q$ \\
+\textbf{Cubo de binomio (suma)} & $(a + b)^3 = a^3 + 3a^2b + 3ab^2 + b^3$ \\
+\textbf{Cubo de binomio (resta)} & $(a - b)^3 = a^3 - 3a^2b + 3ab^2 - b^3$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.76, >=Stealth]
+    % Panel A: Cuadrado de binomio
+    \begin{scope}[shift={(0,0)}]
+        \node[font=\footnotesize\bfseries, azulinst] at (2.1, 4.7) {A) Cuadrado de binomio: $(a+b)^2$};
+        \filldraw[fill=azulinst!16, draw=azulinst, thick] (0,1.4) rectangle (2.8,4.2);
+        \node[font=\bfseries, azulinst] at (1.4,2.8) {$a^2$};
+        \filldraw[fill=verdeinst!18, draw=verdeinst, thick] (2.8,1.4) rectangle (4.2,4.2);
+        \node[font=\bfseries, verdeinst] at (3.5,2.8) {$ab$};
+        \filldraw[fill=verdeinst!18, draw=verdeinst, thick] (0,0) rectangle (2.8,1.4);
+        \node[font=\bfseries, verdeinst] at (1.4,0.7) {$ab$};
+        \filldraw[fill=naranjainst!20, draw=naranjainst, thick] (2.8,0) rectangle (4.2,1.4);
+        \node[font=\bfseries, naranjainst] at (3.5,0.7) {$b^2$};
+
+        \draw[decorate, decoration={brace, amplitude=4pt, mirror}, thick, darkgray] (0,-0.25) -- (2.8,-0.25) node[midway, below=4pt, font=\footnotesize] {$a$};
+        \draw[decorate, decoration={brace, amplitude=4pt, mirror}, thick, darkgray] (2.8,-0.25) -- (4.2,-0.25) node[midway, below=4pt, font=\footnotesize] {$b$};
+        \draw[decorate, decoration={brace, amplitude=4pt}, thick, darkgray] (-0.25,1.4) -- (-0.25,4.2) node[midway, left=4pt, font=\footnotesize] {$a$};
+        \draw[decorate, decoration={brace, amplitude=4pt}, thick, darkgray] (-0.25,0) -- (-0.25,1.4) node[midway, left=4pt, font=\footnotesize] {$b$};
+        \node[font=\footnotesize, darkgray] at (2.1, -1.1) {Área total $= a^2 + 2ab + b^2$};
+    \end{scope}
+
+    % Panel B: Suma por su diferencia
+    \begin{scope}[shift={(6.6,0.4)}]
+        \node[font=\footnotesize\bfseries, azulinst] at (4.5, 4.3) {B) Suma por diferencia: $a^2 - b^2 = (a+b)(a-b)$};
+        \filldraw[fill=azulinst!16, draw=azulinst, thick] (0,1.0) rectangle (3.0,3.0);
+        \node[font=\footnotesize\bfseries, azulinst] at (1.5,2.0) {$a(a-b)$};
+        \filldraw[fill=azulluz!20, draw=azulluz, thick] (0,0) rectangle (2.0,1.0);
+        \node[font=\footnotesize\bfseries, azulluz!90!black] at (1.0,0.5) {$b(a-b)$};
+        \filldraw[fill=alerta!8, draw=alerta, dashed, thick] (2.0,0) rectangle (3.0,1.0);
+        \node[font=\scriptsize\bfseries, alerta] at (2.5,0.5) {$-b^2$};
+
+        \draw[decorate, decoration={brace, amplitude=4pt}, thick, darkgray] (0,3.15) -- (3.0,3.15) node[midway, above=4pt, font=\footnotesize] {$a$};
+        \draw[decorate, decoration={brace, amplitude=4pt}, thick, darkgray] (-0.2,1.0) -- (-0.2,3.0) node[midway, left=4pt, font=\footnotesize] {$a-b$};
+        \draw[decorate, decoration={brace, amplitude=4pt}, thick, darkgray] (-0.2,0) -- (-0.2,1.0) node[midway, left=4pt, font=\footnotesize] {$b$};
+
+        \draw[->, very thick, naranjainst] (3.4,1.5) -- (4.4,1.5) node[midway, above=2pt, font=\scriptsize\bfseries] {reubicar};
+
+        \filldraw[fill=azulinst!16, draw=azulinst, thick] (4.8,0.5) rectangle (7.8,2.5);
+        \node[font=\footnotesize\bfseries, azulinst] at (6.3,1.5) {$a(a-b)$};
+        \filldraw[fill=azulluz!20, draw=azulluz, thick] (7.8,0.5) rectangle (8.8,2.5);
+        \node[font=\scriptsize\bfseries, azulluz!90!black, rotate=90] at (8.3,1.5) {$b(a-b)$};
+        \draw[decorate, decoration={brace, amplitude=4pt, mirror}, thick, darkgray] (4.8,0.3) -- (8.8,0.3) node[midway, below=4pt, font=\footnotesize] {$a + b$};
+        \draw[decorate, decoration={brace, amplitude=4pt, mirror}, thick, darkgray] (9.0,0.5) -- (9.0,2.5) node[midway, right=4pt, font=\footnotesize] {$a - b$};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{ojoerror}[Los dos errores más comunes en Productos Notables]
+\begin{itemize}
+    \item \textbf{Olvidar el doble producto o los términos centrales del cubo:}
+    \[
+        (a + b)^2 \neq a^2 + b^2 \qquad\text{y}\qquad (a + b)^3 \neq a^3 + b^3.
+    \]
+    Siempre aparece el término mixto $+2ab$ en el cuadrado, y los dos términos triples $+3a^2b + 3ab^2$ en el cubo.
+    \item \textbf{Paréntesis al sustituir términos compuestos:} En $(3x - 2)^2$, el primer término al cuadrado es $(3x)^2 = 9x^2$ (¡no $3x^2$!). En $(2x - 1)^3$:
+    \[
+        (2x)^3 - 3(2x)^2(1) + 3(2x)(1)^2 - 1^3 = 8x^3 - 12x^2 + 6x - 1.
+    \]
+\end{itemize}
+\end{ojoerror}
+
+\seccion{2. Cubo de Binomio y Suma/Diferencia de Cubos (OA 3)}
+
+\begin{definicion}{Estructura del Cubo de Binomio y Significado Geométrico}
+Un cubo de arista $(a + b)$ tiene volumen $(a + b)^3$. Al seccionar sus tres dimensiones en partes $a$ y $b$, queda dividido en $8$ bloques:
+\begin{itemize}
+    \item $1$ cubo grande de volumen $a^3$ y $1$ cubo pequeño de volumen $b^3$.
+    \item $3$ prismas planos de base $a\times a$ y grosor $b$ (volumen total $3a^2b$).
+    \item $3$ prismas alargados de base $b\times b$ y largo $a$ (volumen total $3ab^2$).
+\end{itemize}
+\textbf{Regla mnemotécnica para escribir $(A \pm B)^3$ en una prueba:}
+\begin{enumerate}
+    \item Los exponentes de $A$ bajan: $A^3,\; A^2,\; A^1,\; A^0$.
+    \item Los exponentes de $B$ suben: $B^0,\; B^1,\; B^2,\; B^3$.
+    \item Los coeficientes numéricos son siempre $\mathbf{1,\; 3,\; 3,\; 1}$.
+    \item Si el binomio es suma ($+$), todos los signos son $+$; si es resta ($-$), se alternan: $\mathbf{+\; -\; +\; -}$.
+\end{enumerate}
+\end{definicion}
+
+\begin{definicion}{Factorización de Suma y Diferencia de Cubos}
+Al contrario del cubo de binomio $(a \pm b)^3$, aquí se factorizan expresiones formadas por \textbf{dos cubos perfectos} ($a^3 + b^3$ o $a^3 - b^3$) como producto de un binomio por un trinomio:
+\[
+    \mathbf{a^3 + b^3 = (a + b)(a^2 - ab + b^2)} \qquad\qquad \mathbf{a^3 - b^3 = (a - b)(a^2 + ab + b^2)}
+\]
+\textbf{Regla mnemotécnica de los signos:} \textbf{M}ismo signo — \textbf{O}puesto — \textbf{S}iempre \textbf{P}ositivo (en el trinomio, el término del medio es simplemente $a \cdot b$, \textbf{sin} multiplicar por $2$).
+\end{definicion}
+
+\begin{ejemplo}{Desarrollo de cubo de binomio y factorización de cubos}
+\textbf{a) Desarrolla $(3x - 2y)^3$:} Identificamos $A = 3x$ y $B = 2y$, con signos alternados $+, -, +, -$:
+\begin{align*}
+    (3x - 2y)^3 &= (3x)^3 - 3(3x)^2(2y) + 3(3x)(2y)^2 - (2y)^3 \\
+    &= 27x^3 - 3(9x^2)(2y) + 3(3x)(4y^2) - 8y^3 \\
+    &= \mathbf{27x^3 - 54x^2y + 36xy^2 - 8y^3}.
+\end{align*}
+
+\textbf{b) Factoriza $27m^3 + 64$:} Reconocemos bases cúbicas $a = 3m$ (pues $(3m)^3 = 27m^3$) y $b = 4$ (pues $4^3 = 64$):
+\[
+    27m^3 + 64 = (3m)^3 + 4^3 = (3m + 4)\bigl((3m)^2 - (3m)(4) + 4^2\bigr) = \mathbf{(3m + 4)(9m^2 - 12m + 16)}.
+\]
+
+\textbf{c) Factoriza $2x^3 - 16y^3$:} Primero extraemos el factor común $2$, luego diferencia de cubos con $a = x$ y $b = 2y$:
+\[
+    2x^3 - 16y^3 = 2(x^3 - 8y^3) = 2\bigl(x^3 - (2y)^3\bigr) = \mathbf{2(x - 2y)(x^2 + 2xy + 4y^2)}.
+\]
+\end{ejemplo}
+
+\seccion{3. Completación de Cuadrado y Guía Completa de Factorización (OA 3)}
+
+\begin{procedimiento}[Cómo Factorizar Cualquier Expresión Paso a Paso]
+Sigue siempre este orden de inspección al ver una suma algebraica en tu prueba:
+\begin{center}
+\footnotesize
+\begin{tabular}{llp{5.5cm}}
+\toprule
+\textbf{Paso y Método} & \textbf{Cuándo se aplica} & \textbf{Ejemplo} \\
+\midrule
+1. Factor común & Factor repetido en todos & $6x^3 + 9x^2 = 3x^2(2x + 3)$ \\
+2. Agrupación & $4$ términos por pares & $ax + ay + bx + by = (a+b)(x+y)$ \\
+3. Dif.\ de cuadrados & $A^2 - B^2$ (resta de cuadrados) & $25x^2 - 9 = (5x + 3)(5x - 3)$ \\
+4. Suma/dif.\ cubos & $A^3 \pm B^3$ ($2$ cubos perfectos) & $x^3 - 8 = (x - 2)(x^2 + 2x + 4)$ \\
+5. Trinomio cuad.\ perf. & $A^2 \pm 2AB + B^2$ & $x^2 - 10x + 25 = (x - 5)^2$ \\
+6. Trinomio $x^2 + bx + c$ & Suma $b$ y producto $c$ & $x^2 + x - 12 = (x + 4)(x - 3)$ \\
+7. Trinomio $ax^2 + bx + c$ & Descomponer o amplificar & $2x^2 + 5x + 2 = (2x + 1)(x + 2)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{procedimiento}
+
+\begin{definicion}{Completación del Cuadrado de Binomio}
+Para reescribir un trinomio $x^2 + bx + c$ en la forma $(x + p)^2 + q$, tomamos la \textbf{mitad del coeficiente $b$}, sumamos y restamos su cuadrado $\left(\frac{b}{2}\right)^2$ para no alterar la igualdad:
+\[
+    x^2 + bx + c = \underbrace{\left[x^2 + bx + \left(\frac{b}{2}\right)^2\right]}_{\left(x + \frac{b}{2}\right)^2} + c - \left(\frac{b}{2}\right)^2.
+\]
+\textbf{Interpretación geométrica:} A un rectángulo $x(x + b)$ dividido en $x^2 + \frac{b}{2}x + \frac{b}{2}x$ le falta exactamente el cuadradito de esquina de área $\left(\frac{b}{2}\right)^2$ para completar el cuadrado de lado $\left(x + \frac{b}{2}\right)$.
+\end{definicion}
+
+\begin{ejemplo}{Completar cuadrado y reducir una diferencia algebraica}
+\textbf{a) Completa el cuadrado en $x^2 - 6x + 14$:} La mitad de $-6$ es $-3$, cuyo cuadrado es $(-3)^2 = 9$:
+\[
+    x^2 - 6x + 14 = (x^2 - 6x + 9) - 9 + 14 = \mathbf{(x - 3)^2 + 5}.
+\]
+Como $(x - 3)^2 \ge 0$ para todo $x \in \R$, esta forma muestra de inmediato que el valor mínimo de la expresión es $5$ (y ocurre cuando $x = 3$).
+
+\medskip
+\textbf{b) Reduce al máximo $(2x + 1)^2 - (2x - 3)(2x + 3) + (x - 1)^3$:}
+\begin{align*}
+    (2x + 1)^2 &= 4x^2 + 4x + 1 \\
+    -(2x - 3)(2x + 3) &= -(4x^2 - 9) = -4x^2 + 9 \\
+    (x - 1)^3 &= x^3 - 3x^2 + 3x - 1. \\
+    \text{Sumando términos semejantes:} &\quad x^3 + (4x^2 - 4x^2 - 3x^2) + (4x + 3x) + (1 + 9 - 1) \\
+    &= \mathbf{x^3 - 3x^2 + 7x + 9}.
+\end{align*}
+\end{ejemplo}
+
+\end{document}

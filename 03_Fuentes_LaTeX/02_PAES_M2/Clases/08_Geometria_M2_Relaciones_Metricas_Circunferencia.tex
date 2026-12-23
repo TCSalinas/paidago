@@ -1,0 +1,154 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{paes_estilo}
+
+\setencabezadoMdos{PAES M2 \textbar\ Geometría}{Módulo 08: Circunferencia}
+
+\begin{document}
+
+\portadaMdos{PAES M2 -- EJE GEOMETRÍA \textbar\ MÓDULO 08}{Relaciones Métricas en la Circunferencia}{Ángulos respecto de arcos y teoremas de cuerdas, secantes y tangente-secante}
+
+\begin{estratega}[Mentalidad del Estratega M2: Dos Familias de Relaciones]
+En PAES M2 la circunferencia se estudia desde dos pilares puramente métricos y angulares (sin ecuación analítica): \textbf{1) Ángulos y arcos} (qué fracción del arco mide el ángulo según dónde esté el vértice) y \textbf{2) Longitudes de segmentos proporcionales} (cuerdas que se cortan dentro o secantes/tangentes que nacen de un punto exterior $P$). Dibuja siempre el radio al punto de tangencia ($\perp$ a la tangente) antes de operar.
+\end{estratega}
+
+\begin{definicion}{1. Ángulos en la Circunferencia y Cuadrilátero Inscrito}
+\begin{center}
+\begin{tikzpicture}[scale=0.82]
+% 1. Central e inscrito
+\begin{scope}[shift={(0,0)}]
+    \draw[thick, demreblue] (0,0) circle (1.25cm);
+    \fill[darkgray] (0,0) circle (1.5pt) node[left=1pt, font=\tiny] {$O$};
+    \coordinate (A) at (225:1.25cm);
+    \coordinate (B) at (320:1.25cm);
+    \coordinate (C) at (75:1.25cm);
+    \draw[thick, m2purple] (A) -- (0,0) -- (B);
+    \draw[thick, estrategaorange] (A) -- (C) -- (B);
+    \node[font=\tiny\bfseries, m2purple] at (0.04,-0.45) {$2\beta$};
+    \node[font=\tiny\bfseries, estrategaorange!90!black] at (0.15,0.62) {$\beta$};
+    \node[font=\tiny, align=center] at (0,-1.92) {\textbf{Central e Inscrito}\\$\alpha_{\text{centro}} = \widehat{AB} = 2\beta$};
+\end{scope}
+% 2. Interior
+\begin{scope}[shift={(4.4,0)}]
+    \draw[thick, demreblue] (0,0) circle (1.25cm);
+    \draw[thick, estrategaorange] (140:1.25cm) -- (-30:1.25cm);
+    \draw[thick, m2purple] (215:1.25cm) -- (45:1.25cm);
+    \node[font=\tiny\bfseries] at (0.35,0.02) {$x$};
+    \node[font=\tiny\bfseries, demreblue] at (-1.42,0.12) {$a$};
+    \node[font=\tiny\bfseries, demreblue] at (1.42,0.12) {$b$};
+    \node[font=\tiny, align=center] at (0,-1.92) {\textbf{Ángulo Interior}\\$x = \dfrac{\widehat{a} + \widehat{b}}{2}$};
+\end{scope}
+% 3. Exterior
+\begin{scope}[shift={(9.0,0)}]
+    \draw[thick, demreblue] (0,0) circle (1.25cm);
+    \coordinate (P) at (2.15,0);
+    \draw[thick, m2purple] (P) -- (125:1.25cm);
+    \draw[thick, m2purple] (P) -- (235:1.25cm);
+    \fill[darkgray] (P) circle (1.5pt) node[right, font=\tiny] {$P$};
+    \node[font=\tiny\bfseries] at (1.65,0) {$y$};
+    \node[font=\tiny\bfseries, alertred] at (-1.45,0) {$M$};
+    \node[font=\tiny\bfseries, demreblue] at (0.85,0) {$m$};
+    \node[font=\tiny, align=center] at (0.3,-1.92) {\textbf{Ángulo Exterior}\\$y = \dfrac{\widehat{M} - \widehat{m}}{2}$};
+\end{scope}
+% 4. Semiinscrito e inscrito 90
+\begin{scope}[shift={(13.8,0)}]
+    \draw[thick, demreblue] (0,0) circle (1.25cm);
+    \draw[thick, darkgray] (-1.45,-1.25) -- (1.45,-1.25);
+    \draw[thick, m2purple] (0,-1.25) -- (45:1.25cm);
+    \node[font=\tiny\bfseries, m2purple] at (0.65,-0.98) {$\gamma$};
+    \node[font=\tiny\bfseries, demreblue] at (1.15,-0.35) {$\widehat{PQ}$};
+    \node[font=\tiny, align=center] at (0,-1.92) {\textbf{Semiinscrito / Thales}\\$\gamma = \frac{\widehat{PQ}}{2}$ \textbar\ Diám. $\to 90^\circ$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\vspace{-4pt}
+\textbf{Propiedades clave adicionales:} Todo ángulo inscrito que subtiende un \textbf{diámetro} mide $\mathbf{90^\circ}$. En todo \textbf{cuadrilátero inscrito} en una circunferencia, sus ángulos opuestos son suplementarios ($\measuredangle A + \measuredangle C = \measuredangle B + \measuredangle D = \mathbf{180^\circ}$).
+\end{definicion}
+
+\begin{definicion}{2. Los Tres Teoremas de Segmentos Proporcionales}
+\begin{center}
+\begin{tikzpicture}[scale=0.88]
+% Teorema 1: Cuerdas
+\begin{scope}[shift={(0,0)}]
+    \draw[thick, demreblue] (0,0) circle (1.35cm);
+    \coordinate (A) at (-1.316,0.30);
+    \coordinate (B) at (1.316,0.30);
+    \coordinate (C) at (0.5,1.254);
+    \coordinate (D) at (-0.9,-1.006);
+    \coordinate (P) at (-0.091,0.30);
+    \draw[thick, estrategaorange] (A) -- (B);
+    \draw[thick, m2purple] (C) -- (D);
+    \fill[darkgray] (P) circle (1.8pt) node[above left=1pt, font=\tiny\bfseries] {$P$};
+    \node[left, font=\tiny\bfseries] at (A) {$A$};
+    \node[right, font=\tiny\bfseries] at (B) {$B$};
+    \node[above right, font=\tiny\bfseries] at (C) {$C$};
+    \node[below left, font=\tiny\bfseries] at (D) {$D$};
+    \node[font=\footnotesize, align=center] at (0,-2.0) {\textbf{Teorema de las Cuerdas}\\$\mathbf{PA \cdot PB = PC \cdot PD}$};
+\end{scope}
+% Teorema 2: Secantes
+\begin{scope}[shift={(5.4,0)}]
+    \draw[thick, demreblue] (0,0) circle (1.35cm);
+    \coordinate (P2) at (2.45,-0.05);
+    \coordinate (A2) at (1.305,0.344);
+    \coordinate (B2) at (-0.817,1.075);
+    \coordinate (C2) at (1.288,-0.405);
+    \coordinate (D2) at (-0.841,-1.056);
+    \draw[thick, estrategaorange] (P2) -- (B2);
+    \draw[thick, m2purple] (P2) -- (D2);
+    \fill[darkgray] (P2) circle (1.8pt) node[right, font=\tiny\bfseries] {$P$};
+    \fill[estrategaorange] (A2) circle (1.4pt) node[above right=-1pt, font=\tiny\bfseries] {$A$};
+    \fill[estrategaorange] (B2) circle (1.4pt) node[above left, font=\tiny\bfseries] {$B$};
+    \fill[m2purple] (C2) circle (1.4pt) node[below right=-1pt, font=\tiny\bfseries] {$C$};
+    \fill[m2purple] (D2) circle (1.4pt) node[below left, font=\tiny\bfseries] {$D$};
+    \node[font=\footnotesize, align=center] at (0.6,-2.0) {\textbf{Teorema de las Secantes}\\$\mathbf{PB \cdot PA = PD \cdot PC}$};
+\end{scope}
+% Teorema 3: Tangente y Secante
+\begin{scope}[shift={(11.1,0)}]
+    \draw[thick, demreblue] (0,0) circle (1.35cm);
+    \coordinate (P3) at (2.45,-0.2);
+    \coordinate (T3) at (0.831,1.064);
+    \coordinate (A3) at (1.325,-0.259);
+    \coordinate (B3) at (-1.291,-0.396);
+    \draw[thick, m2purple] (P3) -- (T3);
+    \draw[thick, estrategaorange] (P3) -- (B3);
+    \fill[darkgray] (P3) circle (1.8pt) node[right, font=\tiny\bfseries] {$P$};
+    \fill[m2purple] (T3) circle (1.6pt) node[above right, font=\tiny\bfseries] {$T$};
+    \fill[estrategaorange] (A3) circle (1.4pt) node[below right=-1pt, font=\tiny\bfseries] {$A$};
+    \fill[estrategaorange] (B3) circle (1.4pt) node[left, font=\tiny\bfseries] {$B$};
+    \node[font=\footnotesize, align=center] at (0.5,-2.0) {\textbf{Tangente y Secante}\\$\mathbf{PT^2 = PB \cdot PA}$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\vspace{-4pt}
+\textbf{Corolario de dos tangentes desde un mismo punto $P$:} Si $\overline{PT_1}$ y $\overline{PT_2}$ son tangentes trazadas desde un mismo punto exterior $P$, entonces tienen exactamente \textbf{igual longitud}: $\mathbf{PT_1 = PT_2}$.
+\end{definicion}
+
+\newpage
+\begin{atajo}[La Trampa Mortal de las Secantes: «Entera por Afuera»]
+En el Teorema de las Secantes y de Tangente-Secante, \textbf{NUNCA} multipliques la parte exterior ($PA$) por la cuerda interior ($AB$). La regla sagrada es:
+\[
+    \mathbf{\text{Segmento ENTERO desde } P \;\times\; \text{Parte de AFUERA}} \implies (PA + AB)\cdot PA = (PC + CD)\cdot PC.
+\]
+Si la secante pasa por el centro de una circunferencia de radio $r$ (diámetro $2r$) y su parte exterior mide $x$, entonces la secante entera mide $\mathbf{x + 2r}$, y se plantea $x(x + 2r) = PT^2$.
+\end{atajo}
+
+\begin{ejemplo}{1. Rotonda MINEDUC y secante por centro}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item \textbf{Secantes desde un radar (MINEDUC 4°M):} Desde un radar exterior $P$ a una rotonda circular salen dos secantes: la primera mide en total $PB = 24\text{ m}$ con tramo exterior $PC = 8\text{ m}$, mientras la segunda secante $\overline{PA}$ tiene tramo exterior $PD = 6\text{ m}$. Halla $PA$.\\
+    Aplicamos \textit{Entera $\times$ Afuera}:
+    \[
+        PA \cdot PD = PB \cdot PC \implies PA \cdot 6 = 24 \cdot 8 = 192 \implies \mathbf{PA = 32\text{ m}}.
+    \]
+
+    \item \textbf{Tangente con secante por el centro:} Desde $P$ exterior se traza una tangente de $12\text{ cm}$ y una secante que pasa por el centro de una circunferencia de diámetro $10\text{ cm}$. Halla el tramo exterior $x$.
+    \begin{align*}
+        x(x + 10) &= 12^2 \implies x^2 + 10x - 144 = 0 \\
+        (x + 18)(x - 8) &= 0 \implies \mathbf{x = 8\text{ cm}} \quad (x > 0).
+    \end{align*}
+\end{enumerate}
+\end{ejemplo}
+
+\begin{demretip}[¿Radio perpendicular y mediatriz de una cuerda?]
+Si el radio o diámetro es \textbf{perpendicular} a una cuerda $\overline{AB}$, necesariamente la dimidia en su punto medio $M$ ($AM = MB$). Forma al instante el triángulo rectángulo $OMA$ donde $\mathbf{r^2 = d^2 + (AB/2)^2}$ (Pitágoras directo).
+\end{demretip}
+
+\end{document}

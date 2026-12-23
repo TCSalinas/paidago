@@ -1,0 +1,197 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{estilo_1ro_medio}
+
+\setencabezado{1° Medio \textbar\ Prob. y Estadística}{Solucionario 07: Árbol, Reglas y Galton}
+
+\begin{document}
+
+\portada{SOLUCIONARIO DETALLADO 1° MEDIO \textbar\ MÓDULO 07}{Diagramas de Árbol, Reglas de Probabilidad, Galton y Azar}{Respuestas clave y desarrollo escrito paso a paso (Preguntas 1 a 20)}
+
+\begin{center}
+\textbf{\color{azulinst}RESUMEN DE RESPUESTAS Y CLAVES}\\[4pt]
+\small
+\begin{tabular}{cccccccccc}
+\toprule
+\multicolumn{10}{c}{\textbf{Parte II: Selección Única (Preguntas 11 a 20)}} \\
+\midrule
+\textbf{11} & \textbf{12} & \textbf{13} & \textbf{14} & \textbf{15} & \textbf{16} & \textbf{17} & \textbf{18} & \textbf{19} & \textbf{20} \\
+\color{azulinst}\textbf{B} & \color{azulinst}\textbf{B} & \color{azulinst}\textbf{C} & \color{azulinst}\textbf{B} & \color{azulinst}\textbf{C} & \color{azulinst}\textbf{B} & \color{azulinst}\textbf{C} & \color{azulinst}\textbf{C} & \color{azulinst}\textbf{C} & \color{azulinst}\textbf{B} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\seccion{Parte I: Desarrollo Escrito Paso a Paso (Ejercicios 1 a 10)}
+
+\begin{solucion}{1}{a) Árbol sin reposición; \; b) $\frac{2}{5}$; \; c) $\frac{3}{5}$}
+\metadatosol{Diagrama de árbol y reglas aditiva y multiplicativa}{OA 14}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item En la primera extracción hay $5$ fichas ($P(R)=\frac{3}{5}$, $P(A)=\frac{2}{5}$). Al no reponer quedan $4$:
+    \begin{center}
+    \begin{tikzpicture}[scale=0.82, >=Stealth]
+        \coordinate (O) at (0,0);
+        \coordinate (R1) at (2.8,0.85); \coordinate (A1) at (2.8,-0.85);
+        \coordinate (RR) at (5.8,1.3);  \coordinate (RA) at (5.8,0.4);
+        \coordinate (AR) at (5.8,-0.4); \coordinate (AA) at (5.8,-1.3);
+        \draw[thick, alerta] (O) -- (R1) node[midway, above left=-1pt, font=\scriptsize] {$\frac{3}{5}$};
+        \draw[thick, azulinst] (O) -- (A1) node[midway, below left=-1pt, font=\scriptsize] {$\frac{2}{5}$};
+        \draw[thick, alerta] (R1) -- (RR) node[midway, above, font=\scriptsize] {$\frac{2}{4}$};
+        \draw[thick, azulinst] (R1) -- (RA) node[midway, below, font=\scriptsize] {$\frac{2}{4}$};
+        \draw[thick, alerta] (A1) -- (AR) node[midway, above, font=\scriptsize] {$\frac{3}{4}$};
+        \draw[thick, azulinst] (A1) -- (AA) node[midway, below, font=\scriptsize] {$\frac{1}{4}$};
+        \node[fill=white, draw=alerta, circle, inner sep=1.2pt, font=\scriptsize\bfseries, text=alerta] at (R1) {$R$};
+        \node[fill=white, draw=azulinst, circle, inner sep=1.2pt, font=\scriptsize\bfseries, text=azulinst] at (A1) {$A$};
+        \node[right, font=\scriptsize] at (RR) {$RR = \frac{6}{20}$};
+        \node[right, font=\scriptsize] at (RA) {$RA = \frac{6}{20}$};
+        \node[right, font=\scriptsize] at (AR) {$AR = \frac{6}{20}$};
+        \node[right, font=\scriptsize] at (AA) {$AA = \frac{2}{20}$};
+    \end{tikzpicture}
+    \end{center}
+    \item $P(\text{mismo color}) = P(RR) + P(AA) = \dfrac{3}{5}\cdot\dfrac{2}{4} + \dfrac{2}{5}\cdot\dfrac{1}{4} = \dfrac{6}{20} + \dfrac{2}{20} = \dfrac{8}{20} = \mathbf{\dfrac{2}{5}}$.
+    \item Por complemento (o sumando $RA + AR$): $P(\text{distinto color}) = 1 - \dfrac{2}{5} = \mathbf{\dfrac{3}{5}}$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{2}{a) Árbol; \; b) $0{,}20$ ($20\,\%$); \; c) Ninguno: $0{,}30$; al menos uno: $0{,}70$ ($70\,\%$)}
+\metadatosol{Regla multiplicativa y complemento}{OA 14}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item En el primer semáforo: $P(V_1)=0{,}5$, $P(N_1)=0{,}5$. En el segundo: $P(V_2)=0{,}4$, $P(N_2)=0{,}6$. Ramas finales: $V_1V_2=0{,}20$, $V_1N_2=0{,}30$, $N_1V_2=0{,}20$, $N_1N_2=0{,}30$.
+    \item $P(\text{ambos en verde}) = 0{,}5 \cdot 0{,}4 = \mathbf{0{,}20}$ ($20\,\%$).
+    \item $P(\text{ninguno en verde}) = 0{,}5 \cdot 0{,}6 = \mathbf{0{,}30}$ ($30\,\%$). Luego $P(\text{al menos uno en verde}) = 1 - 0{,}30 = \mathbf{0{,}70}$ ($70\,\%$).
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{3}{a) $\frac{3}{5},\; \frac{9}{20},\; \frac{1}{4}$; \; b) $\frac{4}{5}$ ($80\,\%$); \; c) $\frac{1}{5}$ ($20\,\%$)}
+\metadatosol{Regla aditiva con sucesos compatibles}{OA 14}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item $P(F) = \dfrac{24}{40} = \dfrac{3}{5}$, \quad $P(B) = \dfrac{18}{40} = \dfrac{9}{20}$, \quad $P(F \cap B) = \dfrac{10}{40} = \dfrac{1}{4}$.
+    \item $P(F \cup B) = \dfrac{24}{40} + \dfrac{18}{40} - \dfrac{10}{40} = \dfrac{32}{40} = \mathbf{\dfrac{4}{5}}$ ($80\,\%$).
+    \item $P(\text{ninguno}) = 1 - \dfrac{4}{5} = \mathbf{\dfrac{1}{5}}$ ($20\,\%$, es decir, $8$ estudiantes).
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{4}{a) Multiplicativa: $\frac{1}{3}$; \; b) Aditiva: $\frac{2}{3}$}
+\metadatosol{Distinguir regla multiplicativa y aditiva}{OA 14}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item \textbf{Regla multiplicativa} (dos sucesos independientes conectados por «y»): $P(\text{sello}) = \frac{1}{2}$, divisores de $6$ son $\{1, 2, 3, 6\} \implies P(\text{divisor}) = \frac{4}{6} = \frac{2}{3}$. Luego $\frac{1}{2}\cdot\frac{2}{3} = \mathbf{\frac{1}{3}}$.
+    \item \textbf{Regla aditiva} (un experimento conectado por «o»): pares $\{2,4,6\}$, mayores que $4$ son $\{5,6\}$, intersección $\{6\}$:
+    \[
+        P = \frac{3}{6} + \frac{2}{6} - \frac{1}{6} = \frac{4}{6} = \mathbf{\frac{2}{3}}.
+    \]
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{5}{a) $1, 4, 6, 4, 1$; $P(C_2)=\frac{3}{8}$, $P(C_0)=\frac{1}{16}$; \; b) Más caminos; \; c) $300$ bolitas}
+\metadatosol{Diagrama de Galton y resultado esperado}{OA 15}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Por Triángulo de Pascal (nivel $4$): $C_0 = 1$, $C_1 = 4$, $C_2 = 6$, $C_3 = 4$, $C_4 = 1$ (suma total $2^4 = 16$). Así:
+    \[
+        P(C_2) = \frac{6}{16} = \mathbf{\frac{3}{8}}, \qquad P(C_0) = \mathbf{\frac{1}{16}}.
+    \]
+    \item Aunque toda ruta individual tiene probabilidad $\frac{1}{16}$, para caer en $C_0$ solo sirve $(I,I,I,I)$ ($1$ ruta), mientras que hacia $C_2$ conducen $6$ rutas diferentes (cualquier orden con $2$ izquierdas y $2$ derechas).
+    \item Cantidad esperada en $C_2$: $E = 800 \cdot \dfrac{3}{8} = \mathbf{300\text{ bolitas}}$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{6}{a) $\frac{1}{32}$; \; b) $10$ caminos, $\frac{5}{16}$; \; c) $200$ bolitas}
+\metadatosol{Tabla de Galton de 5 niveles y frecuencia esperada}{OA 15}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Cada desvío independiente vale $\frac{1}{2}$: $P = \left(\dfrac{1}{2}\right)^5 = \mathbf{\dfrac{1}{32}}$.
+    \item Fila $5$ de Pascal: $1, 5, \mathbf{10}, 10, 5, 1$. Hay $\mathbf{10\text{ caminos}}$ hacia la casilla $2$, luego $P = \dfrac{10}{32} = \mathbf{\dfrac{5}{16}}$.
+    \item Probabilidad combinada de casillas $2$ ó $3$: $\dfrac{10 + 10}{32} = \dfrac{20}{32} = \dfrac{5}{8}$. Esperado en $320$ bolitas:
+    \[
+        E = 320 \cdot \frac{5}{8} = 40 \cdot 5 = \mathbf{200\text{ bolitas}}.
+    \]
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{7}{a) $IID, IDI, DII$ ($\frac{3}{8}$); \; b) $50$ personas}
+\metadatosol{Paseos aleatorios y caminos en árbol}{OA 15}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Hay $2^3 = 8$ caminos equiprobables. Al paradero $B$ ($2$ izquierdas y $1$ derecha) llegan los $3$ recorridos: $\mathbf{(I, I, D),\; (I, D, I),\; (D, I, I)}$, con probabilidad total $\mathbf{\dfrac{3}{8}}$.
+    \item Al extremo $A$ solo llega $(I, I, I)$ ($P = \frac{1}{8}$). Esperado: $E = 400 \cdot \dfrac{1}{8} = \mathbf{50\text{ personas}}$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{8}{a) $P(VVV)=\frac{27}{64}$, $P(RRR)=\frac{1}{64}$; \; b) $3$ caminos, total $\frac{27}{64}$}
+\metadatosol{Caminos con probabilidades desiguales}{OA 15}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item $P(V, V, V) = \left(\dfrac{3}{4}\right)^3 = \mathbf{\dfrac{27}{64}}$, \qquad $P(R, R, R) = \left(\dfrac{1}{4}\right)^3 = \mathbf{\dfrac{1}{64}}$.
+    \item Los $3$ caminos son $(V, V, R)$, $(V, R, V)$ y $(R, V, V)$. Cada uno tiene probabilidad $\frac{3}{4}\cdot\frac{3}{4}\cdot\frac{1}{4} = \frac{9}{64}$, luego la probabilidad total es $3 \cdot \dfrac{9}{64} = \mathbf{\dfrac{27}{64}}$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{9}{a) $0{,}27$ ($27\,\%$); \; b) $P = 0{,}25$, esperado $50$ veces}
+\metadatosol{Frecuencia relativa y resultado esperado}{OA 15}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item $f_r = \dfrac{54}{200} = \mathbf{0{,}27 = 27\,\%}$.
+    \item Teóricamente, $P(\text{cara y cara}) = \frac{1}{2}\cdot\frac{1}{2} = \mathbf{\frac{1}{4} = 0{,}25}$. En $200$ lanzamientos se esperaba $200 \cdot 0{,}25 = \mathbf{50\text{ veces}}$ (el valor observado $54$ es cercano y refleja la variación natural del azar).
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{10}{a) $\frac{5}{9}$; \; b) $100$ ganadores}
+\metadatosol{Árbol y resultados esperados}{OA 14--15}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item $P(\text{Azul}) = \frac{2}{3}$, $P(\text{Dorado}) = \frac{1}{3}$. Calculamos por complemento:
+    \[
+        P(\text{al menos } 1\text{ dorado}) = 1 - P(\text{Azul, Azul}) = 1 - \left(\frac{2}{3}\cdot\frac{2}{3}\right) = 1 - \frac{4}{9} = \mathbf{\frac{5}{9}}.
+    \]
+    \item Esperado en $180$ jugadores: $E = 180 \cdot \dfrac{5}{9} = \mathbf{100\text{ ganadores}}$.
+\end{enumerate}
+\end{solucion}
+
+\seccion{Parte II: Desarrollo de Selección Única (Preguntas 11 a 20)}
+
+\begin{solucion}{11}{B}
+\metadatosol{Regla multiplicativa}{OA 14}
+$P(\text{sello}) = \frac{1}{2}$ y $P(\text{múltiplo de }3 \in \{3,6\}) = \frac{2}{6} = \frac{1}{3}$. Producto: $\frac{1}{2}\cdot\frac{1}{3} = \mathbf{\frac{1}{6}}$.
+\end{solucion}
+
+\begin{solucion}{12}{B}
+\metadatosol{Árbol sin reposición}{OA 14}
+$P(R_1 \cap R_2) = \dfrac{2}{6}\cdot\dfrac{1}{5} = \dfrac{2}{30} = \mathbf{\dfrac{1}{15}}$.
+\end{solucion}
+
+\begin{solucion}{13}{C}
+\metadatosol{Regla aditiva}{OA 14}
+Pares: $\{2,4,6,8,10\}$ ($\frac{5}{10}$); mayores que $7$: $\{8,9,10\}$ ($\frac{3}{10}$); comunes: $\{8,10\}$ ($\frac{2}{10}$).
+\[
+    P = \frac{5}{10} + \frac{3}{10} - \frac{2}{10} = \frac{6}{10} = \mathbf{\frac{3}{5}}.
+\]
+\end{solucion}
+
+\begin{solucion}{14}{B}
+\metadatosol{Complemento «al menos uno»}{OA 14}
+Probabilidad de que no llueva ningún día: $(1 - 0{,}2)(1 - 0{,}3) = 0{,}8 \cdot 0{,}7 = 0{,}56$. Luego $P(\text{al menos un día}) = 1 - 0{,}56 = \mathbf{0{,}44}$.
+\end{solucion}
+
+\begin{solucion}{15}{C}
+\metadatosol{Probabilidad en tabla de Galton}{OA 15}
+En $3$ niveles hay $2^3 = 8$ caminos totales. Con $3$ caminos hacia esa casilla, $P = \mathbf{\frac{3}{8}}$.
+\end{solucion}
+
+\begin{solucion}{16}{B}
+\metadatosol{Cantidad esperada en tabla de Galton}{OA 15}
+A la primera casilla extrema llega $1$ de $16$ caminos: $E = 320 \cdot \dfrac{1}{16} = \mathbf{20\text{ bolitas}}$.
+\end{solucion}
+
+\begin{solucion}{17}{C}
+\metadatosol{Comportamiento central en Galton}{OA 15}
+Cada ruta individual es igual de probable ($1/2^n$), pero combinatoriamente existen muchas más secuencias distintas de desvíos izquierda/derecha que conducen al centro.
+\end{solucion}
+
+\begin{solucion}{18}{C}
+\metadatosol{Resultados esperados}{OA 15}
+$E = 400 \cdot 0{,}85 = \mathbf{340\text{ semillas}}$.
+\end{solucion}
+
+\begin{solucion}{19}{C}
+\metadatosol{Caminos equiprobables en paseo aleatorio}{OA 15}
+$P(D, I, D, D) = \dfrac{1}{2}\cdot\dfrac{1}{2}\cdot\dfrac{1}{2}\cdot\dfrac{1}{2} = \mathbf{\dfrac{1}{16}}$.
+\end{solucion}
+
+\begin{solucion}{20}{B}
+\metadatosol{Comparación de valores esperados}{OA 15}
+Verde esperado: $600 \cdot \frac{1}{2} = 300$; Rojo esperado: $600 \cdot \frac{1}{6} = 100$. Diferencia: $300 - 100 = \mathbf{200}$.
+\end{solucion}
+
+\end{document}

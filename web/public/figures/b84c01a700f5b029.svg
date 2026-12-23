@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-21.3 -98.1 499.6 140.0" width="500" height="140" role="img">
+<defs><marker id="arr-b84c01a700-334155" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155"/></marker></defs>
+<text x="88.5" y="0.0" fill="#334155" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">x</text>
+<path d="M 0.0 -0.0 L 80.6 -0.0" fill="none" stroke="#334155" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-b84c01a700-334155)"/>
+<text x="0.0" y="-78.2" fill="#334155" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">y</text>
+<path d="M 0.0 -0.0 L 0.0 -68.0" fill="none" stroke="#334155" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-b84c01a700-334155)"/>
+<circle cx="10.1" cy="-12.6" r="1.95" fill="#133565" stroke="none" stroke-width="1.1"/>
+<circle cx="20.2" cy="-22.7" r="1.95" fill="#133565" stroke="none" stroke-width="1.1"/>
+<circle cx="27.7" cy="-25.2" r="1.95" fill="#133565" stroke="none" stroke-width="1.1"/>
+<circle cx="35.3" cy="-35.3" r="1.95" fill="#133565" stroke="none" stroke-width="1.1"/>
+<circle cx="45.4" cy="-40.3" r="1.95" fill="#133565" stroke="none" stroke-width="1.1"/>
+<circle cx="55.4" cy="-50.4" r="1.95" fill="#133565" stroke="none" stroke-width="1.1"/>
+<circle cx="65.5" cy="-58.0" r="1.95" fill="#133565" stroke="none" stroke-width="1.1"/>
+<circle cx="73.1" cy="-63.0" r="1.95" fill="#133565" stroke="none" stroke-width="1.1"/>
+<path d="M 5.0 -8.8 L 75.6 -65.5" fill="none" stroke="#1b6e4b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,4"/>
+<text x="39.1" y="16.4" fill="#133565" font-size="9.2" font-weight="600" font-style="normal" text-anchor="middle" font-family="IBM Plex Sans, system-ui, sans-serif"><tspan x="39.1" dy="0.0">1) Lineal positiva</tspan><tspan x="39.1" dy="11.5">(x ⇒ y)</tspan></text>
+<text x="212.0" y="0.0" fill="#334155" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">x</text>
+<path d="M 123.5 -0.0 L 204.1 -0.0" fill="none" stroke="#334155" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-b84c01a700-334155)"/>
+<text x="123.5" y="-78.2" fill="#334155" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">y</text>
+<path d="M 123.5 -0.0 L 123.5 -68.0" fill="none" stroke="#334155" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-b84c01a700-334155)"/>
+<circle cx="133.6" cy="-60.5" r="1.95" fill="#133565" stroke="none" stroke-width="1.1"/>
+<circle cx="143.6" cy="-52.9" r="1.95" fill="#133565" stroke="none" stroke-width="1.1"/>
+<circle cx="151.2" cy="-47.9" r="1.95" fill="#133565" stroke="none" stroke-width="1.1"/>
+<circle cx="161.3" cy="-37.8" r="1.95" fill="#133565" stroke="none" stroke-width="1.1"/>
+<circle cx="168.8" cy="-32.8" r="1.95" fill="#133565" stroke="none" stroke-width="1.1"/>
+<circle cx="178.9" cy="-22.7" r="1.95" fill="#133565" stroke="none" stroke-width="1.1"/>
+<circle cx="189.0" cy="-17.6" r="1.95" fill="#133565" stroke="none" stroke-width="1.1"/>
+<circle cx="196.6" cy="-10.1" r="1.95" fill="#133565" stroke="none" stroke-width="1.1"/>
+<path d="M 128.5 -64.3 L 199.1 -8.8" fill="none" stroke="#c8431a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,4"/>
+<text x="162.5" y="16.4" fill="#133565" font-size="9.2" font-weight="600" font-style="normal" text-anchor="middle" font-family="IBM Plex Sans, system-ui, sans-serif"><tspan x="162.5" dy="0.0">2) Lineal negativa</tspan><tspan x="162.5" dy="11.5">(x ⇒ y)</tspan></text>
+<text x="335.5" y="0.0" fill="#334155" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">x</text>
+<path d="M 247.0 -0.0 L 327.6 -0.0" fill="none" stroke="#334155" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-b84c01a700-334155)"/>
+<text x="247.0" y="-78.2" fill="#334155" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">y</text>
+<path d="M 247.0 -0.0 L 247.0 -68.0" fill="none" stroke="#334155" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-b84c01a700-334155)"/>
+<circle cx="257.0" cy="-10.1" r="1.95" fill="#133565" stroke="none" stroke-width="1.1"/>
+<circle cx="267.1" cy="-17.6" r="1.95" fill="#133565" stroke="none" stroke-width="1.1"/>
+<circle cx="277.2" cy="-32.8" r="1.95" fill="#133565" stroke="none" stroke-width="1.1"/>
+<circle cx="287.3" cy="-52.9" r="1.95" fill="#133565" stroke="none" stroke-width="1.1"/>
+<circle cx="297.4" cy="-58.0" r="1.95" fill="#133565" stroke="none" stroke-width="1.1"/>
+<circle cx="307.4" cy="-40.3" r="1.95" fill="#133565" stroke="none" stroke-width="1.1"/>
+<circle cx="317.5" cy="-20.2" r="1.95" fill="#133565" stroke="none" stroke-width="1.1"/>
+<circle cx="322.6" cy="-10.1" r="1.95" fill="#133565" stroke="none" stroke-width="1.1"/>
+<text x="286.0" y="16.4" fill="#1b6e4b" font-size="9.2" font-weight="600" font-style="normal" text-anchor="middle" font-family="IBM Plex Sans, system-ui, sans-serif"><tspan x="286.0" dy="0.0">3) No lineal</tspan><tspan x="286.0" dy="11.5">(curva)</tspan></text>
+<text x="459.0" y="0.0" fill="#334155" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">x</text>
+<path d="M 370.4 -0.0 L 451.1 -0.0" fill="none" stroke="#334155" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-b84c01a700-334155)"/>
+<text x="370.4" y="-78.2" fill="#334155" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">y</text>
+<path d="M 370.4 -0.0 L 370.4 -68.0" fill="none" stroke="#334155" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-b84c01a700-334155)"/>
+<circle cx="383.0" cy="-50.4" r="1.95" fill="#133565" stroke="none" stroke-width="1.1"/>
+<circle cx="388.1" cy="-17.6" r="1.95" fill="#133565" stroke="none" stroke-width="1.1"/>
+<circle cx="398.2" cy="-42.8" r="1.95" fill="#133565" stroke="none" stroke-width="1.1"/>
+<circle cx="403.2" cy="-12.6" r="1.95" fill="#133565" stroke="none" stroke-width="1.1"/>
+<circle cx="413.3" cy="-55.4" r="1.95" fill="#133565" stroke="none" stroke-width="1.1"/>
+<circle cx="420.8" cy="-27.7" r="1.95" fill="#133565" stroke="none" stroke-width="1.1"/>
+<circle cx="430.9" cy="-47.9" r="1.95" fill="#133565" stroke="none" stroke-width="1.1"/>
+<circle cx="441.0" cy="-20.2" r="1.95" fill="#133565" stroke="none" stroke-width="1.1"/>
+<text x="409.5" y="16.4" fill="#334155" font-size="9.2" font-weight="600" font-style="normal" text-anchor="middle" font-family="IBM Plex Sans, system-ui, sans-serif"><tspan x="409.5" dy="0.0">4) Sin relación</tspan><tspan x="409.5" dy="11.5">(dispersos)</tspan></text>
+</svg>

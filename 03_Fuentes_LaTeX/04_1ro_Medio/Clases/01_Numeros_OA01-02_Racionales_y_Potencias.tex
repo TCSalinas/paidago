@@ -1,0 +1,225 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{estilo_1ro_medio}
+
+\setencabezado{Matemática 1° Medio \textbar\ Eje Números}{Módulo 01: Racionales y Potencias (OA 1 y OA 2)}
+
+\begin{document}
+
+\portada{Matemática 1° Medio -- Eje Números \textbar\ OA 1 y OA 2}{Números Racionales, Orden, Antecesores/Sucesores y Potencias}{Resumen teórico profundo, procedimientos escritos paso a paso y ejemplos modelo}
+
+\begin{panorama}[Objetivos de Aprendizaje e Indicadores del Módulo]
+\begin{itemize}
+    \item \textbf{OA 1:} Comprender y operar con números racionales ($\Q$); determinar pertenencia numérica entre $\N$, $\Z$ y $\Q$; ordenar fracciones y decimales; resolver problemas no rutinarios con antecesores y sucesores de números enteros.
+    \item \textbf{OA 2:} Comprender potencias de base racional y exponente entero (incluyendo exponente $0$ y negativo), transferir propiedades de multiplicación/división y modelar crecimiento y decrecimiento exponencial en situaciones cotidianas.
+\end{itemize}
+\end{panorama}
+
+\seccion{1. Pertenencia Numérica y Conjunto de los Racionales (OA 1)}
+
+\begin{definicion}{Conjuntos Numéricos $\N \subset \Z \subset \Q$}
+\begin{itemize}
+    \item \textbf{Números Naturales ($\N$):} $\{1, 2, 3, 4, \dots\}$ (conteo). Algunos textos incluyen el $0$ como $\N_0 = \{0, 1, 2, \dots\}$.
+    \item \textbf{Números Enteros ($\Z$):} $\{\dots, -3, -2, -1, 0, 1, 2, 3, \dots\}$ (naturales, el cero y los negativos).
+    \item \textbf{Números Racionales ($\Q$):} Todo número que puede escribirse como fracción $\dfrac{a}{b}$ con $a \in \Z$, $b \in \Z$ y $b \neq 0$. Incluye:
+    \begin{itemize}
+        \item Todos los enteros ($-5 = \frac{-5}{1}$, $0 = \frac{0}{1}$), por lo tanto $\N \subset \Z \subset \Q$.
+        \item Decimales \textbf{finitos} ($0{,}75 = \frac{3}{4}$).
+        \item Decimales \textbf{infinitos periódicos} ($0{,}\overline{6} = \frac{2}{3}$) y \textbf{semiperiódicos} ($1{,}2\overline{5} = \frac{113}{90}$).
+    \end{itemize}
+    \item \textbf{¿Qué NO pertenece a $\Q$?} Divisiones por cero (como $\frac{5}{0}$, que no están definidas) y decimales infinitos \textbf{no periódicos}, como $\pi = 3{,}1415926\dots$ o $\sqrt{2} = 1{,}4142135\dots$ (números irracionales).
+\end{itemize}
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.92]
+    \draw[thick, azulinst, fill=azulinst!5, rounded corners=6pt] (-3.2,-1.7) rectangle (6.2,1.9);
+    \node[anchor=north east, font=\small\bfseries, azulinst] at (5.95,1.72) {$\Q$ (Racionales)};
+    \node[anchor=west, font=\footnotesize, darkgray] at (1.8,0.85) {$\frac{3}{4},\; -0{,}25,\; 1{,}\overline{3},\; -\frac{7}{2}$};
+
+    \draw[thick, verdeinst, fill=verdeinst!7, rounded corners=5pt] (-2.9,-1.4) rectangle (1.6,1.35);
+    \node[anchor=north east, font=\small\bfseries, verdeinst] at (1.4,1.2) {$\Z$ (Enteros)};
+    \node[anchor=west, font=\footnotesize, darkgray] at (-2.75,-0.85) {$-4,\; -1,\; 0$};
+
+    \draw[thick, naranjainst, fill=naranjainst!8, rounded corners=4pt] (-1.3,-0.4) rectangle (1.35,0.75);
+    \node[anchor=north east, font=\footnotesize\bfseries, naranjainst] at (1.2,0.66) {$\N$};
+    \node[font=\footnotesize, darkgray] at (-0.15,0.12) {$1,\; 2,\; 8,\; \dots$};
+
+    \node[font=\footnotesize, alerta, align=left] at (4.05,-0.55) {Fuera de $\Q$: $\pi,\; \sqrt{2},\; \sqrt{5}$\\No definido: $\frac{a}{0}$};
+\end{tikzpicture}
+\end{center}
+
+\begin{procedimiento}[Cómo clasificar un resultado o expresión en $\N$, $\Z$ o $\Q$]
+Al resolver una expresión o ecuación del tipo $ax + b = c$, simplifica primero antes de clasificar:
+\begin{enumerate}
+    \item Resuelve las operaciones o despeja la incógnita: por ejemplo $x = \frac{c - b}{a}$.
+    \item Verifica si la fracción se simplifica a un entero positivo ($\N$), cero o entero negativo ($\Z$), o si queda un resto no entero ($\Q$).
+    \item Un decimal como $2{,}0$ o una fracción como $\frac{-12}{3} = -4$ pertenece a $\Z$ y también a $\Q$.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{ejemplo}{Pertenencia numérica según condiciones}
+Si $a, b, c \in \N$ y $ax + b = c$, analiza a qué conjunto mínimo pertenece $x = \dfrac{c - b}{a}$ en cada caso:
+\begin{itemize}
+    \item Si $c > b$ y $(c - b)$ es múltiplo de $a$: el numerador es positivo y divisible por $a$, luego $x \in \N$ (y por tanto $x \in \Z$ y $x \in \Q$). Por ejemplo: $2x + 3 = 11 \implies x = \frac{8}{2} = 4 \in \N$.
+    \item Si $c < b$ y $(b - c)$ es múltiplo de $a$: el numerador es negativo y exacto, luego $x \in \Z^{-}$ (pertenece a $\Z$ y $\Q$, pero no a $\N$). Ejemplo: $3x + 10 = 4 \implies x = \frac{-6}{3} = -2 \in \Z$.
+    \item Si $(c - b)$ \textbf{no} es múltiplo de $a$: la división no es entera, por lo que $x \in \Q \setminus \Z$. Ejemplo: $4x + 1 = 3 \implies x = \frac{2}{4} = \frac{1}{2} \in \Q$.
+\end{itemize}
+\end{ejemplo}
+
+\seccion{2. Orden, Conversión y Operatoria en $\Q$ (OA 1)}
+
+\begin{definicion}{Conversión de Decimales a Fracción y Regla de Orden}
+\textbf{A. De decimal a fracción (para operar con exactitud):}
+\begin{itemize}
+    \item \textbf{Decimal finito:} numerador sin coma partido por potencia de $10$ según cantidad de cifras decimales: $0{,}35 = \frac{35}{100} = \frac{7}{20}$.
+    \item \textbf{Decimal periódico / semiperiódico:}
+    \[
+        \text{Fracción} = \frac{\text{Número completo sin coma} - \text{Cifras antes del período}}{\text{Un } 9 \text{ por cada cifra periódica y un } 0 \text{ por cada decimal no periódico}}.
+    \]
+    Así, $0{,}\overline{4} = \frac{4 - 0}{9} = \frac{4}{9}$ \quad y \quad $2{,}1\overline{6} = \frac{216 - 21}{90} = \frac{195}{90} = \frac{13}{6}$.
+\end{itemize}
+\textbf{B. Orden y comparación en la recta numérica:}
+\begin{itemize}
+    \item Entre negativos, es mayor el que está más cerca de $0$ (menor valor absoluto): $-\frac{3}{4} = -0{,}75 > -\frac{5}{4} = -1{,}25$.
+    \item Para comparar fracciones de igual signo $\frac{a}{b}$ y $\frac{c}{d}$ ($b,d>0$), basta igualar denominadores (MCM) o multiplicar cruzado hacia arriba: $\frac{a}{b} < \frac{c}{d} \iff a\cdot d < b\cdot c$.
+\end{itemize}
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1, >=Stealth]
+    \draw[<->, thick, darkgray] (-4.5,0) -- (4.5,0);
+    \foreach \x in {-2,-1,0,1,2} {
+        \draw[thick, darkgray] (\x*1.8,-0.1) -- (\x*1.8,0.1);
+        \node[below=4pt, font=\small] at (\x*1.8,0) {$\x$};
+    }
+    \filldraw[alerta] (-1.25*1.8,0) circle (2.2pt);
+    \node[above=5pt, font=\small\bfseries, alerta] at (-1.25*1.8,0) {$-\frac{5}{4}$};
+    \filldraw[naranjainst] (-0.75*1.8,0) circle (2.2pt);
+    \node[above=16pt, font=\small\bfseries, naranjainst] at (-0.75*1.8,0) {$-\frac{3}{4}$};
+    \draw[thin, naranjainst] (-0.75*1.8,0.08) -- (-0.75*1.8,0.48);
+
+    \filldraw[verdeinst] (0.5*1.8,0) circle (2.2pt);
+    \node[above=5pt, font=\small\bfseries, verdeinst] at (0.5*1.8,0) {$\frac{1}{2}$};
+    \filldraw[azulinst] (1.333*1.8,0) circle (2.2pt);
+    \node[above=16pt, font=\small\bfseries, azulinst] at (1.333*1.8,0) {$1{,}\overline{3} = \frac{4}{3}$};
+    \draw[thin, azulinst] (1.333*1.8,0.08) -- (1.333*1.8,0.48);
+
+    \draw[->, thick, darkgray] (-2.6,-0.75) -- (2.6,-0.75) node[midway, below=2pt, font=\footnotesize] {Menor $\longrightarrow$ Mayor};
+\end{tikzpicture}
+\end{center}
+
+\begin{procedimiento}[Jerarquía de Operaciones (PAPOMUDAS) en la Prueba]
+Cuando resuelvas operaciones mixtas con fracciones y decimales, escribe cada paso en orden vertical:
+\begin{enumerate}
+    \item Convierte todos los decimales (en especial periódicos y semiperiódicos) a fracción irreductible.
+    \item Resuelve \textbf{PA}réntesis de adentro hacia afuera, luego \textbf{PO}tencias, luego \textbf{MU}ltiplicación y \textbf{D}ivisión estrictamente de izquierda a derecha, y finalmente \textbf{A}dición y \textbf{S}ustracción.
+    \item En multiplicación de fracciones, \textbf{simplifica antes de multiplicar} y convierte cada división $\frac{a}{b} \div \frac{c}{d}$ en $\frac{a}{b} \cdot \frac{d}{c}$.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{ojoerror}[Trampas típicas de signos y división]
+\begin{itemize}
+    \item \textbf{Izquierda a derecha en $\div$ y $\cdot$:} $18 \div 3 \cdot 2 = 6 \cdot 2 = 12$ (jamás calcules $3 \cdot 2 = 6$ primero para luego dividir $18 \div 6$).
+    \item \textbf{Número mixto negativo:} $-2\frac{1}{3}$ significa $-\left(2 + \frac{1}{3}\right) = -\frac{7}{3}$, no $-2 + \frac{1}{3}$.
+\end{itemize}
+\end{ojoerror}
+
+\begin{ejemplo}{Operatoria combinada escrita paso a paso}
+Calcula el valor exacto de $\left(0{,}\overline{3} - \dfrac{5}{6}\right) \div \left(-1\dfrac{1}{2}\right) + 0{,}25$.
+\begin{align*}
+    \text{1. Convertir a fracción:} &\quad 0{,}\overline{3} = \frac{3}{9} = \frac{1}{3}, \qquad -1\frac{1}{2} = -\frac{3}{2}, \qquad 0{,}25 = \frac{1}{4}. \\
+    \text{2. Paréntesis:} &\quad \frac{1}{3} - \frac{5}{6} = \frac{2 - 5}{6} = -\frac{3}{6} = -\frac{1}{2}. \\
+    \text{3. División:} &\quad \left(-\frac{1}{2}\right) \div \left(-\frac{3}{2}\right) = \left(-\frac{1}{2}\right) \cdot \left(-\frac{2}{3}\right) = +\frac{1}{3}. \\
+    \text{4. Adición final:} &\quad \frac{1}{3} + \frac{1}{4} = \frac{4 + 3}{12} = \mathbf{\frac{7}{12}}.
+\end{align*}
+\end{ejemplo}
+
+\seccion{3. Problemas No Rutinarios con Antecesores y Sucesores en $\Z$ (OA 1)}
+
+\begin{definicion}{Lenguaje Algebraico de Consecutivos, Antecesores y Sucesores}
+Para todo entero $n \in \Z$:
+\begin{center}
+\small
+\begin{tabular}{ll}
+\toprule
+\textbf{Concepto en $\Z$} & \textbf{Representación algebraica estándar} \\
+\midrule
+Antecesor y sucesor de $n$ & $n - 1$ \quad y \quad $n + 1$ \\
+Tres enteros consecutivos & $(n - 1),\; n,\; (n + 1)$ \quad (su suma siempre es $3n$) \\
+Número par y sus pares consecutivos & $2k$ \quad (antecesor par: $2k - 2$, sucesor par: $2k + 2$) \\
+Número impar y sus impares consecutivos & $2k + 1$ \quad (antecesor impar: $2k - 1$, sucesor impar: $2k + 3$) \\
+Antecesor par o impar de un impar $m$ & $m - 1$ (par) \quad y \quad $m - 2$ (impar) \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{definicion}
+
+\begin{ejemplo}{Problema no rutinario con producto de sucesores y paridad}
+Demuestra que si $n$ es un número entero cualquiera, el producto entre el antecesor de $n$ y el sucesor de $n$, aumentado en $1$, siempre es un cuadrado perfecto. Luego determina qué entero par positivo $n$ cumple que el sucesor del doble de $n$, multiplicado por el antecesor de $n$, vale $65$.
+
+\medskip
+\textbf{Parte A (identidad general):}
+\begin{align*}
+    \text{Antecesor de } n &= n - 1, \qquad \text{Sucesor de } n = n + 1. \\
+    (n - 1)(n + 1) + 1 &= (n^2 - 1) + 1 = \mathbf{n^2} \quad \text{(cuadrado perfecto para todo } n \in \Z\text{)}.
+\end{align*}
+
+\textbf{Parte B (búsqueda de $n$ entero positivo con factores primos):} Si $(2n + 1)(n - 1) = 65$, como $n \in \Z^{+}$ ambos factores son enteros positivos que multiplican $65 = 13 \cdot 5 = 65 \cdot 1$:
+\begin{itemize}
+    \item Probamos $2n + 1 = 13$ y $n - 1 = 5 \implies n = 6$, que efectivamente es entero par y verifica $(2\cdot 6 + 1)(6 - 1) = 13 \cdot 5 = 65$.
+    \item El otro caso ($n - 1 = 1 \implies n = 2$) da $2(2)+1 = 5 \neq 65$. Por lo tanto, el único valor es $\mathbf{n = 6}$.
+\end{itemize}
+\end{ejemplo}
+
+\seccion{4. Potencias de Base Racional y Exponente Entero (OA 2)}
+
+\begin{definicion}{Definición y Propiedades de las Potencias ($a, b \in \Q \setminus \{0\}$, $m, n \in \Z$)}
+\begin{center}
+\small
+\begin{tabular}{ll}
+\toprule
+\textbf{Regla / Propiedad} & \textbf{Expresión Simbólica} \\
+\midrule
+Exponente $0$ y exponente $1$ & $a^0 = 1 \quad (a \neq 0)$ \qquad\text{\textbar}\qquad $a^1 = a$ \\
+Exponente entero negativo (base entera y fraccionaria) & $a^{-n} = \dfrac{1}{a^n}$ \qquad\text{\textbar}\qquad $\left(\dfrac{a}{b}\right)^{-n} = \left(\dfrac{b}{a}\right)^n = \dfrac{b^n}{a^n}$ \\
+Multiplicación de igual base & $a^m \cdot a^n = a^{m + n}$ \\
+División de igual base & $a^m \div a^n = \dfrac{a^m}{a^n} = a^{m - n}$ \\
+Potencia de una potencia & $(a^m)^n = a^{m \cdot n}$ \\
+Multiplicación y división de igual exponente & $a^n \cdot b^n = (a \cdot b)^n \qquad\text{\textbar}\qquad \dfrac{a^n}{b^n} = \left(\dfrac{a}{b}\right)^n$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{definicion}
+
+\begin{ojoerror}[Signo del paréntesis y suma de potencias]
+\begin{itemize}
+    \item \textbf{Paréntesis obligatorio con negativos:} $(-3)^2 = (-3)(-3) = +9$, pero $-3^2 = -(3\cdot 3) = -9$. De igual forma, $\left(-\frac{2}{3}\right)^{-2} = \left(-\frac{3}{2}\right)^2 = +\frac{9}{4}$ (el signo negativo de la base \textbf{no cambia} al invertir la fracción; solo cambia el signo del exponente).
+    \item \textbf{No existen propiedades para sumar potencias directamente:} $2^3 + 2^3 \neq 2^6$. Para sumar potencias de igual base se \textbf{factoriza}: $2^3 + 2^3 = 2 \cdot 2^3 = 2^4 = 16$.
+\end{itemize}
+\end{ojoerror}
+
+\begin{procedimiento}[Modelamiento de Crecimiento y Decrecimiento Exponencial]
+Cuando una cantidad inicial $C_0$ se multiplica por un mismo factor $r > 0$ en cada período de tiempo (cada hora, cada día, cada rebote, cada año), la cantidad tras $n$ períodos es:
+\[
+    C(n) = C_0 \cdot r^n.
+\]
+\begin{itemize}
+    \item \textbf{Crecimiento ($r > 1$):} si una población se duplica cada hora, $r = 2$; si crece un $20\,\%$ por período, $r = 1 + 0{,}20 = 1{,}2 = \frac{6}{5}$.
+    \item \textbf{Decrecimiento ($0 < r < 1$):} si en cada etapa queda la mitad, $r = \frac{1}{2}$; si pierde un $25\,\%$ en cada paso, queda el $75\,\%$, luego $r = 0{,}75 = \frac{3}{4}$.
+\end{itemize}
+\end{procedimiento}
+
+\begin{ejemplo}{Crecimiento bacteriano y decrecimiento por rebotes}
+\textbf{a) Cultivo bacteriano:} Un cultivo inicia con $500$ bacterias y se triplica cada $20$ minutos. ¿Cuántas bacterias hay al cabo de $2$ horas?
+\begin{itemize}
+    \item Cantidad de períodos de $20$ minutos en $2$ horas ($120$ min): $n = \frac{120}{20} = 6$ períodos.
+    \item Modelo: $C(6) = 500 \cdot 3^6 = 500 \cdot 729 = \mathbf{364.500\text{ bacterias}}$.
+\end{itemize}
+
+\textbf{b) Pelota que rebota:} Una pelota cae desde $16\text{ m}$ de altura y en cada rebote alcanza $\frac{3}{4}$ de la altura anterior. ¿Qué altura alcanza en el tercer rebote?
+\[
+    h(3) = 16 \cdot \left(\frac{3}{4}\right)^3 = 16 \cdot \frac{27}{64} = \frac{27}{4} = \mathbf{6{,}75\text{ m}}.
+\]
+\end{ejemplo}
+
+\end{document}

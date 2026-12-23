@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-18.1 -100.9 161.6 139.2" width="162" height="139" role="img">
+
+<rect x="0.0" y="-42.8" width="37.1" height="42.8" rx="0.0" fill="#d9ebf2" stroke="none" stroke-width="1.1"/>
+<rect x="37.1" y="-60.0" width="37.1" height="60.0" rx="0.0" fill="#bfdee9" stroke="none" stroke-width="1.1"/>
+<rect x="74.3" y="-82.8" width="37.1" height="82.8" rx="0.0" fill="#a6d1e1" stroke="none" stroke-width="1.1"/>
+<path d="M 0.0 -0.0 L 111.4 -0.0 L 111.4 -82.8 L 74.3 -82.8 L 74.3 -60.0 L 37.1 -60.0 L 37.1 -42.8 L 0.0 -42.8 Z" fill="none" stroke="#133565" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 37.1 -0.0 L 37.1 -42.8" fill="none" stroke="#b4232c" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,4"/>
+<path d="M 74.3 -0.0 L 74.3 -60.0" fill="none" stroke="#b4232c" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,4"/>
+<text x="55.7" y="17.7" fill="#334155" font-size="10.5" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">Ancho total W</text>
+<path d="M 0.0 4.3 L 111.4 4.3" fill="none" stroke="#334155" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="123.6" y="-41.4" fill="#334155" font-size="10.5" font-weight="600" font-style="normal" text-anchor="start" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">H</text>
+<path d="M 115.7 -0.0 L 115.7 -82.8" fill="none" stroke="#334155" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

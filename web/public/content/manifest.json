@@ -1,0 +1,1882 @@
+{
+  "version": "1.0.0",
+  "brand": "Paidago",
+  "axes": [
+    {
+      "id": "numeros",
+      "name": "Números",
+      "shortName": "Números",
+      "order": 1
+    },
+    {
+      "id": "algebra_funciones",
+      "name": "Álgebra y Funciones",
+      "shortName": "Álgebra y Func.",
+      "order": 2
+    },
+    {
+      "id": "geometria",
+      "name": "Geometría",
+      "shortName": "Geometría",
+      "order": 3
+    },
+    {
+      "id": "probabilidad_estadistica",
+      "name": "Probabilidad y Estadística",
+      "shortName": "Prob. y Estad.",
+      "order": 4
+    }
+  ],
+  "tracks": [
+    {
+      "id": "paes-m1",
+      "category": "paes",
+      "name": "PAES M1",
+      "fullName": "PAES Matemática 1",
+      "shortLabel": "M1",
+      "description": "Prueba obligatoria · 7° básico a 2° medio.",
+      "order": 1,
+      "sourceDir": "01_PAES_M1"
+    },
+    {
+      "id": "paes-m2",
+      "category": "paes",
+      "name": "PAES M2",
+      "fullName": "PAES Matemática 2",
+      "shortLabel": "M2",
+      "description": "Prueba electiva · incluye Suficiencia de Datos.",
+      "order": 2,
+      "sourceDir": "02_PAES_M2"
+    },
+    {
+      "id": "1m",
+      "category": "media",
+      "name": "1° Medio",
+      "fullName": "Matemática 1° Medio",
+      "shortLabel": "1°M",
+      "description": "OA 01 al 15 · clases, guías y 3 simulacros.",
+      "order": 3,
+      "sourceDir": "04_1ro_Medio"
+    },
+    {
+      "id": "2m",
+      "category": "media",
+      "name": "2° Medio",
+      "fullName": "Matemática 2° Medio",
+      "shortLabel": "2°M",
+      "description": "OA 01 al 12 · enlazado a módulos PAES.",
+      "order": 4,
+      "sourceDir": "06_2do_Medio"
+    },
+    {
+      "id": "3m",
+      "category": "media",
+      "name": "3° Medio",
+      "fullName": "Matemática 3° Medio",
+      "shortLabel": "3°M",
+      "description": "Circunferencia (OA 04) disponible · OA 01 al 03 en curso.",
+      "order": 5,
+      "sourceDir": "05_3ro_Medio"
+    },
+    {
+      "id": "4m",
+      "category": "media",
+      "name": "4° Medio",
+      "fullName": "Matemática 4° Medio",
+      "shortLabel": "4°M",
+      "description": "OA 01 al 04 · enlazado a módulos PAES M2.",
+      "order": 6,
+      "sourceDir": "07_4to_Medio"
+    }
+  ],
+  "modules": [
+    {
+      "id": "paes-m1-01",
+      "trackId": "paes-m1",
+      "axisId": "numeros",
+      "unitNumber": null,
+      "order": 1,
+      "code": "C01–02",
+      "title": "Enteros, Racionales y Porcentajes",
+      "subtitle": "Enteros, fracciones, decimales y porcentajes.",
+      "oas": [
+        "MA1M OA 01"
+      ],
+      "kind": "module",
+      "estimatedMinutes": 35,
+      "status": "published",
+      "hasLesson": true,
+      "hasPractice": true,
+      "relatedModules": [
+        "1m-01",
+        "paes-m2-02"
+      ],
+      "pdfPaths": {
+        "lesson": "01_PAES_M1/Clases/01_Numeros_C01-02_Enteros_Racionales_y_Porcentajes.pdf",
+        "guide": "01_PAES_M1/Ejercicios/01_Numeros_G01-02_Enteros_Racionales_y_Porcentajes.pdf",
+        "solution": "01_PAES_M1/Solucionarios/01_Numeros_S01-02_Enteros_Racionales_y_Porcentajes.pdf"
+      },
+      "sectionTitles": [
+        "Clase 1: Números Enteros y Racionales",
+        "Clase 2: Porcentajes y Variaciones Porcentuales"
+      ],
+      "stats": {
+        "lessonSections": 2,
+        "questionCount": 20,
+        "hasDataSufficiency": false,
+        "hasOpenEnded": false,
+        "figureCount": 5
+      }
+    },
+    {
+      "id": "paes-m1-02",
+      "trackId": "paes-m1",
+      "axisId": "numeros",
+      "unitNumber": null,
+      "order": 2,
+      "code": "C03–04",
+      "title": "Potencias y Raíces",
+      "subtitle": "Propiedades, descomposición y racionalización.",
+      "oas": [
+        "MA1M OA 02",
+        "MA2M OA 01"
+      ],
+      "kind": "module",
+      "estimatedMinutes": 35,
+      "status": "published",
+      "hasLesson": true,
+      "hasPractice": true,
+      "relatedModules": [
+        "1m-01",
+        "paes-m2-01",
+        "paes-m2-02"
+      ],
+      "pdfPaths": {
+        "lesson": "01_PAES_M1/Clases/02_Numeros_C03-04_Potencias_y_Raices.pdf",
+        "guide": "01_PAES_M1/Ejercicios/02_Numeros_G03-04_Potencias_y_Raices.pdf",
+        "solution": "01_PAES_M1/Solucionarios/02_Numeros_S03-04_Potencias_y_Raices.pdf"
+      },
+      "sectionTitles": [
+        "Clase 3: Potencias de Base Racional, el «Uno Fantasma» y Modelos Discretos",
+        "Clase 4: Raíces Enésimas, Descomposición, Racionalización y Orden"
+      ],
+      "stats": {
+        "lessonSections": 2,
+        "questionCount": 20,
+        "hasDataSufficiency": false,
+        "hasOpenEnded": false,
+        "figureCount": 5
+      }
+    },
+    {
+      "id": "paes-m1-03",
+      "trackId": "paes-m1",
+      "axisId": "algebra_funciones",
+      "unitNumber": null,
+      "order": 3,
+      "code": "C05–06",
+      "title": "Expresiones, Productos Notables y Factorización",
+      "subtitle": "Productos notables y factorización.",
+      "oas": [
+        "MA1M OA 03"
+      ],
+      "kind": "module",
+      "estimatedMinutes": 35,
+      "status": "published",
+      "hasLesson": true,
+      "hasPractice": true,
+      "relatedModules": [
+        "1m-02",
+        "paes-m1-07"
+      ],
+      "pdfPaths": {
+        "lesson": "01_PAES_M1/Clases/03_Algebra_C05-06_Expresiones_Productos_Notables_y_Factorizacion.pdf",
+        "guide": "01_PAES_M1/Ejercicios/03_Algebra_G05-06_Expresiones_Productos_Notables_y_Factorizacion.pdf",
+        "solution": "01_PAES_M1/Solucionarios/03_Algebra_S05-06_Expresiones_Productos_Notables_y_Factorizacion.pdf"
+      },
+      "sectionTitles": [
+        "Clase 5: Lenguaje Algebraico y Productos Notables",
+        "Clase 6: Factorización Estratégica y Simplificación"
+      ],
+      "stats": {
+        "lessonSections": 2,
+        "questionCount": 20,
+        "hasDataSufficiency": false,
+        "hasOpenEnded": false,
+        "figureCount": 3
+      }
+    },
+    {
+      "id": "paes-m1-04",
+      "trackId": "paes-m1",
+      "axisId": "algebra_funciones",
+      "unitNumber": null,
+      "order": 4,
+      "code": "C07–08",
+      "title": "Razones y Proporcionalidad",
+      "subtitle": "Proporción directa, inversa y escalas.",
+      "oas": [
+        "MA1M OA 10"
+      ],
+      "kind": "module",
+      "estimatedMinutes": 30,
+      "status": "published",
+      "hasLesson": true,
+      "hasPractice": true,
+      "relatedModules": [
+        "1m-05",
+        "paes-m1-09"
+      ],
+      "pdfPaths": {
+        "lesson": "01_PAES_M1/Clases/04_Algebra_C07-08_Razones_y_Proporcionalidad.pdf",
+        "guide": "01_PAES_M1/Ejercicios/04_Algebra_G07-08_Razones_y_Proporcionalidad.pdf",
+        "solution": "01_PAES_M1/Solucionarios/04_Algebra_S07-08_Razones_y_Proporcionalidad.pdf"
+      },
+      "sectionTitles": [
+        "Clase 7: Razones, Proporciones y el Método de la Constante k",
+        "Clase 8: Proporcionalidad Directa, Inversa y Gráficos"
+      ],
+      "stats": {
+        "lessonSections": 2,
+        "questionCount": 20,
+        "hasDataSufficiency": false,
+        "hasOpenEnded": false,
+        "figureCount": 5
+      }
+    },
+    {
+      "id": "paes-m1-05",
+      "trackId": "paes-m1",
+      "axisId": "algebra_funciones",
+      "unitNumber": null,
+      "order": 5,
+      "code": "C09–10",
+      "title": "Ecuaciones, Inecuaciones y Sistemas 2×2",
+      "subtitle": "Ecuaciones lineales, inecuaciones y sistemas.",
+      "oas": [
+        "MA1M OA 04"
+      ],
+      "kind": "module",
+      "estimatedMinutes": 35,
+      "status": "published",
+      "hasLesson": true,
+      "hasPractice": true,
+      "relatedModules": [
+        "1m-03",
+        "paes-m2-03"
+      ],
+      "pdfPaths": {
+        "lesson": "01_PAES_M1/Clases/05_Algebra_C09-10_Ecuaciones_Inecuaciones_y_Sistemas_2x2.pdf",
+        "guide": "01_PAES_M1/Ejercicios/05_Algebra_G09-10_Ecuaciones_Inecuaciones_y_Sistemas_2x2.pdf",
+        "solution": "01_PAES_M1/Solucionarios/05_Algebra_S09-10_Ecuaciones_Inecuaciones_y_Sistemas_2x2.pdf"
+      },
+      "sectionTitles": [
+        "Clase 9: Ecuaciones e Inecuaciones Lineales",
+        "Clase 10: Sistemas de Ecuaciones 2 × 2"
+      ],
+      "stats": {
+        "lessonSections": 2,
+        "questionCount": 20,
+        "hasDataSufficiency": false,
+        "hasOpenEnded": false,
+        "figureCount": 5
+      }
+    },
+    {
+      "id": "paes-m1-06",
+      "trackId": "paes-m1",
+      "axisId": "algebra_funciones",
+      "unitNumber": null,
+      "order": 6,
+      "code": "C11–12",
+      "title": "Función Lineal, Afín y Modelamiento",
+      "subtitle": "Pendiente, intercepto y modelos lineales.",
+      "oas": [
+        "MA1M OA 05"
+      ],
+      "kind": "module",
+      "estimatedMinutes": 35,
+      "status": "published",
+      "hasLesson": true,
+      "hasPractice": true,
+      "relatedModules": [
+        "1m-03",
+        "paes-m2-09"
+      ],
+      "pdfPaths": {
+        "lesson": "01_PAES_M1/Clases/06_Funciones_C11-12_Funcion_Lineal_Afin_y_Modelamiento.pdf",
+        "guide": "01_PAES_M1/Ejercicios/06_Funciones_G11-12_Funcion_Lineal_Afin_y_Modelamiento.pdf",
+        "solution": "01_PAES_M1/Solucionarios/06_Funciones_S11-12_Funcion_Lineal_Afin_y_Modelamiento.pdf"
+      },
+      "sectionTitles": [
+        "Clase 11: Concepto de Función, Lineal vs. Afín y Gráficos",
+        "Clase 12: Modelamiento Lineal en Problemas Reales"
+      ],
+      "stats": {
+        "lessonSections": 2,
+        "questionCount": 20,
+        "hasDataSufficiency": false,
+        "hasOpenEnded": false,
+        "figureCount": 7
+      }
+    },
+    {
+      "id": "paes-m1-07",
+      "trackId": "paes-m1",
+      "axisId": "algebra_funciones",
+      "unitNumber": null,
+      "order": 7,
+      "code": "C13–14",
+      "title": "Ecuación y Función Cuadrática",
+      "subtitle": "Parábolas, vértice, raíces y discriminante.",
+      "oas": [
+        "MA2M OA 03",
+        "MA2M OA 04"
+      ],
+      "kind": "module",
+      "estimatedMinutes": 40,
+      "status": "published",
+      "hasLesson": true,
+      "hasPractice": true,
+      "relatedModules": [
+        "2m-u2-cuadratica",
+        "paes-m2-04"
+      ],
+      "pdfPaths": {
+        "lesson": "01_PAES_M1/Clases/07_Funciones_C13-14_Ecuacion_y_Funcion_Cuadratica.pdf",
+        "guide": "01_PAES_M1/Ejercicios/07_Funciones_G13-14_Ecuacion_y_Funcion_Cuadratica.pdf",
+        "solution": "01_PAES_M1/Solucionarios/07_Funciones_S13-14_Ecuacion_y_Funcion_Cuadratica.pdf"
+      },
+      "sectionTitles": [
+        "Clase 13: Ecuación Cuadrática y Discriminante",
+        "Clase 14: La Función Cuadrática y la Parábola"
+      ],
+      "stats": {
+        "lessonSections": 2,
+        "questionCount": 20,
+        "hasDataSufficiency": false,
+        "hasOpenEnded": false,
+        "figureCount": 3
+      }
+    },
+    {
+      "id": "paes-m1-08",
+      "trackId": "paes-m1",
+      "axisId": "geometria",
+      "unitNumber": null,
+      "order": 8,
+      "code": "C15–16",
+      "title": "Geometría Plana y Pitágoras",
+      "subtitle": "Perímetros, áreas compuestas y Pitágoras.",
+      "oas": [
+        "MA1M OA 06"
+      ],
+      "kind": "module",
+      "estimatedMinutes": 35,
+      "status": "published",
+      "hasLesson": true,
+      "hasPractice": true,
+      "relatedModules": [
+        "1m-04",
+        "paes-m2-07"
+      ],
+      "pdfPaths": {
+        "lesson": "01_PAES_M1/Clases/08_Geometria_C15-16_Geometria_Plana_y_Pitagoras.pdf",
+        "guide": "01_PAES_M1/Ejercicios/08_Geometria_G15-16_Geometria_Plana_y_Pitagoras.pdf",
+        "solution": "01_PAES_M1/Solucionarios/08_Geometria_S15-16_Geometria_Plana_y_Pitagoras.pdf"
+      },
+      "sectionTitles": [
+        "Clase 15: Polígonos, Perímetros, Áreas y Estrategia Visual",
+        "Clase 16: Teorema de Pitágoras, Círculo y Sector Circular"
+      ],
+      "stats": {
+        "lessonSections": 2,
+        "questionCount": 20,
+        "hasDataSufficiency": false,
+        "hasOpenEnded": false,
+        "figureCount": 10
+      }
+    },
+    {
+      "id": "paes-m1-09",
+      "trackId": "paes-m1",
+      "axisId": "geometria",
+      "unitNumber": null,
+      "order": 9,
+      "code": "C17–18",
+      "title": "Cuerpos, Isometrías y Semejanza",
+      "subtitle": "Volúmenes, vectores, isometrías y Tales.",
+      "oas": [
+        "MA1M OA 07",
+        "MA1M OA 08",
+        "MA1M OA 09",
+        "MA1M OA 10"
+      ],
+      "kind": "module",
+      "estimatedMinutes": 40,
+      "status": "published",
+      "hasLesson": true,
+      "hasPractice": true,
+      "relatedModules": [
+        "1m-04",
+        "1m-05",
+        "paes-m2-06",
+        "paes-m2-09"
+      ],
+      "pdfPaths": {
+        "lesson": "01_PAES_M1/Clases/09_Geometria_C17-18_Cuerpos_Isometrias_y_Semejanza.pdf",
+        "guide": "01_PAES_M1/Ejercicios/09_Geometria_G17-18_Cuerpos_Isometrias_y_Semejanza.pdf",
+        "solution": "01_PAES_M1/Solucionarios/09_Geometria_S17-18_Cuerpos_Isometrias_y_Semejanza.pdf"
+      },
+      "sectionTitles": [
+        "Clase 17: Cuerpos Geométricos (Cubos, Prismas y Cilindros)",
+        "Clase 18: Isometrías, Semejanza y Teorema de Thales"
+      ],
+      "stats": {
+        "lessonSections": 2,
+        "questionCount": 20,
+        "hasDataSufficiency": false,
+        "hasOpenEnded": false,
+        "figureCount": 5
+      }
+    },
+    {
+      "id": "paes-m1-10",
+      "trackId": "paes-m1",
+      "axisId": "probabilidad_estadistica",
+      "unitNumber": null,
+      "order": 10,
+      "code": "C19–20",
+      "title": "Datos, Posición, Probabilidad y Táctica",
+      "subtitle": "Tendencia central, cuartiles y probabilidad.",
+      "oas": [
+        "MA1M OA 12",
+        "MA1M OA 14"
+      ],
+      "kind": "module",
+      "estimatedMinutes": 40,
+      "status": "published",
+      "hasLesson": true,
+      "hasPractice": true,
+      "relatedModules": [
+        "1m-06",
+        "1m-07",
+        "paes-m1-extra-02",
+        "paes-m2-10"
+      ],
+      "pdfPaths": {
+        "lesson": "01_PAES_M1/Clases/10_Prob_Est_C19-20_Datos_Posicion_Probabilidad_y_Tactica.pdf",
+        "guide": "01_PAES_M1/Ejercicios/10_Prob_Est_G19-20_Datos_Posicion_Probabilidad_y_Tactica.pdf",
+        "solution": "01_PAES_M1/Solucionarios/10_Prob_Est_S19-20_Datos_Posicion_Probabilidad_y_Tactica.pdf"
+      },
+      "sectionTitles": [
+        "Clase 19: Estadística, Medidas de Posición y Probabilidad",
+        "Clase 20: Táctica de Guerra y Protocolo de Prueba PAES"
+      ],
+      "stats": {
+        "lessonSections": 2,
+        "questionCount": 20,
+        "hasDataSufficiency": false,
+        "hasOpenEnded": false,
+        "figureCount": 4
+      }
+    },
+    {
+      "id": "paes-m1-extra-01",
+      "trackId": "paes-m1",
+      "axisId": "algebra_funciones",
+      "unitNumber": null,
+      "order": 11,
+      "code": "EXTRA 01",
+      "title": "Repaso Mixto PAES M1",
+      "subtitle": "Repaso mixto de los 4 ejes con solucionario.",
+      "oas": [
+        "PAES M1"
+      ],
+      "kind": "extra",
+      "estimatedMinutes": 35,
+      "status": "published",
+      "hasLesson": false,
+      "hasPractice": true,
+      "relatedModules": [
+        "paes-m1-01",
+        "paes-m1-10"
+      ],
+      "pdfPaths": {
+        "guide": "01_PAES_M1/Extras/Extra01_Repaso_Mixto_M1_Guia.pdf",
+        "solution": "01_PAES_M1/Extras/Extra01_Repaso_Mixto_M1_Solucionario.pdf"
+      },
+      "sectionTitles": [],
+      "stats": {
+        "lessonSections": 0,
+        "questionCount": 20,
+        "hasDataSufficiency": false,
+        "hasOpenEnded": false,
+        "figureCount": 0
+      }
+    },
+    {
+      "id": "paes-m1-extra-02",
+      "trackId": "paes-m1",
+      "axisId": "probabilidad_estadistica",
+      "unitNumber": null,
+      "order": 12,
+      "code": "SIMULADOR",
+      "title": "Simulador 30 Ejercicios: Probabilidad y Estadística",
+      "subtitle": "30 preguntas cronometradas sin calculadora.",
+      "oas": [
+        "PAES M1",
+        "MA1M OA 14"
+      ],
+      "kind": "simulacro",
+      "estimatedMinutes": 55,
+      "status": "published",
+      "hasLesson": false,
+      "hasPractice": true,
+      "relatedModules": [
+        "paes-m1-10",
+        "paes-m2-10"
+      ],
+      "pdfPaths": {
+        "guide": "01_PAES_M1/Extras/Extra02_Simulador_30Ej_Prob_Est_M1_Guia.pdf",
+        "solution": "01_PAES_M1/Extras/Extra02_Simulador_30Ej_Prob_Est_M1_Solucionario.pdf"
+      },
+      "sectionTitles": [],
+      "stats": {
+        "lessonSections": 0,
+        "questionCount": 30,
+        "hasDataSufficiency": false,
+        "hasOpenEnded": false,
+        "figureCount": 6
+      }
+    },
+    {
+      "id": "paes-m2-01",
+      "trackId": "paes-m2",
+      "axisId": "numeros",
+      "unitNumber": null,
+      "order": 1,
+      "code": "M01",
+      "title": "Logaritmos",
+      "subtitle": "Propiedades, cambio de base y Suficiencia de Datos.",
+      "oas": [
+        "MA2M OA 02"
+      ],
+      "kind": "module",
+      "estimatedMinutes": 40,
+      "status": "published",
+      "hasLesson": true,
+      "hasPractice": true,
+      "relatedModules": [
+        "2m-u1-reales",
+        "paes-m2-04"
+      ],
+      "pdfPaths": {
+        "lesson": "02_PAES_M2/Clases/01_Numeros_M2_Logaritmos.pdf",
+        "guide": "02_PAES_M2/Ejercicios/01_Numeros_M2_Guia_Logaritmos.pdf",
+        "solution": "02_PAES_M2/Solucionarios/01_Numeros_M2_Solucionario_Logaritmos.pdf"
+      },
+      "sectionTitles": [
+        "Logaritmos"
+      ],
+      "stats": {
+        "lessonSections": 1,
+        "questionCount": 17,
+        "hasDataSufficiency": true,
+        "hasOpenEnded": false,
+        "figureCount": 0
+      }
+    },
+    {
+      "id": "paes-m2-02",
+      "trackId": "paes-m2",
+      "axisId": "numeros",
+      "unitNumber": null,
+      "order": 2,
+      "code": "M02",
+      "title": "Números Reales y Matemática Financiera",
+      "subtitle": "Irracionales, aproximaciones e interés compuesto.",
+      "oas": [
+        "MA2M OA 01",
+        "MA2M OA 06",
+        "MA4M OA 01"
+      ],
+      "kind": "module",
+      "estimatedMinutes": 40,
+      "status": "published",
+      "hasLesson": true,
+      "hasPractice": true,
+      "relatedModules": [
+        "2m-u1-reales",
+        "4m-u2-finanzas",
+        "paes-m1-01"
+      ],
+      "pdfPaths": {
+        "lesson": "02_PAES_M2/Clases/02_Numeros_M2_Reales_y_Matematica_Financiera.pdf",
+        "guide": "02_PAES_M2/Ejercicios/02_Numeros_M2_Guia_Reales_y_Matematica_Financiera.pdf",
+        "solution": "02_PAES_M2/Solucionarios/02_Numeros_M2_Solucionario_Reales_y_Matematica_Financiera.pdf"
+      },
+      "sectionTitles": [
+        "Números Reales y Matemática Financiera"
+      ],
+      "stats": {
+        "lessonSections": 1,
+        "questionCount": 18,
+        "hasDataSufficiency": true,
+        "hasOpenEnded": false,
+        "figureCount": 2
+      }
+    },
+    {
+      "id": "paes-m2-03",
+      "trackId": "paes-m2",
+      "axisId": "algebra_funciones",
+      "unitNumber": null,
+      "order": 3,
+      "code": "M03",
+      "title": "Sistemas 2×2: Análisis de Soluciones",
+      "subtitle": "Unicidad, parámetros e interpretación gráfica.",
+      "oas": [
+        "MA1M OA 04"
+      ],
+      "kind": "module",
+      "estimatedMinutes": 35,
+      "status": "published",
+      "hasLesson": true,
+      "hasPractice": true,
+      "relatedModules": [
+        "1m-03",
+        "paes-m1-05"
+      ],
+      "pdfPaths": {
+        "lesson": "02_PAES_M2/Clases/03_Algebra_M2_Sistemas_2x2_Analisis_de_Soluciones.pdf",
+        "guide": "02_PAES_M2/Ejercicios/03_Algebra_M2_Guia_Sistemas_2x2_Analisis_de_Soluciones.pdf",
+        "solution": "02_PAES_M2/Solucionarios/03_Algebra_M2_Solucionario_Sistemas_2x2_Analisis_de_Soluciones.pdf"
+      },
+      "sectionTitles": [
+        "Análisis Cualitativo de Sistemas 2× 2"
+      ],
+      "stats": {
+        "lessonSections": 1,
+        "questionCount": 17,
+        "hasDataSufficiency": true,
+        "hasOpenEnded": false,
+        "figureCount": 1
+      }
+    },
+    {
+      "id": "paes-m2-04",
+      "trackId": "paes-m2",
+      "axisId": "algebra_funciones",
+      "unitNumber": null,
+      "order": 4,
+      "code": "M04",
+      "title": "Funciones Potencia, Exponencial y Logarítmica",
+      "subtitle": "Dominios, asíntotas y curvas de crecimiento.",
+      "oas": [
+        "MA3M OA 03",
+        "MA4M OA 03"
+      ],
+      "kind": "module",
+      "estimatedMinutes": 45,
+      "status": "published",
+      "hasLesson": true,
+      "hasPractice": true,
+      "relatedModules": [
+        "3m-oa03-exp-log",
+        "4m-u3-potencia-trig",
+        "paes-m2-01"
+      ],
+      "pdfPaths": {
+        "lesson": "02_PAES_M2/Clases/04_Funciones_M2_Potencia_Exponencial_y_Logaritmica.pdf",
+        "guide": "02_PAES_M2/Ejercicios/04_Funciones_M2_Guia_Potencia_Exponencial_y_Logaritmica.pdf",
+        "solution": "02_PAES_M2/Solucionarios/04_Funciones_M2_Solucionario_Potencia_Exponencial_y_Logaritmica.pdf"
+      },
+      "sectionTitles": [
+        "Funciones Potencia, Exponencial y Logarítmica"
+      ],
+      "stats": {
+        "lessonSections": 1,
+        "questionCount": 18,
+        "hasDataSufficiency": true,
+        "hasOpenEnded": false,
+        "figureCount": 5
+      }
+    },
+    {
+      "id": "paes-m2-05",
+      "trackId": "paes-m2",
+      "axisId": "algebra_funciones",
+      "unitNumber": null,
+      "order": 5,
+      "code": "M05",
+      "title": "Funciones Trigonométricas: Seno y Coseno",
+      "subtitle": "Amplitud, período, desfase y gráficas.",
+      "oas": [
+        "MA4M OA 03"
+      ],
+      "kind": "module",
+      "estimatedMinutes": 40,
+      "status": "published",
+      "hasLesson": true,
+      "hasPractice": true,
+      "relatedModules": [
+        "4m-u3-potencia-trig",
+        "paes-m2-07"
+      ],
+      "pdfPaths": {
+        "lesson": "02_PAES_M2/Clases/05_Funciones_M2_Funciones_Trigonometricas_Seno_y_Coseno.pdf",
+        "guide": "02_PAES_M2/Ejercicios/05_Funciones_M2_Guia_Funciones_Trigonometricas_Seno_y_Coseno.pdf",
+        "solution": "02_PAES_M2/Solucionarios/05_Funciones_M2_Solucionario_Funciones_Trigonometricas_Seno_y_Coseno.pdf"
+      },
+      "sectionTitles": [
+        "Funciones Trigonométricas: Seno y Coseno"
+      ],
+      "stats": {
+        "lessonSections": 1,
+        "questionCount": 17,
+        "hasDataSufficiency": true,
+        "hasOpenEnded": false,
+        "figureCount": 3
+      }
+    },
+    {
+      "id": "paes-m2-06",
+      "trackId": "paes-m2",
+      "axisId": "geometria",
+      "unitNumber": null,
+      "order": 6,
+      "code": "M06",
+      "title": "Homotecia y Semejanza",
+      "subtitle": "Razón positiva y negativa, vectores y áreas.",
+      "oas": [
+        "MA1M OA 08",
+        "MA1M OA 11"
+      ],
+      "kind": "module",
+      "estimatedMinutes": 35,
+      "status": "published",
+      "hasLesson": true,
+      "hasPractice": true,
+      "relatedModules": [
+        "1m-05",
+        "paes-m1-09"
+      ],
+      "pdfPaths": {
+        "lesson": "02_PAES_M2/Clases/06_Geometria_M2_Homotecia_y_Semejanza.pdf",
+        "guide": "02_PAES_M2/Ejercicios/06_Geometria_M2_Guia_Homotecia_y_Semejanza.pdf",
+        "solution": "02_PAES_M2/Solucionarios/06_Geometria_M2_Solucionario_Homotecia_y_Semejanza.pdf"
+      },
+      "sectionTitles": [
+        "Homotecia y Semejanza"
+      ],
+      "stats": {
+        "lessonSections": 1,
+        "questionCount": 17,
+        "hasDataSufficiency": true,
+        "hasOpenEnded": false,
+        "figureCount": 4
+      }
+    },
+    {
+      "id": "paes-m2-07",
+      "trackId": "paes-m2",
+      "axisId": "geometria",
+      "unitNumber": null,
+      "order": 7,
+      "code": "M07",
+      "title": "Razones Trigonométricas en Triángulo Rectángulo",
+      "subtitle": "Seno, coseno, tangente y ángulos notables.",
+      "oas": [
+        "MA2M OA 08",
+        "MA2M OA 09"
+      ],
+      "kind": "module",
+      "estimatedMinutes": 40,
+      "status": "published",
+      "hasLesson": true,
+      "hasPractice": true,
+      "relatedModules": [
+        "2m-u3-trig-vectores",
+        "paes-m2-05"
+      ],
+      "pdfPaths": {
+        "lesson": "02_PAES_M2/Clases/07_Geometria_M2_Razones_Trigonometricas_Triangulo_Rectangulo.pdf",
+        "guide": "02_PAES_M2/Ejercicios/07_Geometria_M2_Guia_Razones_Trigonometricas_Triangulo_Rectangulo.pdf",
+        "solution": "02_PAES_M2/Solucionarios/07_Geometria_M2_Solucionario_Razones_Trigonometricas_Triangulo_Rectangulo.pdf"
+      },
+      "sectionTitles": [
+        "Razones Trigonométricas en Triángulo Rectángulo"
+      ],
+      "stats": {
+        "lessonSections": 1,
+        "questionCount": 17,
+        "hasDataSufficiency": true,
+        "hasOpenEnded": false,
+        "figureCount": 5
+      }
+    },
+    {
+      "id": "paes-m2-08",
+      "trackId": "paes-m2",
+      "axisId": "geometria",
+      "unitNumber": null,
+      "order": 8,
+      "code": "M08",
+      "title": "Relaciones Métricas en la Circunferencia",
+      "subtitle": "Ángulos, cuerdas, secantes y tangentes.",
+      "oas": [
+        "MA3M OA 04"
+      ],
+      "kind": "module",
+      "estimatedMinutes": 40,
+      "status": "published",
+      "hasLesson": true,
+      "hasPractice": true,
+      "relatedModules": [
+        "3m-oa04-01",
+        "3m-oa04-02",
+        "3m-oa04-03"
+      ],
+      "pdfPaths": {
+        "lesson": "02_PAES_M2/Clases/08_Geometria_M2_Relaciones_Metricas_Circunferencia.pdf",
+        "guide": "02_PAES_M2/Ejercicios/08_Geometria_M2_Guia_Relaciones_Metricas_Circunferencia.pdf",
+        "solution": "02_PAES_M2/Solucionarios/08_Geometria_M2_Solucionario_Relaciones_Metricas_Circunferencia.pdf"
+      },
+      "sectionTitles": [
+        "Relaciones Métricas en la Circunferencia"
+      ],
+      "stats": {
+        "lessonSections": 1,
+        "questionCount": 17,
+        "hasDataSufficiency": true,
+        "hasOpenEnded": false,
+        "figureCount": 4
+      }
+    },
+    {
+      "id": "paes-m2-09",
+      "trackId": "paes-m2",
+      "axisId": "geometria",
+      "unitNumber": null,
+      "order": 9,
+      "code": "M09",
+      "title": "Esferas y Rectas en el Plano",
+      "subtitle": "Esfera, distancia entre puntos y pendientes.",
+      "oas": [
+        "MA2M OA 07",
+        "MA4M OA 04"
+      ],
+      "kind": "module",
+      "estimatedMinutes": 40,
+      "status": "published",
+      "hasLesson": true,
+      "hasPractice": true,
+      "relatedModules": [
+        "2m-u1-reales",
+        "4m-u4-geometria-analitica"
+      ],
+      "pdfPaths": {
+        "lesson": "02_PAES_M2/Clases/09_Geometria_M2_Esferas_y_Rectas_en_el_Plano.pdf",
+        "guide": "02_PAES_M2/Ejercicios/09_Geometria_M2_Guia_Esferas_y_Rectas_en_el_Plano.pdf",
+        "solution": "02_PAES_M2/Solucionarios/09_Geometria_M2_Solucionario_Esferas_y_Rectas_en_el_Plano.pdf"
+      },
+      "sectionTitles": [
+        "Esferas y Rectas en el Plano"
+      ],
+      "stats": {
+        "lessonSections": 1,
+        "questionCount": 17,
+        "hasDataSufficiency": true,
+        "hasOpenEnded": false,
+        "figureCount": 3
+      }
+    },
+    {
+      "id": "paes-m2-10",
+      "trackId": "paes-m2",
+      "axisId": "probabilidad_estadistica",
+      "unitNumber": null,
+      "order": 10,
+      "code": "M10",
+      "title": "Medidas de Dispersión y Probabilidad Condicional",
+      "subtitle": "Varianza, desviación estándar y Bayes.",
+      "oas": [
+        "MA3M OA 02"
+      ],
+      "kind": "module",
+      "estimatedMinutes": 40,
+      "status": "published",
+      "hasLesson": true,
+      "hasPractice": true,
+      "relatedModules": [
+        "3m-oa02-dispersion",
+        "paes-m1-10"
+      ],
+      "pdfPaths": {
+        "lesson": "02_PAES_M2/Clases/10_Prob_Est_M2_Medidas_de_Dispersion_y_Probabilidad_Condicional.pdf",
+        "guide": "02_PAES_M2/Ejercicios/10_Prob_Est_M2_Guia_Medidas_de_Dispersion_y_Probabilidad_Condicional.pdf",
+        "solution": "02_PAES_M2/Solucionarios/10_Prob_Est_M2_Solucionario_Medidas_de_Dispersion_y_Probabilidad_Condicional.pdf"
+      },
+      "sectionTitles": [
+        "Medidas de Dispersión y Probabilidad Condicional"
+      ],
+      "stats": {
+        "lessonSections": 1,
+        "questionCount": 18,
+        "hasDataSufficiency": true,
+        "hasOpenEnded": false,
+        "figureCount": 3
+      }
+    },
+    {
+      "id": "paes-m2-11",
+      "trackId": "paes-m2",
+      "axisId": "probabilidad_estadistica",
+      "unitNumber": null,
+      "order": 11,
+      "code": "M11",
+      "title": "Permutación y Combinatoria",
+      "subtitle": "Variaciones, permutaciones y combinaciones.",
+      "oas": [
+        "MA2M OA 11"
+      ],
+      "kind": "module",
+      "estimatedMinutes": 40,
+      "status": "published",
+      "hasLesson": true,
+      "hasPractice": true,
+      "relatedModules": [
+        "2m-u4-probabilidad",
+        "paes-m2-12"
+      ],
+      "pdfPaths": {
+        "lesson": "02_PAES_M2/Clases/11_Prob_Est_M2_Permutacion_y_Combinatoria.pdf",
+        "guide": "02_PAES_M2/Ejercicios/11_Prob_Est_M2_Guia_Permutacion_y_Combinatoria.pdf",
+        "solution": "02_PAES_M2/Solucionarios/11_Prob_Est_M2_Solucionario_Permutacion_y_Combinatoria.pdf"
+      },
+      "sectionTitles": [
+        "Permutación y Combinatoria"
+      ],
+      "stats": {
+        "lessonSections": 1,
+        "questionCount": 17,
+        "hasDataSufficiency": true,
+        "hasOpenEnded": false,
+        "figureCount": 0
+      }
+    },
+    {
+      "id": "paes-m2-12",
+      "trackId": "paes-m2",
+      "axisId": "probabilidad_estadistica",
+      "unitNumber": null,
+      "order": 12,
+      "code": "M12",
+      "title": "Modelos Binomial y Distribución Normal",
+      "subtitle": "Modelo binomial, puntaje Z y curva normal.",
+      "oas": [
+        "MA2M OA 10",
+        "MA4M OA 02"
+      ],
+      "kind": "module",
+      "estimatedMinutes": 45,
+      "status": "published",
+      "hasLesson": true,
+      "hasPractice": true,
+      "relatedModules": [
+        "4m-u1-incerteza",
+        "paes-m2-11"
+      ],
+      "pdfPaths": {
+        "lesson": "02_PAES_M2/Clases/12_Prob_Est_M2_Modelos_Binomial_y_Distribucion_Normal.pdf",
+        "guide": "02_PAES_M2/Ejercicios/12_Prob_Est_M2_Guia_Modelos_Binomial_y_Distribucion_Normal.pdf",
+        "solution": "02_PAES_M2/Solucionarios/12_Prob_Est_M2_Solucionario_Modelos_Binomial_y_Distribucion_Normal.pdf"
+      },
+      "sectionTitles": [
+        "Modelos Binomial y Distribución Normal"
+      ],
+      "stats": {
+        "lessonSections": 1,
+        "questionCount": 17,
+        "hasDataSufficiency": true,
+        "hasOpenEnded": false,
+        "figureCount": 3
+      }
+    },
+    {
+      "id": "paes-m2-extra-01",
+      "trackId": "paes-m2",
+      "axisId": "geometria",
+      "unitNumber": null,
+      "order": 13,
+      "code": "EXPRESS",
+      "title": "Estudio Express PAES M2 (M06 a M12)",
+      "subtitle": "Repaso rápido de M06 a M12.",
+      "oas": [
+        "PAES M2"
+      ],
+      "kind": "extra",
+      "estimatedMinutes": 50,
+      "status": "published",
+      "hasLesson": false,
+      "hasPractice": true,
+      "relatedModules": [
+        "paes-m2-06",
+        "paes-m2-12"
+      ],
+      "pdfPaths": {
+        "guide": "02_PAES_M2/Extras/Extra01_Estudio_Express_M2_C06-12_Guia.pdf",
+        "solution": "02_PAES_M2/Extras/Extra01_Estudio_Express_M2_C06-12_Solucionario.pdf"
+      },
+      "sectionTitles": [],
+      "stats": {
+        "lessonSections": 0,
+        "questionCount": 30,
+        "hasDataSufficiency": true,
+        "hasOpenEnded": false,
+        "figureCount": 3
+      }
+    },
+    {
+      "id": "1m-01",
+      "trackId": "1m",
+      "axisId": "numeros",
+      "unitNumber": 1,
+      "order": 1,
+      "code": "OA 01–02",
+      "title": "Números Racionales y Potencias",
+      "subtitle": "Operatoria en Q y potencias de base racional.",
+      "oas": [
+        "MA1M OA 01",
+        "MA1M OA 02"
+      ],
+      "kind": "module",
+      "estimatedMinutes": 35,
+      "status": "published",
+      "hasLesson": true,
+      "hasPractice": true,
+      "relatedModules": [
+        "paes-m1-01",
+        "paes-m1-02"
+      ],
+      "pdfPaths": {
+        "lesson": "04_1ro_Medio/Clases/01_Numeros_OA01-02_Racionales_y_Potencias.pdf",
+        "guide": "04_1ro_Medio/Guias/01_Numeros_OA01-02_Guia_Racionales_y_Potencias.pdf",
+        "solution": "04_1ro_Medio/Solucionarios/01_Numeros_OA01-02_Solucionario_Racionales_y_Potencias.pdf"
+      },
+      "sectionTitles": [
+        "1. Pertenencia Numérica y Conjunto de los Racionales (OA 1)",
+        "2. Orden, Conversión y Operatoria en ℚ (OA 1)",
+        "3. Problemas No Rutinarios con Antecesores y Sucesores en ℤ (OA 1)",
+        "4. Potencias de Base Racional y Exponente Entero (OA 2)"
+      ],
+      "stats": {
+        "lessonSections": 4,
+        "questionCount": 20,
+        "hasDataSufficiency": false,
+        "hasOpenEnded": true,
+        "figureCount": 3
+      }
+    },
+    {
+      "id": "1m-02",
+      "trackId": "1m",
+      "axisId": "algebra_funciones",
+      "unitNumber": 2,
+      "order": 2,
+      "code": "OA 03",
+      "title": "Productos Notables y Factorización",
+      "subtitle": "Productos notables y factorización.",
+      "oas": [
+        "MA1M OA 03"
+      ],
+      "kind": "module",
+      "estimatedMinutes": 35,
+      "status": "published",
+      "hasLesson": true,
+      "hasPractice": true,
+      "relatedModules": [
+        "paes-m1-03"
+      ],
+      "pdfPaths": {
+        "lesson": "04_1ro_Medio/Clases/02_Algebra_OA03_Productos_Notables_y_Factorizacion.pdf",
+        "guide": "04_1ro_Medio/Guias/02_Algebra_OA03_Guia_Productos_Notables_y_Factorizacion.pdf",
+        "solution": "04_1ro_Medio/Solucionarios/02_Algebra_OA03_Solucionario_Productos_Notables_y_Factorizacion.pdf"
+      },
+      "sectionTitles": [
+        "1. Lenguaje Algebraico y Productos Notables (OA 3)",
+        "2. Cubo de Binomio y Suma/Diferencia de Cubos (OA 3)",
+        "3. Completación de Cuadrado y Guía Completa de Factorización (OA 3)"
+      ],
+      "stats": {
+        "lessonSections": 3,
+        "questionCount": 20,
+        "hasDataSufficiency": false,
+        "hasOpenEnded": true,
+        "figureCount": 2
+      }
+    },
+    {
+      "id": "1m-03",
+      "trackId": "1m",
+      "axisId": "algebra_funciones",
+      "unitNumber": 2,
+      "order": 3,
+      "code": "OA 04–05",
+      "title": "Sistemas 2×2 y Relaciones Lineales",
+      "subtitle": "Sistemas 2×2 gráficos y algebraicos.",
+      "oas": [
+        "MA1M OA 04",
+        "MA1M OA 05"
+      ],
+      "kind": "module",
+      "estimatedMinutes": 35,
+      "status": "published",
+      "hasLesson": true,
+      "hasPractice": true,
+      "relatedModules": [
+        "paes-m1-05",
+        "paes-m1-06",
+        "paes-m2-03"
+      ],
+      "pdfPaths": {
+        "lesson": "04_1ro_Medio/Clases/03_Algebra_OA04-05_Sistemas_2x2_y_Funciones_Dos_Variables.pdf",
+        "guide": "04_1ro_Medio/Guias/03_Algebra_OA04-05_Guia_Sistemas_2x2_y_Funciones_Dos_Variables.pdf",
+        "solution": "04_1ro_Medio/Solucionarios/03_Algebra_OA04-05_Solucionario_Sistemas_2x2_y_Funciones_Dos_Variables.pdf"
+      },
+      "sectionTitles": [
+        "1. Ecuación Lineal en Dos Variables y Sistemas 2 × 2 (OA 4)",
+        "2. Funciones Lineales en Dos Variables f(x, y) = ax + by (OA 5)"
+      ],
+      "stats": {
+        "lessonSections": 2,
+        "questionCount": 20,
+        "hasDataSufficiency": false,
+        "hasOpenEnded": true,
+        "figureCount": 6
+      }
+    },
+    {
+      "id": "1m-04",
+      "trackId": "1m",
+      "axisId": "geometria",
+      "unitNumber": 3,
+      "order": 4,
+      "code": "OA 06–07",
+      "title": "Sectores Circulares y Cono",
+      "subtitle": "Sectores circulares, red y volumen del cono.",
+      "oas": [
+        "MA1M OA 06",
+        "MA1M OA 07"
+      ],
+      "kind": "module",
+      "estimatedMinutes": 35,
+      "status": "published",
+      "hasLesson": true,
+      "hasPractice": true,
+      "relatedModules": [
+        "paes-m1-08",
+        "paes-m1-09"
+      ],
+      "pdfPaths": {
+        "lesson": "04_1ro_Medio/Clases/04_Geometria_OA06-07_Sectores_Circulares_y_Cono.pdf",
+        "guide": "04_1ro_Medio/Guias/04_Geometria_OA06-07_Guia_Sectores_Circulares_y_Cono.pdf",
+        "solution": "04_1ro_Medio/Solucionarios/04_Geometria_OA06-07_Solucionario_Sectores_Circulares_y_Cono.pdf"
+      },
+      "sectionTitles": [
+        "1. Sector Circular, Arco y Segmento Circular (OA 6)",
+        "2. Cono Recto: Red Plana, Superficie y Volumen (OA 7)"
+      ],
+      "stats": {
+        "lessonSections": 2,
+        "questionCount": 20,
+        "hasDataSufficiency": false,
+        "hasOpenEnded": true,
+        "figureCount": 3
+      }
+    },
+    {
+      "id": "1m-05",
+      "trackId": "1m",
+      "axisId": "geometria",
+      "unitNumber": 3,
+      "order": 5,
+      "code": "OA 08–11",
+      "title": "Homotecia, Tales, Semejanza y Euclides",
+      "subtitle": "Homotecia, Tales, semejanza y Euclides.",
+      "oas": [
+        "MA1M OA 08",
+        "MA1M OA 09",
+        "MA1M OA 10",
+        "MA1M OA 11"
+      ],
+      "kind": "module",
+      "estimatedMinutes": 40,
+      "status": "published",
+      "hasLesson": true,
+      "hasPractice": true,
+      "relatedModules": [
+        "paes-m1-09",
+        "paes-m2-06"
+      ],
+      "pdfPaths": {
+        "lesson": "04_1ro_Medio/Clases/05_Geometria_OA08-11_Homotecia_Thales_Semejanza_y_Euclides.pdf",
+        "guide": "04_1ro_Medio/Guias/05_Geometria_OA08-11_Guia_Homotecia_Thales_Semejanza_y_Euclides.pdf",
+        "solution": "04_1ro_Medio/Solucionarios/05_Geometria_OA08-11_Solucionario_Homotecia_Thales_Semejanza_y_Euclides.pdf"
+      },
+      "sectionTitles": [
+        "1. Homotecia Geométrica y Vectorial (OA 8 y OA 11)",
+        "2. Teorema de Thales desde la Homotecia (OA 9)",
+        "3. Semejanza, Escalas y Teorema de Euclides (OA 10)"
+      ],
+      "stats": {
+        "lessonSections": 3,
+        "questionCount": 22,
+        "hasDataSufficiency": false,
+        "hasOpenEnded": true,
+        "figureCount": 6
+      }
+    },
+    {
+      "id": "1m-06",
+      "trackId": "1m",
+      "axisId": "probabilidad_estadistica",
+      "unitNumber": 4,
+      "order": 6,
+      "code": "OA 12–13",
+      "title": "Tablas de Doble Entrada y Nubes de Puntos",
+      "subtitle": "Tablas de doble entrada y nubes de puntos.",
+      "oas": [
+        "MA1M OA 12",
+        "MA1M OA 13"
+      ],
+      "kind": "module",
+      "estimatedMinutes": 35,
+      "status": "published",
+      "hasLesson": true,
+      "hasPractice": true,
+      "relatedModules": [
+        "paes-m1-10"
+      ],
+      "pdfPaths": {
+        "lesson": "04_1ro_Medio/Clases/06_Estadistica_OA12-13_Tablas_Doble_Entrada_y_Nubes_de_Puntos.pdf",
+        "guide": "04_1ro_Medio/Guias/06_Estadistica_OA12-13_Guia_Tablas_Doble_Entrada_y_Nubes_de_Puntos.pdf",
+        "solution": "04_1ro_Medio/Solucionarios/06_Estadistica_OA12-13_Solucionario_Tablas_Doble_Entrada_y_Nubes_de_Puntos.pdf"
+      },
+      "sectionTitles": [
+        "1. Tablas de Doble Entrada y Nubes de Puntos (OA 12)",
+        "2. Comparación de Poblaciones y Recta Intuitiva (OA 13)"
+      ],
+      "stats": {
+        "lessonSections": 2,
+        "questionCount": 20,
+        "hasDataSufficiency": false,
+        "hasOpenEnded": true,
+        "figureCount": 7
+      }
+    },
+    {
+      "id": "1m-07",
+      "trackId": "1m",
+      "axisId": "probabilidad_estadistica",
+      "unitNumber": 4,
+      "order": 7,
+      "code": "OA 14–15",
+      "title": "Árbol, Reglas de Probabilidad, Galton y Azar",
+      "subtitle": "Reglas de probabilidad y tabla de Galton.",
+      "oas": [
+        "MA1M OA 14",
+        "MA1M OA 15"
+      ],
+      "kind": "module",
+      "estimatedMinutes": 35,
+      "status": "published",
+      "hasLesson": true,
+      "hasPractice": true,
+      "relatedModules": [
+        "paes-m1-10",
+        "paes-m2-10"
+      ],
+      "pdfPaths": {
+        "lesson": "04_1ro_Medio/Clases/07_Probabilidad_OA14-15_Arbol_Reglas_Galton_y_Azar.pdf",
+        "guide": "04_1ro_Medio/Guias/07_Probabilidad_OA14-15_Guia_Arbol_Reglas_Galton_y_Azar.pdf",
+        "solution": "04_1ro_Medio/Solucionarios/07_Probabilidad_OA14-15_Solucionario_Arbol_Reglas_Galton_y_Azar.pdf"
+      },
+      "sectionTitles": [
+        "1. Diagrama de Árbol, Regla Multiplicativa y Regla Aditiva (OA 14)",
+        "2. Tabla de Galton, Paseos Aleatorios y Resultados Esperados (OA 15)"
+      ],
+      "stats": {
+        "lessonSections": 2,
+        "questionCount": 20,
+        "hasDataSufficiency": false,
+        "hasOpenEnded": true,
+        "figureCount": 4
+      }
+    },
+    {
+      "id": "1m-sim-01",
+      "trackId": "1m",
+      "axisId": "numeros",
+      "unitNumber": null,
+      "order": 8,
+      "code": "SIMULACRO 01",
+      "title": "Simulacro Integral 01 (OA 01 a OA 15)",
+      "subtitle": "40 alternativas + 1 pregunta de desarrollo.",
+      "oas": [
+        "MA1M OA 01–15"
+      ],
+      "kind": "simulacro",
+      "estimatedMinutes": 90,
+      "status": "published",
+      "hasLesson": false,
+      "hasPractice": true,
+      "relatedModules": [
+        "1m-sim-02",
+        "1m-sim-03"
+      ],
+      "pdfPaths": {
+        "guide": "04_1ro_Medio/Simulacros/Simulacro_01_1ro_Medio.pdf",
+        "solution": "04_1ro_Medio/Simulacros/Simulacro_01_1ro_Medio_Solucionario.pdf"
+      },
+      "sectionTitles": [],
+      "stats": {
+        "lessonSections": 0,
+        "questionCount": 41,
+        "hasDataSufficiency": false,
+        "hasOpenEnded": true,
+        "figureCount": 1
+      }
+    },
+    {
+      "id": "1m-sim-02",
+      "trackId": "1m",
+      "axisId": "algebra_funciones",
+      "unitNumber": null,
+      "order": 9,
+      "code": "SIMULACRO 02",
+      "title": "Simulacro Integral 02 (OA 01 a OA 15)",
+      "subtitle": "40 alternativas + 1 pregunta de desarrollo.",
+      "oas": [
+        "MA1M OA 01–15"
+      ],
+      "kind": "simulacro",
+      "estimatedMinutes": 90,
+      "status": "published",
+      "hasLesson": false,
+      "hasPractice": true,
+      "relatedModules": [
+        "1m-sim-01",
+        "1m-sim-03"
+      ],
+      "pdfPaths": {
+        "guide": "04_1ro_Medio/Simulacros/Simulacro_02_1ro_Medio.pdf",
+        "solution": "04_1ro_Medio/Simulacros/Simulacro_02_1ro_Medio_Solucionario.pdf"
+      },
+      "sectionTitles": [],
+      "stats": {
+        "lessonSections": 0,
+        "questionCount": 41,
+        "hasDataSufficiency": false,
+        "hasOpenEnded": true,
+        "figureCount": 1
+      }
+    },
+    {
+      "id": "1m-sim-03",
+      "trackId": "1m",
+      "axisId": "geometria",
+      "unitNumber": null,
+      "order": 10,
+      "code": "SIMULACRO 03",
+      "title": "Simulacro Integral 03 (OA 01 a OA 15)",
+      "subtitle": "40 alternativas + 1 pregunta de desarrollo.",
+      "oas": [
+        "MA1M OA 01–15"
+      ],
+      "kind": "simulacro",
+      "estimatedMinutes": 90,
+      "status": "published",
+      "hasLesson": false,
+      "hasPractice": true,
+      "relatedModules": [
+        "1m-sim-01",
+        "1m-sim-02"
+      ],
+      "pdfPaths": {
+        "guide": "04_1ro_Medio/Simulacros/Simulacro_03_1ro_Medio.pdf",
+        "solution": "04_1ro_Medio/Simulacros/Simulacro_03_1ro_Medio_Solucionario.pdf"
+      },
+      "sectionTitles": [],
+      "stats": {
+        "lessonSections": 0,
+        "questionCount": 41,
+        "hasDataSufficiency": false,
+        "hasOpenEnded": true,
+        "figureCount": 0
+      }
+    },
+    {
+      "id": "2m-u1-reales",
+      "trackId": "2m",
+      "axisId": "numeros",
+      "unitNumber": 1,
+      "order": 1,
+      "code": "U1 · OA 01, 02, 07",
+      "title": "Números Reales, Raíces, Logaritmos y Esfera",
+      "subtitle": "Reales, raíces, logaritmos y esfera.",
+      "oas": [
+        "MA2M OA 01",
+        "MA2M OA 02",
+        "MA2M OA 07"
+      ],
+      "status": "coming_soon",
+      "kind": "module",
+      "relatedModules": [
+        "paes-m1-02",
+        "paes-m2-01",
+        "paes-m2-02",
+        "paes-m2-09"
+      ],
+      "hasLesson": false,
+      "hasPractice": false,
+      "pdfPaths": {},
+      "sectionTitles": [],
+      "stats": {
+        "lessonSections": 0,
+        "questionCount": 0,
+        "hasDataSufficiency": false,
+        "hasOpenEnded": false,
+        "figureCount": 0
+      }
+    },
+    {
+      "id": "2m-u2-cuadratica",
+      "trackId": "2m",
+      "axisId": "algebra_funciones",
+      "unitNumber": 2,
+      "order": 2,
+      "code": "U2 · OA 03–06",
+      "title": "Función y Ecuación Cuadrática, Inversa e Interés Compuesto",
+      "subtitle": "Cuadrática, inversa e interés compuesto.",
+      "oas": [
+        "MA2M OA 03",
+        "MA2M OA 04",
+        "MA2M OA 05",
+        "MA2M OA 06"
+      ],
+      "status": "coming_soon",
+      "kind": "module",
+      "relatedModules": [
+        "paes-m1-07",
+        "paes-m2-02"
+      ],
+      "hasLesson": false,
+      "hasPractice": false,
+      "pdfPaths": {},
+      "sectionTitles": [],
+      "stats": {
+        "lessonSections": 0,
+        "questionCount": 0,
+        "hasDataSufficiency": false,
+        "hasOpenEnded": false,
+        "figureCount": 0
+      }
+    },
+    {
+      "id": "2m-u3-trig-vectores",
+      "trackId": "2m",
+      "axisId": "geometria",
+      "unitNumber": 3,
+      "order": 3,
+      "code": "U3 · OA 08–09",
+      "title": "Razones Trigonométricas y Vectores",
+      "subtitle": "Razones trigonométricas y vectores.",
+      "oas": [
+        "MA2M OA 08",
+        "MA2M OA 09"
+      ],
+      "status": "coming_soon",
+      "kind": "module",
+      "relatedModules": [
+        "paes-m2-07"
+      ],
+      "hasLesson": false,
+      "hasPractice": false,
+      "pdfPaths": {},
+      "sectionTitles": [],
+      "stats": {
+        "lessonSections": 0,
+        "questionCount": 0,
+        "hasDataSufficiency": false,
+        "hasOpenEnded": false,
+        "figureCount": 0
+      }
+    },
+    {
+      "id": "2m-u4-probabilidad",
+      "trackId": "2m",
+      "axisId": "probabilidad_estadistica",
+      "unitNumber": 4,
+      "order": 4,
+      "code": "U4 · OA 10–12",
+      "title": "Variables Aleatorias, Combinatoria y Probabilidad en Sociedad",
+      "subtitle": "Variables aleatorias y combinatoria.",
+      "oas": [
+        "MA2M OA 10",
+        "MA2M OA 11",
+        "MA2M OA 12"
+      ],
+      "status": "coming_soon",
+      "kind": "module",
+      "relatedModules": [
+        "paes-m2-11",
+        "paes-m2-12"
+      ],
+      "hasLesson": false,
+      "hasPractice": false,
+      "pdfPaths": {},
+      "sectionTitles": [],
+      "stats": {
+        "lessonSections": 0,
+        "questionCount": 0,
+        "hasDataSufficiency": false,
+        "hasOpenEnded": false,
+        "figureCount": 0
+      }
+    },
+    {
+      "id": "3m-oa04-01",
+      "trackId": "3m",
+      "axisId": "geometria",
+      "unitNumber": 1,
+      "order": 1,
+      "code": "OA 04 · M1",
+      "title": "Elementos y Ángulos Básicos en la Circunferencia",
+      "subtitle": "Elementos y ángulos del centro, inscrito y semiinscrito.",
+      "oas": [
+        "MA3M OA 04"
+      ],
+      "kind": "module",
+      "estimatedMinutes": 35,
+      "status": "published",
+      "hasLesson": true,
+      "hasPractice": true,
+      "relatedModules": [
+        "3m-oa04-02",
+        "paes-m2-08"
+      ],
+      "pdfPaths": {
+        "lesson": "05_3ro_Medio/Clases/01_Geometria_OA04_Elementos_y_Angulos_Basicos_Circunferencia.pdf",
+        "guide": "05_3ro_Medio/Guias/01_Geometria_OA04_Guia_Elementos_y_Angulos_Basicos_Circunferencia.pdf",
+        "solution": "05_3ro_Medio/Solucionarios/01_Geometria_OA04_Solucionario_Elementos_y_Angulos_Basicos_Circunferencia.pdf"
+      },
+      "sectionTitles": [
+        "1. Elementos y Simbología de la Circunferencia",
+        "2. Ángulo del Centro",
+        "3. Ángulo Inscrito y sus Propiedades Derivadas",
+        "4. Ángulo Semiinscrito"
+      ],
+      "stats": {
+        "lessonSections": 4,
+        "questionCount": 12,
+        "hasDataSufficiency": false,
+        "hasOpenEnded": true,
+        "figureCount": 8
+      }
+    },
+    {
+      "id": "3m-oa04-02",
+      "trackId": "3m",
+      "axisId": "geometria",
+      "unitNumber": 1,
+      "order": 2,
+      "code": "OA 04 · M2",
+      "title": "Ángulos Interior, Exterior, Circunscrito y Cuadrilátero Inscrito",
+      "subtitle": "Ángulos interior, exterior y cuadrilátero inscrito.",
+      "oas": [
+        "MA3M OA 04"
+      ],
+      "kind": "module",
+      "estimatedMinutes": 35,
+      "status": "published",
+      "hasLesson": true,
+      "hasPractice": true,
+      "relatedModules": [
+        "3m-oa04-01",
+        "3m-oa04-03",
+        "paes-m2-08"
+      ],
+      "pdfPaths": {
+        "lesson": "05_3ro_Medio/Clases/02_Geometria_OA04_Angulos_Interior_Exterior_Circunscrito_y_Cuadrilatero.pdf",
+        "guide": "05_3ro_Medio/Guias/02_Geometria_OA04_Guia_Angulos_Interior_Exterior_Circunscrito_y_Cuadrilatero.pdf",
+        "solution": "05_3ro_Medio/Solucionarios/02_Geometria_OA04_Solucionario_Angulos_Interior_Exterior_Circunscrito_y_Cuadrilatero.pdf"
+      },
+      "sectionTitles": [
+        "1. Ángulo Interior",
+        "2. Ángulo Exterior y Ángulo Circunscrito",
+        "3. Cuadrilátero Inscrito en una Circunferencia",
+        "4. Cuadro Resumen de Ángulos en la Circunferencia"
+      ],
+      "stats": {
+        "lessonSections": 4,
+        "questionCount": 11,
+        "hasDataSufficiency": false,
+        "hasOpenEnded": true,
+        "figureCount": 5
+      }
+    },
+    {
+      "id": "3m-oa04-03",
+      "trackId": "3m",
+      "axisId": "geometria",
+      "unitNumber": 1,
+      "order": 3,
+      "code": "OA 04 · M3",
+      "title": "Relaciones Métricas de Segmentos en la Circunferencia",
+      "subtitle": "Teoremas de cuerdas, secantes y tangente-secante.",
+      "oas": [
+        "MA3M OA 04"
+      ],
+      "kind": "module",
+      "estimatedMinutes": 35,
+      "status": "published",
+      "hasLesson": true,
+      "hasPractice": true,
+      "relatedModules": [
+        "3m-oa04-02",
+        "paes-m2-08"
+      ],
+      "pdfPaths": {
+        "lesson": "05_3ro_Medio/Clases/03_Geometria_OA04_Relaciones_Metricas_Segmentos_Circunferencia.pdf",
+        "guide": "05_3ro_Medio/Guias/03_Geometria_OA04_Guia_Relaciones_Metricas_Segmentos_Circunferencia.pdf",
+        "solution": "05_3ro_Medio/Solucionarios/03_Geometria_OA04_Solucionario_Relaciones_Metricas_Segmentos_Circunferencia.pdf"
+      },
+      "sectionTitles": [
+        "1. Teorema de las Cuerdas",
+        "2. Teorema de las Secantes",
+        "3. Teorema de la Tangente y la Secante",
+        "4. Tangentes desde un Punto Exterior"
+      ],
+      "stats": {
+        "lessonSections": 4,
+        "questionCount": 11,
+        "hasDataSufficiency": false,
+        "hasOpenEnded": true,
+        "figureCount": 4
+      }
+    },
+    {
+      "id": "3m-oa02-dispersion",
+      "trackId": "3m",
+      "axisId": "probabilidad_estadistica",
+      "unitNumber": 2,
+      "order": 4,
+      "code": "U2 · OA 02",
+      "title": "Medidas de Dispersión y Probabilidad Condicional",
+      "subtitle": "Varianza, desviación estándar y prob. condicional.",
+      "oas": [
+        "MA3M OA 02"
+      ],
+      "status": "coming_soon",
+      "kind": "module",
+      "relatedModules": [
+        "paes-m2-10"
+      ],
+      "hasLesson": false,
+      "hasPractice": false,
+      "pdfPaths": {},
+      "sectionTitles": [],
+      "stats": {
+        "lessonSections": 0,
+        "questionCount": 0,
+        "hasDataSufficiency": false,
+        "hasOpenEnded": false,
+        "figureCount": 0
+      }
+    },
+    {
+      "id": "3m-oa03-exp-log",
+      "trackId": "3m",
+      "axisId": "algebra_funciones",
+      "unitNumber": 3,
+      "order": 5,
+      "code": "U3 · OA 03",
+      "title": "Funciones Exponencial y Logarítmica",
+      "subtitle": "Crecimiento exponencial y logarítmico.",
+      "oas": [
+        "MA3M OA 03"
+      ],
+      "status": "coming_soon",
+      "kind": "module",
+      "relatedModules": [
+        "paes-m2-01",
+        "paes-m2-04"
+      ],
+      "hasLesson": false,
+      "hasPractice": false,
+      "pdfPaths": {},
+      "sectionTitles": [],
+      "stats": {
+        "lessonSections": 0,
+        "questionCount": 0,
+        "hasDataSufficiency": false,
+        "hasOpenEnded": false,
+        "figureCount": 0
+      }
+    },
+    {
+      "id": "3m-oa01-complejos",
+      "trackId": "3m",
+      "axisId": "numeros",
+      "unitNumber": 4,
+      "order": 6,
+      "code": "U4 · OA 01",
+      "title": "Los Números Complejos",
+      "subtitle": "Unidad imaginaria y operatoria en C.",
+      "oas": [
+        "MA3M OA 01"
+      ],
+      "status": "coming_soon",
+      "kind": "module",
+      "relatedModules": [],
+      "hasLesson": false,
+      "hasPractice": false,
+      "pdfPaths": {},
+      "sectionTitles": [],
+      "stats": {
+        "lessonSections": 0,
+        "questionCount": 0,
+        "hasDataSufficiency": false,
+        "hasOpenEnded": false,
+        "figureCount": 0
+      }
+    },
+    {
+      "id": "4m-u1-incerteza",
+      "trackId": "4m",
+      "axisId": "probabilidad_estadistica",
+      "unitNumber": 1,
+      "order": 1,
+      "code": "U1 · OA 02",
+      "title": "Decisiones en Situaciones de Incerteza (Binomial y Normal)",
+      "subtitle": "Modelos binomial y distribución normal.",
+      "oas": [
+        "MA4M OA 02"
+      ],
+      "status": "coming_soon",
+      "kind": "module",
+      "relatedModules": [
+        "paes-m2-12"
+      ],
+      "hasLesson": false,
+      "hasPractice": false,
+      "pdfPaths": {},
+      "sectionTitles": [],
+      "stats": {
+        "lessonSections": 0,
+        "questionCount": 0,
+        "hasDataSufficiency": false,
+        "hasOpenEnded": false,
+        "figureCount": 0
+      }
+    },
+    {
+      "id": "4m-u2-finanzas",
+      "trackId": "4m",
+      "axisId": "numeros",
+      "unitNumber": 2,
+      "order": 2,
+      "code": "U2 · OA 01",
+      "title": "Toma de Decisiones Financieras y Económicas",
+      "subtitle": "Tasas de interés, ahorro y créditos.",
+      "oas": [
+        "MA4M OA 01"
+      ],
+      "status": "coming_soon",
+      "kind": "module",
+      "relatedModules": [
+        "paes-m2-02"
+      ],
+      "hasLesson": false,
+      "hasPractice": false,
+      "pdfPaths": {},
+      "sectionTitles": [],
+      "stats": {
+        "lessonSections": 0,
+        "questionCount": 0,
+        "hasDataSufficiency": false,
+        "hasOpenEnded": false,
+        "figureCount": 0
+      }
+    },
+    {
+      "id": "4m-u3-potencia-trig",
+      "trackId": "4m",
+      "axisId": "algebra_funciones",
+      "unitNumber": 3,
+      "order": 3,
+      "code": "U3 · OA 03",
+      "title": "Funciones Potencia y Trigonométricas (Seno y Coseno)",
+      "subtitle": "Funciones potencia, seno y coseno.",
+      "oas": [
+        "MA4M OA 03"
+      ],
+      "status": "coming_soon",
+      "kind": "module",
+      "relatedModules": [
+        "paes-m2-04",
+        "paes-m2-05"
+      ],
+      "hasLesson": false,
+      "hasPractice": false,
+      "pdfPaths": {},
+      "sectionTitles": [],
+      "stats": {
+        "lessonSections": 0,
+        "questionCount": 0,
+        "hasDataSufficiency": false,
+        "hasOpenEnded": false,
+        "figureCount": 0
+      }
+    },
+    {
+      "id": "4m-u4-geometria-analitica",
+      "trackId": "4m",
+      "axisId": "geometria",
+      "unitNumber": 4,
+      "order": 4,
+      "code": "U4 · OA 04",
+      "title": "Geometría con Coordenadas: Rectas y Circunferencias",
+      "subtitle": "Rectas, distancias y circunferencias.",
+      "oas": [
+        "MA4M OA 04"
+      ],
+      "status": "coming_soon",
+      "kind": "module",
+      "relatedModules": [
+        "paes-m2-09"
+      ],
+      "hasLesson": false,
+      "hasPractice": false,
+      "pdfPaths": {},
+      "sectionTitles": [],
+      "stats": {
+        "lessonSections": 0,
+        "questionCount": 0,
+        "hasDataSufficiency": false,
+        "hasOpenEnded": false,
+        "figureCount": 0
+      }
+    }
+  ],
+  "summary": {
+    "publishedModules": 38,
+    "comingSoonModules": 11,
+    "totalQuestions": 786,
+    "totalFigures": 144,
+    "uniqueFigures": 141,
+    "processedTexFiles": 108
+  }
+}

@@ -1,0 +1,301 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{paes_estilo}
+
+\setencabezadoMdos{PAES M2 \textbar\ Estudio Express}{Solucionario Clases 06 a 12}
+
+\begin{document}
+
+\portadaMdos{SOLUCIONARIO DETALLADO PAES M2 \textbar\ ESTUDIO EXPRESS}{Selección Clases 06 a 12: Homotecia a Distribución Normal}{Tabla Maestra de Claves y Desarrollos Paso a Paso para los 30 Ejercicios}
+
+\begin{center}
+\textbf{\color{m2purple}TABLA MAESTRA DE RESPUESTAS CORRECTAS}\\[4pt]
+\small
+\begin{tabular}{cccccccccc}
+\toprule
+\textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{10} \\
+\color{m2purple}\textbf{A} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{D} \\
+\midrule
+\textbf{11} & \textbf{12} & \textbf{13} & \textbf{14} & \textbf{15} & \textbf{16} & \textbf{17} & \textbf{18} & \textbf{19} & \textbf{20} \\
+\color{m2purple}\textbf{A} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{B} \\
+\midrule
+\textbf{21} & \textbf{22} & \textbf{23} & \textbf{24} & \textbf{25} & \textbf{26} & \textbf{27} & \textbf{28} & \textbf{29} & \textbf{30} \\
+\color{m2purple}\textbf{B} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{A} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ============================================================================
+\seccionMdos{Clase 06: Homotecia y Semejanza (Preguntas 1 a 4)}
+
+\begin{solucionMdos}{1}{A}
+\metadatosol{Resolver Problemas}{Módulo 06 (Ej. 6)}
+Sea $O(x_0, y_0)$ el centro. Planteamos $x' = x_0 + k(x - x_0)$ e $y' = y_0 + k(y - y_0)$ con $k = -2$:
+\begin{align*}
+    -4 &= x_0 - 2(5 - x_0) = 3x_0 - 10 \implies 3x_0 = 6 \implies x_0 = 2 \\
+    7 &= y_0 - 2(1 - y_0) = 3y_0 - 2 \implies 3y_0 = 9 \implies y_0 = 3.
+\end{align*}
+El centro de homotecia es $\mathbf{O(2,\; 3)}$.
+\end{solucionMdos}
+
+\begin{solucionMdos}{2}{D}
+\metadatosol{Modelar}{Módulo 06 (Ej. 13) \textbar\ PAES M2 Regular 2026 (Adaptada, P40)}
+El punto focal del lente actúa como centro de homotecia. Comparamos dimensiones de la imagen vs.\ el muro:
+\begin{align*}
+    k_{\text{ancho}} &= \frac{2{,}4}{0{,}8} = 3, \qquad k_{\text{alto}} = \frac{1{,}8}{0{,}6} = 3 \\
+    d_{\text{máx}} &= 3 \cdot 1{,}2 = \mathbf{3{,}6\text{ m}}.
+\end{align*}
+\end{solucionMdos}
+
+\begin{solucionMdos}{3}{B}
+\metadatosol{Argumentar}{Módulo 06 (Ej. 15)}
+Si el perímetro aumenta en un $50\,\%$, el factor lineal es $|k| = 1{,}5$:
+\begin{align*}
+    k^2 &= (1{,}5)^2 = 2{,}25 = 225\,\% \text{ del área original} \\
+    \text{Aumento porcentual:} &\quad 225\,\% - 100\,\% = \mathbf{125\,\%}.
+\end{align*}
+\textit{Trampa DEMRE:} confundir la razón resultante ($225\,\%$) con el aumento neto ($125\,\%$).
+\end{solucionMdos}
+
+\begin{solucionMdos}{4}{C}
+\metadatosol{Argumentar (Suficiencia)}{Módulo 06 (Ej. 16)}
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{(1) por sí sola:} solo entrega $|k| = \frac{OA'}{OA} = \frac{10}{5} = 2$, dejando dos valores posibles ($k = 2$ o $k = -2$). \textbf{Insuficiente.}
+    \item \textbf{(2) por sí sola:} solo indica que $k < 0$ (lados opuestos de $O$), sin magnitud. \textbf{Insuficiente.}
+    \item \textbf{Ambas juntas, (1) y (2):} fijan la magnitud $2$ y el signo negativo, determinando $k = -2$.
+\end{itemize}
+\textbf{Conclusión:} \textbf{Ambas juntas, (1) y (2)}.
+\end{solucionMdos}
+
+% ============================================================================
+\seccionMdos{Clase 07: Razones Trigonométricas en Triángulo Rectángulo (Preguntas 5 a 8)}
+
+\begin{solucionMdos}{5}{B}
+\metadatosol{Resolver Problemas}{Módulo 07 (Ej. 5)}
+Con el trío pitagórico $(3, 4, 5)$, si $\cos(\alpha) = \frac{3}{5}$ entonces $\sen(\alpha) = \frac{4}{5}$ y $\tan(\alpha) = \frac{4}{3}$:
+\[
+    \sen(\alpha) + \tan(\alpha) = \frac{4}{5} + \frac{4}{3} = \frac{12 + 20}{15} = \mathbf{\frac{32}{15}}.
+\]
+\end{solucionMdos}
+
+\begin{solucionMdos}{6}{D}
+\metadatosol{Resolver Problemas}{Módulo 07 (Ej. 8)}
+Por paralelas, el ángulo de elevación desde el bote iguala al ángulo de depresión ($30^\circ$):
+\[
+    \tan(30^\circ) = \frac{30\sqrt{3}}{d} = \frac{1}{\sqrt{3}} \implies d = 30\sqrt{3}\cdot\sqrt{3} = \mathbf{90\text{ m}}.
+\]
+\end{solucionMdos}
+
+\begin{solucionMdos}{7}{C}
+\metadatosol{Resolver Problemas}{Módulo 07 (Ej. 14)}
+Sea $x$ la distancia desde $B$ a la base de la torre:
+\begin{align*}
+    \tan(60^\circ) &= \frac{h}{x} = \sqrt{3} \implies x = \frac{h}{\sqrt{3}} \\
+    \tan(30^\circ) &= \frac{h}{40 + x} = \frac{1}{\sqrt{3}} \implies h\sqrt{3} = 40 + \frac{h}{\sqrt{3}} \\
+    3h &= 40\sqrt{3} + h \implies 2h = 40\sqrt{3} \implies \mathbf{h = 20\sqrt{3}\text{ m}}.
+\end{align*}
+\end{solucionMdos}
+
+\begin{solucionMdos}{8}{A}
+\metadatosol{Argumentar (Suficiencia)}{Módulo 07 (Ej. 16)}
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{(1) por sí sola:} Como $\alpha$ es agudo ($\cos\alpha > 0$), $\sen(\alpha) = \frac{5}{13}$ determina $\cos(\alpha) = \sqrt{1 - (5/13)^2} = \frac{12}{13}$ sin requerir escala. \textbf{Suficiente.}
+    \item \textbf{(2) por sí sola:} Conocer solo la hipotenusa ($26\text{ cm}$) no fija el ángulo $\alpha$. \textbf{Insuficiente.}
+\end{itemize}
+\textbf{Conclusión:} \textbf{(1) por sí sola}.
+\end{solucionMdos}
+
+% ============================================================================
+\seccionMdos{Clase 08: Relaciones Métricas en la Circunferencia (Preguntas 9 a 12)}
+
+\begin{solucionMdos}{9}{D}
+\metadatosol{Resolver Problemas}{Módulo 08 (Ej. 6)}
+El ángulo semiinscrito vale la mitad del arco $\widehat{AB}$ y el ángulo del centro iguala al arco:
+\[
+    \measuredangle AOB = 2 \cdot 54^\circ = \mathbf{108^\circ}.
+\]
+\end{solucionMdos}
+
+\begin{solucionMdos}{10}{D}
+\metadatosol{Resolver Problemas}{Módulo 08 (Ej. 10)}
+La primera secante completa mide $PB = PA + AB = 6 + 10 = 16\text{ cm}$. Por Teorema de las Secantes:
+\begin{align*}
+    PB \cdot PA &= PD \cdot PC \implies 16 \cdot 6 = PD \cdot 4 \implies PD = 24\text{ cm} \\
+    CD &= PD - PC = 24 - 4 = \mathbf{20\text{ cm}}.
+\end{align*}
+\textit{Trampa DEMRE:} usar solo la cuerda interior $10$ en vez de la secante entera $16$, u olvidar restar $PC$ al final.
+\end{solucionMdos}
+
+\begin{solucionMdos}{11}{A}
+\metadatosol{Resolver Problemas}{Módulo 08 (Ej. 12)}
+Si el tramo exterior mide $x$, la secante completa por el centro mide $(x + 10)\text{ cm}$. Por Tangente y Secante:
+\begin{align*}
+    x(x + 10) &= 12^2 = 144 \\
+    x^2 + 10x - 144 &= 0 \implies (x + 18)(x - 8) = 0 \implies \mathbf{x = 8\text{ cm}}.
+\end{align*}
+\textit{Atajo geométrico:} como $\overline{OT} \perp \overline{PT}$ con radio $r = 5$, en el triángulo rectángulo $OTP$ se tiene $OP = \sqrt{5^2 + 12^2} = 13\text{ cm}$, luego $x = 13 - 5 = 8\text{ cm}$.
+\end{solucionMdos}
+
+\begin{solucionMdos}{12}{D}
+\metadatosol{Argumentar (Suficiencia)}{Módulo 08 (Ej. 16) \textbar\ PAES M2 Regular 2026 (Adaptada, P54)}
+Por Teorema de las Cuerdas: $AE \cdot EB = CE \cdot ED = 3 \cdot 12 = 36$.
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{(1) por sí sola:} Si $AE = EB$, entonces $AE^2 = 36 \implies AE = 6 \implies AB = 12\text{ cm}$. \textbf{Suficiente.}
+    \item \textbf{(2) por sí sola:} Si $AE = 6$, entonces $6 \cdot EB = 36 \implies EB = 6 \implies AB = 12\text{ cm}$. \textbf{Suficiente.}
+\end{itemize}
+\textbf{Conclusión:} \textbf{Cada una por sí sola, (1) ó (2)}.
+\end{solucionMdos}
+
+% ============================================================================
+\seccionMdos{Clase 09: Esferas y Rectas en el Plano (Preguntas 13 a 16)}
+
+\begin{solucionMdos}{13}{C}
+\metadatosol{Argumentar}{Módulo 09 (Ej. 4)}
+Al duplicar $r$ ($k = 2$): la superficie crece $2^2 = 4$ veces ($400\,\%$ respecto del original $\implies \mathbf{+300\,\%}$ de aumento) y el volumen crece $2^3 = 8$ veces ($800\,\% \implies \mathbf{+700\,\%}$ de aumento).
+\end{solucionMdos}
+
+\begin{solucionMdos}{14}{A}
+\metadatosol{Modelar}{Módulo 09 (Ej. 14)}
+Dos semiesferas iguales forman $1$ esfera completa de $r = 2\text{ m}$:
+\begin{align*}
+    V_{\text{esf}} &= \frac{4}{3}\pi(2^3) = \frac{32\pi}{3}\text{ m}^3, \qquad V_{\text{cil}} = \pi(2^2)\cdot 5 = 20\pi = \frac{60\pi}{3}\text{ m}^3 \\
+    V_{\text{total}} &= \frac{60\pi + 32\pi}{3} = \mathbf{\frac{92\pi}{3}\text{ m}^3}.
+\end{align*}
+\end{solucionMdos}
+
+\begin{solucionMdos}{15}{C}
+\metadatosol{Resolver Problemas}{Módulo 09 (Ej. 8)}
+Despejamos la recta dada: $y = \frac{2}{3}x - 2$ ($m_1 = \frac{2}{3}$). La perpendicular tiene $m_2 = -\frac{3}{2}$ y pasa por $(4, 1)$:
+\[
+    y - 1 = -\frac{3}{2}(x - 4) \implies \mathbf{y = -\frac{3}{2}x + 7}.
+\]
+\end{solucionMdos}
+
+\begin{solucionMdos}{16}{D}
+\metadatosol{Resolver Problemas}{Módulo 09 (Ej. 15)}
+Interceptamos ambas rectas y calculamos la distancia al origen:
+\begin{align*}
+    2x + 1 &= -x + 7 \implies 3x = 6 \implies x = 2,\; y = 5 \\
+    d &= \sqrt{2^2 + 5^2} = \sqrt{4 + 25} = \mathbf{\sqrt{29}}.
+\end{align*}
+\end{solucionMdos}
+
+% ============================================================================
+\seccionMdos{Clase 10: Medidas de Dispersión y Probabilidad Condicional (Preguntas 17 a 21)}
+
+\begin{solucionMdos}{17}{C}
+\metadatosol{Resolver Problemas}{Módulo 10 (Ej. 2)}
+Bajo transformación lineal $Y = -2X + 10$, la traslación $+10$ no afecta la dispersión y el factor $-2$ escala por valor absoluto:
+\[
+    \sigma_Y = |-2|\cdot 3 = \mathbf{6}, \qquad \sigma_Y^2 = 6^2 = \mathbf{36}.
+\]
+\end{solucionMdos}
+
+\begin{solucionMdos}{18}{D}
+\metadatosol{Argumentar}{Módulo 10 (Ej. 4)}
+Comparamos el coeficiente de variación ($CV = \sigma / |\bar{x}|$) de ambos departamentos:
+\[
+    CV_{\text{Fin}} = \frac{5.000}{50.000} = 0{,}10\;(10\,\%), \qquad CV_{\text{Log}} = \frac{8.000}{100.000} = 0{,}08\;(8\,\%).
+\]
+Al tener menor $CV$, \textbf{Logística es más homogéneo}.
+\end{solucionMdos}
+
+\begin{solucionMdos}{19}{D}
+\metadatosol{Resolver Problemas}{Módulo 10 (Ej. 11) \textbar\ PAES M2 Regular 2026 (P47)}
+Hay $1.830$ conformes y $3.000 - 1.830 = 1.170$ no conformes. Sin reemplazo, tener \textbf{solo una} conforme ocurre en dos órdenes equiprobables (C--N o N--C):
+\[
+    2 \cdot \left(\frac{1.830}{3.000} \cdot \frac{1.170}{2.999}\right) = \mathbf{\frac{3.660}{3.000} \cdot \frac{1.170}{2.999}}.
+\]
+\end{solucionMdos}
+
+\begin{solucionMdos}{20}{B}
+\metadatosol{Modelar}{Módulo 10 (Ej. 13)}
+Calculamos la probabilidad total de falla y aplicamos el Teorema de Bayes:
+\begin{align*}
+    P(F) &= 0{,}60\cdot 0{,}05 + 0{,}40\cdot 0{,}10 = 0{,}03 + 0{,}04 = 0{,}07 \\
+    P(M_2 \mid F) &= \frac{0{,}04}{0{,}07} = \mathbf{\frac{4}{7}}.
+\end{align*}
+\end{solucionMdos}
+
+\begin{solucionMdos}{21}{B}
+\metadatosol{Argumentar (Suficiencia)}{Módulo 10 (Ej. 16) \textbar\ PAES M2 Regular 2026 (P55)}
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{(1) por sí sola:} Mayor varianza no implica mayor promedio ($\{1, 9\}$ tiene $\bar{x}=5$ y $\sigma^2=16$, mientras $\{10, 10\}$ tiene $\bar{x}=10$ y $\sigma^2=0$). \textbf{Insuficiente.}
+    \item \textbf{(2) por sí sola:} Como $B$ tiene datos positivos ($\bar{x}_B > 0$) y cada dato de $A$ es el triple del de $B$, entonces $\bar{x}_A = 3\bar{x}_B > \bar{x}_B$. \textbf{Suficiente.}
+\end{itemize}
+\textbf{Conclusión:} \textbf{(2) por sí sola}.
+\end{solucionMdos}
+
+% ============================================================================
+\seccionMdos{Clase 11: Permutación y Combinatoria (Preguntas 22 a 25)}
+
+\begin{solucionMdos}{22}{B}
+\metadatosol{Resolver Problemas}{Módulo 11 (Ej. 3)}
+Unimos a Sofía y Tomás en un bloque $[ST]$: ordenamos $4$ elementos ($3$ amigos sueltos más el bloque) de $4! = 24$ formas, y multiplicamos por $2! = 2$ formas internas ($ST$ o $TS$): $24 \cdot 2 = \mathbf{48}$.
+\end{solucionMdos}
+
+\begin{solucionMdos}{23}{C}
+\metadatosol{Resolver Problemas}{Módulo 11 (Ej. 11)}
+Por complemento: total de tríos menos los que tienen solo cartas rojas ($0$ negras):
+\[
+    \binom{7}{3} - \binom{4}{3} = 35 - 4 = \mathbf{31}.
+\]
+\end{solucionMdos}
+
+\begin{solucionMdos}{24}{B}
+\metadatosol{Resolver Problemas}{Módulo 11 (Ej. 15)}
+Empezamos por la casilla restringida (unidades): para que sea par hay $2$ opciones ($2$ o $4$). Para las centenas quedan $4$ dígitos y para las decenas los $3$ restantes: $4 \cdot 3 \cdot 2 = \mathbf{24}$ números.
+\end{solucionMdos}
+
+\begin{solucionMdos}{25}{D}
+\metadatosol{Argumentar (Suficiencia)}{Módulo 11 (Ej. 16)}
+Al no haber restricciones por sexo, solo necesitamos conocer el tamaño total $n$ del grupo para aplicar $\binom{n}{3}$.
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{(1) por sí sola:} Da $n = 10 \implies \binom{10}{3} = 120$. \textbf{Suficiente.}
+    \item \textbf{(2) por sí sola:} Da $n = 6 + 4 = 10 \implies \binom{10}{3} = 120$. \textbf{Suficiente.}
+\end{itemize}
+\textbf{Conclusión:} \textbf{Cada una por sí sola, (1) ó (2)}.
+\end{solucionMdos}
+
+% ============================================================================
+\seccionMdos{Clase 12: Modelos Binomial y Distribución Normal (Preguntas 26 a 30)}
+
+\begin{solucionMdos}{26}{A}
+\metadatosol{Modelar}{Módulo 12 (Ej. 1) \textbar\ PAES M2 Regular 2026 (P49)}
+Con $n = 10$, $k = 6$ y $p = \frac{1}{2}$, aplicamos la fórmula binomial:
+\[
+    P(X = 6) = \binom{10}{6}\left(\frac{1}{2}\right)^6\left(\frac{1}{2}\right)^{10 - 6} = \mathbf{\binom{10}{6}\left(\frac{1}{2}\right)^6\left(\frac{1}{2}\right)^4}.
+\]
+\end{solucionMdos}
+
+\begin{solucionMdos}{27}{B}
+\metadatosol{Resolver Problemas}{Módulo 12 (Ej. 5)}
+A lo más $1$ defectuoso significa $X = 0$ o $X = 1$ en $B(3,\; 0{,}2)$:
+\[
+    P(X \le 1) = (0{,}8)^3 + \binom{3}{1}(0{,}2)(0{,}8)^2 = 0{,}512 + 3(0{,}2)(0{,}64) = 0{,}512 + 0{,}384 = \mathbf{0{,}896}.
+\]
+\end{solucionMdos}
+
+\begin{solucionMdos}{28}{A}
+\metadatosol{Representar}{Módulo 12 (Ej. 6) \textbar\ PAES M2 Regular 2026 (P50)}
+Como ambas comparten la misma desviación estándar $\theta$, las dos campanas tienen exactamente la misma forma, ancho y altura máxima. Al cambiar la media de $\mu$ a $\mu + 0{,}3$, la curva $g$ solo se traslada hacia la derecha, correspondiente a la opción \textbf{A}.
+\end{solucionMdos}
+
+\begin{solucionMdos}{29}{D}
+\metadatosol{Modelar}{Módulo 12 (Ej. 12)}
+Estar en el $10\,\%$ superior equivale a dejar el $90\,\%$ ($0{,}900$) por debajo. En la tabla, $P(Z \le z) = 0{,}900 \implies z = 1{,}28$:
+\[
+    X = 500 + 1{,}28 \cdot 50 = 500 + 64 = \mathbf{564\text{ puntos}}.
+\]
+\end{solucionMdos}
+
+\begin{solucionMdos}{30}{A}
+\metadatosol{Argumentar (Suficiencia)}{Módulo 12 (Ej. 17)}
+En toda normal $N(\mu, \sigma)$, la campana es perfectamente simétrica respecto de su media $\mu$.
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{(1) por sí sola:} Como $\mu = 80$, necesariamente $P(X \le 80) = P(X \le \mu) = 0{,}5$, sin importar $\sigma > 0$. \textbf{Suficiente.}
+    \item \textbf{(2) por sí sola:} Saber $\sigma = 10$ sin conocer $\mu$ no fija la posición respecto de $80$. \textbf{Insuficiente.}
+\end{itemize}
+\textbf{Conclusión:} \textbf{(1) por sí sola}.
+\end{solucionMdos}
+
+\end{document}

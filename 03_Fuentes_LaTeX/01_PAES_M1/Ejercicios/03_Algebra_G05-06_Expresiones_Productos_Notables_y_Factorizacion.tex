@@ -1,0 +1,197 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{paes_estilo}
+
+\setencabezado{PAES M1 \textbar\ Álgebra y Funciones}{Guía 03: Productos Notables y Factorización}
+
+\begin{document}
+
+\portadaMuno{EJERCICIOS PROPUESTOS PAES M1 \textbar\ MÓDULO 03}{Expresiones Algebraicas, Productos Notables y Factorización}{20 ejercicios progresivos: mecanización inicial, geometría por áreas y preguntas oficiales DEMRE}
+
+\begin{instrucciones}
+Resuelve sin calculadora aplicando reducción limpia de paréntesis, las cuatro identidades de productos notables y el árbol de decisión de factorización (siempre factor común primero). Las soluciones paso a paso están en el solucionario separado del Módulo 03.
+\end{instrucciones}
+
+\seccionMuno{Parte I: Expresiones Algebraicas y Productos Notables (Clase 5)}
+
+\pregunta{1}{Propuesto \textbar\ Mecanización} ¿Cuál expresión equivale a $3x - (2x - 5y) - (x + 3y)$?
+\begin{opcionescols}[4]
+    \item $8y$
+    \item $2x + 2y$
+    \item $2y$
+    \item $-2x + 8y$
+\end{opcionescols}
+
+\pregunta{2}{Propuesto \textbar\ Mecanización} Si $a = -2$ y $b = 5$, ¿cuál es el valor numérico de $2a^2 - 3ab + b$?
+\begin{opcionescols}[4]
+    \item $-27$
+    \item $-17$
+    \item $27$
+    \item $43$
+\end{opcionescols}
+
+\pregunta{3}{Propuesto \textbar\ Mecanización} Al desarrollar el cuadrado de binomio $(3m - 4)^2$, ¿qué expresión se obtiene?
+\begin{opcionescols}[2]
+    \item $9m^2 - 16$
+    \item $9m^2 - 24m + 16$
+    \item $9m^2 - 12m + 16$
+    \item $9m^2 - 24m - 16$
+\end{opcionescols}
+
+\pregunta{4}{Oficial DEMRE \textbar\ Forma 4828313} Carolina desea encontrar el resultado del siguiente producto notable:
+\[
+\left(\frac{2}{5}y - \frac{1}{4}w\right)^2
+\]
+¿Cuál es la expresión que debe obtener?
+\begin{opcionescols}[2]
+    \item $\dfrac{w^2}{16} - \dfrac{wy}{5} + \dfrac{4y^2}{25}$
+    \item $\dfrac{w^2}{16} + \dfrac{wy}{5} + \dfrac{4y^2}{25}$
+    \item $\dfrac{w^2}{16} - \dfrac{wy}{5} - \dfrac{4y^2}{25}$
+    \item $\dfrac{w^2}{16} + \dfrac{wy}{5} - \dfrac{4y^2}{25}$
+\end{opcionescols}
+
+\pregunta{5}{Propuesto \textbar\ Representar} En la figura adjunta ($x > 1$), el cuadrado mayor de lado $(x + 3)\text{ cm}$ contiene un cuadrado menor de lado $(x - 1)\text{ cm}$. ¿Qué expresión representa el área de la región sombreada, en $\text{cm}^2$?
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+    \filldraw[fill=demreblue!20, draw=demreblue, thick] (0,0) rectangle (3.6,3.6);
+    \filldraw[fill=white, draw=demreblue, thick] (0,0) rectangle (2.1,2.1);
+    \node[below, font=\footnotesize] at (1.8, -0.05) {$x + 3$};
+    \node[left, font=\footnotesize] at (-0.05, 1.05) {$x - 1$};
+\end{tikzpicture}
+\end{center}
+\begin{opcionescols}[4]
+    \item $8$
+    \item $4x + 8$
+    \item $8x + 8$
+    \item $8x + 10$
+\end{opcionescols}
+
+\pregunta{6}{Oficial DEMRE \textbar\ Forma 4828313} Constanza y Alejandra juntaron un fondo común para viajar al sur. Constanza ahorró $\$\dfrac{3p + 5}{3}$, mientras que Alejandra aportó $\$3(q - 2)$. ¿Cuál expresión representa el dinero total reunido entre ambas, en pesos?
+\begin{opcionescols}[4]
+    \item $p + 3q + \dfrac{13}{3}$
+    \item $p + 3q - \dfrac{13}{3}$
+    \item $p + 3q + \dfrac{1}{3}$
+    \item $p + 3q - \dfrac{1}{3}$
+\end{opcionescols}
+
+\pregunta{7}{Propuesto \textbar\ Argumentar} Al reducir la expresión $2(x - 3)^2 - (x + 1)(x - 1)$, ¿cuál es el coeficiente numérico del término lineal (el término en $x$)?
+\begin{opcionescols}[4]
+    \item $-12$
+    \item $-6$
+    \item $6$
+    \item $-1$
+\end{opcionescols}
+
+\pregunta{8}{Propuesto \textbar\ Resolver Problemas} Si $a + b = 9$ y $a \cdot b = 14$, ¿cuál es el valor numérico de $a^2 + b^2$?
+\begin{opcionescols}[4]
+    \item $28$
+    \item $52$
+    \item $53$
+    \item $81$
+\end{opcionescols}
+
+\pregunta{9}{Propuesto \textbar\ Resolver Problemas} Utilizando productos notables estratégicamente, ¿cuál es el resultado exacto de $103 \cdot 97 - 99^2$?
+\begin{opcionescols}[4]
+    \item $100$
+    \item $180$
+    \item $188$
+    \item $190$
+\end{opcionescols}
+
+\pregunta{10}{Propuesto \textbar\ Modelar} De una cartulina cuadrada de lado $x\text{ cm}$ ($x > 4$), se modifica su forma para construir un rectángulo cuyo largo mide $(x + 2)\text{ cm}$ y su ancho mide $(x - 2)\text{ cm}$. Respecto del cuadrado original, el área del nuevo rectángulo:
+\begin{opciones}
+    \item se mantiene exactamente igual.
+    \item disminuye en $4\text{ cm}^2$, sin importar el valor de $x$.
+    \item aumenta en $4\text{ cm}^2$, sin importar el valor de $x$.
+    \item disminuye en $4x\text{ cm}^2$.
+\end{opciones}
+
+\seccionMuno{Parte II: Factorización y Simplificación Algebraica (Clase 6)}
+
+\pregunta{11}{Propuesto \textbar\ Mecanización} ¿Cuál es la factorización completa de $12a^3b - 18a^2b^2$?
+\begin{opcionescols}[2]
+    \item $6ab(2a^2 - 3ab)$
+    \item $6a^2b(2a - 3b)$
+    \item $3a^2b(4a - 6b)$
+    \item $6a^2b(2a + 3b)$
+\end{opcionescols}
+
+\pregunta{12}{Propuesto \textbar\ Mecanización} ¿Cuál es la factorización del trinomio $x^2 - 5x - 24$?
+\begin{opcionescols}[2]
+    \item $(x - 6)(x + 4)$
+    \item $(x - 8)(x - 3)$
+    \item $(x + 8)(x - 3)$
+    \item $(x - 8)(x + 3)$
+\end{opcionescols}
+
+\pregunta{13}{Propuesto \textbar\ Mecanización} Al factorizar completamente la expresión $5x^2 - 45$, se obtiene:
+\begin{opcionescols}[2]
+    \item $5(x + 3)(x - 3)$
+    \item $(5x + 9)(x - 5)$
+    \item $5(x - 3)^2$
+    \item $(5x + 15)(x - 3)$
+\end{opcionescols}
+
+\pregunta{14}{Oficial DEMRE \textbar\ Forma 4828313} Si $a + b = 16$ y $a^2 - b^2 = 48$, entonces $a - b =$
+\begin{opcionescols}[4]
+    \item $3$
+    \item $4$
+    \item $32$
+    \item $36$
+\end{opcionescols}
+
+\pregunta{15}{Oficial DEMRE \textbar\ Forma 4828313} ¿Cuál de las siguientes expresiones debe ser equivalente a $P$ en la expresión algebraica $P - 18y^4$ para que esta pueda ser factorizada como $2(2x^3 + 3y^2)(2x^3 - 3y^2)$?
+\begin{opcionescols}[4]
+    \item $4x^3$
+    \item $4x^6$
+    \item $8x^3$
+    \item $8x^6$
+\end{opcionescols}
+
+\pregunta{16}{Propuesto \textbar\ Representar} El rectángulo de la figura ($x > 0$) tiene área igual a $(2x^2 + 7x + 3)\text{ cm}^2$. Si uno de sus lados mide $(x + 3)\text{ cm}$, ¿cuál expresión representa su \textbf{perímetro}, en centímetros?
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+    \filldraw[fill=demrecyan!12, draw=demreblue, thick] (0,0) rectangle (4.6,2.0);
+    \node[font=\small\bfseries, demreblue] at (2.3, 1.0) {$\text{Área} = 2x^2 + 7x + 3$};
+    \node[below, font=\footnotesize] at (2.3, -0.05) {Lado conocido $= x + 3$};
+\end{tikzpicture}
+\end{center}
+\begin{opcionescols}[4]
+    \item $2x + 1$
+    \item $3x + 4$
+    \item $6x + 8$
+    \item $4x + 8$
+\end{opcionescols}
+
+\pregunta{17}{Propuesto \textbar\ Resolver Problemas} Para todo $x \notin \{-2, 4\}$, ¿a qué expresión equivale $\dfrac{x^2 - 16}{x^2 - 2x - 8}$?
+\begin{opcionescols}[4]
+    \item $\dfrac{x - 4}{x + 2}$
+    \item $\dfrac{x + 4}{x + 2}$
+    \item $\dfrac{x + 4}{x - 2}$
+    \item $\dfrac{2}{x + 2}$
+\end{opcionescols}
+
+\par\needspace{8\baselineskip}\pregunta{18}{Propuesto \textbar\ Argumentar} ¿Qué valor(es) reales puede tomar $k$ para que el trinomio $x^2 + kx + 36$ corresponda exactamente a un cuadrado de binomio?
+\begin{opcionescols}[4]
+    \item Solo $k = 6$
+    \item Solo $k = 12$
+    \item $k = 6$ o $k = -6$
+    \item $k = 12$ o $k = -12$
+\end{opcionescols}
+
+\pregunta{19}{Propuesto \textbar\ Resolver Problemas} Al factorizar por agrupación de términos la expresión $ax - ay - bx + by$, se obtiene:
+\begin{opcionescols}[2]
+    \item $(a - b)(x - y)$
+    \item $(a + b)(x - y)$
+    \item $(a - b)(x + y)$
+    \item $(a - y)(x - b)$
+\end{opcionescols}
+
+\pregunta{20}{Oficial DEMRE \textbar\ PAES Invierno 2027} Si $(p - 3)^2 - 36 = 0$, ¿cuál de los siguientes valores puede ser un valor de $p$?
+\begin{opcionescols}[4]
+    \item $-9$
+    \item $-6$
+    \item $-3$
+    \item $3$
+\end{opcionescols}
+
+\end{document}

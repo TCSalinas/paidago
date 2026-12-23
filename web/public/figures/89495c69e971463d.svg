@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30.5 -182.2 209.3 238.8" width="209" height="239" role="img">
+<defs><marker id="arr-89495c69e9-334155" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155"/></marker></defs>
+<text x="158.9" y="0.0" fill="#334155" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">x</text>
+<path d="M -13.0 -0.0 L 151.0 -0.0" fill="none" stroke="#334155" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-89495c69e9-334155)"/>
+<text x="0.0" y="-161.6" fill="#334155" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">y</text>
+<path d="M 0.0 39.1 L 0.0 -151.0" fill="none" stroke="#334155" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-89495c69e9-334155)"/>
+<text x="26.0" y="12.7" fill="#132238" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">1</text>
+<text x="-7.9" y="-26.0" fill="#132238" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">1</text>
+<text x="52.1" y="12.7" fill="#132238" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">2</text>
+<text x="-7.9" y="-52.1" fill="#132238" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">2</text>
+<text x="78.1" y="12.7" fill="#132238" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">3</text>
+<text x="-7.9" y="-78.1" fill="#132238" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">3</text>
+<text x="104.2" y="12.7" fill="#132238" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">4</text>
+<text x="-7.9" y="-104.2" fill="#132238" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">4</text>
+<text x="130.2" y="12.7" fill="#132238" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">5</text>
+<text x="-7.9" y="-130.2" fill="#132238" font-size="9.5" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">5</text>
+<text x="114.6" y="-34.0" fill="#133565" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">x+y=5</text>
+<path d="M 0.0 -130.2 L 130.2 -0.0" fill="none" stroke="#133565" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="60.9" y="-111.5" fill="#1b6e4b" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">2x-y=1</text>
+<path d="M 0.0 26.0 L 78.1 -130.2" fill="none" stroke="#1b6e4b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="52.1" cy="-78.1" r="2.75" fill="#b4232c" stroke="#b4232c" stroke-width="1.1"/>
+<text x="60.0" y="-88.9" fill="#b4232c" font-size="11.0" font-weight="600" font-style="normal" text-anchor="start" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">(2, 3)</text>
+</svg>

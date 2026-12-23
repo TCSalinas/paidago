@@ -1,0 +1,167 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{estilo_1ro_medio}
+
+\setencabezado{Matemática 1° Medio \textbar\ Eje Geometría}{Módulo 04: Sectores Circulares y Cono (OA 6 y OA 7)}
+
+\begin{document}
+
+\portada{Matemática 1° Medio -- Eje Geometría \textbar\ OA 6 y OA 7}{Sectores, Segmentos Circulares y Superficie y Volumen del Cono}{Fórmulas desde la fracción del círculo, red plana del cono y uso de $\pi$ exacto o $\pi = 3$}
+
+\begin{panorama}[Objetivos de Aprendizaje e Indicadores del Módulo]
+\begin{itemize}
+    \item \textbf{OA 6:} Calcular áreas y perímetros de sectores y segmentos circulares a partir de ángulos centrales ($60^\circ$, $90^\circ$, $120^\circ$, $180^\circ$ y caso general $\alpha$), resolviendo problemas geométricos y cotidianos.
+    \item \textbf{OA 7:} Desarrollar y aplicar las fórmulas de área de superficie (mediante la red del cono) y volumen del cono (como tercera parte del cilindro de igual base y altura), trabajando tanto con $\pi$ expresado como con $\pi = 3$.
+\end{itemize}
+\end{panorama}
+
+\seccion{1. Sector Circular, Arco y Segmento Circular (OA 6)}
+
+\begin{definicion}{Sector Circular y Segmento Circular en un Círculo de Radio $r$}
+\begin{itemize}
+    \item \textbf{Círculo completo:} Perímetro de la circunferencia $P = 2\pi r$ \quad y \quad Área del círculo $A = \pi r^2$.
+    \item \textbf{Sector circular} (porción de pizza limitada por dos radios y un arco de ángulo central $\alpha$):
+    \[
+        L_{\text{arco}} = \frac{\alpha}{360^\circ} \cdot 2\pi r, \qquad
+        P_{\text{sector}} = L_{\text{arco}} + 2r, \qquad
+        A_{\text{sector}} = \frac{\alpha}{360^\circ} \cdot \pi r^2 = \frac{L_{\text{arco}} \cdot r}{2}.
+    \]
+    \item \textbf{Segmento circular} (región entre una cuerda $\overline{AB}$ y su arco): se obtiene restando al área del sector el área del triángulo central $\triangle AOB$:
+    \[
+        A_{\text{segmento}} = A_{\text{sector}} - A_{\triangle AOB}.
+    \]
+\end{itemize}
+\begin{center}
+\small
+\begin{tabular}{cccccc}
+\toprule
+\textbf{Ángulo central $\alpha$} & $180^\circ$ (semicírculo) & $120^\circ$ & $90^\circ$ (cuadrante) & $60^\circ$ & $45^\circ$ \\
+\midrule
+\textbf{Fracción del círculo} & $\frac{1}{2}$ & $\frac{1}{3}$ & $\frac{1}{4}$ & $\frac{1}{6}$ & $\frac{1}{8}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.82]
+    % Panel A: Sector circular
+    \begin{scope}[shift={(0,0)}]
+        \draw[dashed, gray] (0,0) circle (2.0);
+        \filldraw[fill=azulinst!18, draw=azulinst, thick] (0,0) -- (2.0,0) arc (0:60:2.0) -- cycle;
+        \draw (0.55,0) arc (0:60:0.55);
+        \node[font=\footnotesize\bfseries, azulinst] at (0.85,0.4) {$\alpha$};
+        \node[below, font=\footnotesize] at (1.0,0) {$r$};
+        \node[above left, font=\footnotesize] at (0.48,0.95) {$r$};
+        \node[above right, font=\footnotesize\bfseries, verdeinst] at (1.65,1.15) {arco $L$};
+        \node[font=\footnotesize\bfseries, azulinst] at (0,-2.45) {Sector: $P = L + 2r$};
+    \end{scope}
+
+    % Panel B: Segmento circular
+    \begin{scope}[shift={(6.4,0)}]
+        \draw[dashed, gray] (0,0) circle (2.0);
+        \draw[thick, azulinst] (0,0) -- (2.0,0);
+        \draw[thick, azulinst] (0,0) -- (0,2.0);
+        \filldraw[fill=naranjainst!25, draw=naranjainst, thick] (2.0,0) arc (0:90:2.0) -- cycle;
+        \draw[azulinst] (0,0.3) -- (0.3,0.3) -- (0.3,0);
+        \node[below, font=\footnotesize] at (1.0,0) {$r$};
+        \node[left, font=\footnotesize] at (0,1.0) {$r$};
+        \node[below left, font=\scriptsize\bfseries, naranjainst] at (1.1,1.05) {cuerda};
+        \node[font=\footnotesize\bfseries, naranjainst] at (0,-2.45) {Segmento: $A_{\text{sec}} - A_{\triangle}$};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{ojoerror}[Arco vs. Perímetro y uso de $\pi$ vs. $\pi = 3$]
+\begin{itemize}
+    \item \textbf{No confundas largo del arco con perímetro del sector:} el borde completo del sector incluye el arco curvo \textbf{más} los dos radios rectos que cierran la figura: $P_{\text{sector}} = L_{\text{arco}} + 2r$.
+    \item \textbf{Convención con $\pi$ en tu prueba:} Si el enunciado no entrega aproximación, deja $\pi$ expresado (por ejemplo $12\pi\text{ cm}^2$). Si pide \textbf{«considera $\pi = 3$»}, calcula normalmente con $\pi$ y reemplaza $\pi = 3$ al final (o desde el inicio si todos los factores simplifican exacto).
+\end{itemize}
+\end{ojoerror}
+
+\begin{ejemplo}{Perímetro y área de sector y segmento circular}
+En un círculo de radio $r = 6\text{ cm}$, calcula para un ángulo central $\alpha = 60^\circ$:
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item \textbf{Longitud de arco, perímetro y área del sector (con $\pi$ exacto y $\pi = 3$):} Como $60^\circ$ equivale a $\frac{60^\circ}{360^\circ} = \frac{1}{6}$ del círculo:
+    \begin{align*}
+        L_{\text{arco}} &= \frac{1}{6} \cdot 2\pi(6) = 2\pi\text{ cm} \quad (\approx 6\text{ cm si }\pi = 3). \\
+        P_{\text{sector}} &= 2\pi + 2(6) = \mathbf{(2\pi + 12)\text{ cm}} \quad (\approx 6 + 12 = \mathbf{18\text{ cm}}\text{ si }\pi = 3). \\
+        A_{\text{sector}} &= \frac{1}{6} \cdot \pi(6^2) = \mathbf{6\pi\text{ cm}^2} \quad (\approx 18\text{ cm}^2\text{ si }\pi = 3).
+    \end{align*}
+    \item \textbf{Área del segmento circular correspondiente:} El triángulo central con dos lados de $6\text{ cm}$ y ángulo $60^\circ$ entre ellos es equilátero de lado $6\text{ cm}$, cuya área es $A_{\triangle} = \frac{6^2\sqrt{3}}{4} = 9\sqrt{3}\text{ cm}^2$. Luego:
+    \[
+        A_{\text{segmento}} = \mathbf{(6\pi - 9\sqrt{3})\text{ cm}^2}.
+    \]
+\end{enumerate}
+\end{ejemplo}
+
+\seccion{2. Cono Recto: Red Plana, Superficie y Volumen (OA 7)}
+
+\begin{definicion}{Elementos del Cono, Red Plana, Área y Volumen}
+Un \textbf{cono recto} de radio basal $r$, altura perpendicular $h$ y generatriz $g$ cumple el Teorema de Pitágoras en su triángulo rectángulo interior:
+\[
+    g^2 = r^2 + h^2.
+\]
+Al cortar el manto del cono a lo largo de una generatriz y abrirlo en el plano (\textbf{red del cono}), se obtiene un \textbf{sector circular de radio $g$} cuyo arco coincide exactamente con la circunferencia de la base ($L_{\text{arco}} = 2\pi r$), además del círculo de la base:
+\begin{itemize}
+    \item \textbf{Área lateral (manto):} $A_{\text{lat}} = \dfrac{1}{2}\cdot (2\pi r) \cdot g = \mathbf{\pi r g}$.
+    \item \textbf{Área de la base:} $A_{\text{base}} = \mathbf{\pi r^2}$.
+    \item \textbf{Área total de superficie:} $A_{\text{total}} = \pi r^2 + \pi r g = \mathbf{\pi r(r + g)}$.
+    \item \textbf{Ángulo central del manto en la red:} $\theta = \dfrac{r}{g}\cdot 360^\circ$.
+    \item \textbf{Volumen del cono:} Es exactamente la \textbf{tercera parte} del volumen de un cilindro de igual radio y altura:
+    \[
+        \mathbf{V_{\text{cono}} = \frac{1}{3}\pi r^2 h}.
+    \]
+\end{itemize}
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.82, >=Stealth]
+    % Cono 3D izquierda
+    \begin{scope}[shift={(0,0)}]
+        \draw[thick, azulinst, fill=azulinst!12] (-1.4,0) arc (180:360:1.4 and 0.42) -- (0,2.8) -- cycle;
+        \draw[dashed, azulinst!70] (-1.4,0) arc (180:0:1.4 and 0.42);
+        \draw[dashed, verdeinst, thick] (0,0) -- (0,2.8) node[midway, left=1pt, font=\footnotesize\bfseries] {$h$};
+        \draw[thick, naranjainst] (0,0) -- (1.4,0) node[midway, below=1pt, font=\footnotesize\bfseries] {$r$};
+        \draw[verdeinst] (0,0.28) -- (0.28,0.28) -- (0.28,0);
+        \node[above right, font=\footnotesize\bfseries, azulinst] at (0.7,1.4) {$g$};
+        \node[below, font=\footnotesize\bfseries, darkgray] at (0,-0.65) {Cono 3D ($g^2 = r^2 + h^2$)};
+    \end{scope}
+
+    % Flecha despliegue
+    \draw[->, very thick, naranjainst] (2.1,1.3) -- (3.3,1.3) node[midway, above=2pt, font=\scriptsize\bfseries] {red plana};
+
+    % Red plana derecha
+    \begin{scope}[shift={(5.4,1.25)}]
+        \filldraw[fill=azulinst!14, draw=azulinst, thick] (0,0) -- (-1.3,-1.9) arc (-124:-56:2.3) -- cycle;
+        \node[left, font=\footnotesize\bfseries, azulinst] at (-0.65,-0.8) {$g$};
+        \node[right, font=\footnotesize\bfseries, azulinst] at (0.65,-0.8) {$g$};
+        \draw[azulinst] (-0.28,-0.42) arc (-124:-56:0.5);
+        \node[font=\scriptsize\bfseries, azulinst] at (0,-0.75) {$\theta$};
+        \node[font=\scriptsize\bfseries, verdeinst] at (0,-1.55) {arco $= 2\pi r$};
+        \filldraw[fill=naranjainst!18, draw=naranjainst, thick] (0,-2.95) circle (0.65);
+        \draw[thick, naranjainst] (0,-2.95) -- (0.65,-2.95) node[midway, above, font=\scriptsize\bfseries] {$r$};
+        \node[below, font=\footnotesize\bfseries, darkgray] at (0,-3.75) {Manto ($\pi rg$) + Base ($\pi r^2$)};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{ejemplo}{Cálculo completo de área y volumen del cono (con $\pi$ y con $\pi = 3$)}
+Un cono recto tiene diámetro basal de $12\text{ cm}$ y altura $h = 8\text{ cm}$.
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item \textbf{Radio y generatriz:} El radio es la mitad del diámetro: $r = \frac{12}{2} = 6\text{ cm}$. Por Pitágoras:
+    \[
+        g = \sqrt{r^2 + h^2} = \sqrt{6^2 + 8^2} = \sqrt{36 + 64} = \sqrt{100} = \mathbf{10\text{ cm}}.
+    \]
+    \item \textbf{Área lateral y área total:}
+    \begin{align*}
+        A_{\text{lat}} &= \pi r g = \pi(6)(10) = \mathbf{60\pi\text{ cm}^2} \quad (\text{con }\pi = 3:\; 180\text{ cm}^2). \\
+        A_{\text{total}} &= \pi r^2 + \pi r g = \pi(36) + 60\pi = \mathbf{96\pi\text{ cm}^2} \quad (\text{con }\pi = 3:\; 288\text{ cm}^2).
+    \end{align*}
+    \item \textbf{Volumen:}
+    \[
+        V = \frac{1}{3}\pi r^2 h = \frac{1}{3}\pi (6^2)(8) = \frac{1}{3}\pi (36)(8) = 12 \cdot 8\pi = \mathbf{96\pi\text{ cm}^3} \quad (\text{con }\pi = 3:\; \mathbf{288\text{ cm}^3}).
+    \]
+\end{enumerate}
+\end{ejemplo}
+
+\end{document}

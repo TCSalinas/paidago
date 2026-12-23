@@ -1,0 +1,282 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{estilo_1ro_medio}
+
+\setencabezado{1° Medio \textbar\ Prob. y Estadística}{Guía 06: Tablas y Nubes de Puntos (OA 12 y 13)}
+
+\begin{document}
+
+\portada{GUÍA DE ESTUDIO 1° MEDIO \textbar\ MÓDULO 06}{Tablas de Doble Entrada y Nubes de Puntos}{10 preguntas de desarrollo escrito y 10 preguntas de selección única (20 ejercicios en total)}
+
+\begin{instrucciones}
+En la \textbf{Parte I (Desarrollo)} justifica todas tus aseveraciones de Verdadero/Falso apoyándote en coordenadas exactas o porcentajes de la tabla, y traza con regla las rectas pedidas.
+\end{instrucciones}
+
+\seccion{Parte I: Preguntas de Desarrollo Escrito}
+
+\pregunta{1}{OA 12 \textbar\ Construcción de nube de puntos y punto aislado} Un curso registró las horas semanales de estudio ($x$) y el puntaje obtenido en una evaluación de $100$ puntos ($y$) de $8$ estudiantes:
+\[
+    (1, 45),\quad (2, 52),\quad (3, 60),\quad (4, 66),\quad (5, 75),\quad (6, 80),\quad (7, 88),\quad (8, 50).
+\]
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Construye el gráfico de nube de puntos en un plano cartesiano rotulado.
+    \item Indica qué tipo de relación presenta la mayoría de los datos y encierra el \textbf{punto aislado}, explicando por qué se clasifica como tal.
+\end{enumerate}
+
+\pregunta{2}{OA 12 \textbar\ Clasificar tipos de relación en nubes de puntos} Observa los cuatro gráficos de dispersión siguientes y responde:
+\begin{center}
+\begin{tikzpicture}[scale=0.62, >=Stealth]
+    \begin{scope}[shift={(0,0)}]
+        \draw[->, darkgray] (0,0) -- (3.1,0) node[right, font=\tiny] {$x$};
+        \draw[->, darkgray] (0,0) -- (0,2.6) node[above, font=\tiny] {$y$};
+        \foreach \x/\y in {0.4/2.2, 0.8/2.0, 1.2/1.6, 1.6/1.4, 2.0/1.0, 2.4/0.7, 2.8/0.4} {\fill[azulinst] (\x,\y) circle (2.2pt);}
+        \node[font=\footnotesize\bfseries, azulinst] at (1.5,-0.55) {Gráfico I};
+    \end{scope}
+    \begin{scope}[shift={(4.4,0)}]
+        \draw[->, darkgray] (0,0) -- (3.1,0) node[right, font=\tiny] {$x$};
+        \draw[->, darkgray] (0,0) -- (0,2.6) node[above, font=\tiny] {$y$};
+        \foreach \x/\y in {0.5/1.9, 0.7/0.6, 1.1/1.2, 1.4/2.2, 1.7/0.5, 2.1/1.8, 2.5/1.1, 2.8/2.0} {\fill[azulinst] (\x,\y) circle (2.2pt);}
+        \node[font=\footnotesize\bfseries, azulinst] at (1.5,-0.55) {Gráfico II};
+    \end{scope}
+    \begin{scope}[shift={(8.8,0)}]
+        \draw[->, darkgray] (0,0) -- (3.1,0) node[right, font=\tiny] {$x$};
+        \draw[->, darkgray] (0,0) -- (0,2.6) node[above, font=\tiny] {$y$};
+        \foreach \x/\y in {0.4/0.4, 0.8/0.7, 1.2/1.1, 1.6/1.4, 2.0/1.7, 2.4/2.1, 2.8/2.4} {\fill[azulinst] (\x,\y) circle (2.2pt);}
+        \node[font=\footnotesize\bfseries, azulinst] at (1.5,-0.55) {Gráfico III};
+    \end{scope}
+    \begin{scope}[shift={(13.2,0)}]
+        \draw[->, darkgray] (0,0) -- (3.1,0) node[right, font=\tiny] {$x$};
+        \draw[->, darkgray] (0,0) -- (0,2.6) node[above, font=\tiny] {$y$};
+        \foreach \x/\y in {0.4/0.4, 0.8/1.3, 1.2/2.0, 1.6/2.3, 2.0/2.0, 2.4/1.3, 2.8/0.5} {\fill[azulinst] (\x,\y) circle (2.2pt);}
+        \node[font=\footnotesize\bfseries, azulinst] at (1.5,-0.55) {Gráfico IV};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+Indica para cada gráfico (I, II, III y IV) el tipo de relación entre $x$ e $y$ (lineal positiva, lineal negativa, no lineal o sin relación) y describe brevemente qué le sucede a $y$ a medida que $x$ crece.
+
+\pregunta{3}{OA 12 \textbar\ Veracidad de aseveraciones desde nube de puntos} La siguiente nube de puntos registra la cilindrada $x$ (en litros) y el rendimiento $y$ (en $\text{km/L}$) de $8$ modelos de automóviles:
+\begin{center}
+\begin{tikzpicture}[scale=0.72, >=Stealth]
+    \draw[step=1, softgray!90!gray, very thin] (0,0) grid (6.5,5.2);
+    \draw[->, thick, darkgray] (0,0) -- (6.7,0) node[right, font=\scriptsize] {Cilindrada (L)};
+    \draw[->, thick, darkgray] (0,0) -- (0,5.4) node[above, font=\scriptsize] {Rendimiento (km/L)};
+    \foreach \x/\lbl in {1/1, 2/2, 3/3, 4/4, 5/5, 6/6} {\node[below, font=\scriptsize] at (\x,0) {\lbl};}
+    \foreach \y/\lbl in {1/4, 2/8, 3/12, 4/16, 5/20} {\node[left, font=\scriptsize] at (0,\y) {\lbl};}
+    % Puntos (x L, y/4 en grid)
+    \fill[azulinst] (1.0,4.5) circle (2.8pt); % (1, 18)
+    \fill[azulinst] (1.5,4.0) circle (2.8pt); % (1.5, 16)
+    \fill[azulinst] (2.0,3.5) circle (2.8pt); % (2, 14)
+    \fill[azulinst] (2.5,3.0) circle (2.8pt); % (2.5, 12)
+    \fill[azulinst] (3.0,2.5) circle (2.8pt); % (3, 10)
+    \fill[azulinst] (4.0,2.0) circle (2.8pt); % (4, 8)
+    \fill[azulinst] (5.0,1.5) circle (2.8pt); % (5, 6)
+    \fill[alerta]   (4.0,4.0) circle (2.8pt); % (4, 16) aislado (híbrido)
+\end{tikzpicture}
+\end{center}
+Determina si cada afirmación es \textbf{Verdadera} o \textbf{Falsa}, justificando con los datos del gráfico:
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item La mayoría de los automóviles muestra una relación lineal negativa entre cilindrada y rendimiento.
+    \item Exactamente dos modelos tienen una cilindrada mayor que $4\text{ L}$.
+    \item Existe un punto aislado de $4\text{ L}$ con rendimiento de $16\text{ km/L}$.
+    \item Ningún vehículo de la muestra rinde menos de $8\text{ km/L}$.
+\end{enumerate}
+
+\pregunta{4}{OA 13 \textbar\ Comparación de dos poblaciones y recta separadora} El gráfico adjunto compara el desempeño semanal en un ensayo de $6$ estudiantes con tutoría (\textbf{azul}) y $6$ estudiantes sin tutoría (\textbf{naranjo}), relacionando horas de práctica ($x$) y puntaje ($y$):
+\begin{center}
+\begin{tikzpicture}[scale=0.68, >=Stealth]
+    \draw[step=1, softgray!90!gray, very thin] (0,0) grid (7.2,5.4);
+    \draw[->, thick, darkgray] (0,0) -- (7.4,0) node[right, font=\scriptsize] {Horas};
+    \draw[->, thick, darkgray] (0,0) -- (0,5.6) node[above, font=\scriptsize] {Puntaje};
+    \foreach \x in {1,2,3,4,5,6,7} {\node[below, font=\scriptsize] at (\x,0) {\x};}
+    \foreach \y/\lbl in {1/10, 2/20, 3/30, 4/40, 5/50} {\node[left, font=\scriptsize] at (0,\y) {\lbl};}
+    % Azul (arriba)
+    \fill[azulinst] (1,2.4) circle (2.8pt) (2,2.8) circle (2.8pt) (3,3.3) circle (2.8pt) (4,3.8) circle (2.8pt) (5,4.2) circle (2.8pt) (6,4.7) circle (2.8pt);
+    % Naranjo (abajo)
+    \fill[naranjainst] (1,0.8) circle (2.8pt) (2,1.3) circle (2.8pt) (3,1.5) circle (2.8pt) (4,2.1) circle (2.8pt) (5,2.4) circle (2.8pt) (6,2.9) circle (2.8pt);
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Compara ambas nubes describiendo similitudes (tendencia) y diferencias (altura general de puntajes).
+    \item Determina las coordenadas de dos puntos por donde podría pasar una recta intuitiva que separe ambos grupos y escribe una ecuación aproximada para esa recta separadora.
+\end{enumerate}
+
+\pregunta{5}{OA 13 \textbar\ Recta que mejor interpreta los datos} Los puntos $(1, 12),\; (2, 16),\; (3, 19),\; (4, 24),\; (5, 27)$ y $(6, 32)$ representan las ganancias mensuales $y$ (en miles de pesos) de un emprendimiento al vender $x$ lotes.
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Grafica los puntos en el plano y traza intuitivamente la recta que mejor interpreta los datos uniendo $(1, 12)$ y $(6, 32)$.
+    \item Calcula la pendiente $m$ de tu recta, encuentra su ecuación $y = mx + n$ y estima la ganancia cuando se venden $x = 8$ lotes.
+\end{enumerate}
+
+\pregunta{6}{OA 13 \textbar\ Tabla de doble entrada con celdas faltantes} Se encuestó a $120$ estudiantes de 1° Medio sobre su taller electivo favorito y su jornada:
+\begin{center}
+\small
+\begin{tabular}{l|ccc|c}
+\toprule
+\textbf{Jornada \textbackslash\ Taller} & \textbf{Robótica} & \textbf{Música} & \textbf{Deporte} & \textbf{Total} \\
+\midrule
+Mañana & $24$ & $\mathbf{A}$ & $18$ & $60$ \\
+Tarde & $\mathbf{B}$ & $14$ & $\mathbf{C}$ & $60$ \\
+\midrule
+\textbf{Total} & $42$ & $32$ & $\mathbf{D}$ & $\mathbf{120}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Calcula los valores faltantes $A, B, C$ y $D$.
+    \item ¿Qué porcentaje del total de estudiantes prefiere Robótica?
+    \item Entre los estudiantes de la jornada de la Tarde, ¿qué porcentaje elige Deporte?
+\end{enumerate}
+
+\pregunta{7}{OA 12--13 \textbar\ De tabla bivariada a nube de puntos} La tabla muestra el diámetro del tronco ($x$, en $\text{cm}$) y la altura ($y$, en $\text{m}$) de $6$ árboles nativos jóvenes:
+\begin{center}
+\small
+\begin{tabular}{c|cccccc}
+\toprule
+Diámetro $x$ ($\text{cm}$) & $6$ & $10$ & $12$ & $15$ & $18$ & $20$ \\
+\midrule
+Altura $y$ ($\text{m}$) & $3{,}0$ & $4{,}2$ & $5{,}0$ & $5{,}8$ & $6{,}9$ & $7{,}5$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Representa estos datos en una nube de puntos, traza una recta intuitiva de tendencia y predice aproximadamente la altura de un árbol de diámetro $24\text{ cm}$.
+
+\pregunta{8}{OA 13 \textbar\ Comparación de porcentajes condicionales en tabla} Un taller evaluó dos métodos de estudio en $100$ estudiantes:
+\begin{center}
+\small
+\begin{tabular}{l|cc|c}
+\toprule
+\textbf{Método \textbackslash\ Resultado} & \textbf{Aprobado} & \textbf{Reprobado} & \textbf{Total} \\
+\midrule
+Solo lectura & $24$ & $16$ & $40$ \\
+Guías y resúmenes & $48$ & $12$ & $60$ \\
+\midrule
+\textbf{Total} & $72$ & $28$ & $100$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Calcula el porcentaje de aprobación dentro de cada método y concluye cuál fue más efectivo en la muestra.
+
+\pregunta{9}{OA 13 \textbar\ Clasificación con recta separadora dada} Dos poblaciones de plantas (Especie 1 arriba y Especie 2 abajo) quedan separadas por la recta $y = 0{,}5x + 10$, donde $x$ es la longitud de la hoja (mm) e $y$ el ancho (mm). Determina algebraicamente en qué región (por encima o por debajo de la recta) quedan los ejemplares $P(10, 18)$ y $Q(20, 15)$, indicando a qué especie pertenece probablemente cada uno.
+
+\pregunta{10}{OA 12 \textbar\ Relación no causal y diseño de conclusiones} En una nube de puntos de una ciudad costera se grafica $x =$ ventas mensuales de helados versus $y =$ cantidad de rescates en la playa durante $12$ meses, obteniéndose una fuerte relación lineal positiva. Explica por qué el gráfico muestra asociación positiva sin que comprar helados sea la \textbf{causa} de los rescates (identifica la variable oculta común).
+
+\newpage
+\seccion{Parte II: Preguntas de Selección Única}
+
+\pregunta{11}{OA 12 \textbar\ Identificar tipo de relación} ¿Cuál de las siguientes nubes de puntos representa una \textbf{relación lineal negativa fuerte}?
+\begin{center}
+\begin{tikzpicture}[scale=0.52, >=Stealth]
+    \begin{scope}[shift={(0,0)}]
+        \draw[->, darkgray] (0,0) -- (3,0); \draw[->, darkgray] (0,0) -- (0,2.4);
+        \foreach \x/\y in {0.4/0.4, 0.9/0.8, 1.4/1.2, 1.9/1.6, 2.5/2.1} {\fill[azulinst] (\x,\y) circle (2.4pt);}
+        \node[below, font=\scriptsize\bfseries] at (1.5,-0.15) {A)};
+    \end{scope}
+    \begin{scope}[shift={(4.4,0)}]
+        \draw[->, darkgray] (0,0) -- (3,0); \draw[->, darkgray] (0,0) -- (0,2.4);
+        \foreach \x/\y in {0.4/2.1, 0.9/1.7, 1.4/1.3, 1.9/0.9, 2.5/0.4} {\fill[azulinst] (\x,\y) circle (2.4pt);}
+        \node[below, font=\scriptsize\bfseries] at (1.5,-0.15) {B)};
+    \end{scope}
+    \begin{scope}[shift={(8.8,0)}]
+        \draw[->, darkgray] (0,0) -- (3,0); \draw[->, darkgray] (0,0) -- (0,2.4);
+        \foreach \x/\y in {0.5/1.8, 0.8/0.6, 1.4/1.9, 1.8/0.5, 2.4/1.6} {\fill[azulinst] (\x,\y) circle (2.4pt);}
+        \node[below, font=\scriptsize\bfseries] at (1.5,-0.15) {C)};
+    \end{scope}
+    \begin{scope}[shift={(13.2,0)}]
+        \draw[->, darkgray] (0,0) -- (3,0); \draw[->, darkgray] (0,0) -- (0,2.4);
+        \foreach \x/\y in {0.4/2.0, 1.0/0.8, 1.5/0.4, 2.0/0.8, 2.6/2.0} {\fill[azulinst] (\x,\y) circle (2.4pt);}
+        \node[below, font=\scriptsize\bfseries] at (1.5,-0.15) {D)};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{opcionescols}[4]
+    \item Gráfico A
+    \item Gráfico B
+    \item Gráfico C
+    \item Gráfico D
+\end{opcionescols}
+
+\pregunta{12}{OA 12 \textbar\ Veracidad de afirmaciones en un gráfico} En una nube de puntos con $10$ datos, $9$ puntos siguen estrechamente la recta $y = 2x + 5$ para $x \in [1, 10]$, y un décimo punto está en $(9, 6)$. Es verdadero afirmar que:
+\begin{opciones}
+    \item todos los datos cumplen exactamente que a mayor $x$, mayor $y$.
+    \item el punto $(9, 6)$ constituye un punto aislado respecto de la tendencia lineal positiva.
+    \item la correlación entre ambas variables es lineal negativa.
+    \item al eliminar $(9, 6)$, la nube pierde toda relación lineal.
+\end{opciones}
+
+\pregunta{13}{OA 12 \textbar\ Variables cotidianas y correlación} ¿En cuál de las siguientes parejas de variables esperas encontrar normalmente una nube de puntos con \textbf{relación lineal negativa}?
+\begin{opciones}
+    \item Estatura de una persona y largo de su calzado.
+    \item Altitud sobre el nivel del mar y temperatura promedio del aire.
+    \item Minutos de uso de un horno eléctrico y consumo de energía en kWh.
+    \item Cantidad de entradas vendidas y recaudación total de un cine.
+\end{opciones}
+
+\pregunta{14}{OA 13 \textbar\ Recta separadora de dos poblaciones} En el plano cartesiano, todos los puntos de la Población I cumplen $y > x + 2$ y todos los de la Población II cumplen $y < x + 2$. ¿Qué ecuación corresponde a la recta que separa exactamente ambas poblaciones?
+\begin{opcionescols}[4]
+    \item $y = 2x$
+    \item $y = x - 2$
+    \item $y = x + 2$
+    \item $y = -x + 2$
+\end{opcionescols}
+
+\pregunta{15}{OA 13 \textbar\ Estimación con recta de ajuste} La recta intuitiva que mejor interpreta los datos de temperatura $y$ (en $^\circ\text{C}$) respecto de la hora $x$ de la mañana tiene ecuación $y = 3x + 8$ (para $1 \le x \le 6$). Según esta recta, ¿qué temperatura se estima para $x = 5$?
+\begin{opcionescols}[4]
+    \item $16\,^\circ\text{C}$
+    \item $20\,^\circ\text{C}$
+    \item $23\,^\circ\text{C}$
+    \item $25\,^\circ\text{C}$
+\end{opcionescols}
+
+\pregunta{16}{OA 13 \textbar\ Tabla de doble entrada: porcentaje del total} En un taller de $80$ personas, la distribución según sexo y bebida preferida es:
+\begin{center}
+\small
+\begin{tabular}{l|cc|c}
+\toprule
+ & \textbf{Té} & \textbf{Café} & \textbf{Total} \\
+\midrule
+Mujeres & $28$ & $16$ & $44$ \\
+Hombres & $12$ & $24$ & $36$ \\
+\midrule
+Total & $40$ & $40$ & $80$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+¿Qué porcentaje del \textbf{total de participantes} corresponde a hombres que prefieren café?
+\begin{opcionescols}[4]
+    \item $24\,\%$
+    \item $30\,\%$
+    \item $40\,\%$
+    \item $66{,}7\,\%$
+\end{opcionescols}
+
+\pregunta{17}{OA 13 \textbar\ Tabla de doble entrada: porcentaje condicional} Con los mismos datos de la tabla anterior, entre quienes prefieren \textbf{Té}, ¿qué porcentaje son mujeres?
+\begin{opcionescols}[4]
+    \item $28\,\%$
+    \item $35\,\%$
+    \item $63{,}6\,\%$
+    \item $70\,\%$
+\end{opcionescols}
+
+\pregunta{18}{OA 13 \textbar\ Comparación de poblaciones en nube de puntos} En un gráfico «$xy$» de edad ($x$) versus IMC ($y$), los puntos de la Población Roja se ubican mayoritariamente entre $y = 25$ e $y = 35$, mientras que los de la Población Azul se concentran entre $y = 19$ e $y = 24$ para las mismas edades. ¿Qué conclusión es válida?
+\begin{opciones}
+    \item Ambas nubes tienen exactamente el mismo promedio de IMC.
+    \item La Población Roja presenta sistemáticamente valores de IMC mayores que la Población Azul.
+    \item La Población Azul tiene mayor dispersión vertical en $y$ que la Población Roja.
+    \item No es posible trazar una recta horizontal aproximada que separe ambas nubes.
+\end{opciones}
+
+\pregunta{19}{OA 12 \textbar\ Puntos dispersos} Si al graficar dos variables cuantitativas en un diagrama de dispersión los puntos cubren uniformemente todo el recuadro sin formar una franja creciente, decreciente ni curva, se concluye que:
+\begin{opciones}
+    \item existe una relación lineal directa exacta.
+    \item la recta de ajuste tiene pendiente indefinida y es vertical.
+    \item prácticamente no existe relación (correlación nula) entre ambas variables.
+    \item una variable causa directamente a la otra en proporción inversa.
+\end{opciones}
+
+\pregunta{20}{OA 13 \textbar\ Cálculo de celda faltante en tabla} En una tabla de doble entrada de $150$ artículos (Bueno/Defectuoso vs Turno Día/Noche), $85$ artículos se produjeron en el Turno Día, hay $18$ defectuosos en total y $12$ defectuosos corresponden al Turno Noche. ¿Cuántos artículos \textbf{buenos} se produjeron en el Turno Día?
+\begin{opcionescols}[4]
+    \item $6$
+    \item $67$
+    \item $73$
+    \item $79$
+\end{opcionescols}
+
+\end{document}

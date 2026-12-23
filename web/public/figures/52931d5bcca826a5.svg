@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-112.6 -107.7 557.8 186.1" width="558" height="186" role="img">
+
+<text x="166.3" y="-86.9" fill="#133565" font-size="11.0" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">Ejemplo de árbol: Urna con 3 rojas (R) y 2 azules (A), sin reposición (2 extracciones)</text>
+<text x="53.8" y="-25.6" fill="#b4232c" font-size="10.5" font-weight="600" font-style="normal" text-anchor="end" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">3/5</text>
+<path d="M 0.0 -0.0 L 118.3 -35.1" fill="none" stroke="#b4232c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="53.8" y="28.5" fill="#133565" font-size="10.5" font-weight="600" font-style="normal" text-anchor="end" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">2/5</text>
+<path d="M 0.0 -0.0 L 118.3 35.1" fill="none" stroke="#133565" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="181.1" y="-55.0" fill="#b4232c" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">2/4</text>
+<path d="M 118.3 -35.1 L 243.9 -53.6" fill="none" stroke="#b4232c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="181.1" y="-12.4" fill="#133565" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">2/4</text>
+<path d="M 118.3 -35.1 L 243.9 -16.6" fill="none" stroke="#133565" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="181.1" y="15.3" fill="#b4232c" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">3/4</text>
+<path d="M 118.3 35.1 L 243.9 16.6" fill="none" stroke="#b4232c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="181.1" y="57.8" fill="#133565" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">1/4</text>
+<path d="M 118.3 35.1 L 243.9 53.6" fill="none" stroke="#133565" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="0.0" cy="-0.0" r="2.60" fill="#334155" stroke="none" stroke-width="1.1"/>
+<rect x="106.3" y="-48.6" width="24.0" height="26.9" rx="3.0" fill="#ffffff" stroke="#b4232c" stroke-width="1.1"/>
+<text x="118.3" y="-35.1" fill="#b4232c" font-size="10.5" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">R</text>
+<rect x="106.3" y="21.7" width="24.0" height="26.9" rx="3.0" fill="#ffffff" stroke="#133565" stroke-width="1.1"/>
+<text x="118.3" y="35.1" fill="#133565" font-size="10.5" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">A</text>
+<text x="251.8" y="-53.6" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">RR 3/5·2/4 = 6/20</text>
+<text x="251.8" y="-16.6" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">RA 3/5·2/4 = 6/20</text>
+<text x="251.8" y="16.6" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">AR 2/5·3/4 = 6/20</text>
+<text x="251.8" y="53.6" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">AA 2/5·1/4 = 2/20</text>
+</svg>

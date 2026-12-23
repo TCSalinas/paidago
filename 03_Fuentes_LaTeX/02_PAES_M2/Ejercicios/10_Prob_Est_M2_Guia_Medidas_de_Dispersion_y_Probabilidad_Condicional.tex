@@ -1,0 +1,191 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{paes_estilo}
+
+\setencabezadoMdos{PAES M2 \textbar\ Prob. y Est.}{Guía 10: Dispersión y Condicional}
+
+\begin{document}
+
+\portadaMdos{GUÍA DE EJERCICIOS PAES M2 \textbar\ MÓDULO 10}{Medidas de Dispersión y Probabilidad Condicional}{18 ejercicios PAES M2: varianza, desviación estándar, CV, $P(A\mid B)$, Bayes y suficiencia}
+
+\begin{instrucciones}
+Esta guía contiene \textbf{18 ejercicios} estilo PAES M2 dedicados a varianza, desviación estándar, coeficiente de variación y probabilidad condicional / eventos independientes, cerrando con \textbf{3 ítems de Suficiencia de Datos} (incluidos problemas oficiales PAES M2 2026). Revisa tus respuestas en el solucionario separado.
+\end{instrucciones}
+
+\begin{suficienciabox}
+En las preguntas de Suficiencia de Datos no se pide calcular el valor final, sino decidir si los datos del enunciado junto con \textbf{(1)} y/o \textbf{(2)} bastan para responder. Evalúa siempre \textbf{(1)} por sí sola y luego \textbf{(2)} por separado antes de juntarlas.
+\end{suficienciabox}
+
+\seccionMdos{Parte I: Medidas de Dispersión y Propiedades (Preguntas 1 a 7)}
+
+\preguntaMdos{1}{Propuesto \textbar\ Mecanización} Considera el conjunto de datos $\{2,\; 4,\; 6,\; 8\}$. ¿Cuál es el valor exacto de su desviación estándar ($\sigma$)?
+\begin{opcionescols}[4]
+    \item $5$
+    \item $\sqrt{5}$
+    \item $\sqrt{10}$
+    \item $2$
+\end{opcionescols}
+
+\preguntaMdos{2}{Propuesto \textbar\ Resolver Problemas} La desviación estándar de una variable $X$ es $\sigma_X = 3$. Si se define la nueva variable $Y = -2X + 10$, ¿cuáles son respectivamente la desviación estándar ($\sigma_Y$) y la varianza ($\sigma_Y^2$) de $Y$?
+\begin{opcionescols}[4]
+    \item $-6$ y $36$
+    \item $16$ y $256$
+    \item $6$ y $36$
+    \item $6$ y $18$
+\end{opcionescols}
+
+\preguntaMdos{3}{Propuesto \textbar\ Argumentar} Si todos los datos de una muestra de tamaño $5$ son $\{7,\; 7,\; 7,\; 7,\; 7\}$, entonces su desviación estándar es igual a:
+\begin{opcionescols}[4]
+    \item $7$
+    \item $0$
+    \item $1$
+    \item $35$
+\end{opcionescols}
+
+\preguntaMdos{4}{Propuesto \textbar\ Argumentar} Una empresa compara los sueldos de dos departamentos: en \textbf{Finanzas}, el promedio es $\$50.000$ semanales con desviación estándar $\$5.000$; en \textbf{Logística}, el promedio es $\$100.000$ con desviación estándar $\$8.000$. ¿Qué departamento presenta sueldos más homogéneos (menor variabilidad relativa)?
+\begin{opciones}
+    \item Finanzas, porque su desviación estándar absoluta es menor.
+    \item Ambos son igual de homogéneos al tener promedios distintos.
+    \item Finanzas, porque su coeficiente de variación es $0{,}20$.
+    \item Logística, porque su coeficiente de variación ($0{,}08$) es menor que el de Finanzas ($0{,}10$).
+\end{opciones}
+
+\preguntaMdos{5}{Propuesto \textbar\ Mecanización} ¿Cuál es la desviación media del conjunto de datos $\{3,\; 5,\; 6,\; 10\}$?
+\begin{opcionescols}[4]
+    \item $2$
+    \item $4$
+    \item $6$
+    \item $1{,}5$
+\end{opcionescols}
+
+\preguntaMdos{6}{Propuesto \textbar\ Argumentar} A las calificaciones de un curso se les suman exactamente $15$ puntos a todos los estudiantes por igual. ¿Qué ocurre con el rango, la varianza y la desviación estándar respecto a las notas originales?
+\begin{opciones}
+    \item Los tres indicadores aumentan en $15$ unidades.
+    \item El rango no varía, pero la varianza y la desviación estándar aumentan.
+    \item Las tres medidas de dispersión se mantienen exactamente iguales.
+    \item Solo la desviación estándar permanece constante.
+\end{opciones}
+
+\preguntaMdos{7}{Propuesto \textbar\ Representar} Se muestran los diagramas de puntos de dos muestras $M_1 = \{2, 4, 6, 8, 10\}$ y $M_2 = \{5, 6, 6, 6, 7\}$ con igual media $\bar{x} = 6$:
+\begin{center}
+\begin{tikzpicture}[scale=0.78]
+    \draw[thick, ->] (1.2,2.1) -- (10.8,2.1);
+    \foreach \x in {2,4,6,8,10} {\draw (\x,2.0) -- (\x,2.2) node[below=4pt, font=\tiny] {\x}; \fill[m2purple] (\x,2.32) circle (2.5pt);}
+    \node[left, font=\scriptsize\bfseries, m2purple] at (1.1,2.25) {$M_1$:};
+    \draw[thick, ->] (1.2,0.3) -- (10.8,0.3);
+    \foreach \x in {5,6,7} {\draw (\x,0.2) -- (\x,0.4) node[below=4pt, font=\tiny] {\x};}
+    \fill[demreblue] (5,0.52) circle (2.5pt) (6,0.52) circle (2.5pt) (6,0.82) circle (2.5pt) (6,1.12) circle (2.5pt) (7,0.52) circle (2.5pt);
+    \node[left, font=\scriptsize\bfseries, demreblue] at (1.1,0.52) {$M_2$:};
+\end{tikzpicture}
+\end{center}
+Respecto a ambas muestras, es correcto afirmar que:
+\begin{opciones}
+    \item $M_2$ tiene mayor rango y mayor desviación estándar que $M_1$.
+    \item Ambas tienen la misma varianza por compartir idéntica media aritmética.
+    \item La mediana de $M_1$ es estrictamente mayor que la mediana de $M_2$.
+    \item $M_1$ posee mayor rango, mayor varianza y mayor desviación estándar que $M_2$.
+\end{opciones}
+
+\seccionMdos{Parte II: Probabilidad Condicional, Independencia y Bayes (Preguntas 8 a 15)}
+
+\preguntaMdos{8}{Propuesto \textbar\ Mecanización} Para dos sucesos $A$ y $B$ de un experimento aleatorio se sabe que $P(A) = 0{,}5$, $P(B) = 0{,}4$ y $P(A \cap B) = 0{,}2$. ¿Cuál es el valor de la probabilidad condicional $P(A \mid B)$?
+\begin{opcionescols}[4]
+    \item $0{,}2$
+    \item $0{,}5$
+    \item $0{,}4$
+    \item $0{,}8$
+\end{opcionescols}
+
+\par\needspace{15\baselineskip}
+\preguntaMdos{9}{Propuesto \textbar\ Representar} La tabla resume la aprobación de un examen en $100$ estudiantes:
+\begin{center}
+\small
+\begin{tabular}{lccc}
+\toprule
+& \textbf{Aprueba} & \textbf{Reprueba} & \textbf{Total} \\
+\midrule
+\textbf{Mujeres} & $45$ & $15$ & $60$ \\
+\textbf{Hombres} & $25$ & $15$ & $40$ \\
+\textbf{Total} & $70$ & $30$ & $100$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Si se escoge al azar una persona entre quienes \textbf{aprobaron} el examen, ¿cuál es la probabilidad de que sea mujer?
+\begin{opcionescols}[4]
+    \item $\dfrac{9}{14}$
+    \item $\dfrac{9}{20}$
+    \item $\dfrac{3}{4}$
+    \item $\dfrac{7}{10}$
+\end{opcionescols}
+
+\preguntaMdos{10}{Propuesto \textbar\ Mecanización} Se lanza un dado común de $6$ caras. Sabiendo que el resultado obtenido fue un número \textbf{par}, ¿cuál es la probabilidad de que dicho número sea \textbf{primo}?
+\begin{opcionescols}[4]
+    \item $\dfrac{1}{6}$
+    \item $\dfrac{1}{2}$
+    \item $\dfrac{2}{3}$
+    \item $\dfrac{1}{3}$
+\end{opcionescols}
+
+\preguntaMdos{11}{PAES M2 Regular 2026 \textbar\ Resolver Problemas} De acuerdo con una encuesta realizada a $3.000$ personas, $1.830$ de ellas manifiestan estar conformes con una política comunal, mientras que el resto manifiesta no estar conforme. Si se seleccionan al azar dos personas distintas de las encuestadas, ¿cuál es la probabilidad de que \textbf{solo una} de ellas esté conforme?
+\begin{opcionescols}[4]
+    \item $\dfrac{1.830}{3.000}$
+    \item $\dfrac{1.830}{3.000} \cdot \dfrac{1.170}{3.000}$
+    \item $\dfrac{1.830}{3.000} \cdot \dfrac{1.170}{2.999}$
+    \item $\dfrac{3.660}{3.000} \cdot \dfrac{1.170}{2.999}$
+\end{opcionescols}
+
+\preguntaMdos{12}{Propuesto \textbar\ Resolver Problemas} Sean $A$ y $B$ dos eventos independientes tales que $P(A) = 0{,}6$ y $P(B) = 0{,}5$. ¿Cuál es el valor de $P(A \cup B)$?
+\begin{opcionescols}[4]
+    \item $1{,}1$
+    \item $0{,}3$
+    \item $0{,}8$
+    \item $0{,}7$
+\end{opcionescols}
+
+\preguntaMdos{13}{Propuesto \textbar\ Modelar} En una fábrica, la máquina $M_1$ produce el $60\,\%$ de las piezas con un $5\,\%$ de defectuosas, mientras que la máquina $M_2$ produce el $40\,\%$ restante con un $10\,\%$ de defectuosas. Si se selecciona una pieza al azar y resulta ser defectuosa, ¿cuál es la probabilidad de que haya sido fabricada por $M_2$?
+\begin{opcionescols}[4]
+    \item $\dfrac{3}{7}$
+    \item $\dfrac{4}{7}$
+    \item $\dfrac{1}{10}$
+    \item $\dfrac{2}{5}$
+\end{opcionescols}
+
+\preguntaMdos{14}{Propuesto \textbar\ Resolver Problemas} Una urna contiene $4$ bolitas rojas y $6$ azules. Se extrae una bolita sin reposición y luego una segunda. Si se sabe que la primera bolita extraída fue roja, ¿cuál es la probabilidad de que la segunda también sea roja?
+\begin{opcionescols}[4]
+    \item $\dfrac{1}{3}$
+    \item $\dfrac{4}{9}$
+    \item $\dfrac{2}{5}$
+    \item $\dfrac{1}{4}$
+\end{opcionescols}
+
+\preguntaMdos{15}{Propuesto \textbar\ Resolver Problemas} Sabiendo que $P(A \mid B) = 0{,}6$, $P(B) = 0{,}5$ y $P(A) = 0{,}4$, ¿cuál es el valor exacto de $P(B \mid A)$?
+\begin{opcionescols}[4]
+    \item $0{,}30$
+    \item $0{,}50$
+    \item $0{,}75$
+    \item $0{,}48$
+\end{opcionescols}
+
+\seccionMdos{Parte III: Suficiencia de Datos PAES M2 (Preguntas 16 a 18)}
+
+\preguntaMdos{16}{PAES M2 Regular 2026 \textbar\ Argumentar} Se puede determinar que el promedio de un grupo de datos positivos $A$ es mayor que el promedio de un grupo de datos $B$, si se sabe que:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+    \item la varianza de los datos de $A$ es mayor que la varianza de los datos de $B$.
+    \item el grupo de datos $A$ está formado por el triple de cada uno de los datos del grupo $B$.
+\end{enumerate}
+\opcionesSuficiencia
+
+\preguntaMdos{17}{Propuesto \textbar\ Argumentar} Se sabe que la variable $X$ tiene desviación estándar $\sigma_X = 4$. Para la variable transformada $Y = aX + b$, se puede calcular exactamente $\sigma_Y$, si se conoce que:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+    \item $a = -3$
+    \item $b = 12$
+\end{enumerate}
+\opcionesSuficiencia
+
+\preguntaMdos{18}{Propuesto \textbar\ Argumentar} En un curso de $40$ estudiantes se elige uno al azar. Se puede determinar la probabilidad de que el estudiante seleccionado use lentes, dado que es mujer, si se sabe que:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+    \item en el curso hay exactamente $25$ mujeres.
+    \item exactamente $10$ mujeres del curso usan lentes.
+\end{enumerate}
+\opcionesSuficiencia
+
+\end{document}

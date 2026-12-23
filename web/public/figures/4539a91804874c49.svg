@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-34.6 -191.1 297.2 225.1" width="297" height="225" role="img">
+<defs><marker id="arr-4539a91804-334155" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155"/></marker></defs>
+<text x="219.2" y="0.0" fill="#334155" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">Horas</text>
+<path d="M 0.0 -0.0 L 211.3 -0.0" fill="none" stroke="#334155" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-4539a91804-334155)"/>
+<text x="0.0" y="-170.5" fill="#334155" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">Puntaje</text>
+<path d="M 0.0 -0.0 L 0.0 -159.9" fill="none" stroke="#334155" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-4539a91804-334155)"/>
+<text x="28.6" y="13.4" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">1</text>
+<text x="57.1" y="13.4" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">2</text>
+<text x="85.7" y="13.4" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">3</text>
+<text x="114.2" y="13.4" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">4</text>
+<text x="142.8" y="13.4" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">5</text>
+<text x="171.4" y="13.4" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">6</text>
+<text x="199.9" y="13.4" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">7</text>
+<text x="-7.9" y="-28.6" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">10</text>
+<text x="-7.9" y="-57.1" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">20</text>
+<text x="-7.9" y="-85.7" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">30</text>
+<text x="-7.9" y="-114.2" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">40</text>
+<text x="-7.9" y="-142.8" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">50</text>
+<circle cx="28.6" cy="-68.5" r="2.81" fill="#133565" stroke="none" stroke-width="1.1"/>
+<circle cx="57.1" cy="-80.0" r="2.81" fill="#133565" stroke="none" stroke-width="1.1"/>
+<circle cx="85.7" cy="-94.2" r="2.81" fill="#133565" stroke="none" stroke-width="1.1"/>
+<circle cx="114.2" cy="-108.5" r="2.81" fill="#133565" stroke="none" stroke-width="1.1"/>
+<circle cx="142.8" cy="-120.0" r="2.81" fill="#133565" stroke="none" stroke-width="1.1"/>
+<circle cx="171.4" cy="-134.2" r="2.81" fill="#133565" stroke="none" stroke-width="1.1"/>
+<circle cx="28.6" cy="-22.8" r="2.81" fill="#c8431a" stroke="none" stroke-width="1.1"/>
+<circle cx="57.1" cy="-37.1" r="2.81" fill="#c8431a" stroke="none" stroke-width="1.1"/>
+<circle cx="85.7" cy="-42.8" r="2.81" fill="#c8431a" stroke="none" stroke-width="1.1"/>
+<circle cx="114.2" cy="-60.0" r="2.81" fill="#c8431a" stroke="none" stroke-width="1.1"/>
+<circle cx="142.8" cy="-68.5" r="2.81" fill="#c8431a" stroke="none" stroke-width="1.1"/>
+<circle cx="171.4" cy="-82.8" r="2.81" fill="#c8431a" stroke="none" stroke-width="1.1"/>
+</svg>

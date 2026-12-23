@@ -1,0 +1,183 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{paes_estilo}
+
+\setencabezado{PAES M1 \textbar\ Álgebra y Funciones}{Módulo 05: Ecuaciones, Inecuaciones y Sistemas 2x2}
+
+\begin{document}
+
+\portadaMuno{PAES M1 -- Eje Álgebra y Funciones \textbar\ Clases 09 y 10}{Ecuaciones, Inecuaciones y Sistemas $2\times 2$}{Despeje limpio, intervalos reales y resolución estratégica por reducción}
+
+\seccionMuno{Clase 9: Ecuaciones e Inecuaciones Lineales}
+
+\begin{estratega}
+En ecuaciones e inecuaciones de primer grado, casi ningún error viene de no saber despejar, sino de \textbf{signos negativos olvidados}, denominadores mal eliminados o respuestas absurdas que ignoran el contexto real. Aplica siempre dos escudos: el \textbf{aniquilador de fracciones (MCM)} y el \textbf{filtro de la realidad}.
+\end{estratega}
+
+\begin{definicion}{1. Ecuaciones de Primer Grado y Técnica del MCM}
+Una \textbf{ecuación lineal} de primer grado tiene la forma reducida $ax + b = 0$ ($a \neq 0$). Para despejar $x$ sin errores:
+\begin{enumerate}
+    \item \textbf{Aniquilador de denominadores:} Multiplica toda la ecuación (cada término a ambos lados del signo igual) por el Mínimo Común Múltiplo (MCM) de los denominadores para trabajar únicamente con enteros.
+    \item \textbf{Incógnita con coeficiente positivo:} Mueve los términos con $x$ hacia el lado donde el coeficiente quede positivo (ej.: en $4x - 7 = 9x + 8$, lleva las $x$ a la derecha: $-15 = 5x \implies x = -3$).
+    \item \textbf{Ecuaciones sin solución o con infinitas soluciones:}
+    \begin{itemize}
+        \item Si al despejar las $x$ desaparecen y queda una \textbf{identidad verdadera} ($6 = 6$), existen \textbf{infinitas soluciones} ($S = \mathbb{R}$).
+        \item Si queda una \textbf{contradicción falsa} ($0 = 5$), \textbf{no existe solución} ($S = \emptyset$).
+    \end{itemize}
+\end{enumerate}
+\end{definicion}
+
+\begin{definicion}{2. Inecuaciones Lineales e Intervalos en Chile}
+Una \textbf{inecuación} reemplaza el signo $=$ por $<, >, \le$ o $\ge$. Sus soluciones forman subconjuntos continuos llamados \textbf{intervalos reales}. En la PAES se utiliza la notación francesa de corchetes:
+\begin{itemize}
+    \item \textbf{Corchete hacia adentro} $[a, b]$ o punto \textbf{relleno} ($\bullet$): el extremo \textbf{sí está incluido} ($\le$ o $\ge$).
+    \item \textbf{Corchete hacia afuera} $]a, b[$ o punto \textbf{abierto} ($\circ$): el extremo \textbf{no está incluido} ($<$ o $>$). En $\pm\infty$ el corchete va siempre abierto: $]-\infty, 4]$.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+    % Recta superior: x > -2 => ]-2, +inf[
+    \draw[<->, thick, darkgray] (-4.2,1.2) -- (4.2,1.2);
+    \draw[ultra thick, demreblue, ->] (-1.5,1.2) -- (4.1,1.2);
+    \draw[fill=white, draw=demreblue, very thick] (-1.5,1.2) circle (3pt);
+    \node[below=5pt, font=\footnotesize] at (-1.5,1.2) {$-2$};
+    \node[right, font=\footnotesize\bfseries, demreblue] at (4.35,1.2) {$x > -2 \;\equiv\; ]-2, +\infty[$};
+
+    % Recta inferior: x <= 3 => ]-inf, 3]
+    \draw[<->, thick, darkgray] (-4.2,0) -- (4.2,0);
+    \draw[ultra thick, softgreen!85!black, ->] (2.0,0) -- (-4.1,0);
+    \filldraw[softgreen!85!black] (2.0,0) circle (3pt);
+    \node[below=5pt, font=\footnotesize] at (2.0,0) {$3$};
+    \node[right, font=\footnotesize\bfseries, softgreen!85!black] at (4.35,0) {$x \le 3 \;\equiv\; ]-\infty, 3]$};
+\end{tikzpicture}
+\end{center}
+\end{definicion}
+
+\begin{demretip}[La Regla de Oro del Signo Negativo y Traducción PAES]
+\begin{itemize}
+    \item \textbf{Cambio de sentido:} Cuando multiplicas o divides ambos lados de una desigualdad por un \textbf{número negativo}, el signo de la desigualdad \textbf{se da vuelta obligatoriamente}:
+    \[
+        -3x \le 12 \;\xrightarrow{\div(-3)}\; x \ge -4.
+    \]
+    \item \textbf{Diccionario clave:} «como máximo $K$» o «no supera a $K$» equivale a $\mathbf{\le K}$; «a lo menos $K$» o «como mínimo $K$» equivale a $\mathbf{\ge K}$.
+    \item \textbf{Filtro de la realidad:} Si $x$ representa personas, cajas o viajes completos y $x \le 4{,}85$, el máximo entero válido es $\mathbf{4}$ (¡no aproximes a $5$ porque superaría el límite!).
+\end{itemize}
+\end{demretip}
+
+\begin{ejemplo}{1. Ecuación fraccionaria con el «aniquilador» MCM}
+Resuelve la ecuación $\dfrac{x + 1}{2} - \dfrac{x - 2}{3} = 4$.
+\begin{align*}
+    6\cdot\frac{x+1}{2} - 6\cdot\frac{x-2}{3} &= 6\cdot 4 && \text{(multiplica por } \text{MCM}(2,3) = 6\text{)} \\
+    3(x + 1) - 2(x - 2) &= 24 \\
+    3x + 3 - 2x + 4 &= 24 && \text{(cuida } -2(-2) = +4\text{)} \\
+    x + 7 &= 24 \implies x = \mathbf{17}.
+\end{align*}
+\end{ejemplo}
+
+\begin{ejemplo}{2. Inecuación lineal con inversión de signo y recta numérica}
+Determina el conjunto solución de $5 - 2x \le 11$ y represéntalo gráficamente.
+\begin{align*}
+    5 - 2x &\le 11 \\
+    -2x &\le 6 \\
+    x &\ge \frac{6}{-2} \implies x \ge -3 \quad\equiv\quad \mathbf{[-3, +\infty[}. && \text{(invierte } \le \text{ al dividir por } -2\text{)}
+\end{align*}
+\begin{center}
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+    \draw[<->, thick, darkgray] (-4.5,0) -- (3.5,0);
+    \draw[ultra thick, demreblue, ->] (-2.0,0) -- (3.4,0);
+    \filldraw[demreblue] (-2.0,0) circle (2.8pt);
+    \node[below=4pt, font=\footnotesize\bfseries] at (-2.0,0) {$-3$};
+    \draw[darkgray] (0,-0.1) -- (0,0.1) node[below=4pt, font=\footnotesize] {$0$};
+\end{tikzpicture}
+\end{center}
+\end{ejemplo}
+
+\begin{ejemplo}{3. Desigualdad en contexto real (Filtro de la realidad)}
+Un servicio técnico cobra $\$8.000$ de base más $\$3.500$ por cada hora completa de trabajo. Si dispones de un presupuesto máximo de $\$25.000$, ¿cuántas horas enteras como máximo puedes contratar?
+\begin{align*}
+    8.000 + 3.500h &\le 25.000 \\
+    3.500h &\le 17.000 \implies h \le \frac{170}{35} = \frac{34}{7} \approx 4{,}86.
+\end{align*}
+Como $5$ horas cuestan $\$25.500$ (excede el presupuesto), puedes contratar como máximo $\mathbf{4\text{ horas}}$ completas.
+\end{ejemplo}
+
+\newpage
+\seccionMuno{Clase 10: Sistemas de Ecuaciones $2 \times 2$}
+
+\begin{estratega}
+Un sistema $2 \times 2$ representa \textbf{dos líneas rectas en el plano cartesiano} que buscan su punto de cruce $(x, y)$. En PAES M1, el método más veloz es la \textbf{reducción} (igualar coeficientes opuestos para sumar y eliminar una variable al instante). Y si el enunciado te pregunta por $x + y$ o $x - y$, ¡muchas veces puedes sumar o restar las ecuaciones directamente sin hallar $x$ ni $y$!
+\end{estratega}
+
+\begin{definicion}{1. Métodos de Resolución y Casos Gráficos en M1}
+Dado el sistema lineal:
+\[
+\begin{cases}
+a_1 x + b_1 y = c_1 \\
+a_2 x + b_2 y = c_2
+\end{cases}
+\]
+\begin{itemize}
+    \item \textbf{Método de Reducción (Recomendado):} Multiplica una o ambas ecuaciones por números convenientes hasta que una misma incógnita quede con coeficientes opuestos (ej. $+6y$ y $-6y$), luego suma verticalmente ambas ecuaciones.
+    \item \textbf{Interpretación Geométrica (Rectas en el plano):}
+    \begin{enumerate}
+        \item \textbf{Solución única $(x_0, y_0)$:} Las rectas se cruzan en un solo punto (tienen distinta pendiente).
+        \item \textbf{Sin solución (incompatible):} Las rectas son \textbf{paralelas no coincidentes}; los coeficientes de $x$ e $y$ son proporcionales, pero los términos libres no (ej. $2x+3y=8$ y $4x+6y=10$).
+        \item \textbf{Infinitas soluciones:} Son la \textbf{misma recta} (una ecuación es múltiplo exacto de la otra en todos sus coeficientes).
+    \end{enumerate}
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.58\linewidth, height=4.5cm,
+    axis lines=middle,
+    xlabel={$x$}, ylabel={$y$},
+    xlabel style={at={(ticklabel* cs:1.01)}, anchor=west, font=\footnotesize},
+    ylabel style={at={(ticklabel* cs:1.01)}, anchor=south, font=\footnotesize},
+    xmin=-0.8, xmax=5.8, ymin=-1.5, ymax=5.5,
+    xtick={1,2,3,4,5}, ytick={-1,1,2,3,4,5},
+    grid=both, grid style={line width=0.2pt, draw=gray!25},
+    legend style={at={(0.98,0.97)}, anchor=north east, font=\scriptsize, draw=bordergray, fill=white},
+    clip=false
+]
+\addplot[domain=-0.4:5.4, very thick, demreblue] {5 - x};
+\addlegendentry{$x + y = 5$}
+\addplot[domain=0:4.6, very thick, estrategaorange] {x - 1};
+\addlegendentry{$x - y = 1$}
+\addplot[only marks, mark=*, mark size=2.8pt, softgreen!85!black] coordinates {(3,2)};
+\draw[dashed, gray] (3,0) -- (3,2) -- (0,2);
+\node[above=4pt, font=\footnotesize\bfseries, softgreen!90!black] at (axis cs:3,2.2) {Solución $(3, 2)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{definicion}
+
+\begin{atajo}[El Golpe Directo en Sistemas Simétricos]
+Si te piden $x + y$ en un sistema como $\begin{cases} 5x + 2y = 19 \\ 2x + 5y = 16 \end{cases}$, no despejes $x$ ni $y$ por separado. Suma ambas ecuaciones directamente:
+\[
+    (5x + 2x) + (2y + 5y) = 19 + 16 \implies 7x + 7y = 35 \implies 7(x+y) = 35 \implies x + y = \mathbf{5}.
+\]
+\end{atajo}
+
+\begin{ejemplo}{1. Reducción paso a paso eliminando la incógnita más fácil}
+Resuelve el sistema $\begin{cases} 3x + 2y = 13 \\ 2x - y = 4 \end{cases}$ y calcula el valor de $x + y$.
+\begin{align*}
+    \begin{cases} 3x + 2y = 13 \\ 4x - 2y = 8 \end{cases}
+    &\quad\Longrightarrow\quad 7x = 21 \implies x = 3 && \text{(multiplica ec. 2 por } 2 \text{ y suma)} \\
+    2(3) - y &= 4 \implies y = 2 \\
+    x + y &= 3 + 2 = \mathbf{5}.
+\end{align*}
+\end{ejemplo}
+
+\begin{ejemplo}{2. Problema clásico PAES de puntaje en ensayos}
+Un test tiene $30$ preguntas. Se otorgan $4$ puntos por cada respuesta correcta y se descuenta $1$ punto por cada incorrecta o en blanco. Si un alumno respondió todo y obtuvo $70$ puntos, ¿cuántas correctas tuvo?
+\begin{align*}
+    \begin{cases} C + I = 30 \\ 4C - I = 70 \end{cases}
+    &\quad\Longrightarrow\quad 5C = 100 \implies C = \mathbf{20\text{ respuestas correctas}} && \text{(sumando ambas ecuaciones)}.
+\end{align*}
+\end{ejemplo}
+
+\begin{puenteMdos}{Módulo 03 M2: Análisis de Soluciones en Sistemas $2 \times 2$}
+En PAES M1 aprendiste a resolver sistemas $2 \times 2$ con coeficientes numéricos conocidos y a identificar su intersección gráfica. En el \textbf{Módulo 03 M2}, darás el paso hacia el análisis algebraico de parámetros literales ($k, a, c$), determinando qué condiciones hacen que un sistema tenga \textbf{solución única} ($\frac{a_1}{a_2} \neq \frac{b_1}{b_2}$), \textbf{infinitas soluciones} ($\frac{a_1}{a_2} = \frac{b_1}{b_2} = \frac{c_1}{c_2}$) o \textbf{ninguna solución} ($\frac{a_1}{a_2} = \frac{b_1}{b_2} \neq \frac{c_1}{c_2}$).
+\end{puenteMdos}
+
+\end{document}

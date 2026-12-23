@@ -1,0 +1,313 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{paes_estilo}[2026/11/24 Estilo unificado PAES M1 y M2]
+
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[T1]{fontenc}
+\RequirePackage{lmodern}
+\RequirePackage[spanish,es-nodecimaldot,es-tabla]{babel}
+\spanishplainpercent
+\RequirePackage{amsmath,amssymb,amsfonts,mathtools}
+\RequirePackage[letterpaper,margin=1.85cm,top=2.25cm,bottom=2.05cm,headheight=24pt]{geometry}
+\RequirePackage{tikz}
+\usetikzlibrary{babel,calc,patterns,arrows.meta,decorations.pathreplacing,angles,quotes,shapes.geometric,positioning,backgrounds}
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\RequirePackage{xcolor}
+\RequirePackage{enumitem}
+\RequirePackage{fancyhdr}
+\RequirePackage{booktabs}
+\RequirePackage{array}
+\RequirePackage{colortbl}
+\RequirePackage{multirow}
+\RequirePackage{makecell}
+\RequirePackage{multicol}
+\RequirePackage{cancel}
+\RequirePackage{microtype}
+\RequirePackage{float}
+\RequirePackage{needspace}
+\RequirePackage{hyperref}
+
+% ============================================================================
+% Paleta institucional PAES (contraste WCAG y coherencia M1 / M2)
+% ============================================================================
+\definecolor{demreblue}{RGB}{14, 53, 101}
+\definecolor{demrecyan}{RGB}{0, 128, 185}
+\definecolor{estrategaorange}{RGB}{217, 83, 15}
+\definecolor{alertred}{RGB}{185, 35, 38}
+\definecolor{softgreen}{RGB}{28, 135, 75}
+\definecolor{m2purple}{RGB}{102, 36, 145}
+\definecolor{softgray}{RGB}{245, 247, 250}
+\definecolor{darkgray}{RGB}{55, 60, 68}
+\definecolor{bordergray}{RGB}{210, 218, 228}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=demreblue,
+    urlcolor=demrecyan,
+    citecolor=softgreen
+}
+
+% Ajuste global de parrafos y listas
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist[itemize]{leftmargin=1.4em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=2pt,topsep=3pt}
+
+% ============================================================================
+% Encabezado y pie de pagina
+% ============================================================================
+\pagestyle{fancy}
+\fancyhf{}
+\cfoot{\small\color{darkgray}\thepage}
+\renewcommand{\headrulewidth}{0.7pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{bordergray}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{bordergray}\leaders\hrule height \footrulewidth\hfill}}
+
+\newcommand{\setencabezado}[2]{%
+    \lhead{\small\textit{\color{darkgray}#1}}%
+    \rhead{\small\textbf{\color{demreblue}#2}}%
+}
+
+\newcommand{\setencabezadoMdos}[2]{%
+    \lhead{\small\textit{\color{darkgray}#1}}%
+    \rhead{\small\textbf{\color{m2purple}#2}}%
+}
+
+% ============================================================================
+% Portadas / Encabezados superiores limpios (aptos para impresion)
+% ============================================================================
+\newcommand{\portadaMuno}[3]{%
+    \thispagestyle{plain}%
+    \begin{tcolorbox}[enhanced,blanker,borderline west={3.5pt}{0pt}{demreblue},%
+        left=4.5mm,right=2mm,top=1mm,bottom=1.5mm,before skip=0pt,after skip=2mm]
+        {\footnotesize\bfseries\color{demreblue}\MakeUppercase{#1}}\\[1.5mm]
+        {\LARGE\bfseries\color{demreblue!85!black}#2}\\[2mm]
+        {\small\itshape\color{darkgray}#3}
+    \end{tcolorbox}
+    \vspace{2mm}
+    {\color{demreblue!30}\hrule height 0.7pt}
+    \vspace{4mm}
+}
+
+\newcommand{\portadaMdos}[3]{%
+    \thispagestyle{plain}%
+    \begin{tcolorbox}[enhanced,blanker,borderline west={3.5pt}{0pt}{m2purple},%
+        left=4.5mm,right=2mm,top=1mm,bottom=1.5mm,before skip=0pt,after skip=2mm]
+        {\footnotesize\bfseries\color{m2purple}\MakeUppercase{#1}}\\[1.5mm]
+        {\LARGE\bfseries\color{m2purple!85!black}#2}\\[2mm]
+        {\small\itshape\color{darkgray}#3}
+    \end{tcolorbox}
+    \vspace{2mm}
+    {\color{m2purple!30}\hrule height 0.7pt}
+    \vspace{4mm}
+}
+
+% ============================================================================
+% Bloques pedagogicos para Clases (cajas sutiles solo en definiciones/alertas)
+% ============================================================================
+\newtcolorbox{estratega}[1][Mentalidad del Estratega PAES]{%
+    enhanced,breakable,blanker,
+    borderline west={1.6pt}{0pt}{darkgray!45},
+    left=3.5mm,right=1mm,
+    before skip=6pt,after skip=8pt,
+    title={#1},
+    fonttitle=\small\bfseries,coltitle=darkgray,
+    bottomtitle=1.5pt
+}
+
+\newtcolorbox{definicion}[1]{%
+    enhanced,breakable,
+    colback=softgray!75,
+    colframe=bordergray,
+    boxrule=0.45pt,
+    borderline west={2.5pt}{0pt}{demreblue},
+    arc=1mm,
+    left=3.5mm,right=3.5mm,top=1.5mm,bottom=2.5mm,
+    before skip=8pt,after skip=8pt,
+    title={#1},
+    fonttitle=\bfseries,coltitle=demreblue,
+    colbacktitle=softgray!75,
+    toptitle=2mm,bottomtitle=0.5mm,titlerule=0pt
+}
+
+\newtcolorbox{atajo}[1][Atajo y Táctica Óptima PAES]{%
+    enhanced,breakable,blanker,
+    borderline west={1.6pt}{0pt}{demreblue!55},
+    left=3.5mm,right=1mm,
+    before skip=7pt,after skip=8pt,
+    title={#1},
+    fonttitle=\bfseries,coltitle=demreblue,
+    bottomtitle=2pt
+}
+
+\newtcolorbox{demretip}[1][Alerta DEMRE: Trampa Frecuente]{%
+    enhanced,breakable,
+    colback=alertred!3,
+    colframe=alertred!22,
+    boxrule=0.45pt,
+    borderline west={2.5pt}{0pt}{alertred},
+    arc=1mm,
+    left=3.5mm,right=3.5mm,top=1.5mm,bottom=2.5mm,
+    before skip=8pt,after skip=8pt,
+    title={#1},
+    fonttitle=\bfseries\small,coltitle=alertred!90!black,
+    colbacktitle=alertred!3,
+    toptitle=2mm,bottomtitle=0.5mm,titlerule=0pt
+}
+
+\newenvironment{ejemplo}[1]{%
+    \par\needspace{5\baselineskip}%
+    \vspace{6pt}%
+    \noindent{\color{demreblue}\bfseries Ejemplo — #1}\par\vspace{2pt}%
+    \ignorespaces
+}{%
+    \par\vspace{3pt}%
+    {\color{bordergray}\hrule height 0.4pt}%
+    \vspace{6pt}%
+}
+
+\newtcolorbox{puenteMdos}[1]{%
+    enhanced,breakable,
+    colback=m2purple!3,
+    colframe=m2purple!22,
+    boxrule=0.45pt,
+    borderline west={2.5pt}{0pt}{m2purple},
+    arc=1mm,
+    left=3.5mm,right=3.5mm,top=1.5mm,bottom=2.5mm,
+    before skip=10pt,after skip=8pt,
+    title={Puente a PAES M2 — #1},
+    fonttitle=\bfseries\small,coltitle=m2purple,
+    colbacktitle=m2purple!3,
+    toptitle=2mm,bottomtitle=0.5mm,titlerule=0pt
+}
+
+% ============================================================================
+% Bloques para Guias de Ejercicios y Solucionarios (limpios en blanco)
+% ============================================================================
+\newtcolorbox{instrucciones}{%
+    enhanced,
+    colback=softgray!60,
+    colframe=bordergray,
+    boxrule=0.45pt,
+    borderline west={2.2pt}{0pt}{demreblue!75},
+    arc=1mm,
+    left=3.5mm,right=3.5mm,top=1.5mm,bottom=2mm,
+    before skip=6pt,after skip=8pt,
+    title={Instrucciones de Trabajo},
+    fonttitle=\bfseries\small,coltitle=demreblue,
+    colbacktitle=softgray!60,
+    toptitle=2mm,bottomtitle=0.5mm,titlerule=0pt
+}
+
+\newtcolorbox{suficienciabox}{%
+    enhanced,breakable,
+    colback=m2purple!3,
+    colframe=m2purple!22,
+    boxrule=0.45pt,
+    borderline west={2.2pt}{0pt}{m2purple},
+    arc=1mm,
+    left=3.5mm,right=3.5mm,top=1.5mm,bottom=2mm,
+    before skip=6pt,after skip=8pt,
+    title={¿Cómo responder Suficiencia de Datos? (Exclusivo PAES M2)},
+    fonttitle=\bfseries\small,coltitle=m2purple,
+    colbacktitle=m2purple!3,
+    toptitle=2mm,bottomtitle=0.5mm,titlerule=0pt
+}
+
+\newcommand{\metadatosol}[2]{%
+    \noindent{\footnotesize\color{darkgray}\textbf{Habilidad:} #1 \textbar\ \textbf{Fuente:} #2}\par\vspace{3pt}\ignorespaces
+}
+
+\newenvironment{solucion}[2]{%
+    \par\needspace{6\baselineskip}%
+    \vspace{6pt}%
+    \noindent{\color{demreblue}\bfseries Pregunta #1}\hfill{\color{demreblue}\bfseries Alternativa correcta: #2}\par\vspace{1.5pt}%
+    {\color{demreblue!30}\hrule height 0.5pt}%
+    \vspace{4pt}\ignorespaces
+}{%
+    \par\vspace{6pt}%
+}
+
+\newenvironment{solucionMdos}[2]{%
+    \par\needspace{6\baselineskip}%
+    \vspace{6pt}%
+    \noindent{\color{m2purple}\bfseries Pregunta #1}\hfill{\color{m2purple}\bfseries Alternativa correcta: #2}\par\vspace{1.5pt}%
+    {\color{m2purple!30}\hrule height 0.5pt}%
+    \vspace{4pt}\ignorespaces
+}{%
+    \par\vspace{6pt}%
+}
+
+% Etiquetas discretas para preguntas y metadata (sin relleno)
+\newcommand{\etiqueta}[1]{%
+    {\footnotesize\color{darkgray}[#1]}%
+}
+
+\newcommand{\etiquetaMdos}[1]{%
+    {\footnotesize\color{darkgray}[#1]}%
+}
+
+\newcommand{\habilidad}[1]{%
+    {\footnotesize\color{darkgray}[#1]}%
+}
+
+\newcommand{\pregunta}[2]{%
+    \par\needspace{6\baselineskip}%
+    \vspace{5pt}%
+    \noindent\textbf{\color{demreblue}#1.}\;\,{\footnotesize\color{darkgray}[#2]}\quad\ignorespaces
+}
+
+\newcommand{\preguntaMdos}[2]{%
+    \par\needspace{6\baselineskip}%
+    \vspace{5pt}%
+    \noindent\textbf{\color{m2purple}#1.}\;\,{\footnotesize\color{darkgray}[#2]}\quad\ignorespaces
+}
+
+% Alternativas en 1, 2 o 4 columnas limpias
+\newenvironment{opciones}{%
+    \begin{enumerate}[label=\textbf{\Alph*)},leftmargin=1.8em,itemsep=2pt,topsep=4pt]%
+}{\end{enumerate}}
+
+\newenvironment{opcionescols}[1][2]{%
+    \begin{multicols}{#1}%
+    \begin{enumerate}[label=\textbf{\Alph*)},leftmargin=1.6em,itemsep=2pt,topsep=2pt]%
+}{\end{enumerate}\end{multicols}}
+
+% Tabla de alternativas de Suficiencia de Datos
+\newcommand{\opcionesSuficiencia}{%
+    \begin{opciones}
+        \item (1) por sí sola
+        \item (2) por sí sola
+        \item Ambas juntas, (1) y (2)
+        \item Cada una por sí sola, (1) ó (2)
+        \item Se requiere información adicional
+    \end{opciones}
+}
+
+% Secciones con estilo limpio
+\newcommand{\seccionMuno}[1]{%
+    \vspace{4pt}%
+    \section*{\color{demreblue}#1}%
+    \vspace{-4pt}%
+    {\color{demreblue!35}\hrule height 1pt}%
+    \vspace{4pt}%
+}
+
+\newcommand{\seccionMdos}[1]{%
+    \vspace{4pt}%
+    \section*{\color{m2purple}#1}%
+    \vspace{-4pt}%
+    {\color{m2purple!35}\hrule height 1pt}%
+    \vspace{4pt}%
+}
+
+% Operadores y simbolos habituales en Chile
+\DeclareMathOperator{\sen}{sen}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\I}{\mathbb{I}}

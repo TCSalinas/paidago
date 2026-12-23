@@ -1,0 +1,253 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{paes_estilo}
+
+\setencabezado{PAES M1 \textbar\ Álgebra y Funciones}{Guía 04: Razones y Proporcionalidad}
+
+\begin{document}
+
+\portadaMuno{EJERCICIOS PROPUESTOS PAES M1 \textbar\ MÓDULO 04}{Razones, Proporciones y Proporcionalidad}{20 ejercicios progresivos: constante k, escalas, gráficos y preguntas oficiales DEMRE}
+
+\begin{instrucciones}
+Resuelve sin calculadora aplicando el método de la constante $k$, diferenciando con claridad cuándo las variables mantienen un cociente constante ($\frac{y}{x} = k$, directa) o un producto constante ($x\cdot y = k$, inversa). Las soluciones completas están en el solucionario separado del Módulo 04.
+\end{instrucciones}
+
+\seccionMuno{Parte I: Razones, Proporciones y Método de la Constante $k$ (Clase 7)}
+
+\pregunta{1}{Propuesto \textbar\ Mecanización} En una caja hay $18$ lápices azules y $24$ lápices rojos. ¿Cuál es la razón simplificada entre la cantidad de lápices azules y el \textbf{total} de lápices de la caja?
+\begin{opcionescols}[4]
+    \item $3 : 4$
+    \item $3 : 7$
+    \item $4 : 7$
+    \item $4 : 3$
+\end{opcionescols}
+
+\pregunta{2}{Propuesto \textbar\ Mecanización} Si se cumple la proporción $\dfrac{x}{12} = \dfrac{15}{20}$, ¿cuál es el valor de $x$?
+\begin{opcionescols}[4]
+    \item $6$
+    \item $8$
+    \item $9$
+    \item $16$
+\end{opcionescols}
+
+\pregunta{3}{Oficial DEMRE \textbar\ Forma 4828313} Una familia posee tres perros como mascotas, cuyas masas están en razón $7 : 2 : 5$. Si sus masas suman en total $42\text{ kg}$, ¿cuál es la masa del perro más ligero?
+\begin{opcionescols}[4]
+    \item $3\text{ kg}$
+    \item $6\text{ kg}$
+    \item $9\text{ kg}$
+    \item $12\text{ kg}$
+\end{opcionescols}
+
+\pregunta{4}{Propuesto \textbar\ Mecanización} Ana y Beto se reparten $\$56.000$ en razón $3 : 5$. ¿Cuánto dinero \textbf{más} recibe Beto que Ana?
+\begin{opcionescols}[4]
+    \item $\$14.000$
+    \item $\$21.000$
+    \item $\$28.000$
+    \item $\$35.000$
+\end{opcionescols}
+
+\pregunta{5}{Oficial DEMRE \textbar\ PAES Invierno 2027} Martina revisa un mapa para realizar un viaje por una calle recta. El trayecto entre ambos puntos mide $22\text{ cm}$ en el mapa, donde $2\text{ cm}$ equivalen a $200\text{ m}$ reales.
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+    \filldraw[fill=softgray, draw=bordergray, rounded corners=2pt] (0,0) rectangle (7.4,1.25);
+    \draw[demreblue, very thick] (0.9,0.62) -- (6.5,0.62);
+    \filldraw[demreblue] (0.9,0.62) circle (2.5pt) node[above=3pt, font=\footnotesize\bfseries] {Inicio};
+    \filldraw[estrategaorange] (6.5,0.62) circle (2.5pt) node[above=3pt, font=\footnotesize\bfseries] {Destino};
+    \node[below=3pt, font=\footnotesize\bfseries, demreblue] at (3.7,0.62) {$22\text{ cm}$ en el mapa};
+\end{tikzpicture}
+\end{center}
+¿Cuál es la distancia real que debe recorrer Martina?
+\begin{opcionescols}[4]
+    \item $400\text{ m}$
+    \item $1.100\text{ m}$
+    \item $2.200\text{ m}$
+    \item $4.400\text{ m}$
+\end{opcionescols}
+
+\pregunta{6}{Oficial DEMRE \textbar\ PAES Invierno 2027} Una receta para preparar postre de frutilla indica que por cada $500\text{ g}$ de frutilla se deben usar $200\text{ g}$ de azúcar. Si una persona utilizará $100\text{ g}$ más de frutilla de lo indicado en la receta, ¿cuántos gramos de azúcar en total debe usar para mantener la proporción?
+\begin{opcionescols}[4]
+    \item $100$
+    \item $140$
+    \item $240$
+    \item $300$
+\end{opcionescols}
+
+\pregunta{7}{Propuesto \textbar\ Resolver Problemas} Las edades actuales de dos hermanos están en razón $2 : 5$. Si dentro de $6$ años sus edades sumarán $40$ años, ¿cuál es la edad actual del hermano mayor?
+\begin{opcionescols}[4]
+    \item $8\text{ años}$
+    \item $14\text{ años}$
+    \item $16\text{ años}$
+    \item $20\text{ años}$
+\end{opcionescols}
+
+\pregunta{8}{Propuesto \textbar\ Resolver Problemas} En un encuentro escolar, la razón entre estudiantes de 3° medio ($A$) y 4° medio ($B$) es $A : B = 2 : 3$, mientras que la razón entre estudiantes de 4° medio ($B$) y egresados ($C$) es $B : C = 4 : 5$. Si asisten $16$ estudiantes de 3° medio, ¿cuántos egresados asisten?
+\begin{opcionescols}[4]
+    \item $24$
+    \item $30$
+    \item $32$
+    \item $40$
+\end{opcionescols}
+
+\pregunta{9}{Oficial DEMRE \textbar\ PAES Invierno 2027} Josefa y Francisca asistieron a un festival juvenil cuya entrada cuesta $\$20.000$ por persona, donde además se venden chapitas a $\$500$ cada una. Josefa gastó $\$30.000$ en total entre su entrada y sus chapitas, y por cada $5$ chapitas que compró Francisca, Josefa compró $4$. ¿Cuánto dinero gastó Francisca solo en chapitas?
+\begin{opcionescols}[4]
+    \item $\$12.500$
+    \item $\$37.500$
+    \item $\$42.500$
+    \item $\$62.500$
+\end{opcionescols}
+
+\pregunta{10}{Propuesto \textbar\ Modelar} Los ángulos interiores de un triángulo están en razón $2 : 3 : 4$. ¿Cuánto mide el ángulo exterior adyacente al ángulo interior más pequeño?
+\begin{opcionescols}[4]
+    \item $40^\circ$
+    \item $100^\circ$
+    \item $120^\circ$
+    \item $140^\circ$
+\end{opcionescols}
+
+\seccionMuno{Parte II: Proporcionalidad Directa, Inversa y Gráficos (Clase 8)}
+
+\pregunta{11}{Propuesto \textbar\ Mecanización} La siguiente tabla registra valores correspondientes de dos variables inversamente proporcionales $A$ y $B$:
+\begin{center}
+\small
+\begin{tabular}{lccc}
+\toprule
+$A$ & $4$ & $6$ & $12$ \\
+\midrule
+$B$ & $15$ & $p$ & $5$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+¿Cuál es el valor de $p$?
+\begin{opcionescols}[4]
+    \item $8$
+    \item $10$
+    \item $12{,}5$
+    \item $22{,}5$
+\end{opcionescols}
+
+\pregunta{12}{Oficial DEMRE \textbar\ Forma 4828313} Las magnitudes $X$ e $Y$ son directamente proporcionales. Si uno de los valores de la magnitud $X$ aumenta al doble, ¿qué debe ocurrir con el valor correspondiente de $Y$ para que la constante de proporcionalidad no cambie?
+\begin{opcionescols}[2]
+    \item Aumentar al doble
+    \item Disminuir a la mitad
+    \item Mantenerse constante
+    \item Aumentar en $4$ unidades
+\end{opcionescols}
+
+\pregunta{13}{Oficial DEMRE \textbar\ Forma 4828313} Una repostera prepara galletas con una receta que exige $200\text{ g}$ de chocolate por cada $1.000\text{ g}$ de mezcla base. Si prepara una porción proporcional de $2.250\text{ g}$, ¿cuántos gramos de chocolate debe agregar?
+\begin{opcionescols}[4]
+    \item $250$
+    \item $300$
+    \item $400$
+    \item $450$
+\end{opcionescols}
+
+\pregunta{14}{Propuesto \textbar\ Representar} ¿Cuál de los siguientes gráficos en el primer cuadrante ($x, y > 0$) puede representar dos magnitudes \textbf{inversamente proporcionales}?
+\begin{center}
+\begin{tikzpicture}[scale=0.72]
+\begin{scope}[shift={(0,0)}]
+    \node[font=\small\bfseries] at (1.3,-0.55) {A)};
+    \draw[->, thick] (0,0) -- (2.9,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, thick] (0,0) -- (0,2.3) node[above, font=\scriptsize] {$y$};
+    \draw[very thick, demreblue] (0,0) -- (2.3,1.9);
+\end{scope}
+\begin{scope}[shift={(4.3,0)}]
+    \node[font=\small\bfseries] at (1.3,-0.55) {B)};
+    \draw[->, thick] (0,0) -- (2.9,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, thick] (0,0) -- (0,2.3) node[above, font=\scriptsize] {$y$};
+    \draw[very thick, demreblue] (0,0.65) -- (2.4,2.0);
+\end{scope}
+\begin{scope}[shift={(8.6,0)}]
+    \node[font=\small\bfseries] at (1.3,-0.55) {C)};
+    \draw[->, thick] (0,0) -- (2.9,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, thick] (0,0) -- (0,2.3) node[above, font=\scriptsize] {$y$};
+    \draw[very thick, demrecyan, domain=0.45:2.6, samples=60] plot (\x, {0.90/\x});
+\end{scope}
+\begin{scope}[shift={(12.9,0)}]
+    \node[font=\small\bfseries] at (1.3,-0.55) {D)};
+    \draw[->, thick] (0,0) -- (2.9,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, thick] (0,0) -- (0,2.3) node[above, font=\scriptsize] {$y$};
+    \draw[very thick, demreblue] (0,1.9) -- (2.4,0);
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{opcionescols}[4]
+    \item Gráfico A
+    \item Gráfico B
+    \item Gráfico C
+    \item Gráfico D
+\end{opcionescols}
+
+\pregunta{15}{Propuesto \textbar\ Resolver Problemas} Ocho máquinas idénticas embotellan un pedido completo en $12$ horas trabajando juntas. Si $2$ de las máquinas fallan antes de iniciar la faena, ¿cuántas horas tardarán las máquinas restantes en completar el mismo pedido?
+\begin{opcionescols}[4]
+    \item $9\text{ h}$
+    \item $14\text{ h}$
+    \item $16\text{ h}$
+    \item $18\text{ h}$
+\end{opcionescols}
+
+\pregunta{16}{Propuesto \textbar\ Resolver Problemas} Una cuadrilla de $5$ pintores termina un mural en $18$ horas. Si el municipio exige terminarlo en solo $10$ horas trabajando al mismo ritmo, ¿cuántos pintores \textbf{adicionales} se deben contratar?
+\begin{opcionescols}[4]
+    \item $3$
+    \item $4$
+    \item $5$
+    \item $9$
+\end{opcionescols}
+
+\pregunta{17}{Oficial DEMRE \textbar\ PAES Invierno 2027} En una empresa, $4$ trabajadores logran cosechar $2.000$ cajas de uvas en $20$ días, al mismo ritmo diario. Se realiza el siguiente procedimiento para calcular cuántos trabajadores se requieren para llenar $32.000$ cajas en $10$ días, cometiéndose un error:
+\begin{itemize}
+    \item \textbf{Paso 1:} Se calculan las cajas diarias de los $4$ trabajadores como $\dfrac{2.000}{20} = 100$ cajas diarias.
+    \item \textbf{Paso 2:} Se calcula cuánto cosecha cada trabajador al día como $100 \cdot 4 = 400$ cajas diarias por trabajador.
+    \item \textbf{Paso 3:} Se calculan las cajas diarias requeridas como $\dfrac{32.000}{10} = 3.200$ cajas diarias.
+    \item \textbf{Paso 4:} Se divide para obtener los trabajadores: $\dfrac{3.200}{400} = 8$ trabajadores.
+\end{itemize}
+¿En qué paso se cometió el error?
+\begin{opcionescols}[4]
+    \item En el Paso 1
+    \item En el Paso 2
+    \item En el Paso 3
+    \item En el Paso 4
+\end{opcionescols}
+
+\pregunta{18}{Propuesto \textbar\ Resolver Problemas} Para recorrer una distancia fija a rapidez constante, un ciclista decide disminuir su rapidez en un $20\,\%$. ¿En qué porcentaje aumenta el tiempo que tarda en hacer el recorrido?
+\begin{opcionescols}[4]
+    \item $25\,\%$
+    \item $20\,\%$
+    \item $16\,\%$
+    \item $80\,\%$
+\end{opcionescols}
+
+\pregunta{19}{Propuesto \textbar\ Resolver Problemas} El siguiente gráfico muestra una relación de proporcionalidad directa entre dos variables $x$ e $y$. ¿Cuál es el valor de $y$ cuando $x = 10$?
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.48\linewidth, height=4.0cm,
+    axis lines=middle,
+    xlabel={$x$}, ylabel={$y$},
+    xlabel style={at={(ticklabel* cs:1.01)}, anchor=west, font=\footnotesize},
+    ylabel style={at={(ticklabel* cs:1.01)}, anchor=south, font=\footnotesize},
+    xmin=0, xmax=5.5, ymin=0, ymax=17,
+    xtick={0,2,4}, ytick={0,7,14},
+    grid=both, grid style={line width=0.2pt, draw=gray!25}, clip=false
+]
+\addplot[domain=0:4.6, very thick, demreblue] {3.5*x};
+\addplot[only marks, mark=*, mark size=2.3pt, estrategaorange] coordinates {(4,14)};
+\draw[dashed, estrategaorange] (4,0) -- (4,14) -- (0,14);
+\node[above left, font=\footnotesize\bfseries, estrategaorange!90!black] at (axis cs:4,14) {$(4, 14)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{opcionescols}[4]
+    \item $20$
+    \item $28$
+    \item $30$
+    \item $35$
+\end{opcionescols}
+
+\pregunta{20}{Propuesto \textbar\ Argumentar} Dos variables reales positivas $P$ y $Q$ se relacionan mediante la ecuación $P \cdot Q = 36$. ¿Cuál de las siguientes afirmaciones es \textbf{siempre} verdadera?
+\begin{opciones}
+    \item Si $P$ aumenta en $4$ unidades, entonces $Q$ disminuye en $4$ unidades.
+    \item Si $P$ se triplica, entonces $Q$ se reduce a la tercera parte.
+    \item Al graficar $Q$ en función de $P$, se obtiene una línea recta que pasa por $(0,0)$.
+    \item El cociente $\dfrac{P}{Q}$ permanece siempre igual a $36$.
+\end{opciones}
+
+\end{document}

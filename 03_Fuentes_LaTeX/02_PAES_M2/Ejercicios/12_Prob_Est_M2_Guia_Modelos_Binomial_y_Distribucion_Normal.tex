@@ -1,0 +1,189 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{paes_estilo}
+
+\setencabezadoMdos{PAES M2 \textbar\ Prob. y Est.}{Guía 12: Binomial y Normal}
+
+\begin{document}
+
+\portadaMdos{GUÍA DE EJERCICIOS PAES M2 \textbar\ MÓDULO 12}{Modelos Binomial y Distribución Normal}{17 ejercicios PAES M2 con tabla oficial DEMRE $Z \sim N(0, 1)$, gráficas y suficiencia}
+
+\begin{instrucciones}
+Esta guía contiene \textbf{17 ejercicios} estilo PAES M2: distribución binomial, esperanza/varianza de $B(n,p)$, interpretación de campanas gaussianas, estandarización con la \textbf{tabla oficial DEMRE $Z \sim N(0, 1)$} y \textbf{2 ítems de Suficiencia de Datos}. Consulta el solucionario separado al terminar.
+\end{instrucciones}
+
+\begin{suficienciabox}
+En las preguntas de Suficiencia de Datos no se pide calcular el valor final, sino decidir si los datos del enunciado junto con \textbf{(1)} y/o \textbf{(2)} bastan para responder. Evalúa siempre \textbf{(1)} por sí sola y luego \textbf{(2)} por separado antes de juntarlas.
+\end{suficienciabox}
+
+\begin{center}
+\textbf{\footnotesize Tabla de Referencia Oficial PAES M2: Distribución Normal Estándar ($Z \sim N(0,\; 1)$)}\\[4pt]
+\scriptsize
+\begin{tabular}{cccccccccccc}
+\toprule
+$z$ & $0{,}67$ & $0{,}99$ & $1{,}00$ & $1{,}15$ & $1{,}28$ & $1{,}64$ & $1{,}96$ & $2{,}00$ & $2{,}17$ & $2{,}32$ & $2{,}58$ \\
+\midrule
+$P(Z \le z)$ & $0{,}749$ & $0{,}839$ & $0{,}841$ & $0{,}875$ & $0{,}900$ & $0{,}950$ & $0{,}975$ & $0{,}977$ & $0{,}985$ & $0{,}990$ & $0{,}995$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\seccionMdos{Parte I: Modelo Binomial (Preguntas 1 a 5)}
+
+\preguntaMdos{1}{PAES M2 Regular 2026 \textbar\ Modelar} Al responder al azar una pregunta de verdadero o falso, la probabilidad de contestarla correctamente es $\dfrac{1}{2}$. Si se contestan al azar y de manera independiente $10$ preguntas de este tipo, ¿cuál es la probabilidad de obtener exactamente $6$ respuestas correctas?
+\begin{opcionescols}[4]
+    \item $\dbinom{10}{6}\left(\dfrac{1}{2}\right)^6\left(\dfrac{1}{2}\right)^4$
+    \item $\dbinom{10}{4}\left(\dfrac{1}{2}\right)^{10}\left(\dfrac{1}{2}\right)^4$
+    \item $\left(\dfrac{1}{2}\right)^{10}\left(\dfrac{1}{2}\right)^4$
+    \item $\left(\dfrac{1}{2}\right)^6\left(\dfrac{1}{2}\right)^4$
+\end{opcionescols}
+
+\preguntaMdos{2}{Propuesto \textbar\ Resolver Problemas} Una moneda está cargada de modo que la probabilidad de obtener cara es $\dfrac{1}{3}$. Si se lanza $3$ veces de forma independiente, ¿cuál es la probabilidad de obtener exactamente $2$ caras?
+\begin{opcionescols}[4]
+    \item $\dfrac{1}{9}$
+    \item $\dfrac{2}{27}$
+    \item $\dfrac{2}{9}$
+    \item $\dfrac{4}{9}$
+\end{opcionescols}
+
+\preguntaMdos{3}{Propuesto \textbar\ Mecanización} Sea la variable aleatoria $X \sim B(100,\; 0{,}2)$. ¿Cuáles son su esperanza ($\mu$) y su desviación estándar ($\sigma$), respectivamente?
+\begin{opcionescols}[4]
+    \item $\mu = 20$ y $\sigma = 16$
+    \item $\mu = 20$ y $\sigma = 4$
+    \item $\mu = 80$ y $\sigma = 4$
+    \item $\mu = 20$ y $\sigma = 2$
+\end{opcionescols}
+
+\preguntaMdos{4}{MINEDUC 4° Medio (Adaptada) \textbar\ Argumentar} Un colegio compara dos sets de balones deportivos comprados al mismo precio por unidad: en el \textbf{Set 1} ($9$ balones), la cantidad de balones en buen estado tras un año sigue $X_1 \sim B(9,\; 0{,}7)$; en el \textbf{Set 2} ($7$ balones), sigue $X_2 \sim B(7,\; 0{,}95)$. ¿Qué set conviene elegir según mayor valor esperado ($\mu$)?
+\begin{opciones}
+    \item El Set 1, porque tiene mayor cantidad total de balones ($9 > 7$).
+    \item Ambos tienen exactamente el mismo valor esperado.
+    \item El Set 1, porque su esperanza es $6{,}65$ balones.
+    \item El Set 2, porque su esperanza es $6{,}65 > 6{,}30$ del Set 1.
+\end{opciones}
+
+\preguntaMdos{5}{Propuesto \textbar\ Resolver Problemas} En un control de calidad independiente de $3$ artículos, cada artículo falla con probabilidad $0{,}2$. ¿Cuál es la probabilidad de encontrar \textbf{a lo más $1$} artículo defectuoso?
+\begin{opcionescols}[4]
+    \item $0{,}512$
+    \item $0{,}896$
+    \item $0{,}384$
+    \item $0{,}928$
+\end{opcionescols}
+
+\seccionMdos{Parte II: Distribución Normal y Estandarización (Preguntas 6 a 15)}
+
+\preguntaMdos{6}{PAES M2 Regular 2026 (Adaptada) \textbar\ Representar} Sea $f$ la función densidad normal con media $\mu$ y desviación estándar $\theta$, y sea $g$ la función densidad normal con media $\mu + 0{,}3$ y desviación estándar $\theta$. ¿Cuál gráfico representa mejor a $f$ (sólida) y $g$ (segmentada)?
+\begin{center}
+\begin{tikzpicture}
+\node[font=\tiny\bfseries] at (1.5,2.45) {A)};
+\begin{axis}[at={(0,0)}, width=3.9cm, height=2.9cm, axis lines=left, xmin=-2.2, xmax=2.8, ymin=0, ymax=0.75, xtick=\empty, ytick=\empty]
+    \addplot[domain=-2.1:2.1, samples=50, thick, demreblue] {0.66*exp(-((x+0.35)^2)/0.72)};
+    \addplot[domain=-2.1:2.6, samples=50, thick, dashed, m2purple] {0.66*exp(-((x-0.35)^2)/0.72)};
+\end{axis}
+\node[font=\tiny\bfseries] at (5.6,2.45) {B)};
+\begin{axis}[at={(4.1cm,0)}, width=3.9cm, height=2.9cm, axis lines=left, xmin=-2.2, xmax=2.8, ymin=0, ymax=0.95, xtick=\empty, ytick=\empty]
+    \addplot[domain=-2.1:2.6, samples=50, thick, demreblue] {0.55*exp(-((x-0.2)^2)/0.9)};
+    \addplot[domain=-2.1:2.6, samples=50, thick, dashed, m2purple] {0.82*exp(-((x-0.2)^2)/0.4)};
+\end{axis}
+\node[font=\tiny\bfseries] at (9.7,2.45) {C)};
+\begin{axis}[at={(8.2cm,0)}, width=3.9cm, height=2.9cm, axis lines=left, xmin=-2.2, xmax=2.8, ymin=0, ymax=0.75, xtick=\empty, ytick=\empty]
+    \addplot[domain=-2.1:2.6, samples=50, thick, demreblue] {0.66*exp(-((x-0.35)^2)/0.72)};
+    \addplot[domain=-2.1:2.1, samples=50, thick, dashed, m2purple] {0.66*exp(-((x+0.35)^2)/0.72)};
+\end{axis}
+\node[font=\tiny\bfseries] at (13.8,2.45) {D)};
+\begin{axis}[at={(12.3cm,0)}, width=3.9cm, height=2.9cm, axis lines=left, xmin=-2.2, xmax=2.8, ymin=0, ymax=0.75, xtick=\empty, ytick=\empty]
+    \addplot[domain=-2.1:2.6, samples=50, thick, demreblue] {0.66*exp(-((x+0.3)^2)/0.65)};
+    \addplot[domain=-2.1:2.6, samples=50, thick, dashed, m2purple] {0.42*exp(-((x-0.45)^2)/1.4)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\preguntaMdos{7}{Propuesto \textbar\ Mecanización} Una variable $X$ sigue distribución normal con media $\mu = 50$ y desviación estándar $\sigma = 4$. Según la regla empírica, ¿qué porcentaje aproximado de los datos se encuentra en el intervalo $[42,\; 58]$?
+\begin{opcionescols}[4]
+    \item $68{,}3\,\%$
+    \item $99{,}7\,\%$
+    \item $95{,}4\,\%$
+    \item $90{,}0\,\%$
+\end{opcionescols}
+
+\preguntaMdos{8}{Propuesto \textbar\ Resolver Problemas} El cociente intelectual se modela mediante $X \sim N(100,\; 15)$. Usando la tabla oficial adjunta, ¿qué porcentaje aproximado de la población supera los $115$ puntos?
+\begin{opcionescols}[4]
+    \item $84{,}1\,\%$
+    \item $50{,}0\,\%$
+    \item $31{,}7\,\%$
+    \item $15{,}9\,\%$
+\end{opcionescols}
+
+\preguntaMdos{9}{Propuesto \textbar\ Mecanización} Las estaturas de un grupo siguen una distribución normal con $\mu = 170\text{ cm}$ y $\sigma = 8\text{ cm}$. ¿Cuál es la probabilidad de elegir al azar una persona cuya estatura sea menor o igual a $186\text{ cm}$?
+\begin{opcionescols}[4]
+    \item $0{,}977$
+    \item $0{,}975$
+    \item $0{,}841$
+    \item $0{,}023$
+\end{opcionescols}
+
+\preguntaMdos{10}{Propuesto \textbar\ Resolver Problemas} Si $X \sim N(500,\; 100)$, aplicando simetría y la tabla estándar adjunta, ¿cuál es el valor aproximado de $P(X \le 372)$?
+\begin{opcionescols}[4]
+    \item $0{,}900$
+    \item $0{,}128$
+    \item $0{,}100$
+    \item $0{,}050$
+\end{opcionescols}
+
+\preguntaMdos{11}{Propuesto \textbar\ Resolver Problemas} En un examen aplicado a $2.000$ postulantes, los puntajes siguen una distribución normal con media $600$ y desviación estándar $100$. ¿Aproximadamente cuántos postulantes obtuvieron entre $404$ y $796$ puntos?
+\begin{opcionescols}[4]
+    \item $1.950$
+    \item $1.900$
+    \item $1.800$
+    \item $1.750$
+\end{opcionescols}
+
+\preguntaMdos{12}{Propuesto \textbar\ Modelar} Una beca se asigna únicamente al $10\,\%$ superior de una prueba cuyos puntajes distribuyen según $N(500,\; 50)$. De acuerdo con la tabla estándar adjunta, ¿cuál es el puntaje mínimo requerido para obtener la beca?
+\begin{opcionescols}[4]
+    \item $550$ puntos
+    \item $560$ puntos
+    \item $582$ puntos
+    \item $564$ puntos
+\end{opcionescols}
+
+\preguntaMdos{13}{Propuesto \textbar\ Argumentar} Sea $X \sim N(12,\; 3)$ una variable aleatoria continua. ¿Cuál de las siguientes afirmaciones es \textbf{FALSA}?
+\begin{opciones}
+    \item $P(X = 12) = 0{,}5$
+    \item $P(X \le 12) = 0{,}5$
+    \item $P(X > 15) = P(X < 9)$
+    \item $P(X \le 12) = P(X < 12)$
+\end{opciones}
+
+\preguntaMdos{14}{Propuesto \textbar\ Argumentar} Dos poblaciones normales tienen exactamente la misma media $\mu$, pero la población $A$ posee una desviación estándar $\sigma_A$ menor que $\sigma_B$ de la población $B$. Gráficamente, respecto de la curva de $B$, la campana de $A$ es:
+\begin{opciones}
+    \item igual en altura, pero desplazada hacia la izquierda.
+    \item más baja y más aplanada en los extremos.
+    \item más alta en el centro $\mu$ y más estrecha (concentrada).
+    \item más baja en $\mu$ y desplazada hacia la derecha.
+\end{opciones}
+
+\preguntaMdos{15}{Propuesto \textbar\ Resolver Problemas} Para $X \sim N(20,\; 5)$, ¿cuál es la probabilidad $P(20 \le X \le 28{,}2)$?
+\begin{opcionescols}[4]
+    \item $0{,}950$
+    \item $0{,}450$
+    \item $0{,}475$
+    \item $0{,}050$
+\end{opcionescols}
+
+\newpage
+\seccionMdos{Parte III: Suficiencia de Datos PAES M2 (Preguntas 16 y 17)}
+
+\preguntaMdos{16}{Propuesto \textbar\ Argumentar} Sea $X$ una variable aleatoria discreta con distribución binomial $X \sim B(n, p)$. Se puede calcular exactamente su varianza ($\sigma^2$), si se sabe que:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+    \item el número de repeticiones independientes es $n = 25$.
+    \item la esperanza de $X$ es $\mu = 10$.
+\end{enumerate}
+\opcionesSuficiencia
+
+\preguntaMdos{17}{Propuesto \textbar\ Argumentar} Sea $X$ una variable aleatoria continua con distribución normal $X \sim N(\mu, \sigma)$, con $\sigma > 0$. Se puede determinar el valor exacto de $P(X \le 80)$, si se conoce que:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+    \item la media de la distribución es $\mu = 80$.
+    \item la desviación estándar es $\sigma = 10$.
+\end{enumerate}
+\opcionesSuficiencia
+
+\end{document}

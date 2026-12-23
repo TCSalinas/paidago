@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-40.4 -126.0 166.4 160.7" width="166" height="161" role="img">
+
+<rect x="0.0" y="-108.5" width="74.3" height="74.3" rx="0.0" fill="#dee3e9" stroke="#133565" stroke-width="1.5"/>
+<text x="37.1" y="-71.4" fill="#133565" font-size="12.0" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">a²</text>
+<rect x="74.3" y="-108.5" width="34.3" height="74.3" rx="0.0" fill="#d6e5df" stroke="#1b6e4b" stroke-width="1.5"/>
+<rect x="0.0" y="-34.3" width="74.3" height="34.3" rx="0.0" fill="#d6e5df" stroke="#1b6e4b" stroke-width="1.5"/>
+<rect x="74.3" y="-34.3" width="34.3" height="34.3" rx="0.0" fill="#f4d9d1" stroke="#c8431a" stroke-width="1.5"/>
+<text x="-7.9" y="-71.4" fill="#132238" font-size="11.0" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">a</text>
+<text x="-7.9" y="-17.1" fill="#132238" font-size="11.0" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">3 m</text>
+<text x="37.1" y="13.8" fill="#132238" font-size="11.0" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">a</text>
+<text x="91.4" y="13.8" fill="#132238" font-size="11.0" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">3 m</text>
+</svg>

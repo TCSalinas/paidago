@@ -1,0 +1,315 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{paes_estilo}
+
+\setencabezado{PAES Competencia Matemática 1 \textbar\ Álgebra y Funciones}{Módulo 04: Razones y Proporcionalidad}
+
+\begin{document}
+
+\portadaMuno{PAES M1 -- Eje Álgebra y Funciones \textbar\ Clases 07 y 08}{Razones, Proporciones y Proporcionalidad}{El ADN de las mezclas, repartos proporcionales y modelos directo e inverso}
+
+\seccionMuno{Clase 7: Razones, Proporciones y el Método de la Constante $k$}
+
+\begin{estratega}
+En el colegio suele enseñarse que los problemas de proporciones se atacan mecánicamente con «regla de tres». Sin embargo, en la PAES M1 estos problemas aparecen disfrazados en repartos de dinero, recetas, escalas de mapas, mezclas o edades. La clave estratégica está en entender una razón como un \textbf{código de partes iguales}: si dominas el \textbf{método de la constante $k$}, resolverás cualquier reparto o mezcla en pocos segundos y sin enredarte.
+\end{estratega}
+
+\begin{definicion}{1. Concepto de Razón y Razones Equivalentes}
+Una \textbf{razón} entre dos cantidades $a$ y $b$ (con $b \neq 0$) es la comparación por cociente entre ellas. Se escribe
+\[
+a : b \qquad \text{o bien} \qquad \frac{a}{b},
+\]
+y se lee «$a$ es a $b$». El término $a$ se llama \textbf{antecedente} y $b$ se llama \textbf{consecuente}.
+\begin{itemize}
+    \item \textbf{Valor de la razón:} Es el resultado de la división $r = \frac{a}{b}$.
+    \item \textbf{Razones equivalentes:} Dos razones representan la misma relación si tienen el mismo valor, es decir, si se obtienen amplificando o simplificando ambos términos por un mismo número distinto de cero:
+    \[
+    2 : 1 \;\equiv\; 4 : 2 \;\equiv\; 200 : 100.
+    \]
+    \item \textbf{El «ADN» de la mezcla y el total de partes:} Decir que en un jarro la razón entre agua y concentrado es $2 : 1$ no significa que haya solo $2$ tazas de agua y $1$ de concentrado; significa que el líquido total se compone de $2 + 1 = 3$ partes iguales, donde el agua aporta $\frac{2}{3}$ del total y el concentrado $\frac{1}{3}$.
+    \item \textbf{Serie de razones (razón múltiple):} Compara tres o más cantidades a la vez, por ejemplo $a : b : c = 2 : 3 : 5$ (donde el total tiene $2 + 3 + 5 = 10$ partes iguales). Si conocemos dos razones conectadas por un término común (por ejemplo $A:B = 2:3$ y $B:C = 4:5$), basta amplificar para igualar el término común ($B \to 12$): así $A:B = 8:12$ y $B:C = 12:15$, unificando en $A:B:C = 8:12:15$.
+\end{itemize}
+\end{definicion}
+
+\begin{definicion}{2. Proporción, Teorema Fundamental y Escalas}
+Una \textbf{proporción} es la igualdad de dos razones equivalentes:
+\[
+\frac{a}{b} = \frac{c}{d} \qquad (b, d \neq 0),
+\]
+donde $a$ y $d$ se denominan \textbf{extremos}, y $b$ y $c$ se denominan \textbf{medios}.
+
+\medskip
+\textbf{Teorema Fundamental de las Proporciones:} En toda proporción, el producto de los extremos es igual al producto de los medios:
+\[
+\frac{a}{b} = \frac{c}{d} \iff a \cdot d = b \cdot c.
+\]
+
+\textbf{Aplicación directa a escalas:} En un plano o mapa a escala $1 : M$, una longitud de $1\text{ cm}$ en el dibujo equivale a $M\text{ cm}$ en la realidad. Por ejemplo, si $2\text{ cm}$ en un mapa equivalen a $200\text{ m}$ reales, entonces $1\text{ cm}$ equivale a $100\text{ m}$ reales.
+\end{definicion}
+
+\begin{atajo}[3. Táctica Maestra: El Método de la Constante $k$]
+Cuando una cantidad conocida (un total, una diferencia o una de las partes) se relaciona mediante una razón $a : b : c$, transforma inmediatamente la razón en cantidades reales usando una única incógnita $k$ (el valor de \textbf{un bloque unitario}):
+\[
+\text{Cantidad}_1 = a k, \qquad \text{Cantidad}_2 = b k, \qquad \text{Cantidad}_3 = c k.
+\]
+\textbf{Protocolo en 4 pasos:}
+\begin{enumerate}
+    \item Asigna $k$ a cada término de la razón ($ak, bk, ck, \dots$).
+    \item Traduce el dato del enunciado (suma total, diferencia entre partes, perímetro o una parte conocida) a una ecuación simple en $k$.
+    \item Despeja $k$ dividiendo rápidamente.
+    \item Calcula exactamente lo que pide la pregunta (el mayor, la diferencia, o el total).
+\end{enumerate}
+\end{atajo}
+
+\textbf{Ejemplo de aplicación ($3 : 4$ sobre $\$35.000$):} para repartir $\$35.000$ entre Ana y Beto en razón $3 : 4$:
+\begin{align*}
+    3k + 4k &= \$35.000 \implies 7k = \$35.000 \implies k = \$5.000 \\
+    \text{Ana:} &\quad 3k = 3 \cdot \$5.000 = \mathbf{\$15.000}, \qquad \text{Beto:} \quad 4k = 4 \cdot \$5.000 = \mathbf{\$20.000}.
+\end{align*}
+
+\begin{demretip}[Las 3 Trampas Clásicas del DEMRE en Razones]
+\begin{enumerate}
+    \item \textbf{El orden importa:} Si el enunciado dice «la razón entre mujeres y hombres es $5 : 3$», las mujeres corresponden a $5k$ y los hombres a $3k$. Invertir el orden te lleva directo al distractor.
+    \item \textbf{Parte respecto del total vs.\ parte respecto de otra parte:} Si en una bolsa hay fichas rojas y verdes en razón $2 : 5$ y preguntan qué fracción del \emph{total} son rojas, la respuesta es $\frac{2}{2+5} = \frac{2}{7}$, \textbf{nunca} $\frac{2}{5}$.
+    \item \textbf{Sumar una cantidad fija altera la razón:} Si dos edades están hoy en razón $1 : 2$, \emph{no} permanecerán en razón $1 : 2$ dentro de $10$ años. Primero calcula las edades reales con $k$, suma $10$ a cada una y recién entonces simplifica la nueva razón.
+\end{enumerate}
+\end{demretip}
+
+\begin{ejemplo}{Reparto proporcional triple (Dinero y diferencia)}
+Se reparte una herencia de $\$1.800.000$ entre tres hermanos en la razón $2 : 3 : 4$. ¿Cuál es la diferencia entre el monto que recibe el hermano mayor y el que recibe el hermano menor?
+\begin{align*}
+    2k + 3k + 4k &= \$1.800.000 \implies 9k = \$1.800.000 \implies k = \$200.000 \\
+    \text{Diferencia (} 4k - 2k \text{):} &\quad 2k = 2 \cdot \$200.000 = \mathbf{\$400.000}.
+\end{align*}
+\end{ejemplo}
+
+\begin{ejemplo}{Razón que cambia con el tiempo (Edades)}
+Las edades actuales de dos hermanos están en la razón $2 : 3$ y suman $40$ años. ¿Cuál será la razón entre sus edades dentro de $10$ años?
+\begin{align*}
+    2k + 3k &= 40 \implies 5k = 40 \implies k = 8 \\
+    \text{Edades actuales:} &\quad 2(8) = 16\text{ años} \quad\text{y}\quad 3(8) = 24\text{ años} \\
+    \text{En } 10 \text{ años más:} &\quad 26\text{ y } 34\text{ años} \implies \text{Razón: } \frac{26}{34} = \frac{13}{17} = \mathbf{13 : 17}.
+\end{align*}
+\end{ejemplo}
+
+\begin{ejemplo}{Razones en Geometría (Ángulos interiores)}
+Las medidas de los ángulos interiores de un triángulo están en la razón $2 : 3 : 4$. ¿Cuánto mide cada ángulo?
+\begin{align*}
+    2k + 3k + 4k &= 180^\circ \implies 9k = 180^\circ \implies k = 20^\circ \\
+    \text{Ángulos:} &\quad 2(20^\circ) = \mathbf{40^\circ}, \quad 3(20^\circ) = \mathbf{60^\circ}, \quad 4(20^\circ) = \mathbf{80^\circ}.
+\end{align*}
+\end{ejemplo}
+
+\begin{ejemplo}{Unificación de razones encadenadas (Aleación)}
+Para fabricar una pieza metálica de $850\text{ g}$ se funden cobre, estaño y zinc. La razón entre las masas de cobre y estaño es $3 : 4$, mientras que la razón entre las masas de estaño y zinc es $2 : 5$. ¿Cuántos gramos de cobre contiene la pieza?
+\begin{align*}
+    \text{Iguala el término común (estaño } 4\text{):} &\quad \text{Cobre} : \text{Estaño} = 3 : 4, \quad \text{Estaño} : \text{Zinc} = 4 : 10 \\
+    \text{Razón unificada:} &\quad 3 : 4 : 10 \\
+    3k + 4k + 10k &= 850 \implies 17k = 850 \implies k = 50\text{ g} \\
+    \text{Cobre:} &\quad 3k = 3 \cdot 50 = \mathbf{150\text{ g}}.
+\end{align*}
+\end{ejemplo}
+
+\newpage
+\seccionMuno{Clase 8: Proporcionalidad Directa, Inversa y Gráficos}
+
+\begin{estratega}
+La proporcionalidad modela cómo cambia una variable al variar otra. En la PAES M1 el desafío no es hacer cuentas largas, sino reconocer al instante si dos variables crecen en el mismo factor (\textbf{directa}), si una compensa a la otra reduciéndose en el factor recíproco (\textbf{inversa}), o si se trata de un «impostor» lineal con cargo fijo. Leer bien la tabla y la gráfica te da el punto de inmediato.
+\end{estratega}
+
+\begin{definicion}{1. Proporcionalidad Directa}
+Dos variables $x$ e $y$ son \textbf{directamente proporcionales} cuando al multiplicar (o dividir) $x$ por un número positivo $m$, la variable $y$ queda multiplicada (o dividida) por el \textbf{mismo} número $m$.
+\begin{itemize}
+    \item \textbf{Constante de proporcionalidad directa:} El cociente entre ambas variables permanece constante (para $x \neq 0$):
+    \[
+    \frac{y}{x} = k \qquad \Longleftrightarrow \qquad y = k \cdot x.
+    \]
+    \item \textbf{Variación porcentual:} Si $x$ aumenta (o disminuye) en un $p\,\%$, entonces $y$ también aumenta (o disminuye) exactamente en un $p\,\%$.
+    \item \textbf{Gráfica:} Es una línea recta que \textbf{pasa obligatoriamente por el origen $(0,0)$}. Su pendiente es $k$: a mayor constante $k$, mayor inclinación tiene la recta.
+    \item \textbf{Ejemplos cotidianos:} Kilogramos de fruta y su precio; distancia recorrida a rapidez constante y tiempo; ingredientes de una receta y número de porciones.
+\end{itemize}
+\end{definicion}
+
+\begin{definicion}{2. Proporcionalidad Inversa}
+Dos variables $x$ e $y$ ($x > 0, y > 0$) son \textbf{inversamente proporcionales} cuando al multiplicar $x$ por un factor positivo $m$, la variable $y$ queda \textbf{dividida} por ese mismo factor $m$ (multiplicada por $\frac{1}{m}$). Por ejemplo, si una se duplica, la otra se reduce a la mitad.
+\begin{itemize}
+    \item \textbf{Constante de proporcionalidad inversa:} El producto entre ambas variables permanece constante:
+    \[
+    x \cdot y = k \qquad \Longleftrightarrow \qquad y = \frac{k}{x}.
+    \]
+    En contextos reales, $k$ suele representar un \emph{total fijo}: distancia fija ($v \cdot t = d$), trabajo total ($\text{trabajadores} \cdot \text{días}$) o volumen de un estanque ($\text{caudal} \cdot \text{tiempo}$).
+    \item \textbf{Gráfica:} Es una curva decreciente llamada \textbf{hipérbola} (en el primer cuadrante). \textbf{Nunca pasa por el origen $(0,0)$ ni toca los ejes}, y el área de todo rectángulo formado desde el origen hasta cualquier punto $(x,y)$ de la curva vale siempre $k$.
+    \item \textbf{Ejemplos cotidianos:} Rapidez y tiempo para recorrer una misma distancia; número de pintores y días necesarios para pintar una casa; número de llaves iguales y tiempo de llenado de un estanque.
+\end{itemize}
+\end{definicion}
+
+Observa la diferencia visual entre ambos modelos en el plano cartesiano: mientras la proporcionalidad directa es una recta que nace en $(0,0)$ con razón $\frac{y}{x}$ constante, la proporcionalidad inversa forma una hipérbola donde el área $x \cdot y$ bajo cada punto se mantiene fija.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.48\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=\linewidth,
+    height=6.0cm,
+    axis lines=middle,
+    xlabel={$x$},
+    ylabel={$y$},
+    xlabel style={at={(ticklabel* cs:1.01)}, anchor=west},
+    ylabel style={at={(ticklabel* cs:1.01)}, anchor=south},
+    xmin=0, xmax=4.8,
+    ymin=0, ymax=14,
+    xtick={0,1,2,3,4},
+    ytick={0,3,6,9,12},
+    grid=both,
+    grid style={line width=0.2pt, draw=gray!25},
+    title={\small\textbf{\color{demreblue}Proporcionalidad Directa ($y = 3x$)}},
+    clip=false
+]
+\addplot[domain=0:4.3, samples=50, very thick, demreblue] {3*x};
+\addplot[only marks, mark=*, mark size=2.3pt, demreblue] coordinates {(0,0) (1,3) (2,6) (3,9) (4,12)};
+\draw[dashed, gray!70] (2,0) -- (2,6) -- (0,6);
+\draw[dashed, gray!70] (4,0) -- (4,12) -- (0,12);
+\node[above left, font=\scriptsize, demreblue] at (axis cs:1,3) {$(1,3)$};
+\node[above left, font=\scriptsize, demreblue] at (axis cs:2,6) {$(2,6)$};
+\node[above left, font=\scriptsize, demreblue] at (axis cs:3,9) {$(3,9)$};
+\node[above left, font=\scriptsize, demreblue] at (axis cs:4,12) {$(4,12)$};
+\node[below right, font=\scriptsize, darkgray, fill=white, inner sep=1.5pt] at (axis cs:0.15,1.1) {$(0,0)$};
+\node[anchor=west, font=\scriptsize, fill=demreblue!8, draw=demreblue!40, rounded corners=1pt]
+    at (axis cs:1.8, 2.0) {$\dfrac{y}{x} = k = 3$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=\linewidth,
+    height=6.0cm,
+    axis lines=middle,
+    xlabel={$x$},
+    ylabel={$y$},
+    xlabel style={at={(ticklabel* cs:1.01)}, anchor=west},
+    ylabel style={at={(ticklabel* cs:1.01)}, anchor=south},
+    xmin=0, xmax=13.5,
+    ymin=0, ymax=14,
+    xtick={0,2,4,6,8,10,12},
+    ytick={0,2,4,6,8,10,12},
+    grid=both,
+    grid style={line width=0.2pt, draw=gray!25},
+    title={\small\textbf{\color{estrategaorange!90!black}Proporcionalidad Inversa ($y = \frac{12}{x}$)}},
+    clip=false
+]
+\fill[estrategaorange!10] (axis cs:0,0) rectangle (axis cs:2,6);
+\draw[dashed, estrategaorange!70] (axis cs:2,0) -- (axis cs:2,6) -- (axis cs:0,6);
+\draw[dashed, gray!60] (axis cs:4,0) -- (axis cs:4,3) -- (axis cs:0,3);
+\addplot[domain=0.88:12.8, samples=120, very thick, estrategaorange] {12/x};
+\addplot[only marks, mark=*, mark size=2.3pt, estrategaorange] coordinates {(1,12) (2,6) (3,4) (4,3) (6,2) (12,1)};
+\node[right, font=\scriptsize, estrategaorange!90!black] at (axis cs:1.1,12.2) {$(1,12)$};
+\node[above right, font=\scriptsize, estrategaorange!90!black] at (axis cs:2,6) {$(2,6)$};
+\node[above right, font=\scriptsize, estrategaorange!90!black] at (axis cs:3,4.2) {$(3,4)$};
+\node[above right, font=\scriptsize, estrategaorange!90!black] at (axis cs:4,3) {$(4,3)$};
+\node[above right, font=\scriptsize, estrategaorange!90!black] at (axis cs:6,2) {$(6,2)$};
+\node[above, font=\scriptsize, estrategaorange!90!black] at (axis cs:11.6,1.3) {$(12,1)$};
+\node[anchor=west, font=\scriptsize, fill=estrategaorange!8, draw=estrategaorange!50, rounded corners=1pt]
+    at (axis cs:4.5, 9.5) {$x \cdot y = k = 12$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\caption{Comparación gráfica entre proporcionalidad directa (recta por el origen) e inversa (hipérbola de área constante).}
+\end{figure}
+
+\begin{demretip}[Las 3 Trampas Clásicas en Proporcionalidad]
+\begin{enumerate}
+    \item \textbf{Que dos variables suban juntas no significa que sean directamente proporcionales:} Por ejemplo, la edad y la estatura de una persona aumentan durante la infancia, pero no mantienen un cociente constante. Tampoco el lado $L$ de un cuadrado y su área $A = L^2$ son directamente proporcionales: si $L$ se duplica, $A$ se cuadruplica.
+    \item \textbf{El gráfico impostor (función afín con cargo fijo):} Una boleta con cargo fijo de $\$2.000$ más $\$800$ por metro cúbico ($y = 800x + 2.000$) genera una línea recta creciente, pero \textbf{no} pasa por $(0,0)$. Como $\frac{y}{x}$ cambia en cada consumo, \emph{no} es proporcionalidad directa.
+    \item \textbf{Regla de tres directa a ciegas y «trabajadores adicionales»:} Nunca multipliques cruzado en un problema de obreros/días o velocidad/tiempo: allí es el \emph{producto} el que se conserva. Además, lee el final de la pregunta: si ya había $6$ trabajadores y necesitas $10$ en total, debes contratar $10 - 6 = 4$ trabajadores \textbf{adicionales}.
+\end{enumerate}
+\end{demretip}
+
+\begin{atajo}[Variaciones Porcentuales en Magnitudes Inversas]
+Cuando dos variables cumplen $x \cdot y = k$ y el enunciado no entrega números reales, usa \textbf{factores multiplicativos}:
+\[
+\text{Si } x \text{ se multiplica por el factor } f \quad \Longrightarrow \quad y \text{ se multiplica por } \frac{1}{f}.
+\]
+Por ejemplo, si la rapidez aumenta en un $25\,\%$ (factor $f = 1{,}25 = \frac{5}{4}$), el tiempo se multiplica por $\frac{1}{5/4} = \frac{4}{5} = 0{,}80$, es decir, \textbf{disminuye en un $20\,\%$} (¡no en un $25\,\%$!).
+\end{atajo}
+
+\begin{ejemplo}{Tabla de valores vs.\ curva en \texttt{pgfplots} (Caudal de llaves)}
+La siguiente tabla registra el tiempo $t$ (en horas) que tardan $n$ llaves idénticas, abiertas al máximo, en llenar una piscina.
+
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Llaves ($n$)} & $2$ & $3$ & $4$ & $6$ & $8$ \\
+\midrule
+\textbf{Tiempo ($t$, horas)} & $12$ & $8$ & $6$ & $4$ & $?$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\par\needspace{10\baselineskip}\textbf{Resolución y análisis gráfico:}
+\begin{itemize}
+    \item Al duplicarse las llaves de $2$ a $4$, el tiempo cae a la mitad de $12$ a $6$ horas. Verificamos el producto constante: $2 \cdot 12 = 3 \cdot 8 = 4 \cdot 6 = 6 \cdot 4 = 24$.
+    \item La constante es $k = 24$ (horas-llave), por lo que el modelo es $t(n) = \frac{24}{n}$.
+    \item Para $n = 8$ llaves: $8 \cdot t = 24 \implies t = 3\text{ horas}$. En el gráfico observamos cómo los puntos discretos de la tabla se alinean exactamente sobre la hipérbola $t = \frac{24}{n}$.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.62\linewidth,
+    height=3.6cm,
+    axis lines=middle,
+    xlabel={Cantidad de llaves ($n$)},
+    ylabel={Tiempo $t$ (h)},
+    xlabel style={at={(ticklabel* cs:1.01)}, anchor=west, font=\small},
+    ylabel style={at={(ticklabel* cs:1.01)}, anchor=south, font=\small},
+    xmin=0, xmax=10,
+    ymin=0, ymax=14.5,
+    xtick={0,2,3,4,6,8,10},
+    ytick={0,3,6,8,12},
+    grid=both,
+    grid style={line width=0.2pt, draw=gray!25},
+    clip=false
+]
+\addplot[domain=1.8:9.6, samples=120, very thick, demrecyan] {24/x};
+\addplot[only marks, mark=*, mark size=2.4pt, demreblue] coordinates {(2,12) (3,8) (4,6) (6,4)};
+\addplot[only marks, mark=square*, mark size=2.8pt, estrategaorange] coordinates {(8,3)};
+\draw[dashed, estrategaorange] (8,0) -- (8,3) -- (0,3);
+\node[above right, font=\scriptsize, demreblue] at (axis cs:2,12) {$(2,12)$};
+\node[above right, font=\scriptsize, demreblue] at (axis cs:3,8) {$(3,8)$};
+\node[above right, font=\scriptsize, demreblue] at (axis cs:4,6) {$(4,6)$};
+\node[above right, font=\scriptsize, demreblue] at (axis cs:6,4) {$(6,4)$};
+\node[above right, font=\scriptsize\bfseries, estrategaorange!90!black] at (axis cs:8,3) {$(8,3)$};
+\node[anchor=west, font=\scriptsize, fill=demrecyan!8, draw=demrecyan!50, rounded corners=1pt]
+    at (axis cs:5.5, 11.4) {Modelo continuo: $t = \dfrac{24}{n}$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{ejemplo}
+
+\begin{ejemplo}{Trabajo colectivo y trabajadores adicionales}
+Una cuadrilla de $6$ pintores demora $15$ días en pintar un edificio. Si la administración necesita terminar la misma obra en solo $9$ días (al mismo ritmo), ¿cuántos pintores \textbf{adicionales} debe contratar?
+\begin{align*}
+    \text{Invariante (proporcionalidad inversa):} &\quad k = 6 \cdot 15 = 90\text{ días-pintor} \\
+    \text{Total para } 9 \text{ días:} &\quad 9 \cdot x = 90 \implies x = 10\text{ pintores} \\
+    \text{Adicionales a contratar:} &\quad 10 - 6 = \mathbf{4\text{ pintores}}.
+\end{align*}
+\end{ejemplo}
+
+\begin{ejemplo}{Variación porcentual sin datos numéricos}
+Para ir desde Santiago a Talca a rapidez constante, un vehículo tarda cierto tiempo. Si el conductor aumenta su rapidez en un $25\,\%$, ¿en qué porcentaje disminuye el tiempo de viaje?
+\begin{align*}
+    \text{Producto constante:} &\quad v \cdot t = d \\
+    \text{Nuevo factor de rapidez (}{+}25\,\%\text{):} &\quad 1{,}25 = \frac{5}{4} \\
+    \text{Factor recíproco del tiempo:} &\quad \frac{4}{5} = 0{,}80 = 80\,\% \implies \text{disminuye en } \mathbf{20\,\%}.
+\end{align*}
+\end{ejemplo}
+
+\begin{puenteMdos}{Módulos 04 y 06 M2: Función Potencia y Homotecia}
+En PAES M2, la proporcionalidad directa ($y = kx^1$) y la inversa ($y = kx^{-1}$) pasan a formar parte de la \textbf{función potencia} $f(x) = a x^n$, donde estudiarás exponentes negativos ($x^{-2}, x^{-3}$) y sus asíntotas y concavidades en los cuatro cuadrantes (Módulo 04 M2). Asimismo, las razones lineales se amplían en Geometría mediante la \textbf{homotecia} (Módulo 06 M2): si una figura se escala en razón $k$, sus longitudes cambian en razón $|k|$, sus áreas en $k^2$ y sus volúmenes en $|k|^3$.
+\end{puenteMdos}
+
+\end{document}

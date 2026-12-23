@@ -1,0 +1,51 @@
+# --- Archivos privados / PII / personales (CRÍTICO) ---
+/*.pdf
+*Gmail*.pdf
+*Arvinea*.pdf
+*ARV-*
+⏳*
+3ro imagnees{/
+
+# --- Carpetas pesadas, versiones antiguas y textos de terceros ---
+99_Archivo_Versiones_Anteriores_y_LaTeX/
+00_Temarios_Ensayos_y_Libros/
+articles-34359_programa.pdf
+# PDFs compilados locales (28 MB); 03_Fuentes_LaTeX/ es la fuente de verdad en Git
+/01_PAES_M1/
+/02_PAES_M2/
+/04_1ro_Medio/
+/05_3ro_Medio/
+
+# --- Secretos y entorno ---
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+*.pem
+*.key
+
+# --- Compilación LaTeX temporal ---
+*.aux
+*.log
+*.out
+*.toc
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.dvi
+scripts/.figure_cache/
+
+# --- Node / Frontend / Cloudflare Workers ---
+node_modules/
+web/dist/
+web/public/pdfs/
+api/.wrangler/
+api/.dev.vars
+.wrangler/
+.cloudflare/
+coverage/
+.DS_Store
+Thumbs.db
+*.tsbuildinfo

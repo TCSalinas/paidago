@@ -1,0 +1,165 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{paes_estilo}
+
+\setencabezadoMdos{PAES M2 \textbar\ Números}{Solucionario 01: Logaritmos}
+
+\begin{document}
+
+\portadaMdos{SOLUCIONARIO DETALLADO PAES M2 \textbar\ MÓDULO 01}{Logaritmos}{Claves oficiales y desarrollos completos paso a paso para los 17 ejercicios}
+
+\begin{center}
+\textbf{\color{m2purple}TABLA MAESTRA DE RESPUESTAS CORRECTAS}\\[4pt]
+\small
+\begin{tabular}{ccccccccc}
+\toprule
+\textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} \\
+\color{m2purple}\textbf{B} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{D} \\
+\midrule
+\textbf{10} & \textbf{11} & \textbf{12} & \textbf{13} & \textbf{14} & \textbf{15} & \textbf{16} & \textbf{17} & -- \\
+\color{m2purple}\textbf{C} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{C} & -- \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\seccionMdos{Resoluciones Paso a Paso}
+
+\begin{solucionMdos}{1}{B}
+\metadatosol{Mecanización}{Propuesto}
+Aplicamos la definición $\log_{\sqrt{2}}(16) = x \iff (\sqrt{2})^x = 16$ y expresamos en base $2$:
+\begin{align*}
+    (2^{1/2})^x &= 2^4 \\
+    2^{x/2} &= 2^4 \implies \frac{x}{2} = 4 \implies \mathbf{x = 8}.
+\end{align*}
+\end{solucionMdos}
+
+\begin{solucionMdos}{2}{C}
+\metadatosol{Mecanización}{Propuesto}
+Calculamos cada término por definición ($2^5 = 32$, $3^4 = 81$, $\log(1) = 0$):
+\[
+    \log_2(32) - \log_3(81) + \log(1) = 5 - 4 + 0 = \mathbf{1}.
+\]
+\end{solucionMdos}
+
+\begin{solucionMdos}{3}{A}
+\metadatosol{Mecanización}{Propuesto}
+Convertimos la raíz a exponente fraccionario en base $3$:
+\[
+    \sqrt[4]{27} = \sqrt[4]{3^3} = 3^{3/4} \implies \log_3(3^{3/4}) = \mathbf{\frac{3}{4}}.
+\]
+\end{solucionMdos}
+
+\begin{solucionMdos}{4}{C}
+\metadatosol{Resolver Problemas}{Propuesto}
+Por definición de logaritmo ($b^x = a$):
+\[
+    x^{-3} = \frac{1}{64} = \frac{1}{4^3} = 4^{-3} \implies \mathbf{x = 4} \quad (x > 0,\; x \neq 1).
+\]
+\end{solucionMdos}
+
+\begin{solucionMdos}{5}{C}
+\metadatosol{Representar}{Propuesto}
+Factorizamos $36 = 4 \cdot 9 = 2^2 \cdot 3^2$ y aplicamos producto y potencia:
+\[
+    \log(36) = \log(2^2 \cdot 3^2) = 2\log(2) + 2\log(3) = \mathbf{2m + 2n}.
+\]
+\end{solucionMdos}
+
+\begin{solucionMdos}{6}{B}
+\metadatosol{Representar}{Propuesto}
+Separamos cociente, producto y potencias:
+\begin{align*}
+    \log\!\left(\frac{100a^3}{b^2}\right) &= \log(100) + \log(a^3) - \log(b^2) \\
+    &= 2 + 3\log(a) - 2\log(b) = \mathbf{2 + 3p - 2q}.
+\end{align*}
+\end{solucionMdos}
+
+\begin{solucionMdos}{7}{D}
+\metadatosol{Mecanización}{Propuesto}
+Comprimimos la resta en el cociente de sus argumentos:
+\[
+    \log_5(50) - \log_5(2) = \log_5\!\left(\frac{50}{2}\right) = \log_5(25) = \log_5(5^2) = \mathbf{2}.
+\]
+\end{solucionMdos}
+
+\begin{solucionMdos}{8}{A}
+\metadatosol{Resolver Problemas}{Propuesto}
+Expandimos y reemplazamos los valores conocidos:
+\begin{align*}
+    \log_a\!\left(\frac{a^2 \cdot b}{c^3}\right) &= 2\log_a(a) + \log_a(b) - 3\log_a(c) \\
+    &= 2(1) + 3 - 3(2) = 5 - 6 = \mathbf{-1}.
+\end{align*}
+\end{solucionMdos}
+
+\begin{solucionMdos}{9}{D}
+\metadatosol{Argumentar}{Propuesto}
+Las opciones A, B y C son las tres falsas propiedades clásicas. Solo D enuncia correctamente la propiedad de la potencia: $\log(p^q) = q\log(p)$ para $p > 0$.
+\end{solucionMdos}
+
+\begin{solucionMdos}{10}{C}
+\metadatosol{Modelar}{Propuesto}
+Reemplazamos $E = 10^9 \cdot E_0$:
+\[
+    M = \frac{2}{3}\log\!\left(\frac{10^9 \cdot E_0}{E_0}\right) = \frac{2}{3}\log(10^9) = \frac{2}{3} \cdot 9 = \mathbf{6}.
+\]
+\end{solucionMdos}
+
+\begin{solucionMdos}{11}{D}
+\metadatosol{Mecanización}{Propuesto}
+Reescribimos $1 = \log_2(2)$ y comprimimos la suma:
+\[
+    1 + \log_2(5) = \log_2(2) + \log_2(5) = \log_2(2 \cdot 5) = \mathbf{\log_2(10)}.
+\]
+\end{solucionMdos}
+
+\begin{solucionMdos}{12}{B}
+\metadatosol{Resolver Problemas}{Propuesto}
+Como $2 = \frac{10}{5}$, usamos el complemento a base $10$:
+\[
+    \log(2) = \log(10) - \log(5) \approx 1 - 0{,}7 = \mathbf{0{,}3}.
+\]
+\end{solucionMdos}
+
+\begin{solucionMdos}{13}{A}
+\metadatosol{Modelar}{PAES M2 Regular 2026 (P31)}
+A los $p$ metros se cumple $I(p) = \frac{1}{5}I_0$. Simplificamos $I_0$ y aplicamos $\log_2$:
+\begin{align*}
+    2^{-0{,}1p} &= \frac{1}{5} \\
+    -\frac{1}{10}p &= \log_2\!\left(\frac{1}{5}\right) \implies \mathbf{p = -10\log_2\!\left(\frac{1}{5}\right)}.
+\end{align*}
+\end{solucionMdos}
+
+\begin{solucionMdos}{14}{D}
+\metadatosol{Argumentar}{Propuesto}
+Los pasos 1, 2 y 3 conducen correctamente a $2x = \log_5(4)$. En el \textbf{Paso 4}, el factor $2$ debe pasar \textbf{dividiendo} ($x = \frac{\log_5(4)}{2}$), no restando.
+\end{solucionMdos}
+
+\begin{solucionMdos}{15}{B}
+\metadatosol{Resolver Problemas}{Propuesto}
+Comprimimos la suma y resolvemos la cuadrática resultante:
+\begin{align*}
+    \log_2\bigl(x(x - 2)\bigr) &= 3 \implies x^2 - 2x = 8 \\
+    x^2 - 2x - 8 &= 0 \implies (x - 4)(x + 2) = 0 \implies x = 4 \;\text{ o }\; x = -2.
+\end{align*}
+Al verificar dominio, $x = -2$ genera argumentos negativos ($-4$ y $-2$), por lo que se descarta. Conjunto solución: $\mathbf{\{4\}}$.
+\end{solucionMdos}
+
+\begin{solucionMdos}{16}{A}
+\metadatosol{Argumentar}{Propuesto}
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{(1) por sí sola:} Como $a = b^3$ con $b > 0$ y $b \neq 1$, $\log_b(b^3) = 3$ queda determinado sin conocer $b$. \textbf{Suficiente.}
+    \item \textbf{(2) por sí sola:} Saber $b = 4$ sin conocer $a$ deja $\log_4(a)$ indeterminado. \textbf{Insuficiente.}
+\end{itemize}
+\textbf{Conclusión:} \textbf{(1) por sí sola}.
+\end{solucionMdos}
+
+\begin{solucionMdos}{17}{C}
+\metadatosol{Argumentar}{Propuesto}
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{(1) por sí sola:} Si $a = 2 > 1$, para $b = \frac{1}{2}$ resulta $\log_{1/2}(2) = -1 < 0$, pero para $b = 2$ da $+1 > 0$. \textbf{Insuficiente.}
+    \item \textbf{(2) por sí sola:} Si $b = 2 > 1$, para $a = \frac{1}{2}$ resulta $\log_2(1/2) = -1 < 0$. \textbf{Insuficiente.}
+    \item \textbf{Ambas juntas (1) y (2):} Si $a > 1$ y $b > 1$, toda potencia $b^x = a > 1$ obliga a que $x > 0$.
+\end{itemize}
+\textbf{Conclusión:} \textbf{Ambas juntas, (1) y (2)}.
+\end{solucionMdos}
+
+\end{document}

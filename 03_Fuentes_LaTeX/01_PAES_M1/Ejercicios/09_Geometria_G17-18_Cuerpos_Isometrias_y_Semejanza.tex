@@ -1,0 +1,212 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{paes_estilo}
+
+\setencabezado{PAES M1 \textbar\ Geometría}{Guía 09: Cuerpos, Isometrías y Semejanza}
+
+\begin{document}
+
+\portadaMuno{EJERCICIOS PROPUESTOS PAES M1 \textbar\ MÓDULO 09}{Cuerpos Geométricos, Isometrías y Semejanza}{20 ejercicios progresivos: cubos, cilindros, transformaciones en el plano, Thales y preguntas DEMRE}
+
+\begin{instrucciones}
+Resuelve sin calculadora prestando especial atención al cambio de unidades, a la distinción entre volumen y área total (incluyendo las dos tapas del cilindro cuando es cerrado), al orden de las isometrías y al uso del lado completo en Thales. Verifica tus claves en el solucionario separado del Módulo 09.
+\end{instrucciones}
+
+\seccionMuno{Parte I: Cuerpos Geométricos (Clase 17)}
+
+\pregunta{1}{Propuesto \textbar\ Mecanización} ¿Cuál es el volumen de un cubo cuya arista mide $5\text{ cm}$?
+\begin{opcionescols}[4]
+    \item $125\text{ cm}^3$
+    \item $25\text{ cm}^3$
+    \item $150\text{ cm}^3$
+    \item $15\text{ cm}^3$
+\end{opcionescols}
+
+\pregunta{2}{Propuesto \textbar\ Mecanización} ¿Cuál es el área total de superficie de un cubo de arista igual a $4\text{ cm}$?
+\begin{opcionescols}[4]
+    \item $16\text{ cm}^2$
+    \item $64\text{ cm}^2$
+    \item $96\text{ cm}^2$
+    \item $24\text{ cm}^2$
+\end{opcionescols}
+
+\pregunta{3}{Propuesto \textbar\ Mecanización} Un paralelepípedo recto tiene largo $4\text{ cm}$, ancho $3\text{ cm}$ y alto $5\text{ cm}$. ¿Cuál es su volumen?
+\begin{opcionescols}[4]
+    \item $12\text{ cm}^3$
+    \item $60\text{ cm}^3$
+    \item $47\text{ cm}^3$
+    \item $94\text{ cm}^3$
+\end{opcionescols}
+
+\pregunta{4}{Propuesto \textbar\ Mecanización} ¿Cuál es el área total de la superficie exterior de una caja cerrada en forma de prisma rectangular de dimensiones $6\text{ cm}$, $4\text{ cm}$ y $3\text{ cm}$?
+\begin{opcionescols}[4]
+    \item $54\text{ cm}^2$
+    \item $72\text{ cm}^2$
+    \item $96\text{ cm}^2$
+    \item $108\text{ cm}^2$
+\end{opcionescols}
+
+\pregunta{5}{Oficial DEMRE \textbar\ Forma 4828313} Un extractor retira $1\text{ m}^3$ de aire cada $30$ segundos desde una habitación con forma de paralelepípedo recto de medidas $4\text{ m}$ de largo, $2{,}5\text{ m}$ de ancho y $2\text{ m}$ de alto, tal como se muestra en la figura. ¿En cuántos minutos extraerá todo el aire de la habitación?
+\begin{center}
+\begin{tikzpicture}[scale=0.68]
+    \draw[thick, demreblue, fill=demreblue!10] (0,0) rectangle (3.6,1.8);
+    \draw[thick, demreblue, fill=demrecyan!12] (3.6,0) -- (4.8,0.8) -- (4.8,2.6) -- (3.6,1.8) -- cycle;
+    \draw[thick, demreblue, fill=demreblue!5] (0,1.8) -- (1.2,2.6) -- (4.8,2.6) -- (3.6,1.8) -- cycle;
+    \node[below, font=\scriptsize] at (1.8,0) {$4\text{ m}$};
+    \node[below right, font=\scriptsize] at (4.2,0.4) {$2{,}5\text{ m}$};
+    \node[left, font=\scriptsize] at (0,0.9) {$2\text{ m}$};
+\end{tikzpicture}
+\end{center}
+\begin{opcionescols}[4]
+    \item $10$ minutos
+    \item $20$ minutos
+    \item $40$ minutos
+    \item $60$ minutos
+\end{opcionescols}
+
+\pregunta{6}{Oficial DEMRE \textbar\ Forma 4828313} Una alfombra enrollada en forma de cilindro recto tiene un largo de $8\text{ m}$. Si el perímetro de la circunferencia basal mide $36\pi\text{ m}$, ¿cuál es el área lateral externa de la alfombra enrollada?
+\begin{opcionescols}[4]
+    \item $264\pi\text{ m}^2$
+    \item $272\pi\text{ m}^2$
+    \item $288\pi\text{ m}^2$
+    \item $296\pi\text{ m}^2$
+\end{opcionescols}
+
+\pregunta{7}{Propuesto \textbar\ Resolver Problemas} ¿Cuál es el \textbf{área total} de una lata cilíndrica cerrada cuyo radio basal mide $3\text{ cm}$ y su altura mide $5\text{ cm}$?
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+    \draw[thick, demreblue, fill=demreblue!10] (-1.0,0) arc (180:360:1.0 and 0.32) -- (1.0,2.0) arc (0:180:1.0 and 0.32) -- cycle;
+    \draw[thick, demreblue, fill=demreblue!18] (0,2.0) ellipse (1.0 and 0.32);
+    \draw[thick, estrategaorange] (0,2.0) -- (1.0,2.0) node[midway, above=8pt, font=\scriptsize\bfseries, estrategaorange!90!black] {$3\text{ cm}$};
+    \node[right, font=\scriptsize\bfseries, demreblue] at (1.05,1.0) {$5\text{ cm}$};
+\end{tikzpicture}
+\end{center}
+\begin{opcionescols}[4]
+    \item $30\pi\text{ cm}^2$
+    \item $48\pi\text{ cm}^2$
+    \item $39\pi\text{ cm}^2$
+    \item $45\pi\text{ cm}^2$
+\end{opcionescols}
+
+\pregunta{8}{Propuesto \textbar\ Resolver Problemas} Un cilindro circular recto de radio basal $3\text{ cm}$ y altura $10\text{ cm}$ contiene agua exactamente hasta la mitad de su capacidad. Usando $\pi = 3$, ¿cuántos centímetros cúbicos de agua hay en su interior?
+\begin{opcionescols}[4]
+    \item $90\text{ cm}^3$
+    \item $135\text{ cm}^3$
+    \item $270\text{ cm}^3$
+    \item $45\text{ cm}^3$
+\end{opcionescols}
+
+\pregunta{9}{Oficial DEMRE \textbar\ PAES Invierno 2027} En la industria forestal, el volumen de madera aprovechable de un cedro se calcula mediante la expresión $\dfrac{3}{4}\pi\left(\dfrac{\text{DAP}}{2}\right)^2 \cdot \text{altura comercial}$. ¿Cuál es el volumen obtenido de un cedro cuya altura comercial es $6\text{ m}$ y su $\text{DAP}$ es $0{,}4\text{ m}$?
+\begin{opcionescols}[4]
+    \item $0{,}72\pi\text{ m}^3$
+    \item $0{,}18\pi\text{ m}^3$
+    \item $0{,}039\pi\text{ m}^3$
+    \item $0{,}156\pi\text{ m}^3$
+\end{opcionescols}
+
+\pregunta{10}{Propuesto \textbar\ Argumentar} Un cilindro recto tiene un volumen de $300\text{ cm}^3$. Si se duplica el radio de su base manteniendo constante la altura, ¿cuál será su nuevo volumen?
+\begin{opcionescols}[4]
+    \item $600\text{ cm}^3$
+    \item $900\text{ cm}^3$
+    \item $150\text{ cm}^3$
+    \item $1.200\text{ cm}^3$
+\end{opcionescols}
+
+\seccionMuno{Parte II: Isometrías, Semejanza y Teorema de Thales (Clase 18)}
+
+\pregunta{11}{Propuesto \textbar\ Mecanización} Si al punto $P(4, 2)$ se le aplica una traslación mediante el vector $\vec{v} = (-1, 5)$, ¿cuáles son las coordenadas del punto resultante $P'$?
+\begin{opcionescols}[4]
+    \item $(3, 7)$
+    \item $(5, -3)$
+    \item $(4, 10)$
+    \item $(-4, 10)$
+\end{opcionescols}
+
+\par\needspace{8\baselineskip}
+\pregunta{12}{Propuesto \textbar\ Mecanización} Al punto $K(-5, -8)$ se le aplica una reflexión respecto al eje $X$. ¿Cuáles son las coordenadas de su imagen?
+\begin{opcionescols}[4]
+    \item $(5, -8)$
+    \item $(-5, 8)$
+    \item $(5, 8)$
+    \item $(-8, -5)$
+\end{opcionescols}
+
+\pregunta{13}{Propuesto \textbar\ Mecanización} Si al punto $M(-4, 2)$ se le aplica una rotación de $90^\circ$ en sentido antihorario respecto del origen, ¿cuál es el punto imagen obtenido?
+\begin{opcionescols}[4]
+    \item $(4, 2)$
+    \item $(2, 4)$
+    \item $(-2, -4)$
+    \item $(-2, 4)$
+\end{opcionescols}
+
+\pregunta{14}{Oficial DEMRE \textbar\ Forma 4828313} Sean los vectores $\vec{u} = (-4, 6)$ y $\vec{v} = (5, -2)$. Si $\vec{u} + \vec{w} = \vec{v}$, ¿cuáles son las coordenadas de $\vec{w}$?
+\begin{opcionescols}[4]
+    \item $(-8, 1)$
+    \item $(1, 4)$
+    \item $(3, -5)$
+    \item $(9, -8)$
+\end{opcionescols}
+
+\pregunta{15}{Oficial DEMRE \textbar\ Forma 4828313} Al punto $P(3, 5)$ se le aplica una traslación según el vector $(a, -b)$, obteniéndose el punto $Q$. Luego, al punto $Q$ se le aplica una simetría respecto al eje $Y$. ¿Cuál es la coordenada de la imagen final obtenida?
+\begin{opcionescols}[2]
+    \item $(3 - a, 5 - b)$
+    \item $(3 + a, -5 + b)$
+    \item $(3 - a, -5 - b)$
+    \item $(-3 - a, 5 - b)$
+\end{opcionescols}
+
+\pregunta{16}{Oficial DEMRE \textbar\ Forma 4828313} El punto $(a, b - 2)$ es simétrico al punto $(2, -6)$ respecto al eje $X$. ¿Cuál es el valor de $a + b$?
+\begin{opcionescols}[4]
+    \item $-10$
+    \item $-6$
+    \item $1$
+    \item $10$
+\end{opcionescols}
+
+\pregunta{17}{Propuesto \textbar\ Resolver Problemas} Al punto $P(3, 5)$ se le aplica primero una reflexión respecto al eje $Y$ y luego una rotación de $180^\circ$ respecto al origen. ¿Cuáles son las coordenadas finales?
+\begin{opcionescols}[4]
+    \item $(3, 5)$
+    \item $(3, -5)$
+    \item $(-3, -5)$
+    \item $(-3, 5)$
+\end{opcionescols}
+
+\pregunta{18}{Propuesto \textbar\ Representar} En la figura adjunta, $\overline{DE} \parallel \overline{BC}$, $AD = 6\text{ cm}$, $DB = 4\text{ cm}$ y $DE = 9\text{ cm}$. ¿Cuánto mide el segmento $\overline{BC}$?
+\begin{center}
+\begin{tikzpicture}[scale=0.72]
+    \draw[thick, demreblue] (0,0) -- (4.0,0) -- (2.2,2.8) -- cycle;
+    \draw[very thick, estrategaorange] (0.88,1.12) -- (3.28,1.12);
+    \node[above, font=\scriptsize] at (2.2,2.8) {$A$};
+    \node[below left, font=\scriptsize] at (0,0) {$B$};
+    \node[below right, font=\scriptsize] at (4.0,0) {$C$};
+    \node[above left, font=\scriptsize] at (0.88,1.12) {$D$};
+    \node[above right, font=\scriptsize] at (3.28,1.12) {$E$};
+    \node[left, font=\scriptsize] at (1.5,2.05) {$6$};
+    \node[left, font=\scriptsize] at (0.4,0.55) {$4$};
+    \node[above, font=\scriptsize\bfseries, estrategaorange!90!black] at (2.08,1.12) {$9$};
+\end{tikzpicture}
+\end{center}
+\begin{opcionescols}[4]
+    \item $6\text{ cm}$
+    \item $13{,}5\text{ cm}$
+    \item $15\text{ cm}$
+    \item $18\text{ cm}$
+\end{opcionescols}
+
+\par\needspace{8\baselineskip}
+\pregunta{19}{Propuesto \textbar\ Resolver Problemas} Dos triángulos semejantes tienen bases homólogas de $4\text{ cm}$ y $12\text{ cm}$. Si el área del triángulo menor mide $10\text{ cm}^2$, ¿cuál es el área del triángulo mayor?
+\begin{opcionescols}[4]
+    \item $30\text{ cm}^2$
+    \item $40\text{ cm}^2$
+    \item $90\text{ cm}^2$
+    \item $120\text{ cm}^2$
+\end{opcionescols}
+
+\pregunta{20}{Propuesto \textbar\ Modelar} Un plano urbano está dibujado a una escala lineal donde $1\text{ cm}$ representa $50\text{ m}$ en la realidad. Si un terreno rectangular ocupa un área de $4\text{ cm}^2$ sobre el plano, ¿cuál es su área real?
+\begin{opcionescols}[4]
+    \item $200\text{ m}^2$
+    \item $2.500\text{ m}^2$
+    \item $10.000\text{ m}^2$
+    \item $20.000\text{ m}^2$
+\end{opcionescols}
+
+\end{document}

@@ -1,0 +1,185 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{paes_estilo}
+
+\setencabezadoMdos{PAES M2 \textbar\ Geometría}{Solucionario 06: Homotecia y Semejanza}
+
+\begin{document}
+
+\portadaMdos{SOLUCIONARIO DETALLADO PAES M2 \textbar\ MÓDULO 06}{Homotecia y Semejanza}{Claves oficiales y desarrollos paso a paso para los 17 ejercicios}
+
+\begin{center}
+\textbf{\color{m2purple}TABLA MAESTRA DE RESPUESTAS CORRECTAS}\\[4pt]
+\small
+\begin{tabular}{ccccccccc}
+\toprule
+\textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} \\
+\color{m2purple}\textbf{A} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{C} \\
+\midrule
+\textbf{10} & \textbf{11} & \textbf{12} & \textbf{13} & \textbf{14} & \textbf{15} & \textbf{16} & \textbf{17} & \\
+\color{m2purple}\textbf{D} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{A} & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\seccionMdos{Resoluciones Paso a Paso}
+
+\begin{solucionMdos}{1}{A}
+\metadatosol{Resolver Problemas}{Propuesto}
+Todas las longitudes escalan por $|k| = 3$:
+\begin{align*}
+    OA' &= |k|\cdot OA = 3 \cdot 4 = \mathbf{12\text{ cm}} \\
+    A'B' &= |k|\cdot AB = 3 \cdot 8 = \mathbf{24\text{ cm}}.
+\end{align*}
+\end{solucionMdos}
+
+\begin{solucionMdos}{2}{B}
+\metadatosol{Mecanización}{Propuesto}
+Como el centro de homotecia es el origen $(0, 0)$, multiplicamos cada coordenada por $k = -\frac{1}{2}$:
+\begin{align*}
+    A(2, -4) &\longrightarrow A'\bigl(-\tfrac{1}{2}\cdot 2,\; -\tfrac{1}{2}\cdot(-4)\bigr) = \mathbf{A'(-1, 2)} \\
+    B(6, 0) &\longrightarrow B'\bigl(-\tfrac{1}{2}\cdot 6,\; -\tfrac{1}{2}\cdot 0\bigr) = \mathbf{B'(-3, 0)} \\
+    C(-2, 8) &\longrightarrow C'\bigl(-\tfrac{1}{2}\cdot(-2),\; -\tfrac{1}{2}\cdot 8\bigr) = \mathbf{C'(1, -4)}.
+\end{align*}
+\end{solucionMdos}
+
+\begin{solucionMdos}{3}{A}
+\metadatosol{Resolver Problemas}{Propuesto}
+Aplicamos las leyes de escala para $k = -2{,}5$:
+\begin{align*}
+    P_2 &= |k|\cdot P_1 = 2{,}5 \cdot 26 = \mathbf{65\text{ cm}} && \text{(perímetro siempre positivo)} \\
+    A_2 &= k^2 \cdot A_1 = (-2{,}5)^2 \cdot 36 = 6{,}25 \cdot 36 = \mathbf{225\text{ cm}^2}.
+\end{align*}
+\textit{Trampa DEMRE:} nunca multipliques un perímetro o área por un $k$ negativo ni olvides elevar $k$ al cuadrado para áreas.
+\end{solucionMdos}
+
+\begin{solucionMdos}{4}{C}
+\metadatosol{Resolver Problemas}{Propuesto}
+Como el centro $O$ queda ubicado entre $A$ y $A'$, la homotecia es inversa ($k < 0$) y las distancias desde $O$ se suman:
+\begin{align*}
+    AA' &= OA + OA' \implies 15 = 6 + OA' \implies OA' = 9\text{ cm} \\
+    k &= -\frac{OA'}{OA} = -\frac{9}{6} = \mathbf{-\frac{3}{2}}.
+\end{align*}
+\end{solucionMdos}
+
+\begin{solucionMdos}{5}{D}
+\metadatosol{Mecanización}{Propuesto}
+Aplicamos $P' = O + k(P - O)$ con $O(1, 3)$, $P(5, 1)$ y $k = 3$:
+\begin{align*}
+    P - O &= (5 - 1,\; 1 - 3) = (4, -2) \\
+    3(P - O) &= (12, -6) \\
+    P' &= (1, 3) + (12, -6) = \mathbf{(13,\; -3)}.
+\end{align*}
+\end{solucionMdos}
+
+\begin{solucionMdos}{6}{A}
+\metadatosol{Resolver Problemas}{Propuesto}
+Sea $O(x_0, y_0)$ el centro. Planteamos $x' = x_0 + k(x - x_0)$ e $y' = y_0 + k(y - y_0)$ con $k = -2$:
+\begin{align*}
+    -4 &= x_0 - 2(5 - x_0) = 3x_0 - 10 \implies 3x_0 = 6 \implies x_0 = 2 \\
+    7 &= y_0 - 2(1 - y_0) = 3y_0 - 2 \implies 3y_0 = 9 \implies y_0 = 3.
+\end{align*}
+El centro de homotecia es $\mathbf{O(2,\; 3)}$.
+\end{solucionMdos}
+
+\begin{solucionMdos}{7}{B}
+\metadatosol{Argumentar}{Propuesto}
+Analizamos cada opción:
+\begin{itemize}
+    \item Cuando $k = -1$, cada punto pasa al lado opuesto de $O$ a igual distancia ($|k| = 1$), lo que equivale a una simetría central o rotación de $180^\circ$ en torno a $O$. (\textbf{B verdadera}).
+    \item A, C y D confunden el signo de $k$ (posición respecto de $O$) con $|k|$ (ampliación o reducción).
+\end{itemize}
+\end{solucionMdos}
+
+\begin{solucionMdos}{8}{D}
+\metadatosol{Representar}{Propuesto}
+Los puntos $A(2, 4)$ y $B(4, 4)$ comparten ordenada $y = 4$, luego el trazo $\overline{AB}$ es horizontal de longitud:
+\begin{align*}
+    AB &= 4 - 2 = 2 \\
+    A'B' &= |k|\cdot AB = 2{,}5 \cdot 2 = \mathbf{5}.
+\end{align*}
+\end{solucionMdos}
+
+\begin{solucionMdos}{9}{C}
+\metadatosol{Resolver Problemas}{Propuesto}
+Toda homotecia transforma una recta en otra paralela (conserva la pendiente $m = 2$). Elegimos un punto cualquiera de $L_1: y = 2x - 3$, por ejemplo $P(0, -3)$, y lo transformamos desde $O(1, 1)$ con $k = -4$:
+\begin{align*}
+    P' &= (1, 1) - 4\bigl((0, -3) - (1, 1)\bigr) = (1, 1) - 4(-1, -4) = (5,\; 17) \\
+    L_2:\; y - 17 &= 2(x - 5) \implies \mathbf{y = 2x + 7}.
+\end{align*}
+\end{solucionMdos}
+
+\begin{solucionMdos}{10}{D}
+\metadatosol{Resolver Problemas}{Propuesto}
+La razón entre áreas equivale a $k^2$:
+\begin{align*}
+    k^2 &= \frac{180}{20} = 9 \\
+    |k| &= \sqrt{9} = \mathbf{3\text{ veces}}.
+\end{align*}
+\textit{Trampa DEMRE:} marcar $9$ veces (A) ocurre cuando se olvida extraer la raíz cuadrada de la razón de áreas.
+\end{solucionMdos}
+
+\begin{solucionMdos}{11}{B}
+\metadatosol{Resolver Problemas}{Propuesto}
+Como ambas homotecias comparten el mismo centro $O$, la razón neta es el producto de las razones:
+\begin{align*}
+    k_{\text{neta}} &= k_1 \cdot k_2 = \frac{2}{3} \cdot \left(-\frac{9}{4}\right) = -\frac{18}{12} = \mathbf{-\frac{3}{2}} \\
+    L_{\text{final}} &= \left|-\frac{3}{2}\right| \cdot 12 = \frac{3}{2} \cdot 12 = \mathbf{18\text{ cm}}.
+\end{align*}
+\end{solucionMdos}
+
+\begin{solucionMdos}{12}{C}
+\metadatosol{Representar}{Propuesto}
+Aplicamos $A' = C + m(A - C)$ coordenada a coordenada con $A(a, b)$ y $C(h, k)$:
+\begin{align*}
+    x' &= h + m(a - h) = ma + (1 - m)h \\
+    y' &= k + m(b - k) = mb + (1 - m)k.
+\end{align*}
+Luego $A' = \mathbf{\bigl(ma + (1 - m)h,\; mb + (1 - m)k\bigr)}$.
+\end{solucionMdos}
+
+\begin{solucionMdos}{13}{D}
+\metadatosol{Modelar}{PAES M2 Regular 2026 (Adaptada, P40)}
+El punto focal del lente actúa como centro de homotecia. Comparamos dimensiones de la imagen vs.\ el muro:
+\begin{align*}
+    k_{\text{ancho}} &= \frac{2{,}4}{0{,}8} = 3, \qquad k_{\text{alto}} = \frac{1{,}8}{0{,}6} = 3 \\
+    d_{\text{máx}} &= 3 \cdot 1{,}2 = \mathbf{3{,}6\text{ m}}.
+\end{align*}
+\end{solucionMdos}
+
+\begin{solucionMdos}{14}{C}
+\metadatosol{Resolver Problemas}{Propuesto}
+En homotecia espacial (3D), el volumen escala por $|k|^3$:
+\begin{align*}
+    V_{\text{original}} &= 2^3 = 8\text{ cm}^3 \\
+    V' &= |-2|^3 \cdot 8 = 8 \cdot 8 = \mathbf{64\text{ cm}^3}.
+\end{align*}
+\end{solucionMdos}
+
+\begin{solucionMdos}{15}{B}
+\metadatosol{Argumentar}{Propuesto}
+Si el perímetro aumenta en un $50\,\%$, el factor lineal es $|k| = 1{,}5$:
+\begin{align*}
+    k^2 &= (1{,}5)^2 = 2{,}25 = 225\,\% \text{ del área original} \\
+    \text{Aumento porcentual:} &\quad 225\,\% - 100\,\% = \mathbf{125\,\%}.
+\end{align*}
+\textit{Trampa DEMRE:} confundir la razón resultante ($225\,\%$) con el aumento neto ($125\,\%$).
+\end{solucionMdos}
+
+\begin{solucionMdos}{16}{C}
+\metadatosol{Argumentar}{Propuesto}
+\begin{itemize}
+    \item \textbf{(1) por sí sola:} solo entrega $|k| = \frac{OA'}{OA} = \frac{10}{5} = 2$, dejando dos valores posibles ($k = 2$ o $k = -2$). \textit{Insuficiente.}
+    \item \textbf{(2) por sí sola:} solo indica que $k < 0$ (lados opuestos de $O$), sin magnitud. \textit{Insuficiente.}
+    \item \textbf{Ambas juntas, (1) y (2):} fijan la magnitud $2$ y el signo negativo, determinando $k = -2$.
+\end{itemize}
+\end{solucionMdos}
+
+\begin{solucionMdos}{17}{A}
+\metadatosol{Argumentar}{Propuesto}
+\begin{itemize}
+    \item \textbf{(1) por sí sola:} como $A' = k^2 \cdot A = k^2 \cdot 24$, conocer $k^2 = 9$ permite calcular de inmediato $A' = 9 \cdot 24 = 216\text{ cm}^2$, sin importar si $k = 3$ o $k = -3$. \textit{Suficiente.}
+    \item \textbf{(2) por sí sola:} $k < 0$ no entrega ningún valor numérico para $k^2$. \textit{Insuficiente.}
+\end{itemize}
+\end{solucionMdos}
+
+\end{document}

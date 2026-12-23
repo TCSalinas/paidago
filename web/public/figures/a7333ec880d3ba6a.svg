@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-74.8 -74.8 149.6 149.6" width="150" height="150" role="img">
+
+<circle cx="0.0" cy="-0.0" r="57.29" fill="none" stroke="#334155" stroke-width="1.5"/>
+<path d="M 57.3 -0.0 L 57.2 -3.7 L 56.8 -7.5 L 56.2 -11.2 L 55.3 -14.8 L 54.2 -18.4 L 52.9 -21.9 L 51.4 -25.3 L 49.6 -28.6 L 47.6 -31.8 L 45.4 -34.9 L 43.1 -37.8 L 40.5 -40.5 L 37.8 -43.1 L 34.9 -45.4 L 31.8 -47.6 L 28.6 -49.6" fill="none" stroke="#1a6348" stroke-width="1.5" stroke-linecap="round"/>
+<text x="28.6" y="13.4" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">6 m</text>
+<text x="22.1" y="-11.7" fill="#1a6649" font-size="10.5" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">60°</text>
+</svg>

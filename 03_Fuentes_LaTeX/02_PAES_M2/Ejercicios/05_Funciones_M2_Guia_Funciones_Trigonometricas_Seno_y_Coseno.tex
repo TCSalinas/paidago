@@ -1,0 +1,176 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{paes_estilo}
+
+\setencabezadoMdos{PAES M2 \textbar\ Funciones}{Guía 05: Seno y Coseno}
+
+\begin{document}
+
+\portadaMdos{GUÍA DE EJERCICIOS PAES M2 \textbar\ MÓDULO 05}{Funciones Trigonométricas: Seno y Coseno}{17 ejercicios PAES M2: radianes, parámetros, gráficas, modelos y suficiencia}
+
+\begin{instrucciones}
+Esta guía contiene \textbf{17 ejercicios} estilo PAES M2 sin soluciones en el texto: conversión a radianes, evaluación en la circunferencia unitaria, parámetros de amplitud, período y traslación, modelamiento periódico y \textbf{2 ítems de Suficiencia de Datos}. Revisa el solucionario separado para ver los desarrollos.
+\end{instrucciones}
+
+\begin{suficienciabox}
+En las preguntas de Suficiencia de Datos no se pide calcular el valor final, sino decidir si los datos del enunciado junto con \textbf{(1)} y/o \textbf{(2)} bastan para responder. Evalúa siempre \textbf{(1)} por sí sola y luego \textbf{(2)} por separado antes de juntarlas.
+\end{suficienciabox}
+
+\seccionMdos{Parte I: Radianes, Evaluación y Parámetros (Preguntas 1 a 8)}
+
+\preguntaMdos{1}{Propuesto \textbar\ Mecanización} ¿Cuál es la medida en radianes equivalente a un ángulo de $150^\circ$?
+\begin{opcionescols}[4]
+    \item $\dfrac{2\pi}{3}\text{ rad}$
+    \item $\dfrac{5\pi}{6}\text{ rad}$
+    \item $\dfrac{3\pi}{4}\text{ rad}$
+    \item $\dfrac{7\pi}{6}\text{ rad}$
+\end{opcionescols}
+
+\preguntaMdos{2}{Propuesto \textbar\ Mecanización} ¿A cuántos grados sexagesimales equivale un ángulo de $\dfrac{3\pi}{4}\text{ rad}$?
+\begin{opcionescols}[4]
+    \item $120^\circ$
+    \item $150^\circ$
+    \item $135^\circ$
+    \item $225^\circ$
+\end{opcionescols}
+
+\preguntaMdos{3}{PAES M2 Regular 2026 \textbar\ Resolver Problemas} Considera la función real $f$ definida por $f(x) = 5\sen(x + \pi)$. ¿Cuál es el valor de $f\!\left(\dfrac{\pi}{4}\right)$?
+\begin{opcionescols}[4]
+    \item $-\dfrac{5\sqrt{2}}{2}$
+    \item $-\dfrac{\sqrt{2}}{2}$
+    \item $\dfrac{\sqrt{2}}{2}$
+    \item $\dfrac{5\sqrt{2}}{2}$
+\end{opcionescols}
+
+\preguntaMdos{4}{Propuesto \textbar\ Representar} ¿Cuál es la amplitud y el período de la función $f(x) = -3\cos(4x)$, respectivamente?
+\begin{opcionescols}[4]
+    \item $-3$ y $4\pi$
+    \item $3$ y $2\pi$
+    \item $3$ y $8\pi$
+    \item $3$ y $\dfrac{\pi}{2}$
+\end{opcionescols}
+
+\preguntaMdos{5}{Propuesto \textbar\ Resolver Problemas} ¿Cuál es el recorrido de la función real $g(x) = 4\sen(2x) - 1$?
+\begin{opcionescols}[4]
+    \item $[-4,\; 4]$
+    \item $[-3,\; 5]$
+    \item $[-5,\; 3]$
+    \item $[-1,\; 3]$
+\end{opcionescols}
+
+\preguntaMdos{6}{Propuesto \textbar\ Resolver Problemas} ¿Cuál es el valor máximo que alcanza la función $h(x) = 2\cos(x) + 5$ en el intervalo $[0,\; 2\pi]$?
+\begin{opcionescols}[4]
+    \item $7$
+    \item $5$
+    \item $3$
+    \item $2$
+\end{opcionescols}
+
+\preguntaMdos{7}{Propuesto \textbar\ Representar} Con respecto a $y = \sen(x)$, la gráfica de $y = \sen\!\left(x - \dfrac{\pi}{3}\right)$ corresponde a una traslación horizontal de:
+\begin{opcionescols}[2]
+    \item $\dfrac{\pi}{3}$ unidades hacia la izquierda.
+    \item $\dfrac{\pi}{3}$ unidades hacia la derecha.
+    \item $\dfrac{\pi}{3}$ unidades hacia abajo.
+    \item $3$ unidades hacia la derecha.
+\end{opcionescols}
+
+\preguntaMdos{8}{Propuesto \textbar\ Resolver Problemas} ¿Cuántas veces corta al eje $X$ la gráfica de $f(x) = \cos(2x)$ en el intervalo $[0,\; \pi]$?
+\begin{opcionescols}[4]
+    \item $1$
+    \item $2$
+    \item $3$
+    \item $4$
+\end{opcionescols}
+
+\seccionMdos{Parte II: Gráficas, Propiedades y Modelamiento (Preguntas 9 a 15)}
+
+\preguntaMdos{9}{Propuesto \textbar\ Representar} La figura muestra la gráfica de una función trigonométrica de la forma $f(x) = A\sen(Bx)$, con $A, B > 0$:
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=8.5cm, height=3.8cm,
+    axis lines=middle,
+    xmin=-0.2, xmax=6.5, ymin=-2.5, ymax=2.6,
+    xtick={1.5708, 3.14159, 4.71239, 6.28318},
+    xticklabels={$\frac{\pi}{2}$, $\pi$, $\frac{3\pi}{2}$, $2\pi$},
+    ytick={-2,-1,1,2},
+    grid=major, grid style={dashed, gray!25},
+    tick label style={font=\tiny}
+]
+    \addplot[domain=0:6.28318, samples=100, very thick, m2purple] {2*sin(deg(2*x))};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+¿Cuál es la expresión algebraica que mejor representa a $f(x)$?
+\begin{opcionescols}[4]
+    \item $f(x) = 2\sen(x)$
+    \item $f(x) = \sen(2x)$
+    \item $f(x) = 2\sen(2x)$
+    \item $f(x) = 2\cos(2x)$
+\end{opcionescols}
+
+\preguntaMdos{10}{MINEDUC 4° Medio \textbar\ Argumentar} Para todo número real $x$, ¿cuál de las siguientes igualdades trigonométricas es \textbf{SIEMPRE} verdadera?
+\begin{opcionescols}[2]
+    \item $\cos(-x) = -\cos(x)$
+    \item $\sen(-x) = \sen(x)$
+    \item $\cos(x + \pi) = \cos(x)$
+    \item $\cos(-x) = \cos(x)$ y $\sen(-x) = -\sen(x)$
+\end{opcionescols}
+
+\par\needspace{9\baselineskip}
+\preguntaMdos{11}{Propuesto \textbar\ Modelar} La altura $h(t)$ (en metros) de la marea en un muelle a las $t$ horas del día se modela por $h(t) = 3 + 1{,}5\cos\!\left(\dfrac{\pi}{6}t\right)$. ¿Cuál es la altura mínima de la marea y a qué hora ocurre por primera vez ($t \ge 0$)?
+\begin{opcionescols}[4]
+    \item $1{,}5\text{ m}$ a las $6\text{ h}$
+    \item $1{,}5\text{ m}$ a las $12\text{ h}$
+    \item $3{,}0\text{ m}$ a las $6\text{ h}$
+    \item $4{,}5\text{ m}$ a las $0\text{ h}$
+\end{opcionescols}
+
+\preguntaMdos{12}{Propuesto \textbar\ Mecanización} ¿Cuál es el período de la función $f(x) = 2\sen\!\left(\dfrac{\pi}{3}x\right)$?
+\begin{opcionescols}[4]
+    \item $\dfrac{2\pi}{3}$
+    \item $3$
+    \item $6$
+    \item $6\pi$
+\end{opcionescols}
+
+\preguntaMdos{13}{Propuesto \textbar\ Mecanización} ¿Cuál es el valor numérico exacto de $\sen\!\left(\dfrac{\pi}{6}\right) + \cos\!\left(\dfrac{\pi}{3}\right)$?
+\begin{opcionescols}[4]
+    \item $\dfrac{1}{2}$
+    \item $\sqrt{3}$
+    \item $\dfrac{\sqrt{3} + 1}{2}$
+    \item $1$
+\end{opcionescols}
+
+\preguntaMdos{14}{Propuesto \textbar\ Modelar} La temperatura $T(t)$ (en $^\circ\text{C}$) de una cámara térmica se modela por $T(t) = 12 - 5\sen\!\left(2t + \dfrac{\pi}{6}\right)$. ¿Cuál es la temperatura \textbf{máxima} que alcanza la cámara?
+\begin{opcionescols}[4]
+    \item $12^\circ\text{C}$
+    \item $17^\circ\text{C}$
+    \item $7^\circ\text{C}$
+    \item $19^\circ\text{C}$
+\end{opcionescols}
+
+\preguntaMdos{15}{Propuesto \textbar\ Resolver Problemas} ¿Cuál es el recorrido de $p(x) = -2\sen(x) + 3$ para $x \in \R$?
+\begin{opcionescols}[4]
+    \item $[1,\; 5]$
+    \item $[-2,\; 2]$
+    \item $[-1,\; 5]$
+    \item $[1,\; 3]$
+\end{opcionescols}
+
+\seccionMdos{Parte III: Suficiencia de Datos PAES M2 (Preguntas 16 y 17)}
+
+\preguntaMdos{16}{Propuesto \textbar\ Argumentar} Dada la función $f(x) = A\sen(Bx) + D$, con $A, B > 0$, se puede determinar exactamente su \textbf{período}, si se conoce que:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+    \item $A = 4$
+    \item $B = 3$
+\end{enumerate}
+\opcionesSuficiencia
+
+\preguntaMdos{17}{Propuesto \textbar\ Argumentar} Sea $g(x) = A\cos(Bx) + D$ con dominio $\R$, donde $A > 0$ y $B > 0$. Se puede determinar el valor exacto de la amplitud $A$ y de la constante $D$, si se sabe que:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+    \item el valor máximo que toma $g(x)$ es $7$.
+    \item el valor mínimo que toma $g(x)$ es $-1$.
+\end{enumerate}
+\opcionesSuficiencia
+
+\end{document}

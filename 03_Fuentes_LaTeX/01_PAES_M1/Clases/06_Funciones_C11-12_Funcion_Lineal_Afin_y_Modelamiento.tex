@@ -1,0 +1,145 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{paes_estilo}
+
+\setencabezado{PAES M1 \textbar\ Álgebra y Funciones}{Módulo 06: Función Lineal y Afín}
+
+\begin{document}
+
+\portadaMuno{PAES M1 -- Eje Álgebra y Funciones \textbar\ Clases 11 y 12}{Función Lineal, Afín y Modelamiento}{Lectura de pendientes, interceptos y traducción de tarifas reales en el plano}
+
+\seccionMuno{Clase 11: Concepto de Función, Lineal vs.\ Afín y Gráficos}
+
+\begin{estratega}
+Las preguntas de función afín y modelamiento lineal están entre las más rentables de toda la PAES M1. Si aprendes a distinguir de un vistazo el \textbf{punto de partida ($n$: cargo fijo)} de la \textbf{tasa de cambio ($m$: pendiente por unidad)}, leerás cualquier gráfico, tabla o boleta en segundos.
+\end{estratega}
+
+\begin{definicion}{1. Concepto de Función, Dominio e Imagen/Preimagen}
+Una \textbf{función} $f: A \to B$ es una regla que asigna a \textbf{cada} elemento de entrada $x \in A$ (\textbf{dominio}) un \textbf{único} valor de salida $y = f(x) \in B$.
+\begin{itemize}
+    \item \textbf{Imagen vs.\ Preimagen:} Si $f(4) = 15$, decimos que $15$ es la \textbf{imagen} de $4$, y que $4$ es una \textbf{preimagen} de $15$. Hallar la imagen es \emph{evaluar}; hallar la preimagen es \emph{resolver la ecuación $f(x) = y$}.
+    \item \textbf{Prueba de la recta vertical:} En un gráfico cartesiano, una curva representa una función solo si toda recta vertical la corta en \textbf{como máximo un punto}.
+\end{itemize}
+\end{definicion}
+
+\begin{definicion}{2. Función Lineal ($f(x) = mx$) vs.\ Función Afín ($f(x) = mx + n$)}
+\begin{center}
+\footnotesize
+\begin{tabular}{lll}
+\toprule
+\textbf{Característica} & \textbf{Lineal} $f(x) = mx$ & \textbf{Afín} $f(x) = mx + n \;\;(n \neq 0)$ \\
+\midrule
+Corte eje $Y$ & Pasa por $(0, 0)$ & Corta en $(0, n)$ (no pasa por el origen) \\
+Corte eje $X$ (cero) & $(0, 0)$ & Resuelve $mx + n = 0 \implies \left(-\frac{n}{m}, 0\right)$ \\
+Proporcionalidad & Sí es directa & No es directa (tiene cargo fijo $n$) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\medskip
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=\linewidth, height=4.4cm,
+    axis lines=middle,
+    xlabel={$x$}, ylabel={$y$},
+    xlabel style={at={(ticklabel* cs:1.01)}, anchor=west, font=\footnotesize},
+    ylabel style={at={(ticklabel* cs:1.01)}, anchor=south, font=\footnotesize},
+    xmin=-1, xmax=5.2, ymin=-1, ymax=8.5,
+    xtick={1,2,3,4}, ytick={2,4,6,8},
+    grid=both, grid style={line width=0.2pt, draw=gray!25}, clip=false
+]
+\addplot[domain=-0.4:4.2, very thick, demreblue] {1.5*x + 2};
+\draw[dashed, estrategaorange, thick] (1,3.5) -- (3,3.5) -- (3,6.5);
+\node[below, font=\scriptsize\bfseries, estrategaorange!90!black] at (axis cs:2,3.4) {$\Delta x = 2$};
+\node[right, font=\scriptsize\bfseries, estrategaorange!90!black] at (axis cs:3.05,5.0) {$\Delta y = 3$};
+\addplot[only marks, mark=*, mark size=2.2pt, demreblue] coordinates {(0,2) (1,3.5) (3,6.5)};
+\node[right, font=\scriptsize\bfseries, demreblue] at (axis cs:0.1,1.6) {$(0, n) = (0, 2)$};
+\node[above, font=\scriptsize\bfseries, demreblue] at (axis cs:2.1,7.3) {$m = \frac{\Delta y}{\Delta x} = \frac{3}{2}$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\vspace{2mm}
+\textbf{Interpretación visual de $m$ y $n$:}
+\begin{itemize}
+    \item \textbf{Pendiente $m = (y_2 - y_1)/(x_2 - x_1)$:} Mide cuánto sube o baja $y$ por cada unidad que avanza $x$ hacia la derecha:
+    \begin{itemize}
+        \item $m > 0$: recta \textbf{creciente} (sube).
+        \item $m < 0$: recta \textbf{decreciente} (baja).
+        \item $m = 0$: función \textbf{constante} (horizontal).
+    \end{itemize}
+    \item \textbf{Coeficiente de posición $n$:} Altura donde la recta corta al eje vertical $Y$ cuando $x = 0$.
+\end{itemize}
+\end{minipage}
+\end{definicion}
+
+\begin{ejemplo}{1. Hallar la ecuación de la recta desde dos puntos o una tabla}
+Una función afín $f(x)$ cumple $f(2) = 120$ y $f(5) = 210$. Determina su expresión algebraica.
+\begin{align*}
+    m &= \frac{210 - 120}{5 - 2} = \frac{90}{3} = 30 \\
+    f(2) &= 30(2) + n = 120 \implies n = 120 - 60 = 60 \\
+    \mathbf{f(x)} &= \mathbf{30x + 60}.
+\end{align*}
+\end{ejemplo}
+
+\newpage
+\seccionMuno{Clase 12: Modelamiento Lineal en Problemas Reales}
+
+\begin{estratega}
+En casi todas las preguntas contextualizadas del eje Álgebra y Funciones, la clave está en separar mentalmente dos elementos del relato: el \textbf{monto fijo o inicial ($n$)} que se paga o existe en $x=0$, y la \textbf{variación constante por unidad ($m$)} que multiplica a $x$.
+\end{estratega}
+
+\begin{demretip}[Los 3 Errores Clásicos en Modelamiento Lineal]
+\begin{enumerate}
+    \item \textbf{Intercambiar $m$ y $n$:} Si un plan cobra $\$2.000$ de despacho fijo y $\$12.000$ por cada pizza ($x$), el modelo es $f(x) = 12.000x + 2.000$, nunca $2.000x + 12.000$.
+    \item \textbf{Descuido en unidades:} Si un estanque pierde $2\text{ L}$ cada minuto pero la variable $t$ está en \textbf{horas}, primero convierte la tasa: $2 \cdot 60 = 120\text{ L/h}$, luego $m = -120$.
+    \item \textbf{Ignorar tramos incluidos:} Si un plan cobra $\$10.000$ con $100$ minutos incluidos y $\$50$ por cada minuto \emph{adicional}, para $x > 100$ se paga $f(x) = 10.000 + 50\mathbf{(x - 100)}$.
+\end{enumerate}
+\end{demretip}
+
+\begin{ejemplo}{1. Comparación de tarifas y punto de equilibrio en el plano}
+Una plataforma de música ofrece dos planes mensuales según la cantidad $x$ de descargas extra: el \textbf{Plan A} cuesta $\$12.000$ fijos más $\$500$ por descarga; el \textbf{Plan B} cobra $\$1.500$ por descarga sin cargo fijo. ¿Con cuántas descargas cuestan lo mismo y cuándo conviene el Plan A?
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.60\linewidth, height=3.8cm,
+    axis lines=middle,
+    xlabel={Descargas ($x$)}, ylabel={Costo (\$ miles)},
+    xlabel style={at={(ticklabel* cs:1.01)}, anchor=west, font=\footnotesize},
+    ylabel style={at={(ticklabel* cs:1.01)}, anchor=south, font=\footnotesize},
+    xmin=0, xmax=20, ymin=0, ymax=28,
+    xtick={0,4,8,12,16}, ytick={0,6,12,18,24},
+    grid=both, grid style={line width=0.2pt, draw=gray!25},
+    legend style={at={(0.03,0.97)}, anchor=north west, font=\scriptsize, draw=bordergray, fill=white},
+    clip=false
+]
+\addplot[domain=0:18, very thick, demreblue] {12 + 0.5*x};
+\addlegendentry{Plan A: $12 + 0{,}5x$}
+\addplot[domain=0:18, very thick, estrategaorange] {1.5*x};
+\addlegendentry{Plan B: $1{,}5x$}
+\addplot[only marks, mark=*, mark size=2.6pt, softgreen!85!black] coordinates {(12,18)};
+\draw[dashed, gray] (12,0) -- (12,18) -- (0,18);
+\node[below right, font=\scriptsize\bfseries, softgreen!90!black] at (axis cs:12.2,17.2) {Equilibrio $(12, 18)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{align*}
+    12.000 + 500x &= 1.500x \\
+    12.000 &= 1.000x \implies x = \mathbf{12\text{ descargas}} \quad (\text{ambos cuestan } \$18.000).
+\end{align*}
+Como la recta azul queda por debajo a la derecha del cruce, el Plan A es más barato desde las $13$ descargas.
+\end{ejemplo}
+
+\begin{ejemplo}{2. Lectura de gráficos por tramos (Estilo DEMRE)}
+Si un gráfico distancia-tiempo muestra un segmento horizontal entre $t = 2\text{ h}$ y $t = 3{,}5\text{ h}$, la pendiente en ese tramo es $m = 0$: la posición no cambia, por lo que el vehículo estuvo \textbf{detenido} durante $3{,}5 - 2 = 1{,}5\text{ horas}$.
+\end{ejemplo}
+
+\begin{puenteMdos}{Módulos 04 y 09 M2: Curvas Trascendentes y Rectas en el Plano}
+En PAES M2 ampliarás el modelamiento más allá de la línea recta hacia las \textbf{funciones potencia, exponencial y logarítmica} (Módulo 04 M2) y las funciones trigonométricas (Módulo 05 M2). Además, en Geometría Analítica (Módulo 09 M2) profundizarás en la ecuación de la recta, las condiciones algebraicas de \textbf{paralelismo} ($m_1 = m_2$) y \textbf{perpendicularidad} ($m_1 \cdot m_2 = -1$), y las posiciones relativas entre rectas en el plano.
+\end{puenteMdos}
+
+\end{document}
