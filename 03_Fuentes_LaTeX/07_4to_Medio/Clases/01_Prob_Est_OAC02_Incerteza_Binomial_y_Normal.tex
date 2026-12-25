@@ -1,0 +1,235 @@
+\documentclass[11pt]{article}
+\usepackage{../../estilo_4to_medio}
+
+\setencabezado{Matemática 4° Medio FG — FG-MATE-4M-OAC-02}{Unidad 1 (Decreto U2): Incerteza, Binomial y Normal}
+
+\begin{document}
+
+\portada{Matemática 4° Medio FG · Probabilidad y Estadística · FG-MATE-4M-OAC-02}{Decisiones en Situaciones de Incerteza: Binomial y Normal}{Cómo modelar repeticiones de éxito o fracaso, leer la campana de Gauss y decidir con respaldo matemático}
+
+\begin{panorama}[Panorama y Objetivos de Aprendizaje (FG-MATE-4M-OAC-02)]
+\textbf{Nota de orden curricular:} En las Bases Curriculares oficiales del MINEDUC (\texttt{curriculumnacional.cl}), el objetivo \textbf{FG-MATE-4M-OAC-02} corresponde a la \textbf{Unidad 2} de 4° Medio Formación General. En Paidago lo presentamos como primer módulo de 4° Medio (manteniendo el identificador \texttt{4m-u1-incerteza}) para conectar directo con el cierre de probabilidad de 2° y 3° Medio.
+
+Al terminar esta clase podrás:
+\begin{itemize}
+    \item Reconocer cuándo una situación cotidiana sigue una \textbf{distribución binomial} $X \sim B(n, p)$ y calcular probabilidades exactas y acumuladas.
+    \item Interpretar y calcular el \textbf{valor esperado} ($\mu = np$), la \textbf{varianza} ($\sigma^2 = np(1-p)$) y la \textbf{desviación estándar} ($\sigma$) en experimentos binomiales.
+    \item Aplicar la \textbf{distribución normal} $X \sim N(\mu, \sigma)$, la \textbf{regla empírica} ($68\,\%$--$95\,\%$--$99{,}7\,\%$) y la estandarización al \textbf{puntaje $Z$}.
+    \item Comparar escenarios riesgosos y tomar \textbf{decisiones bajo incerteza} usando no solo el promedio, sino también la dispersión y las probabilidades de cola.
+\end{itemize}
+\end{panorama}
+
+\begin{estratega}[¿Por qué no basta con mirar el promedio?]
+Imagina que dos líneas de buses prometen llegar a tu terminal en $40$ minutos en promedio. En la línea A casi todos los viajes tardan entre $38$ y $42$ minutos. En la línea B algunos tardan $25$ minutos, pero otros se demoran $55$. Si tienes que dar una prueba importante a las 8:00, ¿qué bus eliges? Aunque ambos promedian lo mismo, la \textbf{incertidumbre} (qué tanto se alejan los resultados del promedio) cambia por completo tu decisión. Para medir y comparar esa incertidumbre usamos dos modelos estrellas: la \textbf{binomial} (para conteos) y la \textbf{normal} (para mediciones continuas).
+\end{estratega}
+
+\seccion{1. Distribución Binomial: Contando Éxitos en Repeticiones}
+
+Antes de cualquier fórmula, piensa en un ejemplo real: lanzas $5$ tiros libres en básquetbol y tu efectividad histórica es del $40\,\%$ ($p = 0{,}4$). Cada lanzamiento solo tiene dos resultados posibles (\textbf{encestar = éxito} o \textbf{fallar = fracaso}), la probabilidad de encestar se mantiene constante y un tiro no afecta al siguiente (son \textbf{independientes}). Si defines $X$ como «cantidad de tiros encestados en $5$ intentos», acabas de construir una \textbf{variable aleatoria binomial}.
+
+\textbf{¿Por qué aparece el número combinatorio $\binom{n}{k}$?} Si encestas $2$ de los $5$ tiros, esos $2$ aciertos no tienen por qué ocurrir en los dos primeros intentos: podrían ser $(E, F, E, F, F)$ o $(F, F, F, E, E)$. Cada orden distinto tiene la misma probabilidad $p^2(1-p)^3$, y existen $\binom{5}{2} = 10$ maneras de elegir en qué $2$ tiros ocurren los éxitos. Por eso multiplicamos la probabilidad de un camino por la cantidad total de caminos posibles.
+
+\begin{definicion}{Distribución Binomial $X \sim B(n, p)$}
+Sea $X$ el número de éxitos en $n$ ensayos de Bernoulli que cumplen cuatro condiciones: \textbf{(i)} número fijo $n$ de intentos, \textbf{(ii)} solo dos resultados (éxito o fracaso), \textbf{(iii)} probabilidad de éxito $p$ constante y \textbf{(iv)} ensayos independientes entre sí. Entonces:
+\[
+P(X = k) = \binom{n}{k} \cdot p^k \cdot (1 - p)^{n - k}, \qquad k \in \{0, 1, 2, \dots, n\}.
+\]
+Donde $\binom{n}{k} = \frac{n!}{k!(n-k)!}$ cuenta los órdenes posibles. Sus medidas resumen son:
+\begin{itemize}
+    \item \textbf{Valor esperado (esperanza):} $\mu = E(X) = n \cdot p$
+    \item \textbf{Varianza:} $\sigma^2 = \operatorname{Var}(X) = n \cdot p \cdot (1 - p)$
+    \item \textbf{Desviación estándar:} $\sigma = \sqrt{n \cdot p \cdot (1 - p)}$
+\end{itemize}
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    width=8.6cm, height=4.4cm,
+    ymin=0, ymax=0.40,
+    xmin=-0.5, xmax=5.5,
+    xtick={0,1,2,3,4,5},
+    ytick={0,0.1,0.2,0.3,0.4},
+    grid=major,
+    xlabel={Número de éxitos k},
+    ylabel={Probabilidad P(X=k)},
+    title={Distribución binomial B(5; 0,4)}
+]
+    \addplot[draw=azulinst, fill=azulluz!45] coordinates {(0,0.0778) (1,0.2592) (2,0.3456) (3,0.2304) (4,0.0768) (5,0.0102)};
+    \node[font=\scriptsize, azulinst] at (axis cs:2,0.37) {Moda y media: 2};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+Observa el gráfico para $B(5, 0{,}4)$: la media es $\mu = 5 \cdot 0{,}4 = 2$, exactamente donde la barra alcanza su punto más alto ($0{,}3456$). Como $p < 0{,}5$, la distribución se inclina suavemente hacia la izquierda y deja una cola más larga hacia los valores grandes ($4$ y $5$ éxitos son poco probables).
+
+\begin{ojoerror}[Dos trampas clásicas en Binomial]
+\begin{itemize}
+    \item \textbf{Olvidar el coeficiente $\binom{n}{k}$:} La probabilidad de «encestar $2$ de $5$» \textbf{no} es $0{,}4^2 \cdot 0{,}6^3 = 0{,}03456$ (eso es solo la probabilidad de encestar los dos primeros y fallar los tres últimos). Falta multiplicar por $\binom{5}{2} = 10$, dando $0{,}3456$.
+    \item \textbf{Confundir varianza con desviación estándar:} $\operatorname{Var}(X) = np(1-p)$ está en unidades al cuadrado; para volver a la escala original del conteo, debes sacar raíz cuadrada: $\sigma = \sqrt{np(1-p)}$.
+    \item \textbf{La palabra «al menos uno»:} Calcular $P(X \ge 1)$ sumando todos los casos desde $1$ hasta $n$ es lento. Usa siempre el complemento: $P(X \ge 1) = 1 - P(X = 0) = 1 - (1 - p)^n$.
+\end{itemize}
+\end{ojoerror}
+
+\begin{ejemplo}{Diagnóstico con probabilidades binomiales}
+\textbf{Pensar primero:} Una aplicación educativa realiza $4$ preguntas rápidas de opción múltiple con $4$ alternativas cada una (solo una correcta). Si un estudiante responde todo al azar ($p = 0{,}25$), antes de calcular piensa: ¿cuántas respuestas correctas esperarías en promedio? Como son $4$ preguntas y la chance es $\frac{1}{4}$, esperas $1$ correcta. Ahora calculemos la probabilidad de acertar \textbf{al menos $2$}.
+
+\textbf{¿Por qué hacemos esto por complemento?} «Al menos $2$» incluye $k = 2, 3, 4$ (tres términos), mientras que su complemento «menos de $2$» incluye solo $k = 0$ y $k = 1$ (dos términos más simples).
+\begin{enumerate}
+    \item Identificamos los parámetros: $n = 4$, $p = 0{,}25 = \frac{1}{4}$, $1 - p = 0{,}75 = \frac{3}{4}$.
+    \item Calculamos $P(X = 0) = \binom{4}{0}\left(\frac{1}{4}\right)^0\left(\frac{3}{4}\right)^4 = 1 \cdot 1 \cdot \frac{81}{256} = \frac{81}{256}$.
+    \item Calculamos $P(X = 1) = \binom{4}{1}\left(\frac{1}{4}\right)^1\left(\frac{3}{4}\right)^3 = 4 \cdot \frac{1}{4} \cdot \frac{27}{64} = \frac{27}{64} = \frac{108}{256}$.
+    \item Aplicamos complemento:
+    \[
+    P(X \ge 2) = 1 - \left(\frac{81}{256} + \frac{108}{256}\right) = 1 - \frac{189}{256} = \frac{67}{256} \approx 0{,}2617 \;\;(26{,}2\,\%).
+    \]
+\end{enumerate}
+Acertar al menos la mitad al azar ocurre apenas cerca de $1$ de cada $4$ veces.
+\end{ejemplo}
+
+\seccion{2. Distribución Normal y Regla Empírica}
+
+Cuando en vez de contar objetos mides magnitudes continuas —como estaturas, masas de envases, tiempos de viaje o puntajes en pruebas masivas—, los histogramas con muchos datos suelen tomar una forma acampanada y simétrica alrededor del promedio. Ese patrón idealizado se llama \textbf{distribución normal} y se anota $X \sim N(\mu, \sigma)$, donde $\mu$ fija el centro (eje de simetría) y $\sigma > 0$ controla qué tan ancha o angosta es la campana.
+
+\begin{definicion}{Propiedades Clave de $X \sim N(\mu, \sigma)$}
+\begin{itemize}
+    \item \textbf{Simetría perfecta:} la media, la mediana y la moda coinciden en $\mu$. El $50\,\%$ de los datos está bajo $\mu$ y el $50\,\%$ está sobre $\mu$.
+    \item \textbf{Área total igual a $1$:} la probabilidad de que $X$ caiga en un intervalo $[a, b]$ corresponde al \textbf{área bajo la curva} entre $a$ y $b$.
+    \item \textbf{Variable continua:} la probabilidad de un valor exacto aislado es cero: $P(X = c) = 0$. Por eso, $P(X < c) = P(X \le c)$.
+    \item \textbf{Regla empírica ($68\,\%$--$95\,\%$--$99{,}7\,\%$):}
+    \begin{itemize}
+        \item Entre $\mu - \sigma$ y $\mu + \sigma$ se concentra aproximadamente el \textbf{$68\,\%$} de los datos (valor fino tabla DEMRE: $68{,}3\,\%$).
+        \item Entre $\mu - 2\sigma$ y $\mu + 2\sigma$ se concentra aproximadamente el \textbf{$95\,\%$} (valor fino: $95{,}4\,\%$).
+        \item Entre $\mu - 3\sigma$ y $\mu + 3\sigma$ se concentra aproximadamente el \textbf{$99{,}7\,\%$}.
+    \end{itemize}
+\end{itemize}
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+    % Eje horizontal
+    \draw[thick, ->, darkgray] (-3.7,0) -- (3.85,0) node[right, font=\footnotesize] {$X$};
+    % Franja 99.7% (base)
+    \fill[azulinst!12] (-3,0) -- (-3,0.04) -- (-2.5,0.12) -- (-2,0.40) -- (-1.5,0.98) -- (-1,1.82) -- (-0.5,2.65) -- (0,3.00) -- (0.5,2.65) -- (1,1.82) -- (1.5,0.98) -- (2,0.40) -- (2.5,0.12) -- (3,0.04) -- (3,0) -- cycle;
+    % Franja 95%
+    \fill[azulluz!22] (-2,0) -- (-2,0.40) -- (-1.5,0.98) -- (-1,1.82) -- (-0.5,2.65) -- (0,3.00) -- (0.5,2.65) -- (1,1.82) -- (1.5,0.98) -- (2,0.40) -- (2,0) -- cycle;
+    % Franja 68%
+    \fill[azulinst!34] (-1,0) -- (-1,1.82) -- (-0.5,2.65) -- (0,3.00) -- (0.5,2.65) -- (1,1.82) -- (1,0) -- cycle;
+    % Contorno campana
+    \draw[very thick, azulinst] (-3.5,0.01) -- (-3,0.04) -- (-2.5,0.12) -- (-2,0.40) -- (-1.5,0.98) -- (-1,1.82) -- (-0.5,2.65) -- (0,3.00) -- (0.5,2.65) -- (1,1.82) -- (1.5,0.98) -- (2,0.40) -- (2.5,0.12) -- (3,0.04) -- (3.5,0.01);
+    % Lineas de corte verticales
+    \draw[dashed, azulinst] (0,0) -- (0,3.08);
+    \draw[dashed, darkgray] (-1,0) -- (-1,1.82);
+    \draw[dashed, darkgray] (1,0) -- (1,1.82);
+    \draw[dashed, darkgray] (-2,0) -- (-2,0.40);
+    \draw[dashed, darkgray] (2,0) -- (2,0.40);
+    % Porcentajes por region
+    \node[font=\footnotesize\bfseries, azulinst] at (-0.5,1.25) {$34\,\%$};
+    \node[font=\footnotesize\bfseries, azulinst] at (0.5,1.25) {$34\,\%$};
+    \node[font=\scriptsize\bfseries, darkgray] at (-1.5,0.50) {$13{,}5\,\%$};
+    \node[font=\scriptsize\bfseries, darkgray] at (1.5,0.50) {$13{,}5\,\%$};
+    \node[font=\scriptsize, darkgray] at (-2.45,0.34) {$2{,}35\,\%$};
+    \node[font=\scriptsize, darkgray] at (2.45,0.34) {$2{,}35\,\%$};
+    % Marcas del eje
+    \node[below, font=\scriptsize] at (-3,0) {$\mu-3\sigma$};
+    \node[below, font=\scriptsize] at (-2,0) {$\mu-2\sigma$};
+    \node[below, font=\scriptsize] at (-1,0) {$\mu-\sigma$};
+    \node[below, font=\scriptsize\bfseries, azulinst] at (0,0) {$\mu$};
+    \node[below, font=\scriptsize] at (1,0) {$\mu+\sigma$};
+    \node[below, font=\scriptsize] at (2,0) {$\mu+2\sigma$};
+    \node[below, font=\scriptsize] at (3,0) {$\mu+3\sigma$};
+    % Etiqueta de llaves superiores
+    \draw[<->, verdeinst, thick] (-1,3.25) -- (1,3.25) node[midway, above, font=\scriptsize\bfseries] {$68\,\%$};
+    \draw[<->, azulluz, thick] (-2,3.62) -- (2,3.62) node[midway, above, font=\scriptsize\bfseries] {$95\,\%$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Efecto visual de $\mu$ y $\sigma$:} cambiar la media $\mu$ solo \emph{desliza} la campana hacia la izquierda o la derecha sin deformarla. En cambio, disminuir $\sigma$ la hace más \textbf{alta y estrecha} (datos más concentrados y predecibles), porque el área total bajo la curva siempre debe seguir sumando $1$.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=8.8cm, height=4.1cm,
+    axis lines=middle,
+    xmin=-4, xmax=6,
+    ymin=0, ymax=0.62,
+    xtick={-2,0,2,4},
+    ytick=\empty,
+    xlabel={Valor x}
+]
+    \addplot[domain=-3.8:3.8, very thick, azulinst] {0.5319*exp(-0.5*(x/0.75)^2)};
+    \addlegendentry{N(0; 0,75): más precisa}
+    \addplot[domain=-3.8:3.8, thick, dashed, naranjainst] {0.2660*exp(-0.5*(x/1.5)^2)};
+    \addlegendentry{N(0; 1,5): más dispersa}
+    \addplot[domain=-1.5:5.5, thick, verdeinst] {0.3989*exp(-0.5*(x-2)^2)};
+    \addlegendentry{N(2; 1): desplazada}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\seccion{3. Puntaje $Z$ y Toma de Decisiones bajo Incerteza}
+
+¿Cómo comparas un $6{,}2$ en una prueba difícil donde el curso promedió $4{,}8$ con un $6{,}5$ en una prueba fácil donde el curso promedió $5{,}8$? No basta restar las notas: necesitas medir \textbf{cuántas desviaciones estándar} estás sobre o bajo el promedio de cada grupo. A ese indicador universal lo llamamos \textbf{puntaje estandarizado $Z$}.
+
+\begin{definicion}{Estandarización $Z \sim N(0, 1)$ y Simetría}
+Para cualquier variable $X \sim N(\mu, \sigma)$, su puntaje $Z$ es:
+\[
+Z = \frac{X - \mu}{\sigma} \quad \Longleftrightarrow \quad X = \mu + Z \cdot \sigma.
+\]
+$Z$ siempre sigue una normal estándar con media $0$ y desviación estándar $1$. Como la tabla clásica solo entrega el área acumulada a la izquierda $P(Z \le z)$ para $z \ge 0$, recuerda estos tres movimientos:
+\begin{enumerate}
+    \item \textbf{Cola derecha:} $P(Z > z) = 1 - P(Z \le z)$.
+    \item \textbf{Valor negativo (cola izquierda):} $P(Z \le -z) = P(Z \ge z) = 1 - P(Z \le z)$.
+    \item \textbf{Intervalo simétrico:} $P(-z \le Z \le z) = 2 \cdot P(Z \le z) - 1$.
+\end{enumerate}
+\end{definicion}
+
+\begin{center}
+\small
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+\textbf{$z$} & $1{,}00$ & $1{,}28$ & $1{,}64$ & $1{,}96$ & $2{,}00$ \\
+\midrule
+\textbf{$P(Z \le z)$} & $0{,}841$ & $0{,}900$ & $0{,}950$ & $0{,}975$ & $0{,}977$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{procedimiento}[Cómo decidir entre dos opciones bajo incerteza]
+\begin{enumerate}
+    \item \textbf{Define el evento de riesgo o de éxito:} por ejemplo, «llegar tarde al terminal ($X > 50$)» o «envase bajo el peso legal ($X < 490$)».
+    \item \textbf{Estandariza cada alternativa con su propia media y su propia desviación estándar:} calcula $Z_1$ y $Z_2$ por separado.
+    \item \textbf{Compara las probabilidades de cola:} una alternativa con promedio ligeramente peor puede ser \emph{mucho más segura} si su desviación estándar $\sigma$ es pequeña.
+    \item \textbf{Verifica si hay restricciones de costo o contexto:} en la vida real, la mejor decisión equilibra probabilidad de fallo, promedio esperado y tolerancia al riesgo.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{ejemplo}{Elegir un proveedor evaluando el riesgo}
+\textbf{Pensar primero:} Dos panaderías despachan marraquetas a tu colegio. La panadería A entrega bolsas con masa $X_A \sim N(500, 5)$ g y la panadería B entrega $X_B \sim N(502{,}8, 10)$ g. Si el reglamento escolar exige al menos $490$ g por bolsa, la panadería B parece mejor porque su promedio es mayor ($502{,}8$ g vs. $500$ g). ¿Será realmente así?
+
+\textbf{¿Por qué calculamos $Z$ antes de elegir?} Porque la dispersión de B es el doble que la de A ($10$ vs. $5$).
+\begin{enumerate}
+    \item Para la panadería A: $Z_A = \frac{490 - 500}{5} = -2{,}00$. Con la tabla ($P(Z \le 2{,}00) = 0{,}977$):
+    \[
+    P(X_A < 490) = 1 - 0{,}977 = 0{,}023 \;\;(2{,}3\,\% \text{ de bolsas rechazadas}).
+    \]
+    \item Para la panadería B: $Z_B = \frac{490 - 502{,}8}{10} = -1{,}28$. Con la tabla ($P(Z \le 1{,}28) = 0{,}900$):
+    \[
+    P(X_B < 490) = 1 - 0{,}900 = 0{,}100 \;\;(10{,}0\,\% \text{ de bolsas rechazadas}).
+    \]
+\end{enumerate}
+Conclusión: \textbf{conviene la panadería A}, porque tiene más de cuatro veces menos probabilidad de incumplir la norma pese a tener un promedio $2{,}8$ g menor.
+\end{ejemplo}
+
+\begin{demretip}[Regla empírica vs. Tabla estándar]
+En las preguntas donde el enunciado entrega una tabla de $Z$ (por ejemplo $z = 1{,}00 \to 0{,}841$), usa \textbf{siempre} los valores de la tabla ($84{,}1\,\%$, $15{,}9\,\%$, $97{,}7\,\%$). Cuando no entregan tabla y te piden una estimación para $\mu \pm k\sigma$, usa la regla empírica que indique el enunciado ($68\,\%$--$95\,\%$--$99{,}7\,\%$ o $68{,}3\,\%$--$95{,}4\,\%$--$99{,}7\,\%$).
+\end{demretip}
+
+\begin{puenteMdos}{Cómo aparece FG-MATE-4M-OAC-02 en PAES M2}
+Según los temarios oficiales del DEMRE (\texttt{demre.cl}), la \textbf{distribución binomial} y la \textbf{distribución normal} son contenidos propios de PAES M2 (en la Regular Admisión 2027 de 55 preguntas, Probabilidad y Estadística representó $\sim 16\,\%$ en las selecciones 2025--2026, más un $12\,\%$ de Suficiencia de Datos al cierre). En Suficiencia de Datos te pueden pedir $\operatorname{Var}(X)$ sin darte $n$ ni $p$ por separado, o preguntarte por una cola normal sin entregarte $\mu$ de forma directa, sino a través de otra probabilidad simétrica.
+
+\textbf{Nota normativa:} La PAES Regular Admisión 2027 (rendida nov--dic 2026) contempló 65 preguntas en M1 y 55 en M2 (2h20m). La reforma anunciada el 21 de diciembre de 2026 para Admisión 2028 (aplicaciones 2027) reduce la extensión a 55 preguntas en M1 y 40 en M2 manteniendo 2h20m e incorpora aporte obligatorio de M1 al puntaje M2 cuando ambas se rinden en la misma aplicación (\texttt{demre.cl}).
+\end{puenteMdos}
+
+\end{document}

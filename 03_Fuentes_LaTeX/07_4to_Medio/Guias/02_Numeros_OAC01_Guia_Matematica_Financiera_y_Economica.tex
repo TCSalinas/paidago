@@ -1,0 +1,182 @@
+\documentclass[11pt]{article}
+\usepackage{../../estilo_4to_medio}
+
+\setencabezado{Matemática 4° Medio FG — Guía 2 (FG-MATE-4M-OAC-01)}{Matemática Financiera y Económica}
+
+\begin{document}
+
+\portada{Matemática 4° Medio FG · Guía de Práctica · FG-MATE-4M-OAC-01}{Guía 2: Matemática Financiera y Económica}{14 ejercicios originales isomórficos: 9 de selección múltiple (A--D), 3 de Suficiencia de Datos (A--E) y 2 de desarrollo}
+
+\begin{instrucciones}
+\begin{itemize}
+    \item Esta guía contiene \textbf{14 ejercicios originales} alineados con el objetivo oficial \textbf{FG-MATE-4M-OAC-01} (Unidad 1 en el decreto MINEDUC; módulo 2 en Paidago, ID \texttt{4m-u2-finanzas}).
+    \item Las comisiones de AFP utilizadas son valores referenciales ilustrativos para cálculo pedagógico. No uses calculadora; deja expresadas las potencias cuando el enunciado lo pida.
+    \item En selección múltiple marca una alternativa (A--D). En desarrollo muestra todos los pasos intermedios y fundamenta tu recomendación.
+\end{itemize}
+\end{instrucciones}
+
+\begin{suficienciabox}
+En las preguntas 10 a 12 decide si la información del enunciado junto con \textbf{(1)} y/o \textbf{(2)} es suficiente para responder con certeza. Recuerda simplificar variables algebraicamente antes de concluir que faltan datos.
+\end{suficienciabox}
+
+\seccion{I. Selección Múltiple (Preguntas 1 a 9)}
+
+\pregunta{1}{FG-MATE-4M-OAC-01 · Resolver problemas · Original isomórfico} Ignacio deposita $\$200.000$ en una cuenta con interés simple del $10\,\%$ anual y otros $\$200.000$ en una cuenta con interés compuesto del $10\,\%$ anual, sin retiros ni aportes adicionales. Transcurridos exactamente $3$ años, ¿cuál es la diferencia positiva entre los montos finales acumulados en ambas cuentas?
+\begin{opcionescols}[4]
+    \item $\$0$
+    \item $\$2.000$
+    \item $\$6.200$
+    \item $\$66.200$
+\end{opcionescols}
+
+\pregunta{2}{FG-MATE-4M-OAC-01 · Modelar · Original isomórfico} Una cuenta de ahorro juvenil ofrece una tasa de interés compuesto del $0{,}8\,\%$ \textbf{mensual}. Si se deposita inicialmente un capital $\$P$ sin movimientos posteriores, ¿qué expresión representa el monto acumulado al cabo de $2$ años?
+\begin{opcionescols}[4]
+    \item $\$P \cdot (1{,}08)^{24}$
+    \item $\$P \cdot (1{,}008)^2$
+    \item $\$P \cdot (1 + 0{,}008 \cdot 24)$
+    \item $\$P \cdot (1{,}008)^{24}$
+\end{opcionescols}
+
+\pregunta{3}{FG-MATE-4M-OAC-01 · Resolver problemas · Original isomórfico} El gráfico muestra la inflación anual (variación IPC) de dos años consecutivos: $+5\,\%$ en el Año 1 y $+10\,\%$ en el Año 2. Si una canasta básica costaba $\$80.000$ al inicio del Año 1, ¿cuál es su precio al finalizar el Año 2?
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    width=6.8cm, height=3.4cm,
+    ymin=0, ymax=13,
+    xmin=0.3, xmax=2.7,
+    xtick={1,2},
+    ytick={0,5,10},
+    grid=major,
+    xlabel={Año (1 y 2)},
+    ylabel={IPC anual (\%)}
+]
+    \addplot[draw=azulinst, fill=naranjainst!45] coordinates {(1,5) (2,10)};
+    \node[font=\scriptsize, darkgray] at (axis cs:1,6.2) {+5\%};
+    \node[font=\scriptsize, darkgray] at (axis cs:2,11.2) {+10\%};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{opcionescols}[4]
+    \item $\$92.000$
+    \item $\$92.400$
+    \item $\$92.800$
+    \item $\$95.000$
+\end{opcionescols}
+
+\pregunta{4}{FG-MATE-4M-OAC-01 · Resolver problemas · Original isomórfico} Si el valor de la UF hoy es de $\$38.000$ y se proyecta un reajuste mensual compuesto del $0{,}5\,\%$ durante los próximos $2$ meses, ¿cuál será el valor exacto de la UF al finalizar el segundo mes?
+\begin{opcionescols}[4]
+    \item $\$38.380{,}95$
+    \item $\$38.380{,}00$
+    \item $\$38.190{,}00$
+    \item $\$38.760{,}00$
+\end{opcionescols}
+
+\pregunta{5}{FG-MATE-4M-OAC-01 · Resolver problemas · Original isomórfico} Durante un año, el sueldo nominal de Daniela aumentó en un $8\,\%$, mientras que el IPC acumulado del mismo período fue de un $5\,\%$. ¿Cuál fue aproximadamente el cambio porcentual \textbf{real} en su poder adquisitivo?
+\begin{opcionescols}[4]
+    \item $+3{,}00\,\%$
+    \item $+2{,}78\,\%$
+    \item $+2{,}86\,\%$
+    \item $+13{,}40\,\%$
+\end{opcionescols}
+
+\pregunta{6}{FG-MATE-4M-OAC-01 · Resolver problemas · Original isomórfico} Tomás tiene un contrato indefinido con sueldo imponible de $\$800.000$ (sin asignaciones no imponibles). Sus descuentos legales obligatorios suman $11{,}45\,\%$ por AFP ($10\,\%$ cotización más $1{,}45\,\%$ comisión referencial), $7\,\%$ por Fonasa y $0{,}6\,\%$ por seguro de cesantía. ¿Cuál es el \textbf{sueldo líquido} de Tomás?
+\begin{opcionescols}[4]
+    \item $\$652.400$
+    \item $\$647.600$
+    \item $\$648.000$
+    \item $\$664.000$
+\end{opcionescols}
+
+\pregunta{7}{FG-MATE-4M-OAC-01 · Resolver problemas · Original isomórfico} Una tienda ofrece financiar una bicicleta de $\$600.000$ sin pie con dos planes distintos:
+\begin{itemize}
+    \item \textbf{Plan A:} $6$ cuotas mensuales iguales de $\$112.000$.
+    \item \textbf{Plan B:} $12$ cuotas mensuales iguales de $\$60.000$.
+\end{itemize}
+¿Cuánto dinero \textbf{más} se paga en total con el Plan B respecto del Plan A, y qué porcentaje de recargo sobre el precio contado representa el Plan A, respectivamente?
+\begin{opcionescols}[2]
+    \item $\$48.000$ y $20\,\%$
+    \item $\$52.000$ y $12\,\%$
+    \item $\$72.000$ y $12\,\%$
+    \item $\$48.000$ y $12\,\%$
+\end{opcionescols}
+
+\pregunta{8}{FG-MATE-4M-OAC-01 · Modelar · Original isomórfico} Para ahorrar para sus estudios, Sofía deposita $\$100.000$ al \textbf{inicio} del Año 1 y otros $\$100.000$ al \textbf{inicio} del Año 2 en un fondo que rinde un $5\,\%$ anual compuesto. El gráfico compara ambos aportes. ¿Cuánto dinero tendrá acumulado al \textbf{finalizar} el Año 2?
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=7.4cm, height=3.5cm,
+    axis lines=left,
+    xmin=0, xmax=2,
+    ymin=90, ymax=230,
+    xtick={0,1,2},
+    ytick={100,150,200},
+    grid=major,
+    xlabel={Tiempo (años)},
+    ylabel={Saldo (miles)}
+]
+    \addplot[draw=azulinst, very thick] coordinates {(0,100) (1,105) (2,215.25)};
+    \addlegendentry{Con aporte anual}
+    \addplot[draw=darkgray, dashed, thick] coordinates {(0,100) (1,105) (2,110.25)};
+    \addlegendentry{Solo depósito inicial}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{opcionescols}[4]
+    \item $\$215.250$
+    \item $\$210.000$
+    \item $\$210.250$
+    \item $\$220.500$
+\end{opcionescols}
+
+\pregunta{9}{FG-MATE-4M-OAC-01 · Resolver problemas · Original isomórfico} Un capital inicial de $\$500.000$ invertido bajo régimen de interés compuesto anual crece hasta convertirse en $\$605.000$ exactamente al cabo de $2$ años (sin depósitos ni retiros intermedios). ¿Cuál fue la tasa de interés anual aplicada?
+\begin{opcionescols}[4]
+    \item $5\,\%$
+    \item $10\,\%$
+    \item $10{,}5\,\%$
+    \item $21\,\%$
+\end{opcionescols}
+
+\seccion{II. Suficiencia de Datos PAES M2 (Preguntas 10 a 12)}
+
+\pregunta{10}{FG-MATE-4M-OAC-01 · Argumentar · Suficiencia de Datos} Se deposita un capital inicial $C_0 > 0$ en una cuenta con interés compuesto mensual, sin retiros ni nuevos aportes. Se puede determinar cuántos meses tarda el capital en \textbf{duplicarse} si se sabe que:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+    \item la tasa de interés es del $2\,\%$ mensual.
+    \item el capital inicial depositado es $C_0 = \$1.500.000$.
+\end{enumerate}
+\opcionesSuficiencia
+
+\pregunta{11}{FG-MATE-4M-OAC-01 · Argumentar · Suficiencia de Datos} Durante un año calendario, se puede determinar si el \textbf{poder adquisitivo real} del sueldo de un trabajador aumentó respecto del año anterior si se sabe que:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+    \item su sueldo nominal aumentó en un $6\,\%$ en ese año.
+    \item la inflación anual medida por el IPC fue de un $4{,}5\,\%$ en ese mismo año.
+\end{enumerate}
+\opcionesSuficiencia
+
+\pregunta{12}{FG-MATE-4M-OAC-01 · Argumentar · Suficiencia de Datos} Dos trabajadoras tienen distintos sueldos imponibles, pero a ambas se les descuenta exactamente el $19\,\%$ por cotizaciones legales obligatorias (sin otros descuentos ni bonos no imponibles). Se puede determinar la \textbf{diferencia exacta} entre sus sueldos líquidos si se sabe que:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+    \item el mayor de los dos sueldos líquidos es $\$972.000$.
+    \item la diferencia entre sus sueldos imponibles es $\$250.000$.
+\end{enumerate}
+\opcionesSuficiencia
+
+\seccion{III. Desarrollo Escrito (Preguntas 13 y 14)}
+
+\pregunta{13}{FG-MATE-4M-OAC-01 · Modelar · Original isomórfico} Para costear un curso técnico de 3 meses, un instituto ofrece dos opciones de pago en $3$ cuotas mensuales vencidas (sin pie):
+\begin{itemize}
+    \item \textbf{Opción A (Pesos fijos):} $3$ cuotas de $\$105.000$ cada una.
+    \item \textbf{Opción B (En UF):} $3$ cuotas de $2{,}5\text{ UF}$ cada una. Hoy la UF vale $\$40.000$.
+\end{itemize}
+\begin{enumerate}[label=\alph*)]
+    \item Si la inflación mensual proyectada es $+2\,\%$ compuesto cada mes (cuota $t$ se paga con $\text{UF}_t = 40.000 \cdot (1{,}02)^t$), calcula el valor en pesos de cada cuota y el total pagado en la Opción B. ¿Cuál conviene más?
+    \item Repite el cálculo total si la inflación mensual resultara ser $+4\,\%$ compuesto en lugar de $+2\,\%$, y explica qué riesgo asume quien elige un plan en UF recibiendo un sueldo fijo en pesos.
+\end{enumerate}
+
+\pregunta{14}{FG-MATE-4M-OAC-01 · Resolver problemas · Original isomórfico} Una trabajadora realiza $3$ aportes anuales de $\$120.000$ a su fondo previsional voluntario al \textbf{inicio} de cada año (Año 1, Año 2 y Año 3), con rentabilidad neta compuesta del $5\,\%$ anual.
+\begin{enumerate}[label=\alph*)]
+    \item Calcula el saldo acumulado al \textbf{finalizar} el Año 3 sumando el valor capitalizado de cada aporte por separado.
+    \item Compara tu resultado con lo que habría obtenido si hubiese depositado los $\$360.000$ juntos al inicio del Año 1, y explica por qué existe esa diferencia.
+    \item Escribe la razón algebraica entre el monto final de un único depósito invertido $20$ años al $6\,\%$ anual neto versus al $5\,\%$ anual neto (efecto de $1$ punto porcentual de comisión adicional).
+\end{enumerate}
+
+\end{document}

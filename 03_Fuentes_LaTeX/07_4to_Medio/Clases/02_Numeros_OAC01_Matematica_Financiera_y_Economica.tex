@@ -1,0 +1,165 @@
+\documentclass[11pt]{article}
+\usepackage{../../estilo_4to_medio}
+
+\setencabezado{Matemática 4° Medio FG — FG-MATE-4M-OAC-01}{Unidad 2 (Decreto U1): Matemática Financiera}
+
+\begin{document}
+
+\portada{Matemática 4° Medio FG · Números · FG-MATE-4M-OAC-01}{Toma de Decisiones Financieras y Económicas}{Interés simple y compuesto, inflación (IPC y UF), liquidación de sueldo (AFP), créditos y ahorro a largo plazo}
+
+\begin{panorama}[Panorama y Objetivos de Aprendizaje (FG-MATE-4M-OAC-01)]
+\textbf{Nota de orden curricular:} En las Bases Curriculares oficiales del MINEDUC (\texttt{curriculumnacional.cl}), el objetivo \textbf{FG-MATE-4M-OAC-01} corresponde a la \textbf{Unidad 1} de 4° Medio Formación General. En Paidago se publica como segundo módulo de 4° Medio (conservando el identificador \texttt{4m-u2-finanzas}) para agrupar la progresión desde incerteza hacia modelamiento financiero.
+
+Al finalizar esta clase serás capaz de:
+\begin{itemize}
+    \item Diferenciar el crecimiento lineal del \textbf{interés simple} frente al crecimiento exponencial del \textbf{interés compuesto} (la lógica «interés sobre interés»).
+    \item Leer e interpretar una \textbf{liquidación de sueldo} en Chile (sueldo imponible, cotización AFP y comisión, salud $7\,\%$ y seguro de cesantía $0{,}6\,\%$).
+    \item Comprender cómo la \textbf{inflación (IPC)} afecta el poder adquisitivo real y cómo se reajusta la \textbf{Unidad de Fomento (UF)}.
+    \item Evaluar ofertas de \textbf{ahorro, créditos y cuotas}, evitando trampas frecuentes al comparar tasas en distintos períodos.
+\end{itemize}
+\end{panorama}
+
+\begin{estratega}[¿Por qué un $1\,\%$ de diferencia importa tanto?]
+Al salir de 4° Medio empezarás a firmar contratos, elegir cuentas de ahorro, comparar cuotas de un notebook o cotizar en tu AFP. Un pequeño porcentaje mensual —por ejemplo $1\,\%$ o $2\,\%$— parece inofensivo en un mes, pero cuando se acumula mes tras mes sobre el saldo anterior crece como una bola de nieve. Entender la matemática financiera te permite leer la letra chica con tus propios números y no solo confiar en el «monto de la cuota».
+\end{estratega}
+
+\seccion{1. Interés Simple vs. Interés Compuesto}
+
+Imagina que depositas $\$100.000$ al $10\,\%$ anual durante varios años:
+\begin{itemize}
+    \item En \textbf{interés simple}, el banco te paga siempre el $10\,\%$ del \emph{capital inicial}: $\$10.000$ fijos cada año. El crecimiento es \textbf{lineal} (una recta).
+    \item En \textbf{interés compuesto}, cada año el $10\,\%$ se calcula sobre \emph{todo lo acumulado} (capital inicial más intereses anteriores). El año 1 ganas $\$10.000$ (quedas con $\$110.000$); el año 2 ganas el $10\,\%$ de $\$110.000 = \$11.000$ (quedas con $\$121.000$). Ese salto extra de $\$1.000$ es el famoso «interés sobre interés».
+\end{itemize}
+
+\begin{definicion}{Modelos de Interés Simple y Compuesto}
+Si inviertes un capital inicial $C_0$ a una tasa $i$ (en forma decimal, por ejemplo $4\,\% = 0{,}04$) durante $n$ \textbf{períodos homogéneos} con la tasa:
+\begin{itemize}
+    \item \textbf{Interés simple:} $C_n = C_0 \cdot (1 + i \cdot n)$. El interés ganado es $I = C_0 \cdot i \cdot n$.
+    \item \textbf{Interés compuesto:} $C_n = C_0 \cdot (1 + i)^n$. El interés ganado es $I = C_n - C_0 = C_0[(1+i)^n - 1]$.
+    \item \textbf{Depreciación o descuento compuesto} (por ejemplo valor de un vehículo): si pierde un porcentaje $d$ por período, se multiplica por $(1 - d)$ en cada etapa: $V_n = V_0 \cdot (1 - d)^n$.
+\end{itemize}
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=8.8cm, height=4.5cm,
+    axis lines=left,
+    xmin=0, xmax=15,
+    ymin=80, ymax=440,
+    xtick={0,3,6,9,12,15},
+    ytick={100,200,300,400},
+    grid=major,
+    xlabel={Años (n)},
+    ylabel={Capital (miles de pesos)},
+    title={C0 = 100 mil al 10\% anual}
+]
+    \addplot[domain=0:15, very thick, azulinst] {100*(1.1)^x};
+    \addlegendentry{Compuesto: 100(1,1)^n}
+    \addplot[domain=0:15, thick, dashed, naranjainst] {100*(1 + 0.1*x)};
+    \addlegendentry{Simple: 100(1 + 0,1n)}
+    \fill[azulinst] (axis cs:15,417.7) circle (2.2pt);
+    \fill[naranjainst] (axis cs:15,250) circle (2.2pt);
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+En $15$ años, los $\$100.000$ se convierten en $\$250.000$ con interés simple, pero en cerca de $\$417.725$ con interés compuesto: \textbf{más de $\$167.000$ de diferencia} nacidos solo del efecto exponencial.
+
+\begin{ojoerror}[Tres errores frecuentes en interés compuesto]
+\begin{enumerate}
+    \item \textbf{No igualar la unidad de tiempo:} Si la tasa es $0{,}5\,\%$ \emph{mensual} y el plazo es $2$ \emph{años}, el exponente no es $n = 2$, sino $n = 24$ meses.
+    \item \textbf{Escribir $0{,}04^n$ en vez de $1{,}04^n$:} Multiplicar por $0{,}04$ encoge tu dinero al $4\,\%$; el factor $(1 + 0{,}04) = 1{,}04$ conserva el $100\,\%$ original y suma el $4\,\%$.
+    \item \textbf{Creer que el tiempo de duplicación depende de $C_0$:} Para duplicar un capital planteamos $2C_0 = C_0(1+i)^n$. Si $C_0 > 0$, se simplifica a ambos lados: $2 = (1+i)^n$. ¡Da lo mismo si partes con $\$10.000$ o $\$100.000.000$, solo importa la tasa $i$!
+\end{enumerate}
+\end{ojoerror}
+
+\seccion{2. Sueldo Líquido, Pensiones (AFP) e Indicadores Económicos (IPC y UF)}
+
+Cuando recibas tu primer contrato en Chile verás dos cifras distintas: tu \textbf{sueldo bruto (o imponible)} y tu \textbf{sueldo líquido} (el dinero que efectivamente llega a tu cuenta bancaria). La diferencia corresponde a descuentos previsionales obligatorios:
+\begin{itemize}
+    \item \textbf{AFP:} $10\,\%$ de cotización obligatoria que va a tu cuenta individual de pensión \textbf{más} una comisión de administración (varía según la AFP elegida; en ejercicios pedagógicos usaremos un valor referencial ilustrativo como $1{,}45\,\%$, es decir $11{,}45\,\%$ total).
+    \item \textbf{Salud:} $7\,\%$ obligatorio (Fonasa o plan base Isapre).
+    \item \textbf{Seguro de Cesantía (contrato indefinido):} $0{,}6\,\%$ con cargo al trabajador.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+    \draw[fill=verdeinst!30, draw=verdeinst, thick] (0,0) rectangle (8.095,0.95);
+    \draw[fill=azulinst!30, draw=azulinst, thick] (8.095,0) rectangle (9.240,0.95);
+    \draw[fill=azulluz!35, draw=azulluz, thick] (9.240,0) rectangle (9.940,0.95);
+    \draw[fill=naranjainst!45, draw=naranjainst, thick] (9.940,0) rectangle (10.0,0.95);
+    \node[font=\footnotesize\bfseries, verdeinst] at (4.05,0.47) {Sueldo líquido: 80,95\%};
+    \node[below, font=\scriptsize, azulinst] at (8.55,-0.08) {AFP 11,45\%*};
+    \node[above, font=\scriptsize, azulluz] at (9.59,1.02) {Salud 7\%};
+    \node[below, font=\scriptsize, naranjainst] at (10.0,-0.55) {Cesantía 0,6\%};
+    \node[font=\scriptsize\bfseries, darkgray] at (5.0,1.52) {Distribución referencial de un sueldo imponible (100\%)};
+\end{tikzpicture}
+\end{center}
+{\footnotesize\emph{*Valor ilustrativo considerando $10\,\%$ obligatorio más una comisión referencial de $1{,}45\,\%$; la comisión real depende de la AFP vigente.}}
+
+\textbf{¿Qué son la inflación, el IPC y la UF?}
+\begin{itemize}
+    \item El \textbf{IPC (Índice de Precios al Consumidor)} mide mes a mes cómo cambia el precio promedio de una canasta de bienes y servicios en Chile. Si el IPC acumulado de un año es $5\,\%$, esa canasta cuesta un $5\,\%$ más.
+    \item La \textbf{UF (Unidad de Fomento)} es una unidad de cuenta que se reajusta diariamente según la variación del IPC del mes anterior. Un crédito o arriendo pactado en UF mantiene su \emph{poder de compra} frente a la inflación, aunque su valor en pesos sube cada mes cuando hay inflación positiva.
+\end{itemize}
+
+\begin{definicion}{Variación Real vs. Variación Nominal}
+Si tu sueldo sube un porcentaje nominal $i_{\text{nom}}$ en un año y la inflación (IPC) es $\pi$, tu poder de compra real \textbf{no} se obtiene restando $i_{\text{nom}} - \pi$, sino \textbf{dividiendo factores}:
+\[
+1 + i_{\text{real}} = \frac{1 + i_{\text{nom}}}{1 + \pi} \quad \Longrightarrow \quad i_{\text{real}} = \frac{1 + i_{\text{nom}}}{1 + \pi} - 1.
+\]
+\textbf{¿Por qué dividimos y no restamos?} Porque el sueldo nuevo se gasta en precios que también subieron por el factor $(1 + \pi)$. Si los precios suben $5\,\%$ y tu sueldo sube $8\,\%$, el alza real es $\frac{1{,}08}{1{,}05} - 1 \approx 2{,}86\,\%$ (un poco menor que $3\,\%$).
+\end{definicion}
+
+\seccion{3. Ahorro Periódico, Créditos y Cuotas}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+    \draw[very thick, ->, azulinst] (0,0) -- (10.5,0) node[right, font=\scriptsize\bfseries] {Mes (t)};
+    \foreach \x/\lbl in {0/0, 3/1, 6/2, 9/3}{
+        \draw[thick, azulinst] (\x,-0.15) -- (\x,0.15);
+        \node[below, font=\scriptsize] at (\x,-0.18) {$t=\lbl$};
+    }
+    % Flujo inicial hacia arriba (prestamo o primer deposito)
+    \draw[very thick, ->, verdeinst] (0,0.2) -- (0,1.45) node[above, font=\scriptsize\bfseries] {UF hoy: \$40.000};
+    % Cuotas ajustadas hacia abajo
+    \draw[thick, ->, alerta] (3,-0.65) -- (3,-1.55) node[below, font=\scriptsize] {Cuota 1: $\times 1{,}01$};
+    \draw[thick, ->, alerta] (6,-0.65) -- (6,-1.65) node[below, font=\scriptsize] {Cuota 2: $\times 1{,}01^2$};
+    \draw[thick, ->, alerta] (9,-0.65) -- (9,-1.75) node[below, font=\scriptsize] {Cuota 3: $\times 1{,}01^3$};
+    \node[font=\scriptsize, darkgray] at (5.0,1.05) {Reajuste mensual compuesto por inflación (+1\%)};
+\end{tikzpicture}
+\end{center}
+
+Al evaluar un crédito de consumo o una compra en cuotas, recuerda tres reglas de oro:
+\begin{enumerate}
+    \item \textbf{Costo total pagado:} multiplica el valor de cada cuota por el número de cuotas (y suma el pie o comisión de mantención si existe). La diferencia respecto del precio contado es el costo financiero total.
+    \item \textbf{Comparar peras con peras:} la \textbf{cuota más baja} suele esconder un plazo más largo que encarece mucho el total pagado.
+    \item \textbf{Riesgo de UF:} si tus ingresos están en pesos fijos y la deuda está en UF, una subida inesperada del IPC encarece tus cuotas futuras en pesos.
+\end{enumerate}
+
+\begin{ejemplo}{¿Subió realmente tu capacidad de compra?}
+\textbf{Pensar primero:} Este año tu práctica laboral subió tu sueldo mensual en un $8\,\%$ nominal, pero el IPC acumulado del mismo período fue $5\,\%$. A primera vista piensas: «gané $3\,\%$ real». Hagamos el cálculo exacto para ver la trampa.
+
+\textbf{¿Por qué hacemos esto paso a paso?} Supón que el año pasado ganabas $\$100.000$ y la canasta también costaba $\$100.000$ (podías comprar exactamente $1{,}00$ canasta).
+\begin{enumerate}
+    \item Nuevo sueldo: $100.000 \cdot 1{,}08 = \$108.000$.
+    \item Nuevo precio de la canasta: $100.000 \cdot 1{,}05 = \$105.000$.
+    \item ¿Cuántas canastas compras ahora?
+    \[
+    \frac{108.000}{105.000} = \frac{1{,}08}{1{,}05} = \frac{36}{35} = 1 + \frac{1}{35} \approx 1{,}0286.
+    \]
+\end{enumerate}
+Tu poder adquisitivo subió aproximadamente \textbf{$+2{,}86\,\%$}, no $3\,\%$. En sueldos altos o períodos de inflación de dos dígitos, esta diferencia crece todavía más.
+\end{ejemplo}
+
+\begin{puenteMdos}{Cómo aparece FG-MATE-4M-OAC-01 en PAES M2}
+La matemática financiera (junto con \texttt{MA2M OA 06}) aparece de forma recurrente en el eje Números de PAES M2. Dos formatos clásicos que debes dominar:
+\begin{itemize}
+    \item \textbf{Comparar dos cuentas de ahorro con capitalizaciones distintas} (por ejemplo, interés mensual de $0{,}5\,\%$ durante $12$ meses vs. anual de $5\,\%$), dejando la respuesta expresada como factor $M(1{,}005^{12} - 1{,}05)$.
+    \item \textbf{Suficiencia de Datos en tiempo de duplicación:} te dan (1) la tasa de interés y (2) el capital inicial $C_0$, esperando que detectes que $C_0$ se cancela en $2C_0 = C_0(1+i)^t$ y marques \textbf{(1) por sí sola} (no «ambas juntas»).
+\end{itemize}
+\textbf{Nota normativa:} En la PAES Regular Admisión 2027 (65 preg. M1 / 55 preg. M2, 2h20m), Números representó $\sim 22\,\%$ de las selecciones publicadas M2 2025--2026 (\texttt{demre.cl}). Para Admisión 2028 (reforma anunciada el 21 de diciembre de 2026, aplicaciones 2027), M1 baja a 55 preguntas y M2 a 40 manteniendo 2h20m, con aporte obligatorio de M1 al puntaje M2 al rendirlas juntas.
+\end{puenteMdos}
+
+\end{document}

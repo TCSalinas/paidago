@@ -1,0 +1,169 @@
+\documentclass[11pt]{article}
+\usepackage{../../estilo_4to_medio}
+
+\setencabezado{Matemática 4° Medio FG — Guía 1 (FG-MATE-4M-OAC-02)}{Incerteza: Binomial y Normal}
+
+\begin{document}
+
+\portada{Matemática 4° Medio FG · Guía de Práctica · FG-MATE-4M-OAC-02}{Guía 1: Incerteza, Binomial y Distribución Normal}{14 ejercicios originales isomórficos: 9 de selección múltiple (A--D), 3 de Suficiencia de Datos (A--E) y 2 de desarrollo}
+
+\begin{instrucciones}
+\begin{itemize}
+    \item Esta guía contiene \textbf{14 ejercicios originales} alineados con el objetivo oficial \textbf{FG-MATE-4M-OAC-02} (Unidad 2 en el decreto MINEDUC; módulo 1 en Paidago, ID \texttt{4m-u1-incerteza}).
+    \item No uses calculadora. Cuando se requiera probabilidad normal estándar, utiliza exclusivamente la \textbf{tabla de referencia} indicada en cada pregunta.
+    \item En las preguntas de selección múltiple elige una sola alternativa (A--D). En las preguntas de desarrollo muestra tus pasos intermedios y justifica la decisión tomada.
+\end{itemize}
+\end{instrucciones}
+
+\begin{suficienciabox}
+En las preguntas 10 a 12 \textbf{no} debes calcular un valor numérico, sino decidir si los datos entregados en el enunciado junto con las afirmaciones \textbf{(1)} y/o \textbf{(2)} bastan para responder con certeza. Evalúa siempre \textbf{(1)} por sí sola y \textbf{(2)} por sí sola \emph{antes} de considerarlas juntas.
+\end{suficienciabox}
+
+\seccion{I. Selección Múltiple (Preguntas 1 a 9)}
+
+\pregunta{1}{FG-MATE-4M-OAC-02 · Modelar · Original isomórfico} En un entrenamiento de básquetbol, Camila lanza $6$ tiros libres independientes. Su probabilidad histórica de encestar cada lanzamiento es $0{,}7$. ¿Qué expresión representa la probabilidad de que enceste \textbf{exactamente $4$} tiros libres?
+\begin{opcionescols}[2]
+    \item $(0{,}7)^4 \cdot (0{,}3)^2$
+    \item $\binom{6}{4} \cdot (0{,}7)^4 \cdot (0{,}3)^2$
+    \item $\binom{6}{4} \cdot (0{,}3)^4 \cdot (0{,}7)^2$
+    \item $4 \cdot (0{,}7)^4 \cdot (0{,}3)^2$
+\end{opcionescols}
+
+\pregunta{2}{FG-MATE-4M-OAC-02 · Resolver problemas · Original isomórfico} Una variable aleatoria sigue una distribución binomial $X \sim B(100,\; 0{,}2)$. ¿Cuáles son su \textbf{valor esperado} ($\mu$) y su \textbf{desviación estándar} ($\sigma$), respectivamente?
+\begin{opcionescols}[4]
+    \item $20$ y $16$
+    \item $20$ y $8$
+    \item $20$ y $4$
+    \item $80$ y $4$
+\end{opcionescols}
+
+\pregunta{3}{FG-MATE-4M-OAC-02 · Resolver problemas · Original isomórfico} Una máquina produce ampolletas donde la probabilidad de que una unidad resulte defectuosa es $0{,}1$, de forma independiente entre una unidad y otra. Si se elige un lote al azar de $3$ ampolletas, ¿cuál es la probabilidad de encontrar \textbf{al menos una} defectuosa?
+\begin{opcionescols}[4]
+    \item $0{,}271$
+    \item $0{,}300$
+    \item $0{,}729$
+    \item $0{,}999$
+\end{opcionescols}
+
+\pregunta{4}{FG-MATE-4M-OAC-02 · Representar · Original isomórfico} El gráfico muestra la distribución de probabilidad de $X \sim B(4,\; 0{,}5)$, correspondiente al número de caras al lanzar $4$ veces una moneda equilibrada. A partir del gráfico, ¿cuál es el valor exacto de $P(X \ge 3)$?
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    width=7.8cm, height=3.8cm,
+    ymin=0, ymax=0.45,
+    xmin=-0.5, xmax=4.5,
+    xtick={0,1,2,3,4},
+    ytick={0,0.1,0.2,0.3,0.4},
+    grid=major,
+    xlabel={Cantidad de caras (k)},
+    ylabel={P(X=k)}
+]
+    \addplot[draw=azulinst, fill=azulluz!45] coordinates {(0,0.0625) (1,0.25) (2,0.375) (3,0.25) (4,0.0625)};
+    \node[font=\tiny, azulinst] at (axis cs:0,0.088) {1/16};
+    \node[font=\tiny, azulinst] at (axis cs:1,0.276) {4/16};
+    \node[font=\tiny, azulinst] at (axis cs:2,0.402) {6/16};
+    \node[font=\tiny, azulinst] at (axis cs:3,0.276) {4/16};
+    \node[font=\tiny, azulinst] at (axis cs:4,0.088) {1/16};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{opcionescols}[4]
+    \item $\dfrac{1}{4}$
+    \item $\dfrac{5}{16}$
+    \item $\dfrac{3}{8}$
+    \item $\dfrac{11}{16}$
+\end{opcionescols}
+
+\pregunta{5}{FG-MATE-4M-OAC-02 · Resolver problemas · Original isomórfico} La duración de las baterías de una marca de audífonos sigue una distribución normal con media $\mu = 400$ minutos y desviación estándar $\sigma = 25$ minutos. Usando la regla empírica $68\,\%$--$95\,\%$--$99{,}7\,\%$, ¿qué porcentaje aproximado de baterías dura entre $350$ y $450$ minutos?
+\begin{opcionescols}[4]
+    \item $68\,\%$
+    \item $90\,\%$
+    \item $95\,\%$
+    \item $99{,}7\,\%$
+\end{opcionescols}
+
+\pregunta{6}{FG-MATE-4M-OAC-02 · Resolver problemas · Original isomórfico} Las bolsas de café molido de una tostadora tienen una masa modelada por $X \sim N(500,\; 10)$ gramos. Aplicando la regla empírica $68\,\%$--$95\,\%$--$99{,}7\,\%$, ¿qué porcentaje aproximado de bolsas pesa entre $490$ y $520$ gramos?
+\begin{opcionescols}[4]
+    \item $47{,}5\,\%$
+    \item $68\,\%$
+    \item $81{,}5\,\%$
+    \item $95\,\%$
+\end{opcionescols}
+
+\pregunta{7}{FG-MATE-4M-OAC-02 · Argumentar · Original isomórfico} Martín rindió dos evaluaciones con puntajes que siguen distribuciones normales. En la prueba A obtuvo $74$ puntos ($\mu_A = 62$, $\sigma_A = 6$) y en la prueba B obtuvo $82$ puntos ($\mu_B = 70$, $\sigma_B = 8$). Respecto de la posición relativa dentro de cada grupo, ¿cuál afirmación es correcta?
+\begin{opciones}
+    \item Le fue relativamente mejor en la prueba B porque $82 > 74$.
+    \item Le fue igual de bien en ambas porque en las dos superó el promedio en $12$ puntos.
+    \item Le fue relativamente mejor en la prueba B porque su desviación estándar es mayor.
+    \item Le fue relativamente mejor en la prueba A porque su puntaje estandarizado es $Z_A = 2{,}0$, mayor que $Z_B = 1{,}5$.
+\end{opciones}
+
+\pregunta{8}{FG-MATE-4M-OAC-02 · Resolver problemas · Original isomórfico} El tiempo diario de traslado de un grupo de estudiantes se modela con $X \sim N(42,\; 5)$ minutos. Observa la región sombreada y usa la tabla de referencia ($P(Z \le 1{,}28) = 0{,}900$; $P(Z \le 1{,}64) = 0{,}950$; $P(Z \le 1{,}96) = 0{,}975$). ¿Cuál es la probabilidad de que un estudiante demore \textbf{más de $48{,}4$ minutos}?
+\begin{center}
+\begin{tikzpicture}[scale=0.88]
+    \draw[thick, ->, darkgray] (-3.5,0) -- (3.65,0) node[right, font=\footnotesize] {$X$ (min)};
+    \fill[alerta!35] (1.28,0) -- (1.28,1.15) -- (1.7,0.62) -- (2.2,0.23) -- (2.8,0.05) -- (3.4,0.01) -- (3.4,0) -- cycle;
+    \draw[very thick, azulinst] (-3.4,0.01) -- (-2.8,0.05) -- (-2.2,0.23) -- (-1.6,0.72) -- (-1.0,1.58) -- (-0.4,2.42) -- (0,2.62) -- (0.4,2.42) -- (1.0,1.58) -- (1.28,1.15) -- (1.7,0.62) -- (2.2,0.23) -- (2.8,0.05) -- (3.4,0.01);
+    \draw[dashed, darkgray] (0,0) -- (0,2.65);
+    \draw[dashed, alerta] (1.28,0) -- (1.28,1.15);
+    \node[below, font=\scriptsize] at (0,0) {$42$};
+    \node[below, font=\scriptsize, alerta] at (1.28,0) {$48{,}4$};
+    \node[above right, font=\scriptsize\bfseries, alerta] at (1.6,0.55) {?};
+\end{tikzpicture}
+\end{center}
+\begin{opcionescols}[4]
+    \item $0{,}025$
+    \item $0{,}050$
+    \item $0{,}100$
+    \item $0{,}900$
+\end{opcionescols}
+
+\pregunta{9}{FG-MATE-4M-OAC-02 · Modelar · Original isomórfico} Una cooperativa debe elegir una máquina envasadora para cumplir un peso mínimo de $490$ gramos por paquete. La máquina $M_1$ entrega $X_1 \sim N(500,\; 5)$ g y la máquina $M_2$ entrega $X_2 \sim N(502{,}8,\; 10)$ g. Usando $P(Z \le 1{,}28) = 0{,}900$ y $P(Z \le 2{,}00) = 0{,}977$, ¿qué decisión minimiza la proporción de paquetes bajo el mínimo legal y cuáles son sus porcentajes de rechazo?
+\begin{opciones}
+    \item Elegir $M_1$, porque rechaza aproximadamente $2{,}3\,\%$ frente a $10{,}0\,\%$ en $M_2$.
+    \item Elegir $M_2$, porque tiene un promedio mayor ($502{,}8$ g contra $500$ g).
+    \item Elegir $M_1$, porque rechaza $10{,}0\,\%$ frente a $2{,}3\,\%$ en $M_2$.
+    \item Ambas máquinas tienen la misma proporción de rechazo por estar sobre $490$ g.
+\end{opciones}
+
+\seccion{II. Suficiencia de Datos PAES M2 (Preguntas 10 a 12)}
+
+\pregunta{10}{FG-MATE-4M-OAC-02 · Argumentar · Suficiencia de Datos} Una variable aleatoria discreta sigue una distribución binomial $X \sim B(n,\; p)$. Se puede determinar el valor exacto de la varianza $\operatorname{Var}(X)$ si se sabe que:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+    \item el valor esperado de $X$ es $E(X) = 12$.
+    \item la probabilidad de éxito en cada ensayo es $p = 0{,}4$.
+\end{enumerate}
+\opcionesSuficiencia
+
+\pregunta{11}{FG-MATE-4M-OAC-02 · Argumentar · Suficiencia de Datos} Sea $X \sim N(\mu,\; \sigma)$ una variable aleatoria normal y considera el dato de referencia $P(Z \le 1{,}00) = 0{,}841$. Se puede determinar la probabilidad $P(X > 70)$ si se sabe que:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+    \item $\mu = 60$ y $\sigma = 10$.
+    \item $P(X \le 50) = 0{,}159$ y $\sigma = 10$.
+\end{enumerate}
+\opcionesSuficiencia
+
+\pregunta{12}{FG-MATE-4M-OAC-02 · Argumentar · Suficiencia de Datos} Los puntajes de un ensayo rendido por un curso de $40$ estudiantes se modelan mediante una distribución normal $X \sim N(\mu,\; \sigma)$. Se puede estimar cuántos estudiantes obtuvieron más de $600$ puntos si se sabe que:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+    \item el promedio del curso es $\mu = 550$ puntos.
+    \item la mediana de los puntajes del curso es $550$ puntos.
+\end{enumerate}
+\opcionesSuficiencia
+
+\seccion{III. Desarrollo Escrito (Preguntas 13 y 14)}
+
+\pregunta{13}{FG-MATE-4M-OAC-02 · Modelar · Original isomórfico} En un taller de sensores electrónicos, cada sensor tiene una probabilidad de $0{,}2$ de fallar una prueba inicial, de forma independiente. Se toma una muestra de $5$ sensores ($X \sim B(5,\; 0{,}2)$).
+\begin{enumerate}[label=\alph*)]
+    \item Calcula $P(X = 0)$ y $P(X = 1)$ en forma decimal exacta.
+    \item Usa el complemento para determinar la probabilidad de que fallen \textbf{al menos $2$} sensores.
+    \item Calcula la esperanza $\mu$ y la desviación estándar $\sigma$, y comenta si la regla de control «aceptar el lote cuando falla a lo más $1$ sensor» aprueba el lote en más de $70\,\%$ de las ocasiones.
+\end{enumerate}
+
+\pregunta{14}{FG-MATE-4M-OAC-02 · Argumentar · Original isomórfico} Los puntajes de una prueba de admisión para becas técnicas se distribuyen normalmente según $X \sim N(620,\; 80)$. Utiliza la tabla de referencia: $P(Z \le 1{,}00) = 0{,}841$, $P(Z \le 1{,}64) = 0{,}950$ y $P(Z \le 2{,}00) = 0{,}977$.
+\begin{enumerate}[label=\alph*)]
+    \item Determina el puntaje mínimo aproximado que debe obtener un postulante para ubicarse en el \textbf{$5\,\%$ superior}.
+    \item Calcula la probabilidad de que un postulante elegido al azar obtenga un puntaje entre $540$ y $780$ puntos.
+    \item Si postulan $1.500$ estudiantes y la institución ofrece $60$ becas, argumenta numéricamente si el corte del $5\,\%$ superior generará suficientes postulantes calificados o faltarán cupos.
+\end{enumerate}
+
+\end{document}

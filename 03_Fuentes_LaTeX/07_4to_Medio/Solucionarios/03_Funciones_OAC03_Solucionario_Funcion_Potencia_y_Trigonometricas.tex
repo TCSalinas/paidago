@@ -1,0 +1,230 @@
+\documentclass[11pt]{article}
+\usepackage{../../estilo_4to_medio}
+
+\setencabezado{Matemática 4° Medio FG — Solucionario 3 (FG-MATE-4M-OAC-03)}{Función Potencia y Trigonométricas}
+
+\begin{document}
+
+\portada{Matemática 4° Medio FG · Solucionario · FG-MATE-4M-OAC-03}{Solucionario Guía 3: Función Potencia y Trigonométricas}{Tabla maestra de claves (P1--P12) y desarrollos paso a paso con análisis de distractores}
+
+\seccion{Tabla Maestra de Claves (Selección Múltiple y Suficiencia de Datos)}
+
+\begin{center}
+\small
+\begin{tabular}{@{}cccccccccccc@{}}
+\toprule
+\textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{10} & \textbf{11} & \textbf{12} \\
+\midrule
+\textbf{A} & \textbf{D} & \textbf{B} & \textbf{C} & \textbf{A} & \textbf{D} & \textbf{B} & \textbf{C} & \textbf{D} & \textbf{C} & \textbf{A} & \textbf{B} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\seccion{Resoluciones Paso a Paso}
+
+\begin{solucion}{1}{A}
+\metadatosol{Representar · FG-MATE-4M-OAC-03}{Original isomórfico · Paidago 4°M}
+En $f(x) = -2x^4$, el exponente es positivo par ($n = 4$), por lo que no hay restricción en $x$: $\text{Dom}(f) = \R$. Además, $x^4 \ge 0$ para todo $x \in \R$; al multiplicar por $-2 < 0$, resulta $-2x^4 \le 0$. Por tanto, $\text{Rec}(f) = (-\infty, 0]$.
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{B (incorrecta):} ignora el signo negativo del coeficiente $a = -2$.
+    \item \textbf{C (incorrecta):} excluye erróneamente el $0$ como si el exponente fuera negativo.
+    \item \textbf{D (incorrecta):} intercambia dominio con recorrido.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{2}{D}
+\metadatosol{Argumentar · FG-MATE-4M-OAC-03}{Original isomórfico · Paidago 4°M}
+Verificamos paridad: $f(-x) = \frac{3}{(-x)^2} = \frac{3}{x^2} = f(x)$, luego es \textbf{par}. Como el denominador se anula en $x = 0$, existe asíntota vertical en $x = 0$ y $\text{Dom}(f) = \R \setminus \{0\}$. Como $3 > 0$ y $x^2 > 0$, siempre $f(x) > 0$, dando $\text{Rec}(f) = (0, +\infty)$.
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A (incorrecta):} confunde exponente \emph{negativo} con exponente \emph{impar}.
+    \item \textbf{B (incorrecta):} evalúa en $x = 0$ ignorando la división por cero.
+    \item \textbf{C (incorrecta):} olvida que la función nunca toma el valor $0$ ni valores negativos.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{3}{B}
+\metadatosol{Resolver problemas · FG-MATE-4M-OAC-03}{Original isomórfico · Paidago 4°M}
+Primero hallamos la constante $k$ con $I(2) = 180$:
+\[
+180 = \frac{k}{2^2} = \frac{k}{4} \implies k = 720.
+\]
+Ahora evaluamos en $d = 6$:
+\[
+I(6) = \frac{720}{6^2} = \frac{720}{36} = \mathbf{20\text{ lux}}.
+\]
+(Intuición: la distancia se triplicó, así que la intensidad se divide por $3^2 = 9$: $180/9 = 20$.)
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A (incorrecta):} divide $180$ por $12$ ($2 \cdot 6$) sin aplicar la ley cuadrática inversa.
+    \item \textbf{C (incorrecta):} supone proporcionalidad inversa lineal ($180/3 = 60$), olvidando el cuadrado.
+    \item \textbf{D (incorrecta):} multiplica por $3$ ($540$) en vez de dividir por $9$.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{4}{C}
+\metadatosol{Resolver problemas · FG-MATE-4M-OAC-03}{Original isomórfico · Paidago 4°M}
+Convertimos a grados multiplicando por $\frac{180^\circ}{\pi}$:
+\[
+\theta = \frac{5\pi}{6} \cdot \frac{180^\circ}{\pi} = 5 \cdot 30^\circ = \mathbf{150^\circ}.
+\]
+El ángulo $150^\circ$ está en el \textbf{segundo cuadrante} (su ángulo de referencia es $180^\circ - 150^\circ = 30^\circ$), donde el seno (coordenada $y$) es positivo:
+\[
+\sen(150^\circ) = \sen(30^\circ) = \mathbf{\frac{1}{2}}.
+\]
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A (incorrecta):} corresponde a $\frac{2\pi}{3} = 120^\circ$ y $\sen(120^\circ) = \frac{\sqrt{3}}{2}$.
+    \item \textbf{B (incorrecta):} asigna signo negativo al seno en el segundo cuadrante (confundiéndolo con el coseno).
+    \item \textbf{D (incorrecta):} duplica erróneamente la conversión a $300^\circ$.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{5}{A}
+\metadatosol{Resolver problemas · FG-MATE-4M-OAC-03}{Original isomórfico · Paidago 4°M}
+En $f(x) = a + b\sen(cx + d)$, identificamos $a = 3$, $b = -4$, $c = 2$ y $d = \pi$:
+\[
+\text{Amplitud} = |b| = |-4| = \mathbf{4}, \qquad \text{Período} = T = \frac{2\pi}{|c|} = \frac{2\pi}{2} = \mathbf{\pi}.
+\]
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{B (incorrecta):} olvida el valor absoluto y entrega una amplitud negativa ($-4$).
+    \item \textbf{C (incorrecta):} intercambia $|b|$ y $c$ (usa $c = 2$ como amplitud y $|b| = 4$ en $T = 2\pi/4$).
+    \item \textbf{D (incorrecta):} multiplica $2\pi$ por $c = 2$ en lugar de dividir.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{6}{D}
+\metadatosol{Representar · FG-MATE-4M-OAC-03}{Original isomórfico · Paidago 4°M}
+Como $-1 \le \cos\!\left(3x - \frac{\pi}{4}\right) \le 1$, multiplicamos por $5$ y restamos $2$:
+\[
+-5 \le 5\cos\!\left(3x - \frac{\pi}{4}\right) \le 5 \implies -7 \le -2 + 5\cos\!\left(3x - \frac{\pi}{4}\right) \le 3.
+\]
+El recorrido es \textbf{$[-7, 3]$} (los parámetros $c = 3$ y $d = -\frac{\pi}{4}$ solo alteran el eje horizontal).
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A (incorrecta):} omite el desplazamiento vertical $a = -2$.
+    \item \textbf{B (incorrecta):} invierte el signo de $a$ (usa $+2 \pm 5 = [-3, 7]$).
+    \item \textbf{C (incorrecta):} resta $2$ solo al extremo superior y olvida restarlo al inferior.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{7}{B}
+\metadatosol{Representar · FG-MATE-4M-OAC-03}{Original isomórfico · Paidago 4°M}
+Leemos directamente los tres parámetros del gráfico:
+\begin{itemize}
+    \item Máximo $= 3$, mínimo $= -1 \implies$ eje medio $a = \frac{3 + (-1)}{2} = 1$ y amplitud $b = \frac{3 - (-1)}{2} = 2$.
+    \item En $x = 0$ vale $1$ (eje medio) y comienza subiendo $\implies$ corresponde a \textbf{$\sen$} con $b > 0$.
+    \item Completa un ciclo entero entre $x = 0$ y $x = \pi \approx 3{,}14 \implies T = \pi = \frac{2\pi}{c} \implies c = 2$.
+\end{itemize}
+La ecuación es \textbf{$y = 1 + 2\sen(2x)$}.
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A (incorrecta):} usa $c = 1$ (período $2\pi$), que completaría solo un ciclo en $[0, 2\pi]$.
+    \item \textbf{C (incorrecta):} intercambia eje medio $a$ con amplitud $b$ (daría recorrido $[1, 3]$).
+    \item \textbf{D (incorrecta):} usa coseno, que en $x = 0$ partiría en el máximo $y = 3$, no en $y = 1$.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{8}{C}
+\metadatosol{Resolver problemas · FG-MATE-4M-OAC-03}{Original isomórfico · Paidago 4°M}
+Factorizamos el coeficiente $c = 3$ dentro del argumento trigonométrico:
+\[
+3x - \frac{\pi}{2} = 3\!\left(x - \frac{\pi}{6}\right).
+\]
+La forma $2\cos\!\left(3(x - h)\right)$ con $h = +\frac{\pi}{6}$ indica una traslación horizontal de \textbf{$\dfrac{\pi}{6}$ unidades hacia la derecha}.
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A (incorrecta):} lee $d = -\frac{\pi}{2}$ sin dividir por $c = 3$.
+    \item \textbf{B (incorrecta):} omite dividir por $3$ y además invierte el signo de traslación.
+    \item \textbf{D (incorrecta):} divide bien por $3$, pero interpreta el signo menos como traslado hacia la izquierda.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{9}{D}
+\metadatosol{Modelar · FG-MATE-4M-OAC-03}{Original isomórfico · Paidago 4°M}
+Igualamos $h(t) = 1{,}2$ y despejamos el coseno:
+\[
+1{,}2 = 1{,}8 + 1{,}2\cos\!\left(\frac{\pi}{6}t\right) \implies -0{,}6 = 1{,}2\cos\!\left(\frac{\pi}{6}t\right) \implies \cos\!\left(\frac{\pi}{6}t\right) = -\frac{1}{2}.
+\]
+El menor ángulo positivo cuyo coseno vale $-\frac{1}{2}$ es $\frac{2\pi}{3}$ ($120^\circ$):
+\[
+\frac{\pi}{6}t = \frac{2\pi}{3} \implies t = \frac{2}{3} \cdot 6 = \mathbf{4\text{ horas}}.
+\]
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A (incorrecta):} resuelve $\cos(\frac{\pi}{6}t) = +\frac{1}{2}$ (error de signo al despejar, dando $t = 2$ h).
+    \item \textbf{B (incorrecta):} halla $t = 3$ h, cuando la marea pasa por el eje medio $1{,}8$ m.
+    \item \textbf{C (incorrecta):} promedia erróneamente entre $t = 3$ y $t = 4$.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{10}{C}
+\metadatosol{Argumentar · FG-MATE-4M-OAC-03}{Original isomórfico · Paidago 4°M}
+\begin{itemize}
+    \item \textbf{(1) por sí sola:} saber $a < 0$ no informa ni la paridad ni el signo de $n$ (por ejemplo, $-x^3$ es impar con recorrido $\R$). \textbf{Insuficiente.}
+    \item \textbf{(2) por sí sola:} saber que $n$ es par negativo garantiza simetría par y asíntota en $x = 0$, pero si $a > 0$ el recorrido es $(0, +\infty)$ y si $a < 0$ es $(-\infty, 0)$. \textbf{Insuficiente.}
+    \item \textbf{Ambas juntas (1) y (2):} $n$ par negativo da $x^n > 0$ para todo $x \neq 0$, y $a < 0$ fuerza $ax^n < 0$, asegurando función par y recorrido $(-\infty, 0)$. \textbf{Suficiente.}
+\end{itemize}
+\textbf{Errores por distractor:} elegir \textbf{A} o \textbf{B} omite uno de los dos parámetros independientes ($a$ o $n$); \textbf{D} y \textbf{E} no combinan la paridad de $n$ con el signo de $a$.
+\end{solucion}
+
+\begin{solucion}{11}{A}
+\metadatosol{Argumentar · FG-MATE-4M-OAC-03}{Original isomórfico · Paidago 4°M}
+Recordemos: amplitud $A = |b|$ y período $T = \frac{2\pi}{|c|}$.
+\begin{itemize}
+    \item \textbf{(1) por sí sola:} entrega directamente $|b| = 3$ (amplitud $3$) y $c = -4$ ($T = \frac{2\pi}{|-4|} = \frac{\pi}{2}$). \textbf{Suficiente.}
+    \item \textbf{(2) por sí sola:} permite calcular la amplitud $A = \frac{8 - 2}{2} = 3$ (y $a = 5$), pero no entrega ninguna información sobre $c$, por lo que el período queda indeterminado. \textbf{Insuficiente.}
+\end{itemize}
+\textbf{Errores por distractor:} elegir \textbf{C} cree erróneamente que se necesita (2) para obtener la amplitud o confunde el signo de $c = -4$; \textbf{B} y \textbf{D} creen que el rango determina la frecuencia horizontal; \textbf{E} ignora que $T = 2\pi/|c|$.
+\end{solucion}
+
+\begin{solucion}{12}{B}
+\metadatosol{Argumentar · FG-MATE-4M-OAC-03}{Original isomórfico · Paidago 4°M}
+Para $h(x) = b\cos(cx)$ con $b > 0$, el recorrido es $[-b,\; b]$: solo depende de $b$, nunca de $c$.
+\begin{itemize}
+    \item \textbf{(1) por sí sola:} $c = 2$ modifica únicamente el período ($T = \pi$), dejando $b$ indeterminado. \textbf{Insuficiente.}
+    \item \textbf{(2) por sí sola:} evaluando en $x = 0$, $h(0) = b\cos(0) = b \cdot 1 = b = 5$, por lo que el recorrido queda fijado como $[-5, 5]$. \textbf{Suficiente.}
+\end{itemize}
+\textbf{Errores por distractor:} elegir \textbf{C} piensa erróneamente que también hace falta $c = 2$ para hallar el recorrido; \textbf{A}, \textbf{D} y \textbf{E} no aprovechan que $\cos(0) = 1$.
+\end{solucion}
+
+\begin{solucion}{13}{Desarrollo}
+\metadatosol{Modelar · FG-MATE-4M-OAC-03}{Original isomórfico · Paidago 4°M}
+\begin{enumerate}[label=\alph*)]
+    \item Eje medio: $a = \frac{24 + 8}{2} = 16^\circ\text{C}$. Amplitud: $A = \frac{24 - 8}{2} = 8^\circ\text{C}$. Período: $T = 24$ h $\implies c = \frac{2\pi}{24} = \frac{\pi}{12}$. Modelo:
+    \[
+    T(t) = 16 - 8\cos\!\left(\frac{\pi}{12}(t - 4)\right).
+    \]
+    \item Verificación:
+    \begin{align*}
+    T(4) &= 16 - 8\cos(0) = 16 - 8(1) = 8^\circ\text{C}, \\
+    T(16) &= 16 - 8\cos\!\left(\frac{12\pi}{12}\right) = 16 - 8\cos(\pi) = 16 - 8(-1) = 24^\circ\text{C}.
+    \end{align*}
+    \item Evaluaciones:
+    \begin{align*}
+    T(10) &= 16 - 8\cos\!\left(\frac{6\pi}{12}\right) = 16 - 8\cos\!\left(\frac{\pi}{2}\right) = 16 - 0 = \mathbf{16^\circ\text{C}}, \\
+    T(12) &= 16 - 8\cos\!\left(\frac{8\pi}{12}\right) = 16 - 8\cos\!\left(\frac{2\pi}{3}\right) = 16 - 8\!\left(-\frac{1}{2}\right) = \mathbf{20^\circ\text{C}}.
+    \end{align*}
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{14}{Desarrollo}
+\metadatosol{Argumentar · FG-MATE-4M-OAC-03}{Original isomórfico · Paidago 4°M}
+\begin{enumerate}[label=\alph*)]
+    \item Comparación estructural:
+    \begin{itemize}
+        \item $f(x) = 2x^3$: dominio $\R$, recorrido $\R$, simetría \textbf{impar} (respecto del origen), sin asíntotas.
+        \item $g(x) = \frac{2}{x^2}$: dominio $\R \setminus \{0\}$, recorrido $(0, +\infty)$, simetría \textbf{par} (respecto del eje $Y$), asíntota vertical $x = 0$ y asíntota horizontal $y = 0$.
+    \end{itemize}
+    \item Igualamos $f(x) = g(x)$ (con $x \neq 0$):
+    \[
+    2x^3 = \frac{2}{x^2} \implies x^5 = 1 \implies x = 1 \quad (\text{única solución real}).
+    \]
+    Evaluando: $f(1) = g(1) = 2$. Punto de intersección único: \textbf{$(1, 2)$}.
+    \item Cuando $x \to 0^+$: $f(x) = 2x^3$ se acerca a $0$ desde arriba, mientras que $g(x) = \frac{2}{x^2}$ crece sin cota hacia $+\infty$. Cuando $x \to +\infty$: ocurre lo opuesto, $f(x)$ crece indefinidamente hacia $+\infty$ mientras $g(x)$ disminuye acercándose asintóticamente a $0$ sin tocarlo nunca.
+\end{enumerate}
+\end{solucion}
+
+\end{document}
