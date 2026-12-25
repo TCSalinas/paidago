@@ -113,6 +113,13 @@ Una \textbf{tabla (o diagrama) de Galton} consiste en una pirámide de obstácul
 \end{tikzpicture}
 \end{center}
 
+\begin{ojoerror}[Pensar primero: Dos trampas clásicas de Árbol y Galton (\texttt{MA1M OA 14--15})]
+\begin{itemize}
+    \item \textbf{Olvidar bajar el denominador «sin reposición»:} si sacas una bolita de una urna de $5$ y \emph{no la devuelves}, en la segunda etapa solo quedan $4$ bolitas (no $5$). Además, si el evento no fija orden (ej.\ «una roja y una azul»), suma \textbf{ambas} ramas: $RA$ y $AR$.
+    \item \textbf{Creer que todas las casillas de Galton son equiprobables:} aunque cada camino específico de $4$ pasos tiene igual probabilidad $\frac{1}{16}$, al centro llegan $6$ caminos distintos y a un borde solo $1$; por eso la bolita se acumula en el centro.
+\end{itemize}
+\end{ojoerror}
+
 \begin{procedimiento}[Frecuencia Relativa y Resultados Esperados en $N$ Repeticiones]
 Si repetimos un mismo experimento aleatorio $N$ veces bajo las mismas condiciones y conocemos la probabilidad teórica $P(A)$ de un evento $A$:
 \begin{itemize}

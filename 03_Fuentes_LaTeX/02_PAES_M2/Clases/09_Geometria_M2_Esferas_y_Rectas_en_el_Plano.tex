@@ -7,8 +7,8 @@
 
 \portadaMdos{PAES M2 -- EJE GEOMETRÍA \textbar\ MÓDULO 09}{Esferas y Rectas en el Plano}{Área y volumen de esferas y semiesferas; pendiente, paralelismo, perpendicularidad y distancia}
 
-\begin{estratega}[Mentalidad del Estratega M2: Dos Herramientas Clave]
-Este módulo une la \textbf{Esfera} (el cuerpo redondo exclusivo de M2) con la \textbf{Geometría Analítica de Rectas}. En esferas basta dominar las dos fórmulas del radio $r$ y tener extremo cuidado con semiesferas cerradas (donde aparece el área del círculo basal). En rectas, todo nace de comparar pendientes: rectas paralelas comparten inclinación ($m_1 = m_2$), mientras rectas perpendiculares cumplen $m_1 \cdot m_2 = -1$.
+\begin{estratega}[Mentalidad del Estratega M2: Dos Novedades Exclusivas PAES M2 2027]
+Este módulo cubre las \textbf{dos novedades exclusivas de Geometría en PAES M2 Admisión 2027}: la \textbf{Esfera} (\texttt{MA2M OA 07}, marcado como OA Complementario 2026 pero \emph{activo en PAES}) y las \textbf{Rectas en el plano} (\texttt{MA1M OA 05} y \texttt{FG-MATE-4M-OAC-04}). En esferas cuida la tapa de la semiesfera cerrada; en rectas, todo nace de comparar pendientes ($m_1 = m_2$ paralelas; $m_1\cdot m_2 = -1$ perpendiculares).
 \end{estratega}
 
 \begin{definicion}{1. Área Superficial y Volumen de la Esfera}
@@ -80,6 +80,15 @@ Dados dos puntos $A(x_1, y_1)$ y $B(x_2, y_2)$ del plano cartesiano:
 \end{itemize}
 \end{atajo}
 
+\begin{procedimiento}[Recta desde el vértice recto al punto medio de la hipotenusa (\texttt{FG-MATE-4M-OAC-04})]
+\emph{Pensar primero:} nunca supongas cuál vértice tiene el ángulo recto solo por el orden de las letras $A, B, C$.
+\begin{enumerate}[leftmargin=1.4em]
+    \item \textbf{Verifica el ángulo de $90^\circ$:} calcula los tres vectores o las tres pendientes ($\overline{AB}$, $\overline{BC}$, $\overline{AC}$). El ángulo recto está en el vértice compartido por los dos lados cuyo producto punto sea $0$ (o $m_1 \cdot m_2 = -1$).
+    \item \textbf{Ubica la hipotenusa:} es el lado \emph{opuesto} a ese vértice recto. Calcula su punto medio $M = \left(\frac{x_1+x_2}{2}, \frac{y_1+y_2}{2}\right)$.
+    \item \textbf{Arma la recta $L$:} usa el vértice recto y $M$ para hallar la pendiente $m_L$ y la ecuación punto--pendiente. \emph{¡Cuidado!} En un triángulo rectángulo no isósceles, la mediana a la hipotenusa \textbf{no} es perpendicular a la hipotenusa.
+\end{enumerate}
+\end{procedimiento}
+
 \begin{ejemplo}{1. Semiesfera sólida, perpendicularidad y área con los ejes}
 \begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
     \item \textbf{Semiesfera maciza:} Calcula el área total de una semiesfera sólida cerrada de radio $r = 6\text{ cm}$.\\
@@ -93,6 +102,12 @@ Dados dos puntos $A(x_1, y_1)$ y $B(x_2, y_2)$ del plano cartesiano:
         m_1 &= -\frac{2}{-3} = \frac{2}{3} \implies m_2 = -\frac{3}{2} \\
         y - 1 &= -\frac{3}{2}(x - 4) \implies y = -\frac{3}{2}x + 6 + 1 \implies \mathbf{y = -\frac{3}{2}x + 7}.
     \end{align*}
+
+    \item \textbf{Área encerrada con los ejes coordenados:} Calcula el área del triángulo formado por la recta $2x - 3y = 6$ y los ejes $X$ e $Y$.\\
+    Cortes: si $y = 0 \implies 2x = 6 \implies x = 3$ (base $= 3$); si $x = 0 \implies -3y = 6 \implies y = -2$ (altura $= |-2| = 2$). Luego:
+    \[
+        A_{\triangle} = \frac{3 \cdot 2}{2} = \mathbf{3\text{ u}^2}.
+    \]
 \end{enumerate}
 \end{ejemplo}
 

@@ -187,6 +187,14 @@ Al trazar la altura $h = \overline{CD}$ desde el ángulo recto hasta la hipotenu
 \end{tikzpicture}
 \end{center}
 
+\begin{procedimiento}[Pensar primero: Paso a paso para Escala, Thales y Euclides]
+\begin{enumerate}
+    \item \textbf{Homotecia o Thales:} ubica primero el centro $O$ (o vértice común $A$). Toda proporción que compare bases paralelas se arma midiendo \emph{desde ese centro}: $\frac{AD}{AB} = \frac{DE}{BC}$, nunca $\frac{AD}{DB}$.
+    \item \textbf{Modelos a escala $1 : E$:} decide qué magnitud te piden: longitudes multiplican por $E$; áreas multiplican por $E^2$; volúmenes multiplican por $E^3$. Convierte unidades (cm $\leftrightarrow$ m $\leftrightarrow$ km) recién al final.
+    \item \textbf{Euclides:} identifica el vértice de $90^\circ$ y escribe cada cateto junto a \emph{su} proyección adyacente ($b^2 = cp$, $a^2 = cq$, $h^2 = pq$).
+\end{enumerate}
+\end{procedimiento}
+
 \begin{ojoerror}[¿Con qué proyección va cada cateto en Euclides?]
 No cruces las proyecciones: el cateto $b$ (lado izquierdo $\overline{AC}$) toca el vértice $A$, por lo que va multiplicado por \textbf{su} proyección adyacente $p = AD$ ($b^2 = c \cdot p$). El cateto $a = BC$ toca a $B$, luego va con $q = BD$ ($a^2 = c \cdot q$).
 \end{ojoerror}
@@ -201,5 +209,9 @@ En un triángulo rectángulo en $C$, las proyecciones de los catetos sobre la hi
 \end{align*}
 Comprobación por Pitágoras: $b^2 + a^2 = 45 + 180 = 225 = 15^2 = c^2$. $\checkmark$
 \end{ejemplo}
+
+\begin{puenteMdos}{Semejanza en PAES M1 2027 y Homotecia en PAES M2}
+\textbf{¡Importante!} \textbf{Semejanza y modelos a escala} (\texttt{MA1M OA 10}) es una de las dos novedades de Geometría incorporadas en la \textbf{PAES M1 Admisión 2027} (junto con Cilindros). En \textbf{PAES M2} (Módulo 06 M2) profundizarás directamente en \textbf{Homotecia geométrica y vectorial} (\texttt{MA1M OA 08 y OA 11}) con razón $k$ positiva o negativa.
+\end{puenteMdos}
 
 \end{document}

@@ -10,7 +10,7 @@
 \seccionMuno{Clase 5: Lenguaje Algebraico y Productos Notables}
 
 \begin{estratega}
-En la PAES M1 el álgebra no se trata de multiplicar paréntesis eternos término a término, sino de \textbf{reconocer estructuras geométricas y patrones algebraicos}. Si entiendes cada producto notable como el área de un cuadrado o un rectángulo, nunca olvidarás el doble producto $2ab$ y resolverás identidades indirectas (como hallar $a^2+b^2$ sabiendo $a+b$ y $ab$) en menos de 20 segundos.
+En la PAES M1 (\texttt{MA1M OA 03}) el álgebra no se trata de multiplicar paréntesis eternos término a término, sino de \textbf{reconocer estructuras geométricas y patrones algebraicos}. \emph{Pensar primero:} imagina un cuadrado dividido en cuatro piezas (una grande $a^2$, una pequeña $b^2$ y dos franjas rectangulares $ab$); así jamás olvidarás el término central $\pm 2ab$ ni confundirás $(a - b)^2$ con $a^2 - b^2$.
 \end{estratega}
 
 \begin{definicion}{1. Lenguaje Algebraico, Evaluación y Paréntesis}
@@ -110,7 +110,7 @@ Cubo de binomio (referencia) & $(a \pm b)^3 = a^3 \pm 3a^2b + 3ab^2 \pm b^3$ \\
 
 \begin{demretip}[Las 3 Trampas Clásicas en Expresiones y Productos Notables]
 \begin{enumerate}
-    \item \textbf{El exponente NO se distribuye en sumas ni restas:} $(a + b)^2 \neq a^2 + b^2$ y $(a - b)^2 \neq a^2 - b^2$. Siempre existe el doble producto $\pm 2ab$.
+    \item \textbf{El exponente NO se distribuye en sumas ni restas:} $(a + b)^2 \neq a^2 + b^2$ y $(a - b)^2 \neq a^2 - b^2$. Siempre existe el doble producto $\pm 2ab$. \emph{Chequeo numérico en 3 segundos:} prueba con $x = 3$ en $(x - 2)^2$: el valor real es $(3 - 2)^2 = 1^2 = 1$, mientras que $x^2 - 4 = 5$ y $x^2 + 4 = 13$ (solo $x^2 - 4x + 4 = 9 - 12 + 4 = 1$ calza).
     \item \textbf{El cuadrado del segundo término en $(a-b)^2$ es SIEMPRE positivo:} $(x - 5)^2 = x^2 - 10x + 25$ (jamás $-25$).
     \item \textbf{El signo menos delante de un producto notable:} en $10 - (x + 2)^2$, primero desarrolla dentro del paréntesis $10 - (x^2 + 4x + 4)$ y recién después cambia los tres signos: $10 - x^2 - 4x - 4 = 6 - 4x - x^2$.
 \end{enumerate}

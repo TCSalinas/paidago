@@ -5,12 +5,12 @@
 
 \begin{document}
 
-\portadaMuno{PAES M1 -- Eje Probabilidad y Estadística \textbar\ Clases 19 y 20}{Datos, Medidas de Posición, Probabilidad y Táctica PAES}{Tablas, gráficos, diagramas de cajón, reglas del azar y protocolo de examen}
+\portadaMuno{PAES M1 -- Eje Probabilidad y Estadística \textbar\ Clases 19 y 20}{Datos, Medidas de Posición, Probabilidad y Táctica PAES}{Tablas, gráficos, diagramas de cajón, reglas del azar y actualización PAES 2027–2028}
 
 \seccionMuno{Clase 19: Estadística, Medidas de Posición y Probabilidad}
 
 \begin{estratega}
-El eje de Probabilidad y Estadística es la fuente más rápida de puntos seguros en la PAES M1. Aquí casi no hay álgebra pesada, pero el DEMRE te pondrá trampas de \textbf{lectura cuidadosa}: ordenar los datos antes de buscar la mediana o cuartiles, no confundir el tamaño de un tramo del cajón con cantidad de personas, y traducir con precisión la conjunción \textbf{«Y»} versus la disyunción \textbf{«O»}.
+El eje de Probabilidad y Estadística es la fuente más rápida de puntos seguros en la PAES M1 (y aporta cerca del $16\,\%$ en M2). Aquí casi no hay álgebra pesada, pero el DEMRE te pondrá trampas de \textbf{lectura cuidadosa}: \emph{pensar primero} antes de calcular, ordenar los datos antes de buscar la mediana o cuartiles, considerar cuántas veces se repite cada valor al promediar, no confundir el largo de un tramo del cajón con cantidad de personas, y traducir con precisión \textbf{«Y»} versus \textbf{«O»}.
 \end{estratega}
 
 \begin{definicion}{1. Estadística Descriptiva y Medidas de Posición (Cuartiles y Cajón)}
@@ -45,6 +45,14 @@ El eje de Probabilidad y Estadística es la fuente más rápida de puntos seguro
 \textbf{¡Cuidado con la ilusión óptica!} Que el bigote derecho sea más largo significa que el $25\,\%$ superior está \textbf{más disperso}, jamás que haya más individuos allí. Cada uno de los cuatro tramos concentra $\approx 25\,\%$ de los datos.
 \end{definicion}
 
+\begin{ojoerror}[Pensar primero: ¿Por qué no promediar solo los valores distintos?]
+Imagina que $4$ estudiantes obtuvieron nota $3{,}0$ y solo $1$ estudiante obtuvo nota $7{,}0$. Si promedias únicamente los valores distintos ($3{,}0$ y $7{,}0$), te daría $5{,}0$, ¡pero casi todo el curso tuvo $3{,}0$! El promedio real pondera cada dato por su frecuencia:
+\[
+    \bar{x} = \frac{4 \cdot 3{,}0 + 1 \cdot 7{,}0}{5} = \frac{19}{5} = 3{,}8.
+\]
+Además, nunca confundas la \textbf{media} ($\bar{x}$, suma dividida por el total $N$) con la \textbf{mediana} ($Q_2$, posición central una vez ordenados todos los datos). Este eje articula aprendizajes de 7°–8° Básico y \texttt{MA1M OA 12--15}.
+\end{ojoerror}
+
 \begin{definicion}{2. Reglas Fundamentales de Probabilidad Clásica}
 \begin{itemize}
     \item \textbf{Regla de Laplace:} $P(A) = \dfrac{\text{casos favorables}}{\text{casos totales equiprobables}}$ \quad ($0 \le P(A) \le 1$).
@@ -54,17 +62,119 @@ El eje de Probabilidad y Estadística es la fuente más rápida de puntos seguro
 \end{itemize}
 \end{definicion}
 
+\begin{ejemplo}{1. Media con datos repetidos y probabilidad aditiva/multiplicativa}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em, itemsep=3pt]
+    \item \textbf{Promedio con frecuencias:} En un taller de lectura, $8$ estudiantes leyeron las siguientes cantidades de libros: $\{1,\; 1,\; 1,\; 2,\; 3,\; 3,\; 4,\; 5\}$. ¿Cuál es el promedio?
+    \[
+        \bar{x} = \frac{3(1) + 1(2) + 2(3) + 4 + 5}{8} = \frac{20}{8} = \mathbf{2{,}5\text{ libros}}.
+    \]
+    \emph{Trampa evitada:} promediar solo los $5$ valores distintos $\{1, 2, 3, 4, 5\}$ daría $3{,}0$ (incorrecto).
+    \item \textbf{Regla del complemento:} Se lanzan dos dados normales. ¿Cuál es la probabilidad de obtener \textbf{al menos un $6$}?
+    \[
+        P(\text{al menos un }6) = 1 - P(\text{ningún }6) = 1 - \frac{5}{6}\cdot\frac{5}{6} = 1 - \frac{25}{36} = \mathbf{\frac{11}{36}}.
+    \]
+\end{enumerate}
+\end{ejemplo}
+
 \newpage
-\seccionMuno{Clase 20: Táctica de Guerra y Protocolo de Prueba PAES}
+\seccionMuno{Clase 20: Estructura PAES 2027 vs.\ Reforma 2028 y Táctica de Prueba}
 
 \begin{estratega}
-Saber matemáticas te lleva a $850$ puntos; tener disciplina táctica bajo presión del reloj te lleva a $1.000$ puntos. La PAES M1 dura $2$ horas y $20$ minutos para $65$ preguntas ($\approx 2$ minutos por pregunta). Nunca te quedes atascado $6$ minutos en un problema duro dejando preguntas fáciles al final sin leer.
+Saber matemáticas te lleva a $850$ puntos; entender las reglas vigentes de tu prueba y manejar el reloj te lleva a $1.000$. Antes de elegir tu estrategia de ensayo, distingue con total claridad entre la \textbf{PAES Regular Admisión 2027} (ya rendida entre el 30 de noviembre y el 2 de diciembre de 2026) y la \textbf{Reforma Estructural Admisión 2028} (anunciada el 21 de diciembre de 2026, vigente desde las aplicaciones de Invierno y Regular 2027).
 \end{estratega}
 
-\begin{atajo}[Protocolo de las Dos Pasadas]
+\begin{definicion}{1. Comparativa Oficial: Admisión 2027 vs.\ Reforma Admisión 2028}
+Ambas pruebas mantienen \textbf{2 horas y 20 minutos} ($140$ min), sin descuento por respuestas erróneas u omitidas y sin uso de calculadora. Las habilidades evaluadas son \emph{Resolver problemas}, \emph{Modelar}, \emph{Representar} y \emph{Argumentar}.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{lll}
+\toprule
+\textbf{Característica} & \textbf{PAES Regular Admisión 2027} & \textbf{Reforma Admisión 2028 (desde 2027)} \\
+\midrule
+Fechas clave & Rendida 30 nov--2 dic 2026; puntajes 4 ene 2027 & Anunciada 21 dic 2026 (Invierno y Regular 2027) \\
+Preguntas M1 & $65$ ($60$ puntaje + $5$ piloto), $4$ opciones & $55$ ($-10$ preg., $-15{,}4\,\%$); mismo tiempo $2\text{h}\,20\text{m}$ \\
+Preguntas M2 & $55$ ($50$ puntaje + $5$ piloto), $4$--$5$ opciones & $40$ ($-15$ preg., $-27{,}3\,\%$); mismo tiempo $2\text{h}\,20\text{m}$ \\
+Minutos / pregunta & M1: $\approx 2{,}15$ min \textbar\ M2: $\approx 2{,}55$ min & M1: $\approx 2{,}55$ min \textbar\ M2: $\approx 3{,}50$ min \\
+Suficiencia de Datos & Solo M2, $5$ opciones A--E al cierre & Se mantiene en M2 (consulta temario final 2028) \\
+Aporte M1 $\to$ M2 & Escalas independientes & \textbf{Aporte obligatorio M1$\to$M2} en misma aplicación \\
+Inscripción M1 + M2 & Cobro $2\times 1$ vigente & Se mantiene cobro $2\times 1$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\medskip
+\noindent\textbf{¿Qué significan los cambios para ti?}
+\begin{itemize}
+    \item \textbf{Novedades de Geometría (PAES Regular Admisión 2027):} en \textbf{M1} se incorporaron \textbf{Cilindros} (área y volumen, base 8° Básico) y \textbf{Semejanza y modelos a escala} (base 1° Medio, \texttt{MA1M OA 10}). \textbf{M2} hereda ambas y suma \textbf{Área y volumen de la esfera} (base 2° Medio, \texttt{MA2M OA 07}) y \textbf{Rectas en el plano} (base 1° y 4° Medio, \texttt{FG-MATE-4M-OAC-04}).
+    \item \textbf{Aporte obligatorio M1 $\to$ M2 (Admisión 2028):} para recibir ese aporte debes rendir M1 y M2 juntas en la misma aplicación (ambas en Invierno o ambas en Regular). Según el ejemplo ilustrativo del DEMRE, si obtienes $500$ puntos en M1 y respondes $1$ pregunta correcta en M2, tu puntaje M2 sube de $200$ a \textbf{$430$ puntos} (escala $100$--$1.000$).
+    \item \textbf{Puntajes vigentes y datos de prensa:} los puntajes M2 de Admisión 2027 podrán usarse en 2028 mediante una tabla de transformación que publicará el DEMRE. Los reportes de prensa sobre ajustes al Ranking y un piso NEM de $458$ puntos están \textbf{sujetos a verificación contra las tablas oficiales finales en \texttt{demre.cl}}.
+\end{itemize}
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.86]
+    % Panel izquierdo: Comparación cantidad de preguntas 2027 vs 2028
+    \node[font=\footnotesize\bfseries, demreblue] at (2.8, 3.65) {Cantidad de preguntas (2h20m en ambos casos)};
+    \draw[thick, darkgray] (0.6, 0.5) -- (5.2, 0.5);
+    \draw[thick, darkgray] (0.6, 0.5) -- (0.6, 3.25);
+    % Escala: 1 unidad = 25 preguntas -> altura max 65 -> 2.6
+    \filldraw[fill=demreblue, draw=demreblue] (1.05, 0.5) rectangle (1.85, 3.10);
+    \node[above, font=\scriptsize\bfseries, demreblue] at (1.45, 3.10) {65};
+    \filldraw[fill=demrecyan, draw=demrecyan] (1.95, 0.5) rectangle (2.75, 2.70);
+    \node[above, font=\scriptsize\bfseries, demrecyan] at (2.35, 2.70) {55};
+    \node[below, font=\scriptsize\bfseries, darkgray] at (1.9, 0.45) {M1};
+
+    \filldraw[fill=demreblue, draw=demreblue] (3.35, 0.5) rectangle (4.15, 2.70);
+    \node[above, font=\scriptsize\bfseries, demreblue] at (3.75, 2.70) {55};
+    \filldraw[fill=estrategaorange, draw=estrategaorange] (4.25, 0.5) rectangle (5.05, 2.10);
+    \node[above, font=\scriptsize\bfseries, estrategaorange] at (4.65, 2.10) {40};
+    \node[below, font=\scriptsize\bfseries, darkgray] at (4.2, 0.45) {M2};
+
+    \filldraw[fill=demreblue, draw=demreblue] (0.7, -0.22) rectangle (1.0, 0.0);
+    \node[right, font=\scriptsize, darkgray] at (1.05, -0.11) {Adm. 2027};
+    \filldraw[fill=demrecyan, draw=demrecyan] (2.6, -0.22) rectangle (2.9, 0.0);
+    \node[right, font=\scriptsize, darkgray] at (2.95, -0.11) {M1 2028};
+    \filldraw[fill=estrategaorange, draw=estrategaorange] (4.2, -0.22) rectangle (4.5, 0.0);
+    \node[right, font=\scriptsize, darkgray] at (4.55, -0.11) {M2 2028};
+
+    % Panel derecho: Composición empírica M2 (2025-2026, n=76)
+    \begin{scope}[shift={(6.6, 0)}]
+        \node[font=\footnotesize\bfseries, m2purple] at (2.9, 3.65) {Composición M2 (2025–2026, n = 76)};
+        % Barras horizontales (escala: 35% -> 4.2)
+        \filldraw[fill=demreblue, draw=demreblue] (2.3, 2.70) rectangle (5.6, 3.08);
+        \node[left, font=\scriptsize, darkgray] at (2.22, 2.89) {Álgebra y Func.};
+        \node[right, font=\scriptsize\bfseries, demreblue] at (5.65, 2.89) {33\%};
+
+        \filldraw[fill=demrecyan, draw=demrecyan] (2.3, 2.12) rectangle (4.5, 2.50);
+        \node[left, font=\scriptsize, darkgray] at (2.22, 2.31) {Números};
+        \node[right, font=\scriptsize\bfseries, demrecyan] at (4.55, 2.31) {22\%};
+
+        \filldraw[fill=softgreen, draw=softgreen] (2.3, 1.54) rectangle (4.0, 1.92);
+        \node[left, font=\scriptsize, darkgray] at (2.22, 1.73) {Geometría};
+        \node[right, font=\scriptsize\bfseries, softgreen] at (4.05, 1.73) {17\%};
+
+        \filldraw[fill=m2purple, draw=m2purple] (2.3, 0.96) rectangle (3.9, 1.34);
+        \node[left, font=\scriptsize, darkgray] at (2.22, 1.15) {Prob. y Est.};
+        \node[right, font=\scriptsize\bfseries, m2purple] at (3.95, 1.15) {16\%};
+
+        \filldraw[fill=estrategaorange, draw=estrategaorange] (2.3, 0.38) rectangle (3.5, 0.76);
+        \node[left, font=\scriptsize, darkgray] at (2.22, 0.57) {Suf. de Datos};
+        \node[right, font=\scriptsize\bfseries, estrategaorange] at (3.55, 0.57) {12\%};
+
+        \node[font=\scriptsize\bfseries, darkgray] at (2.9, -0.11) {$\approx$ 8 de cada 10 preg. M2 se resuelven con M1};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{ojoerror}[Hallazgo clave si dudas en rendir M2]
+En las selecciones publicadas de PAES M2 ($2025$--$2026$, $n = 76$ preguntas, análisis estructural Moraleja): \textbf{Álgebra y Funciones $33\,\%$}, \textbf{Números $22\,\%$}, \textbf{Geometría $17\,\%$}, \textbf{Probabilidad y Estadística $16\,\%$} y \textbf{Suficiencia de Datos $12\,\%$} ($9/76$, siempre al cierre de la prueba). Cerca de \textbf{8 de cada 10 preguntas} de M2 se resuelven con contenidos base de M1 ($27$ OA de 1° y 2° Medio). \emph{Fuentes oficiales de referencia:} \texttt{demre.cl} (temarios 2027 y comunicado reforma 21 dic 2026) y \texttt{curriculumnacional.cl}.
+\end{ojoerror}
+
+\begin{atajo}[Protocolo de las Dos Pasadas (65/55 en 2027 o 55/40 en 2028)]
 \begin{enumerate}
-    \item \textbf{Primera Pasada (Barrido Rápido):} Recorre de la pregunta $1$ a la $65$. Si tras $20$ segundos de lectura visualizas el camino, resuelve y marca al tiro. Si sientes bloqueo o cuentas demasiado largas, encierra el número de pregunta en un círculo y \textbf{salta de inmediato}.
-    \item \textbf{Segunda Pasada (El Asedio):} Con las preguntas accesibles ya aseguradas en tu hoja de respuestas, regresa tranquilo a resolver tus preguntas marcadas con el reloj a tu favor.
+    \item \textbf{Primera Pasada (Barrido Rápido):} Recorre de principio a fin ($1$ a $65$ en M1 2027; $1$ a $55$ en M1 2028). Si tras $20$ segundos de lectura visualizas el camino, resuelve y marca al tiro. Si sientes bloqueo o cuentas demasiado largas, encierra el número en un círculo y \textbf{salta de inmediato}.
+    \item \textbf{Segunda Pasada (El Asedio):} Con las preguntas accesibles ya aseguradas en tu hoja de respuestas, regresa tranquilo a resolver las marcadas con el reloj a tu favor. Recuerda que con menos preguntas en Admisión 2028 ganas hasta $1$ minuto extra por ítem en M2: úsalo para verificar signos, unidades y dominio.
 \end{enumerate}
 \end{atajo}
 

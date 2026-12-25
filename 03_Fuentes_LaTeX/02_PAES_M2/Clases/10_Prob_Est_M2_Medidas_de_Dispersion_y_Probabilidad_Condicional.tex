@@ -7,7 +7,7 @@
 
 \portadaMdos{PAES M2 -- EJE PROBABILIDAD Y ESTADÍSTICA \textbar\ MÓDULO 10}{Medidas de Dispersión y Probabilidad Condicional}{Rango, varianza, desviación estándar, CV, transformaciones lineales y $P(A\mid B)$}
 
-\begin{estratega}[Mentalidad del Estratega M2: Estabilidad y Nuevo Universo]
+\begin{estratega}[Mentalidad del Estratega M2: Estabilidad y Nuevo Universo (\texttt{FG-MATE-3M-OAC-02})]
 En estadística descriptiva M2 ya no basta con el promedio: dos grupos con idéntica media pueden tener comportamientos opuestos según qué tan \textbf{dispersos} (varianza $\sigma^2$, desviación estándar $\sigma$) o homogéneos ($CV$) sean sus datos. En probabilidad condicional, el símbolo $P(A\mid B)$ significa literalmente \textbf{«encoge tu espacio muestral al evento $B$ que ya ocurrió»}.
 \end{estratega}
 
@@ -106,10 +106,17 @@ La probabilidad de que ocurra $A$ \textbf{dado que ya ocurrió $B$} (con $P(B) >
 \end{enumerate}
 \end{ejemplo}
 
+\begin{ojoerror}[Dispersión $\neq$ Promedio e Inversión de la Media Ponderada]
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{Igual promedio no implica igual comportamiento:} $\{62, 64, 65, 66, 68\}$ y $\{40, 58, 65, 72, 90\}$ tienen ambos $\bar{x} = 65$, pero el primero es mucho más regular ($\sigma = 2$ vs.\ $\sigma \approx 16{,}4$). Además, una mayor desviación estándar \textbf{no} significa mejores resultados: solo indica datos más alejados de la media.
+    \item \textbf{Recuperar la media original con grupos de distinto tamaño:} si en $20$ estudiantes la media sube $+0{,}5$ y en $30$ baja $-0{,}2$, la variación total de la suma es $20(+0{,}5) + 30(-0{,}2) = +4$, luego la media global subió $\frac{+4}{50} = +0{,}08$. Para volver a la media \emph{original}, \textbf{invierte} el signo: $\bar{x}_{\text{orig}} = \bar{x}_{\text{nueva}} - 0{,}08$.
+\end{itemize}
+\end{ojoerror}
+
 \begin{demretip}[No confundas $P(A\mid B)$ con $P(B\mid A)$ ni sin reemplazo]
 \begin{itemize}[leftmargin=1.4em]
     \item Si en una tabla de contingencia te piden «si es \textbf{Mujer}, ¿probabilidad de que apruebe?», tu universo denominador es solo el \textbf{total de Mujeres}, \textbf{no} el total de aprobados ni el gran total.
-    \item Al extraer dos personas o fichas \textbf{sin reemplazo} (como PAES M2 2026 P47), el segundo denominador disminuye en $1$ ($N - 1$), y si el evento «solo una cumple» no fija el orden, multiplica por $2$ los casos favorables (primero A y luego B, o primero B y luego A).
+    \item Al extraer dos personas o fichas \textbf{sin reemplazo}, el segundo denominador disminuye en $1$ ($N - 1$), y si el evento «solo una cumple» no fija el orden, multiplica por $2$ los casos favorables (primero A y luego B, o primero B y luego A).
 \end{itemize}
 \end{demretip}
 

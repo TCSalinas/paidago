@@ -7,8 +7,8 @@
 
 \portadaMdos{PAES M2 -- EJE ÁLGEBRA Y FUNCIONES \textbar\ MÓDULO 04}{Funciones Potencia, Exponencial y Logarítmica}{Comportamiento gráfico, asíntotas, desplazamientos, concavidad y modelamiento}
 
-\begin{estratega}[Mentalidad del Estratega M2: Leer Curvas a través de sus Parámetros]
-En PAES M2 estas tres familias se evalúan de manera visual y comparativa: reconocer qué parámetro mueve la \textbf{asíntota}, qué signo invierte la gráfica respecto a los ejes, cómo actúa la base ($b > 1$ vs. $0 < b < 1$) y por qué $f(x) = b^x$ y $g(x) = \log_b(x)$ son simétricas respecto de la recta $y = x$.
+\begin{estratega}[Mentalidad del Estratega M2: Leer Curvas a través de sus Parámetros (\texttt{FG-MATE-3M-OAC-03} y \texttt{FG-MATE-4M-OAC-03})]
+En PAES M2 estas tres familias se evalúan de manera visual y comparativa: reconocer qué parámetro mueve la \textbf{asíntota}, qué signo invierte la gráfica respecto a los ejes, cómo actúa la base ($b > 1$ vs.\ $0 < b < 1$) y por qué $f(x) = b^x$ y $g(x) = \log_b(x)$ son simétricas respecto de la recta $y = x$.
 \end{estratega}
 
 \begin{definicion}{1. Función Potencia $f(x) = a\,(x - h)^n + k$ ($n \in \mathbb{N},\; n \ge 2$)}
@@ -99,7 +99,7 @@ Dada cualquier curva base $y = f(x)$:
         2x - 6 > 0 \implies \mathbf{x > 3} \implies \text{Dom}(f) = ]3, +\infty[, \quad\text{asíntota vertical: }\mathbf{x = 3}.
     \]
 
-    \item \textbf{Parámetros en gráfico exponencial (estilo PAES M2 2026):} La función $f(x) = a \cdot b^{x - 2}$ (con $a, b > 0$) pasa por $(2, 4)$ y $(3, 12)$. Halla la expresión de $f(x + 1)$.
+    \item \textbf{Parámetros en gráfico exponencial (ejemplo isomórfico):} La función $f(x) = a \cdot b^{x - 2}$ (con $a, b > 0$) pasa por $(2, 4)$ y $(3, 12)$. Halla la expresión de $f(x + 1)$.
     \begin{align*}
         f(2) &= a\cdot b^0 = 4 \implies a = 4 \\
         f(3) &= 4\cdot b^1 = 12 \implies b = 3 \\
@@ -110,6 +110,10 @@ Dada cualquier curva base $y = f(x)$:
     Cada $2$ horas aparece un factor $3$, por lo que el exponente debe ser $t/2$: $\mathbf{P(t) = 50 \cdot 3^{t/2}}$ (verifica: en $t = 2$, $P(2) = 50\cdot 3^1 = 150$).
 \end{enumerate}
 \end{ejemplo}
+
+\begin{ojoerror}[Pensar primero: Cambio Minutos $\leftrightarrow$ Horas en Modelos Exponenciales]
+Si un cultivo se duplica cada \textbf{$15$ minutos} y la variable $t$ está en \textbf{horas}, \emph{no} escribas $2^{15t}$ ni $2^{t/4}$. Pregúntate primero: \textbf{«¿cuántas veces se duplica en $1$ hora?»}. Como $1\text{ h} = 60\text{ min}$, hay $\frac{60}{15} = 4$ duplicaciones por hora, así que en $t$ horas el exponente es $\mathbf{4t}$: $N(t) = N_0 \cdot 2^{4t}$. Verifica siempre con $t = 1$: $N(1) = N_0 \cdot 2^4 = 16 N_0$.
+\end{ojoerror}
 
 \begin{demretip}[Recorridos restringidos y reflexiones]
 \begin{itemize}[leftmargin=1.4em]

@@ -17,6 +17,9 @@
 \midrule
 \textbf{11} & \textbf{12} & \textbf{13} & \textbf{14} & \textbf{15} & \textbf{16} & \textbf{17} & \textbf{18} & \textbf{19} & \textbf{20} \\
 \color{demreblue}\textbf{B} & \color{demreblue}\textbf{D} & \color{demreblue}\textbf{A} & \color{demreblue}\textbf{A} & \color{demreblue}\textbf{D} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{D} & \color{demreblue}\textbf{A} & \color{demreblue}\textbf{C} \\
+\midrule
+\textbf{21} & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+\color{demreblue}\textbf{A} & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -194,6 +197,21 @@ Factorizamos como diferencia de cuadrados ($A = p - 3$, $B = 6$):
 (p - 3)^2 - 6^2 = 0 \implies \bigl[(p - 3) + 6\bigr]\bigl[(p - 3) - 6\bigr] = (p + 3)(p - 9) = 0 \implies p = -3 \text{ o } p = 9.
 \]
 Entre las alternativas aparece $\mathbf{-3}$.
+\end{solucion}
+
+\begin{solucion}{21}{A}
+\metadatosol{Representar}{Original isomórfico (MA1M OA 03 -- Patrón 2: Término central cuadrado de binomio)}
+Aplicamos el cuadrado de binomio $(a - b)^2 = a^2 - 2ab + b^2$ con $a = 2x$ y $b = 5$:
+\[
+    A = (2x - 5)^2 = (2x)^2 - 2(2x)(5) + 5^2 = \mathbf{4x^2 - 20x + 25}.
+\]
+\emph{Chequeo rápido ($x = 4$):} $(2\cdot 4 - 5)^2 = 3^2 = 9$, y $4(16) - 20(4) + 25 = 64 - 80 + 25 = 9$.
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{B) $4x^2 - 25$:} confunde $(a-b)^2$ con la diferencia de cuadrados $a^2 - b^2$ (omite $-20x$ y erra signo de $+25$).
+    \item \textbf{C) $4x^2 + 25$:} omite el término central $-2ab = -20x$.
+    \item \textbf{D) $4x^2 - 10x + 25$:} olvida multiplicar por $2$ el producto $(2x)(5)$.
+\end{itemize}
 \end{solucion}
 
 \end{document}
