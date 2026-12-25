@@ -15,8 +15,8 @@
 \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} \\
 \color{m2purple}\textbf{B} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{C} \\
 \midrule
-\textbf{10} & \textbf{11} & \textbf{12} & \textbf{13} & \textbf{14} & \textbf{15} & \textbf{16} & \textbf{17} & -- \\
-\color{m2purple}\textbf{D} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{C} & -- \\
+\textbf{10} & \textbf{11} & \textbf{12} & \textbf{13} & \textbf{14} & \textbf{15} & \textbf{16} & \textbf{17} & \textbf{18} \\
+\color{m2purple}\textbf{D} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{D} \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -142,6 +142,20 @@ El período de $A\sen(Bx) + D$ es $T = \frac{2\pi}{B}$ (con $B > 0$), independie
     \item \textbf{Ambas juntas (1) y (2):} Sumando, $2D = 6 \implies D = 3$ y $A = 4$.
 \end{itemize}
 \textbf{Conclusión:} \textbf{Ambas juntas, (1) y (2)}.
+\end{solucionMdos}
+
+\begin{solucionMdos}{18}{D}
+\metadatosol{Representar}{Original isomórfico (FG-MATE-4M-OAC-03 -- Patrón 6: Amplitud $|b|$ vs.\ frecuencia $c$)}
+Comparando con $h(t) = a + b\cos(ct + d)$ (equivalente a $A\cos(Bt + C) + D$), identificamos $a = 8$, $b = -6$ y $c = \frac{\pi}{5}$:
+\[
+    \text{Amplitud} = |b| = |-6| = \mathbf{6\text{ m}}, \qquad T = \frac{2\pi}{|c|} = \frac{2\pi}{\pi/5} = 2\pi \cdot \frac{5}{\pi} = \mathbf{10\text{ s}}.
+\]
+\textbf{Análisis de distractores:}
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{A) $-6\text{ m}$ y $10\text{ s}$:} olvida el valor absoluto en la amplitud (el signo menos solo invierte la fase vertical).
+    \item \textbf{B) $6\text{ m}$ y $\frac{2\pi^2}{5}\text{ s}$:} multiplica $2\pi$ por $c$ en lugar de dividir por $|c|$.
+    \item \textbf{C) $\frac{\pi}{5}\text{ m}$ y $\frac{\pi}{3}\text{ s}$:} intercambia los papeles de $|b|$ y $c$ (toma $c$ como amplitud y calcula $T = 2\pi / |-6| = \frac{\pi}{3}$).
+\end{itemize}
 \end{solucionMdos}
 
 \end{document}

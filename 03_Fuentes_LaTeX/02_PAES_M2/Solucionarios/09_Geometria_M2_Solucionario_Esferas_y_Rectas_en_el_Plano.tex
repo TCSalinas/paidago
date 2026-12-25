@@ -15,8 +15,8 @@
 \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} \\
 \color{m2purple}\textbf{B} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{B} \\
 \midrule
-\textbf{10} & \textbf{11} & \textbf{12} & \textbf{13} & \textbf{14} & \textbf{15} & \textbf{16} & \textbf{17} & -- \\
-\color{m2purple}\textbf{A} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{C} & -- \\
+\textbf{10} & \textbf{11} & \textbf{12} & \textbf{13} & \textbf{14} & \textbf{15} & \textbf{16} & \textbf{17} & \textbf{18} \\
+\color{m2purple}\textbf{A} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{C} \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -161,6 +161,43 @@ Necesitamos conocer la pendiente $m_0$ de $L_0$ para obtener $m = -1/m_0$.
     \item \textbf{Ambas juntas (1) y (2):} Fijan $m_0 = \frac{10 - 2}{5 - 1} = 2 \implies m = -\frac{1}{2}$.
 \end{itemize}
 \textbf{Conclusión:} \textbf{Ambas juntas, (1) y (2)}.
+\end{solucionMdos}
+
+\begin{solucionMdos}{18}{C}
+\metadatosol{Resolver problemas}{Original isomórfico (FG-MATE-4M-OAC-04 -- Patrón 12: Recta desde ángulo recto a punto medio)}
+\begin{enumerate}[leftmargin=1.4em]
+    \item \textbf{Verificar el ángulo recto:} calculamos las tres pendientes (o vectores):
+    \[
+        m_{CA} = \frac{6 - 3}{5 - 2} = 1, \qquad m_{CB} = \frac{2 - 3}{3 - 2} = -1, \qquad m_{AB} = \frac{2 - 6}{3 - 5} = 2.
+    \]
+    Como $m_{CA} \cdot m_{CB} = 1 \cdot (-1) = -1$ (y $\overrightarrow{CA}\cdot\overrightarrow{CB} = 3(1) + 3(-1) = 0$), el ángulo recto está en $\mathbf{C(2, 3)}$ y la hipotenusa es $\overline{AB}$ (no isósceles: $CA^2 = 18$, $CB^2 = 2$, $AB^2 = 20$).
+    \item \textbf{Punto medio de la hipotenusa $\overline{AB}$:} $M = \left(\frac{5+3}{2},\; \frac{6+2}{2}\right) = (4, 4)$.
+    \item \textbf{Ecuación de la recta $L$ por $C(2, 3)$ y $M(4, 4)$:}
+    \[
+        m_L = \frac{4 - 3}{4 - 2} = \frac{1}{2} \implies y - 3 = \frac{1}{2}(x - 2) \implies \mathbf{y = \frac{1}{2}x + 2}.
+    \]
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=0.68, >=Stealth]
+    \draw[step=1, softgray!90!gray, very thin] (0,0) grid (6.5,6.5);
+    \draw[->, thick, darkgray] (0,0) -- (6.8,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, thick, darkgray] (0,0) -- (0,6.8) node[above, font=\scriptsize] {$y$};
+    \fill[demreblue!10] (5,6) -- (3,2) -- (2,3) -- cycle;
+    \draw[thick, demreblue] (5,6) -- (3,2) -- (2,3) -- cycle;
+    \draw[very thick, estrategaorange] (0,2) -- (6.2,5.1);
+    \fill[demreblue] (5,6) circle (2.2pt) node[above right, font=\scriptsize\bfseries] {$A(5,6)$};
+    \fill[demreblue] (3,2) circle (2.2pt) node[below right, font=\scriptsize\bfseries] {$B(3,2)$};
+    \fill[demreblue] (2,3) circle (2.2pt) node[left, font=\scriptsize\bfseries] {$C(2,3)$};
+    \fill[estrategaorange] (4,4) circle (2.4pt) node[right=2pt, font=\scriptsize\bfseries] {$M(4,4)$};
+    \node[above left, font=\scriptsize\bfseries, estrategaorange] at (1.5,2.75) {$L$};
+\end{tikzpicture}
+\end{center}
+\textbf{Análisis de distractores:}
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{A) $y = -\frac{1}{2}x + 4$:} usa la pendiente perpendicular a la hipotenusa ($-1/m_{AB} = -\frac{1}{2}$) por $C(2,3)$, confundiendo mediana con altura.
+    \item \textbf{B) $y = 2x - 1$:} usa por error la pendiente paralela a la hipotenusa ($m_{AB} = 2$) por $C(2,3)$.
+    \item \textbf{D) $y = 5x - 13$:} no verifica el ángulo recto y traza la recta por $B(3,2)$ y el punto medio de $\overline{AC}$, $(3{,}5,\; 4{,}5)$.
+\end{itemize}
 \end{solucionMdos}
 
 \end{document}

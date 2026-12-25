@@ -17,6 +17,9 @@
 \midrule
 \textbf{10} & \textbf{11} & \textbf{12} & \textbf{13} & \textbf{14} & \textbf{15} & \textbf{16} & \textbf{17} & \textbf{18} \\
 \color{m2purple}\textbf{B} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{C} \\
+\midrule
+\textbf{19} & -- & -- & -- & -- & -- & -- & -- & -- \\
+\color{m2purple}\textbf{A} & -- & -- & -- & -- & -- & -- & -- & -- \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -158,6 +161,21 @@ Calculamos sueldo imponible, descuento total y sueldo líquido:
     \item \textbf{Ambas juntas (1) y (2):} Quedan definidos $C_i$, $r$ y $t$ en $C_f = C_i(1+r)^t$.
 \end{itemize}
 \textbf{Conclusión:} \textbf{Ambas juntas, (1) y (2)}.
+\end{solucionMdos}
+
+\begin{solucionMdos}{19}{A}
+\metadatosol{Argumentar}{Original isomórfico (MA2M OA 06 y FG-MATE-4M-OAC-01 -- Patrón 14: Cancelación de C0)}
+Buscamos $t > 0$ tal que el monto final sea $C_f = 3C_0$. Sustituimos en la fórmula de interés compuesto y dividimos por $C_0 > 0$:
+\[
+    3\cancel{C_0} = \cancel{C_0}(1 + i)^t \implies 3 = (1 + i)^t \implies t = \frac{\log(3)}{\log(1 + i)}.
+\]
+El capital inicial $C_0$ se cancela completamente.
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{(1) por sí sola:} fija $i = 0{,}08$, dando $t = \frac{\log(3)}{\log(1{,}08)} \approx 14{,}27$ años (valor único). \textbf{Suficiente.}
+    \item \textbf{(2) por sí sola:} solo entrega $C_0 = \$1.200.000$, pero en $3 = (1+i)^t$ siguen quedando dos incógnitas ($i$ y $t$). \textbf{Insuficiente.}
+\end{itemize}
+\textbf{Análisis de distractores:} B) cree que basta conocer $C_0$ sin tasa; C) trampa clásica: ve dos letras ($C_0$ e $i$) y no simplifica $C_0$; D) supone erróneamente que (2) también basta; E) cree que falta $C_f$, cuando «triplicar» ya fija $C_f = 3C_0$.\\
+\textbf{Conclusión:} \textbf{(1) por sí sola}.
 \end{solucionMdos}
 
 \end{document}

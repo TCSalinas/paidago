@@ -17,6 +17,9 @@
 \midrule
 \textbf{10} & \textbf{11} & \textbf{12} & \textbf{13} & \textbf{14} & \textbf{15} & \textbf{16} & \textbf{17} & \textbf{18} \\
 \color{m2purple}\textbf{A} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{C} \\
+\midrule
+\textbf{19} & -- & -- & -- & -- & -- & -- & -- & -- \\
+\color{m2purple}\textbf{B} & -- & -- & -- & -- & -- & -- & -- & -- \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -139,6 +142,21 @@ La asíntota vertical se ubica en la frontera donde el argumento se anula:
     \item \textbf{Ambas juntas (1) y (2):} Con $a > 0$ y $0 < b < 1$, el decrecimiento estricto queda garantizado en todo $\R$.
 \end{itemize}
 \textbf{Conclusión:} \textbf{Ambas juntas, (1) y (2)}.
+\end{solucionMdos}
+
+\begin{solucionMdos}{19}{B}
+\metadatosol{Modelar}{Original isomórfico (FG-MATE-3M-OAC-03 -- Patrón 11: Cambio min $\leftrightarrow$ horas)}
+Homogenizamos el tiempo a horas: $15\text{ min} = \frac{15}{60}\text{ h} = \frac{1}{4}\text{ h}$. Por cada hora ocurren $4$ duplicaciones, de modo que en $t$ horas ocurren $\frac{t}{1/4} = 4t$ períodos:
+\[
+    N(t) = \mathbf{400 \cdot 2^{4t}}.
+\]
+\emph{Verificación ($t = 1\text{ h} = 60\text{ min}$):} $4$ duplicaciones $\implies 400 \cdot 2^4 = 6.400$ microorganismos.
+\textbf{Análisis de distractores:}
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{A) $400 \cdot 2^{15t}$:} inserta $15$ directamente sin convertir minutos a horas.
+    \item \textbf{C) $400 \cdot 2^{t/4}$:} invierte la razón temporal (divide por $4$ en lugar de multiplicar por $4$).
+    \item \textbf{D) $400 \cdot 2^{t/15}$:} divide por $15$ mezclando horas en el numerador y minutos en el denominador.
+\end{itemize}
 \end{solucionMdos}
 
 \end{document}

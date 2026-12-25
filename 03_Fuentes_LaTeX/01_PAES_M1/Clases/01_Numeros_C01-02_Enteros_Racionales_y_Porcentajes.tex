@@ -10,7 +10,7 @@
 \seccionMuno{Clase 1: Números Enteros y Racionales}
 
 \begin{estratega}
-En la PAES M1 el tiempo que pierdes en cuentas largas se lo restas a las preguntas de modelamiento. El DEMRE no busca que hagas multiplicaciones eternas, sino que tengas \textbf{disciplina operativa}: respetar la jerarquía, simplificar antes de multiplicar, transformar cualquier decimal periódico a fracción y leer con precisión si una fracción aplica al total o a lo que queda.
+En la PAES M1 el tiempo que pierdes en cuentas largas se lo restas a las preguntas de modelamiento. El DEMRE no busca que hagas multiplicaciones eternas, sino que tengas \textbf{disciplina operativa}: \emph{pensar primero} antes de operar, respetar la jerarquía (\texttt{MA1M OA 01}), simplificar antes de multiplicar, transformar cualquier decimal periódico a fracción y leer con precisión si una fracción aplica al total o a lo que queda.
 \end{estratega}
 
 \begin{definicion}{1. Orden y Comparación en $\Z$ y $\Q$}
@@ -81,13 +81,20 @@ Si en un ejercicio aparecen decimales periódicos o semiperiódicos mezclados co
     \text{Fracción} = \frac{\text{Todo el número sin coma} - \text{Todo lo que está antes de la rayita}}{\text{Tantos } 9 \text{ como cifras bajo la rayita y tantos } 0 \text{ como decimales sin rayita}}.
     \]
 \end{itemize}
-\textbf{Desarrollo paso a paso en la prueba:}
+\textbf{Desarrollo paso a paso en la prueba (\emph{¿por qué aparecen los $9$?}):} si $x = 0{,}\overline{6}$, entonces $10x = 6{,}\overline{6}$. Al restar $10x - x = 9x = 6$, desaparece la cola infinita y queda $x = \frac{6}{9} = \frac{2}{3}$. De forma análoga:
 \begin{align*}
     0{,}\overline{6} &= \frac{6 - 0}{9} = \frac{6}{9} = \frac{2}{3} && \text{($1$ cifra bajo la rayita $\to$ un $9$)} \\[4pt]
     1{,}2\overline{5} &= \frac{125 - 12}{90} = \frac{113}{90} && \text{(antes de la rayita: $12$; $1$ cifra bajo rayita $\to 9$, $1$ decimal sin rayita $\to 0$)}
 \end{align*}
 Caso clave DEMRE: $0{,}\overline{9} = \frac{9}{9} = 1$.
 \end{definicion}
+
+\begin{ojoerror}[Pensar primero: Jerarquía en $\Q$ y Bloques Íntegros (sin redondeo mecánico)]
+\begin{itemize}
+    \item \textbf{¿Por qué no sumar antes de dividir?} En $\frac{3}{5} + \frac{1}{2} \div \frac{5}{6}$, la división agrupa términos igual que una compra: «$3/5$ más la mitad dividida en $5/6$». Si sumas $\frac{3}{5} + \frac{1}{2}$ primero, o sumas numeradores y denominadores directo ($\frac{3+1}{5+2}$), cambias el significado del problema.
+    \item \textbf{Bloques íntegros vs.\ redondeo:} Si produces $2.340$ marcadores y solo despachas cajas cerradas de $24$ unidades, $2.340 \div 24 = 97{,}5$. \emph{No redondees mecánicamente a $98$}: solo alcanzas \textbf{$97$ cajas completas} (sobran $12$ marcadores). En cambio, si preguntan cuántas cajas necesitas para \emph{guardar todos}, ahí sí subes a $98$. ¡Lee siempre la restricción del contexto!
+\end{itemize}
+\end{ojoerror}
 
 \begin{demretip}[Checklist Anti-Errores antes de Marcar]
 \begin{itemize}

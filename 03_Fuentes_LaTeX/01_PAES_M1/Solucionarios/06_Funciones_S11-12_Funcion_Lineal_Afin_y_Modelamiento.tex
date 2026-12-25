@@ -17,6 +17,9 @@
 \midrule
 \textbf{11} & \textbf{12} & \textbf{13} & \textbf{14} & \textbf{15} & \textbf{16} & \textbf{17} & \textbf{18} & \textbf{19} & \textbf{20} \\
 \color{demreblue}\textbf{C} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{D} & \color{demreblue}\textbf{A} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{A} & \color{demreblue}\textbf{C} \\
+\midrule
+\textbf{21} & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+\color{demreblue}\textbf{D} & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -166,6 +169,20 @@ $p = g \cdot m$ es lineal (pasa por $(0, 0)$). Como $g_{\text{Tierra}} \approx 1
     18.000 &< 3.000x \implies x > 6.
 \end{align*}
 Como $x$ es entero, el Plan A es estrictamente más barato desde las $\mathbf{7\text{ visitas}}$.
+\end{solucion}
+
+\begin{solucion}{21}{D}
+\metadatosol{Modelar}{Original isomórfico (MA1M OA 05 / Base 8°B -- Patrón 8: Evaluación afín sin calculadora)}
+Evaluamos $t = 3{,}5$ respetando la prioridad de la multiplicación:
+\[
+    E(3{,}5) = 1{,}4 \cdot 3{,}5 + 2{,}75 = \frac{14 \cdot 35}{100} + 2{,}75 = 4{,}90 + 2{,}75 = \mathbf{7{,}65\text{ kWh}}.
+\]
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A) $14{,}525\text{ kWh}$:} suma pendiente e intercepto antes de multiplicar: $(1{,}4 + 2{,}75)\cdot 3{,}5 = 4{,}15 \cdot 3{,}5$.
+    \item \textbf{B) $6{,}65\text{ kWh}$:} error de acarreo decimal al sumar $4{,}90 + 2{,}75$ (olvida llevar la unidad de $0{,}90 + 0{,}75 = 1{,}65$).
+    \item \textbf{C) $11{,}025\text{ kWh}$:} intercambia pendiente e intercepto ($2{,}75 \cdot 3{,}5 + 1{,}4 = 9{,}625 + 1{,}4$).
+\end{itemize}
 \end{solucion}
 
 \end{document}

@@ -15,8 +15,11 @@
 \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} \\
 \color{m2purple}\textbf{B} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{D} \\
 \midrule
-\textbf{10} & \textbf{11} & \textbf{12} & \textbf{13} & \textbf{14} & \textbf{15} & \textbf{16} & \textbf{17} & -- \\
-\color{m2purple}\textbf{C} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{C} & -- \\
+\textbf{10} & \textbf{11} & \textbf{12} & \textbf{13} & \textbf{14} & \textbf{15} & \textbf{16} & \textbf{17} & \textbf{18} \\
+\color{m2purple}\textbf{C} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{D} \\
+\midrule
+\textbf{19} & -- & -- & -- & -- & -- & -- & -- & -- \\
+\color{m2purple}\textbf{B} & -- & -- & -- & -- & -- & -- & -- & -- \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -160,6 +163,38 @@ Al verificar dominio, $x = -2$ genera argumentos negativos ($-4$ y $-2$), por lo
     \item \textbf{Ambas juntas (1) y (2):} Si $a > 1$ y $b > 1$, toda potencia $b^x = a > 1$ obliga a que $x > 0$.
 \end{itemize}
 \textbf{Conclusión:} \textbf{Ambas juntas, (1) y (2)}.
+\end{solucionMdos}
+
+\begin{solucionMdos}{18}{D}
+\metadatosol{Resolver problemas}{Original isomórfico (MA2M OA 02 -- Patrón 4: Logaritmo base 10 y cociente)}
+Aplicando la propiedad del cociente (o dividiendo potencias de igual base $10$):
+\[
+    S = \log\!\left(\frac{10^{-4}}{10^{-12}}\right) = \log\bigl(10^{-4 - (-12)}\bigr) = \log(10^8) = \mathbf{8}.
+\]
+\textbf{Análisis de distractores:}
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{A) $-16$:} suma los exponentes negativos ($-4 + (-12) = -16$) en lugar de restarlos.
+    \item \textbf{B) $-8$:} resta en sentido inverso ($\log I_0 - \log I = -12 - (-4) = -8$).
+    \item \textbf{C) $\frac{1}{3}$:} confunde $\log(I/I_0)$ con $\frac{\log I}{\log I_0} = \frac{-4}{-12} = \frac{1}{3}$.
+\end{itemize}
+\end{solucionMdos}
+
+\begin{solucionMdos}{19}{B}
+\metadatosol{Resolver problemas}{Original isomórfico (MA2M OA 02 -- Patrón 10: pH y ajuste de exponente)}
+Como las alternativas expresan el resultado en función de $\log(45)$, reescribimos $4{,}5 = 45 \cdot 10^{-1}$:
+\[
+    4{,}5 \cdot 10^{-6} = 45 \cdot 10^{-1} \cdot 10^{-6} = 45 \cdot 10^{-7}.
+\]
+Luego aplicamos la propiedad del producto y distribuimos el signo negativo:
+\[
+    \text{pH} = -\log(45 \cdot 10^{-7}) = -\bigl(\log(45) + \log(10^{-7})\bigr) = -\bigl(\log(45) - 7\bigr) = \mathbf{7 - \log(45)}.
+\]
+\textbf{Análisis de distractores:}
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{A) $6 - \log(45)$:} reemplaza $4{,}5$ por $45$ sin ajustar el exponente de $10$ (mantiene $10^{-6}$).
+    \item \textbf{C) $5 - \log(45)$:} ajusta el exponente en sentido contrario ($10^{-6} \to 10^{-5}$).
+    \item \textbf{D) $-7 - \log(45)$:} omite cambiar el signo de $-7$ al eliminar el paréntesis exterior.
+\end{itemize}
 \end{solucionMdos}
 
 \end{document}

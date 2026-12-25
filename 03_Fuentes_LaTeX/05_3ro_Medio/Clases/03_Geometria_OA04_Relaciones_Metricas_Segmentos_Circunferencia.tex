@@ -5,10 +5,10 @@
 
 \begin{document}
 
-\portada{Matemática 3° Medio · Geometría · OA 4}{Relaciones Métricas de Segmentos en la Circunferencia}{Teorema de las cuerdas, de las secantes, de la tangente y la secante, y tangentes desde un punto exterior}
+\portada{Matemática 3° Medio FG · Geometría · \texttt{FG-MATE-3M-OAC-04}}{Relaciones Métricas de Segmentos en la Circunferencia}{Teorema de las cuerdas, de las secantes, de la tangente y la secante, y tangentes desde un punto exterior}
 
 \begin{panorama}
-Al finalizar este módulo serás capaz de:
+Objetivo oficial \textbf{\texttt{FG-MATE-3M-OAC-04}} (OA 4 de 3° Medio Formación General; base directa del \textbf{Módulo 08 PAES M2}). Al finalizar este módulo serás capaz de:
 \begin{itemize}
     \item Calcular longitudes de segmentos en la circunferencia aplicando el \textbf{teorema de las cuerdas}.
     \item Aplicar correctamente el \textbf{teorema de las secantes} y el \textbf{teorema de la tangente y la secante}, diferenciando segmento exterior y segmento total.
@@ -81,6 +81,16 @@ El error más frecuente en el teorema de las secantes es multiplicar \textit{ext
 \[PA \cdot \underbrace{(PA + AB)}_{PB} = PC \cdot \underbrace{(PC + CD)}_{PD}.\]
 \end{ojoerror}
 
+\begin{ejemplo}{Aplicación del teorema de las secantes}
+Desde un punto exterior $P$ se trazan dos secantes que cortan a la circunferencia en $A, B$ y en $C, D$ respectivamente. Si $PA = 3\text{ cm}$, $AB = 9\text{ cm}$ y $PC = 4\text{ cm}$, determina la longitud del tramo interior $CD$.
+
+\textbf{Desarrollo:} \emph{Pensar primero:} antes de multiplicar, calcula el segmento \emph{total} $PB = 3 + 9 = 12\text{ cm}$.
+\[
+    PA \cdot PB = PC \cdot PD \implies 3 \cdot 12 = 4 \cdot PD \implies 36 = 4 \cdot PD \implies PD = 9\text{ cm}.
+\]
+Como $PD = PC + CD$, el tramo interior mide $CD = 9 - 4 = \mathbf{5\text{ cm}}$.
+\end{ejemplo}
+
 \seccion{3. Teorema de la Tangente y la Secante}
 
 \begin{definicion}{Teorema de la Tangente y la Secante}
@@ -139,5 +149,13 @@ Los dos segmentos tangentes trazados desde un mismo punto exterior $P$ hasta sus
     \node[right=2.0cm,darkgray] at (0,0) {\small $PA = PB$};
 \end{tikzpicture}
 \end{center}
+
+\begin{procedimiento}[Pensar primero: ¿Qué teorema métrico usar en 3 segundos?]
+\begin{enumerate}
+    \item \textbf{¿El punto $P$ está \emph{dentro} del círculo?} Usa \textbf{Cuerdas}: producto de las dos partes de una cuerda $=$ producto de las dos partes de la otra.
+    \item \textbf{¿El punto $P$ está \emph{fuera} del círculo?} Mide siempre \emph{desde $P$}: si es secante, usa $\text{exterior} \times \text{total}$; si es tangente, al llegar a un solo punto ambas distancias valen $PT$, dando $PT^2$.
+    \item \textbf{¿Hay dos tangentes desde $P$?} Son iguales ($PA = PB$). Recuerda verificar al final si te piden el segmento total $PB$ o solo el tramo interior $AB = PB - PA$.
+\end{enumerate}
+\end{procedimiento}
 
 \end{document}

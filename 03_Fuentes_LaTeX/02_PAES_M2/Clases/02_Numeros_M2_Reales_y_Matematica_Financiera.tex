@@ -7,8 +7,8 @@
 
 \portadaMdos{PAES M2 -- EJE NÚMEROS \textbar\ MÓDULO 02}{Números Reales y Matemática Financiera}{Operaciones en $\mathbb{R}$, racionalización, interés simple/compuesto, sueldo líquido, AFP y créditos}
 
-\begin{estratega}[Mentalidad del Estratega M2: Clausura y Tiempo Financiero]
-En los \textbf{Números Reales ($\R$)}, el DEMRE evalúa cuándo una operación garantiza o no un resultado racional ($\Q$) o irracional ($\I$): recuerda que basta un contraejemplo (como $0$ o inversos aditivos $\sqrt{2}$ y $-\sqrt{2}$) para refutar una afirmación general. En \textbf{Matemática Financiera}, la regla de oro es alinear siempre la \textbf{unidad de la tasa} con la \textbf{unidad del tiempo $t$} y comprender cómo las tasas se aplican sobre sueldos imponibles o saldos de crédito.
+\begin{estratega}[Mentalidad del Estratega M2: Clausura y Tiempo Financiero (\texttt{MA2M OA 01, 06} y \texttt{FG-MATE-4M-OAC-01})]
+En los \textbf{Números Reales ($\R$)}, el DEMRE evalúa cuándo una operación garantiza o no un resultado racional ($\Q$) o irracional ($\I$): basta un contraejemplo (como $0$ o inversos aditivos $\sqrt{2}$ y $-\sqrt{2}$) para refutar una afirmación general. En \textbf{Matemática Financiera}, alinea siempre la \textbf{unidad de la tasa} con la \textbf{unidad del tiempo $t$}. Recuerda además el dato estructural de M2 ($2025$--$2026$): $\approx 8$ de cada $10$ preguntas usan base M1 y $12\,\%$ son de \textbf{Suficiencia de Datos (A--E)} al cierre.
 \end{estratega}
 
 \begin{definicion}{1. El Conjunto $\mathbb{R}$: Clausura y Racionalización}
@@ -93,7 +93,7 @@ En el temario PAES M2 de Matemática Financiera debes interpretar correctamente 
         \item \textbf{Descuentos legales sobre el imponible:} \textbf{AFP} ($10\%$ ahorro previsional obligatorio $+$ comisión de administración de la AFP), \textbf{Salud} (Fonasa o plan Isapre, desde $7\%$) y \textbf{Seguro de Cesantía (AFC)} ($0{,}6\%$).
         \item \textbf{Sueldo líquido} $=$ Sueldo imponible $-$ Total descuentos legales $+$ asignaciones no imponibles (colación/locomoción).
     \end{itemize}
-    \item \textbf{Créditos (consumo, hipotecario, CAE) y tabla de amortización:} Al solicitar un préstamo por monto $A$ en $n$ cuotas fijas $R$ con tasa periódica $i$ (en decimal), cada cuota fija se calcula por:
+    \item \textbf{Créditos (consumo, hipotecario, CAE) y tabla de amortización:} \emph{¿Por qué pagas una cuota fija $R$?} En cada mes primero se paga el interés sobre la deuda pendiente ($i \cdot \text{Saldo}_{k-1}$) y el resto de la cuota se descuenta del capital adeudado (amortización). Al principio el saldo es alto y predomina el interés; al final predomina la amortización. La cuota fija para un préstamo $A$ en $n$ períodos con tasa periódica $i$ (en decimal) es:
     \[
         R = \frac{A \cdot i}{1 - (1 + i)^{-n}} \qquad\text{donde}\quad \text{Cuota } R = \underbrace{\text{Interés sobre saldo anterior}}_{i \cdot \text{Saldo}_{k-1}} + \underbrace{\text{Amortización}}_{\text{abono real a la deuda}}.
     \]
@@ -111,11 +111,11 @@ Si la tasa dice \textbf{«$0{,}5\,\%$ mensual»} y el plazo dice \textbf{«2 añ
     \[
         \frac{2}{\sqrt{5}-\sqrt{3}} = \frac{2(\sqrt{5}+\sqrt{3})}{(\sqrt{5}-\sqrt{3})(\sqrt{5}+\sqrt{3})} = \frac{2(\sqrt{5}+\sqrt{3})}{5-3} = \mathbf{\sqrt{5}+\sqrt{3}}.
     \]
-    \item \textbf{PAES M2 2026:} Una cuenta $P$ ofrece $0{,}5\,\%$ compuesto mensual y una cuenta $Q$ ofrece $5\,\%$ compuesto anual. Al depositar $\$M$ por $1$ año ($12$ meses en $P$, $1$ año en $Q$), la diferencia entre los intereses obtenidos iguala la diferencia de montos finales:
+    \item \textbf{Ejemplo isomórfico (comparación bancaria):} Una cuenta $P$ ofrece $0{,}5\,\%$ compuesto mensual y una cuenta $Q$ ofrece $5\,\%$ compuesto anual. Al depositar $\$M$ por $1$ año ($12$ meses en $P$, $1$ año en $Q$), la diferencia entre los intereses obtenidos iguala la diferencia de montos finales:
     \[
         M(1{,}005)^{12} - M(1{,}05)^1 = \mathbf{M\bigl(1{,}005^{12} - 1{,}05\bigr)}.
     \]
-    \item \textbf{Sueldo líquido y AFP:} Un trabajador tiene sueldo base $\$500.000$ y gratificación legal $\$125.000$ (sin colación ni locomoción):
+    \item \textbf{Sueldo líquido y AFP (tasa ilustrativa de AFP $11{,}44\,\%$):} Un trabajador tiene sueldo base $\$500.000$ y gratificación legal $\$125.000$ (sin colación ni locomoción; la comisión real depende de cada AFP):
     \begin{align*}
         \text{Sueldo imponible} &= \$500.000 + \$125.000 = \$625.000 \\
         \text{Descuentos legales} &= (11{,}44\,\% + 7\,\% + 0{,}6\,\%) \cdot \$625.000 = 19{,}04\,\% \cdot \$625.000 = \$119.000 \\
@@ -123,6 +123,14 @@ Si la tasa dice \textbf{«$0{,}5\,\%$ mensual»} y el plazo dice \textbf{«2 añ
     \end{align*}
 \end{enumerate}
 \end{ejemplo}
+
+\begin{ojoerror}[Trampa de Suficiencia de Datos: ¡$C_0$ se cancela al duplicar o triplicar!]
+Si te preguntan \emph{cuánto tiempo} demora un capital $C_0 > 0$ en duplicarse ($C_f = 2C_0$) o triplicarse ($C_f = 3C_0$) con interés compuesto anual $i$, \textbf{no} marques «Ambas juntas» solo por ver dos letras en $C_f = C_0(1+i)^t$. Divide primero por $C_0$:
+\[
+    2\cancel{C_0} = \cancel{C_0}(1 + i)^t \implies 2 = (1 + i)^t \implies t = \frac{\log(2)}{\log(1 + i)}.
+\]
+El capital inicial desaparece: conocer \textbf{solo la tasa $i$} ya basta. (Distinto es si te piden el \emph{monto final} en pesos: ahí sí necesitas $C_0$ e $i$.)
+\end{ojoerror}
 
 \begin{demretip}[Trampas frecuentes del DEMRE]
 \begin{itemize}[leftmargin=1.4em]

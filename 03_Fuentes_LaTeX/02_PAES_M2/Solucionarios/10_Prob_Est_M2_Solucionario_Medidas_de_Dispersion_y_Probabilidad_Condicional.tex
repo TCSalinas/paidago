@@ -17,6 +17,9 @@
 \midrule
 \textbf{10} & \textbf{11} & \textbf{12} & \textbf{13} & \textbf{14} & \textbf{15} & \textbf{16} & \textbf{17} & \textbf{18} \\
 \color{m2purple}\textbf{D} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{C} \\
+\midrule
+\textbf{19} & \textbf{20} & -- & -- & -- & -- & -- & -- & -- \\
+\color{m2purple}\textbf{B} & \color{m2purple}\textbf{C} & -- & -- & -- & -- & -- & -- & -- \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -156,6 +159,40 @@ Buscamos $P(\text{Lentes}\mid\text{Mujer}) = \frac{\text{Mujeres con lentes}}{\t
     \item \textbf{Ambas juntas (1) y (2):} Entregan $\frac{10}{25} = 0{,}40$.
 \end{itemize}
 \textbf{Conclusión:} \textbf{Ambas juntas, (1) y (2)}.
+\end{solucionMdos}
+
+\begin{solucionMdos}{19}{B}
+\metadatosol{Argumentar}{Original isomórfico (FG-MATE-3M-OAC-02 -- Patrón 5: Dispersión vs.\ promedio)}
+Ambos equipos tienen media $\bar{x} = 65$ puntos ($\frac{325}{5} = 65$), pero sus varianzas difieren notoriamente:
+\[
+    \sigma_X^2 = \frac{9 + 1 + 0 + 1 + 9}{5} = 4 \implies \sigma_X = 2, \qquad
+    \sigma_Y^2 = \frac{625 + 49 + 0 + 49 + 625}{5} = 269{,}6 \implies \sigma_Y \approx 16{,}42.
+\]
+Como $\sigma_X < \sigma_Y$, el Equipo X es mucho más regular (homogéneo).
+\textbf{Análisis de distractores:}
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{A):} supone falsamente que igual promedio implica igual dispersión.
+    \item \textbf{C):} confunde un valor máximo extremo ($90$) con consistencia u homogeneidad.
+    \item \textbf{D):} interpreta mayor desviación estándar como mejor promedio, siendo que ambas medias son iguales.
+\end{itemize}
+\end{solucionMdos}
+
+\begin{solucionMdos}{20}{C}
+\metadatosol{Resolver problemas}{Original isomórfico (Base 7°--8°B / Prob.\ y Est.\ M2 -- Patrón 13: Variación ponderada)}
+Calculamos la variación neta de la \emph{suma total} de puntajes ponderando por la cantidad de estudiantes de cada sección:
+\[
+    \Delta S = 20(+0{,}5) + 30(-0{,}2) = 10 - 6 = +4\text{ puntos}.
+\]
+La media de los $50$ estudiantes varió en $\Delta \bar{x} = \frac{+4}{50} = +0{,}08$ puntos. Para recuperar la media original, \textbf{invertimos} la variación:
+\[
+    \bar{x}_{\text{orig}} = 5{,}28 - 0{,}08 = \mathbf{5{,}20}.
+\]
+\textbf{Análisis de distractores:}
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{A) $4{,}98$:} resta la diferencia simple $0{,}5 - 0{,}2 = 0{,}30$ sin ponderar ni dividir por $50$.
+    \item \textbf{B) $5{,}13$:} promedia sin ponderar las variaciones ($\frac{0{,}5 - 0{,}2}{2} = 0{,}15$) y resta $5{,}28 - 0{,}15$.
+    \item \textbf{D) $5{,}36$:} calcula bien $+0{,}08$, pero suma en lugar de restar al invertir la variación.
+\end{itemize}
 \end{solucionMdos}
 
 \end{document}

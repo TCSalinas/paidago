@@ -7,9 +7,29 @@
 
 \portadaMdos{PAES M2 -- EJE NÚMEROS \textbar\ MÓDULO 01}{Logaritmos}{Definición, condiciones de existencia, propiedades, cambio de base y modelamiento}
 
-\begin{estratega}[Mentalidad del Estratega M2: La Tríada del Exponente]
-El logaritmo no es un objeto misterioso: es simplemente la pregunta \textbf{«¿a qué exponente debo elevar la base para obtener este resultado?»}. En PAES M2 recuerda la equivalencia central $\log_b(a) = x \iff b^x = a \iff \sqrt[x]{a} = b$, identifica qué pieza falta (exponente, argumento o base) y verifica siempre las restricciones de existencia ($a > 0$, $b > 0$, $b \neq 1$) antes de responder.
+\begin{estratega}[Mentalidad del Estratega M2: La Tríada del Exponente (\texttt{MA2M OA 02})]
+El logaritmo no es un objeto misterioso: es simplemente la pregunta \textbf{«¿a qué exponente debo elevar la base para obtener este resultado?»}. \emph{Pensar primero:} antes de aplicar cualquier propiedad, identifica cuál de las tres piezas de la equivalencia $\log_b(a) = x \iff b^x = a \iff \sqrt[x]{a} = b$ te falta (exponente, argumento o base) y verifica las restricciones de existencia ($a > 0$, $b > 0$, $b \neq 1$).
 \end{estratega}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.88, >=Stealth]
+    \draw[thick, m2purple, fill=m2purple!8, rounded corners=6pt] (0,0) rectangle (2.6,1.1);
+    \node[font=\small\bfseries, m2purple] at (1.3, 0.55) {$b^x = a$};
+    \node[below, font=\scriptsize, darkgray] at (1.3, -0.05) {Potencia};
+
+    \draw[thick, demreblue, fill=demreblue!10, rounded corners=6pt] (4.0,0) rectangle (6.6,1.1);
+    \node[font=\small\bfseries, demreblue] at (5.3, 0.55) {$\log_b(a) = x$};
+    \node[below, font=\scriptsize, darkgray] at (5.3, -0.05) {Busca el exponente $x$};
+
+    \draw[thick, softgreen, fill=softgreen!10, rounded corners=6pt] (8.0,0) rectangle (10.6,1.1);
+    \node[font=\small\bfseries, softgreen] at (9.3, 0.55) {$\sqrt[x]{a} = b$};
+    \node[below, font=\scriptsize, darkgray] at (9.3, -0.05) {Busca la base $b$};
+
+    \draw[<->, thick, estrategaorange] (2.7, 0.55) -- (3.9, 0.55);
+    \draw[<->, thick, estrategaorange] (6.7, 0.55) -- (7.9, 0.55);
+    \node[above, font=\scriptsize\bfseries, darkgray] at (5.3, 1.25) {La misma relación leída desde tres ángulos ($a > 0$, $b > 0$, $b \neq 1$)};
+\end{tikzpicture}
+\end{center}
 
 \begin{definicion}{1. Definición y Condiciones de Existencia}
 Para números reales $a$ y $b$, definimos el \textbf{logaritmo en base $b$ de $a$} como el exponente $x$ al que hay que elevar $b$ para obtener $a$:
@@ -85,6 +105,17 @@ Cambio de base & $\log_b(a) = \dfrac{\log_c(a)}{\log_c(b)}$ & Útil para despeja
 \begin{definicion}{3. Relación de Orden y Estimación sin Calculadora}
 Si una ecuación exponencial tiene bases distintas que no comparten potencia entera (por ejemplo $3^x = 15$), aplica logaritmo a ambos lados para bajar el exponente: $x\log(3) = \log(15) \implies x = \frac{\log(15)}{\log(3)} = \log_3(15)$. Como $3^2 = 9 < 15 < 27 = 3^3$, sabes inmediatamente que $\mathbf{2 < \log_3(15) < 3}$.
 \end{definicion}
+
+\begin{ojoerror}[Dos Trampas Clásicas de Base 10: Cociente y pH con Notación Científica]
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{Cociente vs.\ división de logaritmos:} en escalas como decibeles, $\log\!\left(\frac{I}{I_0}\right) = \log(I) - \log(I_0)$, \textbf{jamás} $\frac{\log I}{\log I_0}$. Si $I = 10^{-4}$ e $I_0 = 10^{-12}$, entonces $\log(I/I_0) = \log(10^{8}) = 8$ (no $\frac{-4}{-12} = \frac{1}{3}$ ni $-8$).
+    \item \textbf{pH y ajuste del exponente:} si te dan $[\text{H}^+] = 4{,}5 \cdot 10^{-6}$ y las alternativas muestran $\log(45)$, reescribe primero $4{,}5 = 45 \cdot 10^{-1}$, de modo que $4{,}5 \cdot 10^{-6} = 45 \cdot \mathbf{10^{-7}}$. Luego:
+    \[
+        \text{pH} = -\log(45 \cdot 10^{-7}) = -\bigl(\log(45) - 7\bigr) = \mathbf{7 - \log(45)}.
+    \]
+    \emph{¡Ojo!} No dejes $10^{-6}$ (daría $6 - \log 45$) ni cambies el exponente al revés ($10^{-5}$).
+\end{itemize}
+\end{ojoerror}
 
 \begin{demretip}[Checklist antes de marcar en PAES M2]
 \begin{enumerate}[leftmargin=1.4em]

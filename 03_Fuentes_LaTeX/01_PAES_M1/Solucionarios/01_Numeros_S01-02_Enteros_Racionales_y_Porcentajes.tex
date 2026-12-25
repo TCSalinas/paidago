@@ -17,6 +17,9 @@
 \midrule
 \textbf{11} & \textbf{12} & \textbf{13} & \textbf{14} & \textbf{15} & \textbf{16} & \textbf{17} & \textbf{18} & \textbf{19} & \textbf{20} \\
 \color{demreblue}\textbf{D} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{D} & \color{demreblue}\textbf{C} \\
+\midrule
+\textbf{21} & \textbf{22} & -- & -- & -- & -- & -- & -- & -- & -- \\
+\color{demreblue}\textbf{B} & \color{demreblue}\textbf{C} & -- & -- & -- & -- & -- & -- & -- & -- \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -220,6 +223,35 @@ Sea $S$ el sueldo inicial antes de enero:
 \end{align*}
 Como $0{,}96\,S$ equivale al $96\,\%$ de $S$, el sueldo final resulta un $\mathbf{4\,\%}$ \textbf{menor} que el inicial.
 \textit{Trampa DEMRE:} pensar que $+20\,\%$ y $-20\,\%$ se cancelan (A), cuando la base de la rebaja es mayor ($1{,}20S$).
+\end{solucion}
+
+\begin{solucion}{21}{B}
+\metadatosol{Resolver problemas}{Original isomórfico (MA1M OA 01 -- Patrón 1: Jerarquía en Q)}
+Respetando PAPOMUDAS, primero ejecutamos la división convirtiéndola en multiplicación por el inverso:
+\[
+    \frac{3}{5} + \frac{1}{2} \cdot \frac{6}{5} - \frac{2}{5} = \frac{3}{5} + \frac{3}{5} - \frac{2}{5} = \mathbf{\frac{4}{5}}.
+\]
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A) $\frac{2}{7}$:} suma numeradores y denominadores directo ($\frac{3+1}{5+2} = \frac{4}{7}$) antes de dividir ($\frac{4}{7}\cdot\frac{6}{5} - \frac{2}{5} = \frac{2}{7}$).
+    \item \textbf{C) $\frac{23}{25}$:} suma antes de dividir: $(\frac{3}{5}+\frac{1}{2})\div\frac{5}{6}-\frac{2}{5} = \frac{11}{10}\cdot\frac{6}{5}-\frac{2}{5}=\frac{23}{25}$.
+    \item \textbf{D) $\frac{37}{60}$:} multiplica $\frac{1}{2}\cdot\frac{5}{6}=\frac{5}{12}$ sin invertir el divisor ($\frac{1}{5}+\frac{5}{12}=\frac{37}{60}$).
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{22}{C}
+\metadatosol{Resolver problemas}{Original isomórfico (MA1M OA 01 -- Patrón 7: Bloques íntegros)}
+Dividimos el total de marcadores por la capacidad exacta de cada caja:
+\[
+    2.340 \div 24 = 97{,}5 \qquad (24 \cdot 97 = 2.328,\; \text{resto } = 12).
+\]
+Como no se pueden enviar cajas incompletas, solo se completan \textbf{$97$ cajas} (los $12$ marcadores restantes quedan sin despachar).
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A) $96$:} subestima el cociente entero ($24 \cdot 96 = 2.304$, dejando $36$ marcadores, con lo que aún alcanza para otra caja).
+    \item \textbf{B) $98$:} redondeo mecánico de $97{,}5 \to 98$ ignorando la restricción de bloques íntegros ($24 \cdot 98 = 2.352 > 2.340$).
+    \item \textbf{D) $99$:} estima $24 \cdot 100 = 2.400$ y resta una sola caja ($24 \cdot 99 = 2.376 > 2.340$).
+\end{itemize}
 \end{solucion}
 
 \end{document}
