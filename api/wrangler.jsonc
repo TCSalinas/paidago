@@ -25,13 +25,13 @@
     {
       "binding": "DB",
       "database_name": "paidago-db",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "b857c69f-f4f3-482c-8c32-c84e1b063e04",
       "migrations_dir": "migrations"
     }
   ],
   "vars": {
-    "ALLOWED_ORIGINS": "http://localhost:5173,http://127.0.0.1:5173,http://localhost:8787,http://127.0.0.1:8787",
-    "APP_URL": "http://localhost:8787",
+    "ALLOWED_ORIGINS": "https://paidago.tomas9276-5ff.workers.dev,http://localhost:5173,http://127.0.0.1:5173,http://localhost:8787,http://127.0.0.1:8787",
+    "APP_URL": "https://paidago.tomas9276-5ff.workers.dev",
     "ADMIN_EMAILS": "tomas9276@gmail.com"
   }
 }
