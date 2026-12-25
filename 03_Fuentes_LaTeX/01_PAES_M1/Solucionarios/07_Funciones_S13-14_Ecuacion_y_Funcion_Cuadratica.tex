@@ -16,7 +16,7 @@
 \color{demreblue}\textbf{A} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{A} & \color{demreblue}\textbf{D} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{A} & \color{demreblue}\textbf{D} \\
 \midrule
 \textbf{11} & \textbf{12} & \textbf{13} & \textbf{14} & \textbf{15} & \textbf{16} & \textbf{17} & \textbf{18} & \textbf{19} & \textbf{20} \\
-\color{demreblue}\textbf{C} & \color{demreblue}\textbf{A} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{D} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{A} & \color{demreblue}\textbf{A} & \color{demreblue}\textbf{D} \\
+\color{demreblue}\textbf{D} & \color{demreblue}\textbf{A} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{A} & \color{demreblue}\textbf{D} \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -97,11 +97,18 @@ x_1 \cdot x_2 = \frac{c}{a} = \frac{-10}{2} = \mathbf{-5}.
 
 \seccionMuno{Parte II: La Función Cuadrática y la Parábola (Preguntas 11 a 20)}
 
-\begin{solucion}{11}{C}
-\metadatosol{Resolver Problemas}{Oficial DEMRE (PAES Invierno 2027)}
+\begin{solucion}{11}{D}
+\metadatosol{Resolver Problemas}{Original isomórfico Paidago}
+Recuerda usar paréntesis al sustituir un número negativo, especialmente en potencias:
 \[
-f(-3) = 2(-3)^2 - 7(-3) + 1 = 2(9) + 21 + 1 = \mathbf{40}.
+g(-2) = 3(-2)^2 - 5(-2) - 4 = 3(4) + 10 - 4 = 12 + 10 - 4 = \mathbf{18}.
 \]
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A) $-26$:} evalúa $-3(4) - 10 - 4$ (erró en el signo de ambos términos).
+    \item \textbf{B) $-6$:} evalúa $-12 + 10 - 4$ (cree que $(-2)^2 = -4$).
+    \item \textbf{C) $-2$:} evalúa $12 - 10 - 4$ (omite cambiar el signo en $-5(-2)$).
+\end{itemize}
 \end{solucion}
 
 \begin{solucion}{12}{A}
@@ -126,9 +133,16 @@ x_v = -\frac{b}{2a} = -\frac{12}{2(3)} = -\frac{12}{6} = \mathbf{-2}.
 \]
 \end{solucion}
 
-\begin{solucion}{15}{D}
-\metadatosol{Representar}{Oficial DEMRE (Forma 4828313)}
-En $h(x) = \bigl(x - (-3)\bigr)^2 + 4$, el vértice pasa de $(0,0)$ a $(-3, 4)$: se traslada \textbf{$4$ unidades hacia arriba y $3$ unidades hacia la izquierda}.
+\begin{solucion}{15}{C}
+\metadatosol{Representar}{Original isomórfico Paidago}
+En la forma canónica $p(x) = (x - h)^2 + k$, el vértice se mueve de $(0, 0)$ a $(h, k) = (5, -2)$. Por lo tanto, la parábola se traslada \textbf{$5$ unidades hacia la derecha y $2$ unidades hacia abajo}.
+
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A) Izquierda y abajo:} confunde el signo del desplazamiento horizontal en $(x - 5)$.
+    \item \textbf{B) Derecha y arriba:} cambia el sentido del desplazamiento vertical ($-2$).
+    \item \textbf{D) Izquierda y arriba:} invierte ambos sentidos de traslación.
+\end{itemize}
 \end{solucion}
 
 \begin{solucion}{16}{B}
@@ -148,14 +162,20 @@ En $h(x) = \bigl(x - (-3)\bigr)^2 + 4$, el vértice pasa de $(0,0)$ a $(-3, 4)$:
 \end{align*}
 \end{solucion}
 
-\begin{solucion}{18}{A}
-\metadatosol{Modelar}{Oficial DEMRE (Forma 4828313)}
-Como parte desde el suelo ($t=0, f(0)=0$), $c = 0$ y $f(t) = at^2 + bt$:
+\begin{solucion}{18}{B}
+\metadatosol{Modelar}{Original isomórfico Paidago}
+Como parte del suelo ($h(0) = 0$), se tiene $c = 0$, luego $h(x) = ax^2 + bx$:
 \begin{align*}
-    t_v = -\frac{b}{2a} = 10 &\implies b = -20a \implies f(t) = at^2 - 20at \\
-    f(2) = 4a - 40a = 40 &\implies -36a = 40 \implies a = -\frac{10}{9}, \quad b = -20\left(-\frac{10}{9}\right) = \frac{200}{9} \\
-    \mathbf{f(t)} &= \mathbf{-\frac{10}{9}t^2 + \frac{200}{9}t}.
+    x_v = -\frac{b}{2a} = 6 &\implies b = -12a \implies h(x) = ax^2 - 12ax \\
+    h(2) = 4a - 24a = 4 &\implies -20a = 4 \implies a = -\frac{1}{5}, \quad b = -12\left(-\frac{1}{5}\right) = \frac{12}{5} \\
+    \mathbf{h(x)} &= \mathbf{-\frac{1}{5}x^2 + \frac{12}{5}x}.
 \end{align*}
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A) $\frac{1}{5}x^2 - \frac{12}{5}x$:} tiene $a > 0$ (abre hacia arriba, daría un mínimo bajo el suelo).
+    \item \textbf{C) $-\frac{1}{5}x^2 - \frac{12}{5}x$:} equivoca el signo de $b$, ubicando el máximo en $x = -6$.
+    \item \textbf{D) $-\frac{1}{5}x^2 + \frac{6}{5}x$:} olvida el factor $2$ en $x_v = -\frac{b}{2a}$ y plantea $b = -6a$.
+\end{itemize}
 \end{solucion}
 
 \begin{solucion}{19}{A}

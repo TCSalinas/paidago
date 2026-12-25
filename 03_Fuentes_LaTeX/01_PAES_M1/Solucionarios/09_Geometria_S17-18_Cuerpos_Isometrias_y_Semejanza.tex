@@ -13,10 +13,10 @@
 \begin{tabular}{cccccccccc}
 \toprule
 \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{10} \\
-\color{demreblue}\textbf{A} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{D} & \color{demreblue}\textbf{A} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{D} \\
+\color{demreblue}\textbf{A} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{D} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{A} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{D} \\
 \midrule
 \textbf{11} & \textbf{12} & \textbf{13} & \textbf{14} & \textbf{15} & \textbf{16} & \textbf{17} & \textbf{18} & \textbf{19} & \textbf{20} \\
-\color{demreblue}\textbf{A} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{D} & \color{demreblue}\textbf{D} & \color{demreblue}\textbf{D} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{C} \\
+\color{demreblue}\textbf{A} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{A} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{C} \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -51,21 +51,34 @@ A_T = 2(6\cdot 4 + 6\cdot 3 + 4\cdot 3) = 2(24 + 18 + 12) = 2(54) = \mathbf{108\
 \]
 \end{solucion}
 
-\begin{solucion}{5}{A}
-\metadatosol{Resolver Problemas}{Oficial DEMRE (Forma 4828313)}
+\begin{solucion}{5}{B}
+\metadatosol{Resolver Problemas}{Original isomórfico Paidago}
+Primero calculamos el volumen del estanque y convertimos la tasa de llenado a minutos ($1\text{ min} = 4 \cdot 15\text{ s}$):
 \begin{align*}
-    V &= 4 \cdot 2{,}5 \cdot 2 = 20\text{ m}^3 \\
-    \text{Tasa de extracción:} &\quad 1\text{ m}^3 \text{ cada } 30\text{ s} = 2\text{ m}^3/\text{min} \\
-    \text{Tiempo total:} &\quad \frac{20}{2} = \mathbf{10\text{ minutos}}.
+    V &= 6 \cdot 4 \cdot 2 = 48\text{ m}^3 \\
+    \text{Tasa:} &\quad 2\text{ m}^3 \text{ cada } 15\text{ s} = 2 \cdot 4 = 8\text{ m}^3/\text{min} \\
+    \text{Tiempo total:} &\quad \frac{48}{8} = \mathbf{6\text{ minutos}}.
 \end{align*}
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A) $12$ minutos:} divide por $4$ en vez de $8\text{ m}^3/\text{min}$.
+    \item \textbf{C) $24$ minutos:} divide $48$ por $2$ contando bloques de $15\text{ s}$ como si fueran minutos.
+    \item \textbf{D) $360$ minutos:} deja el resultado expresado en segundos ($6 \cdot 60$) en vez de minutos.
+\end{itemize}
 \end{solucion}
 
-\begin{solucion}{6}{C}
-\metadatosol{Representar}{Oficial DEMRE (Forma 4828313)}
-El manto lateral desplegado es un rectángulo de ancho igual al perímetro basal ($36\pi\text{ m}$) y largo $8\text{ m}$:
+\begin{solucion}{6}{A}
+\metadatosol{Representar}{Original isomórfico Paidago}
+Al desplegar el manto lateral del cilindro se obtiene un rectángulo de base igual al perímetro basal ($12\pi\text{ cm}$) y altura $25\text{ cm}$:
 \[
-A_{\text{lat}} = 36\pi \cdot 8 = \mathbf{288\pi\text{ m}^2}.
+A_{\text{lat}} = 12\pi \cdot 25 = \mathbf{300\pi\text{ cm}^2}.
 \]
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{B) $150\pi\text{ cm}^2$:} divide innecesariamente el producto por $2$.
+    \item \textbf{C) $336\pi\text{ cm}^2$:} suma una tapa circular ($r = 6 \implies 36\pi$) al área lateral.
+    \item \textbf{D) $372\pi\text{ cm}^2$:} calcula el área total incluyendo ambas tapas ($300\pi + 72\pi$).
+\end{itemize}
 \end{solucion}
 
 \begin{solucion}{7}{B}
@@ -84,11 +97,18 @@ A_T = 2\pi r^2 + 2\pi r h = 2\pi(3^2) + 2\pi(3)(5) = 18\pi + 30\pi = \mathbf{48\
 \end{align*}
 \end{solucion}
 
-\begin{solucion}{9}{B}
-\metadatosol{Resolver Problemas}{Oficial DEMRE (PAES Invierno 2027)}
+\begin{solucion}{9}{C}
+\metadatosol{Resolver Problemas}{Original isomórfico Paidago}
+Sustituimos $D = 0{,}6\text{ m}$ y $L = 10\text{ m}$ respetando primero la división por $2$ y el cuadrado:
 \[
-V = \frac{3}{4}\pi\left(\frac{0{,}4}{2}\right)^2 \cdot 6 = \frac{3}{4}\pi (0{,}2)^2 \cdot 6 = \frac{3}{4}\pi(0{,}04)(6) = 3\pi(0{,}01)(6) = \mathbf{0{,}18\pi\text{ m}^3}.
+V = \frac{4}{5}\pi\left(\frac{0{,}6}{2}\right)^2 \cdot 10 = \frac{4}{5}\pi (0{,}3)^2 \cdot 10 = \frac{4}{5}\pi (0{,}09) \cdot 10 = \frac{4}{5}\pi (0{,}9) = \mathbf{0{,}72\pi\text{ m}^3}.
 \]
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A) $2{,}88\pi\text{ m}^3$:} usa el diámetro $0{,}6$ sin dividir por $2$.
+    \item \textbf{B) $2{,}4\pi\text{ m}^3$:} olvida elevar al cuadrado el radio $0{,}3$.
+    \item \textbf{D) $0{,}9\pi\text{ m}^3$:} omite multiplicar por el factor $\frac{4}{5}$.
+\end{itemize}
 \end{solucion}
 
 \begin{solucion}{10}{D}
@@ -117,27 +137,47 @@ Reflejar respecto al eje $X$ cambia el signo de $y$: $(-5, -8) \to \mathbf{(-5, 
 Rotación antihoraria de $90^\circ$ $(x, y) \to (-y, x)$ aplicada a $M(-4, 2)$: $\mathbf{(-2, -4)}$.
 \end{solucion}
 
-\begin{solucion}{14}{D}
-\metadatosol{Resolver Problemas}{Oficial DEMRE (Forma 4828313)}
+\begin{solucion}{14}{B}
+\metadatosol{Resolver Problemas}{Original isomórfico Paidago}
+Despejamos $\vec{r}$ restando $\vec{p}$ componente a componente:
 \[
-\vec{w} = \vec{v} - \vec{u} = \bigl(5 - (-4),\; -2 - 6\bigr) = \mathbf{(9, -8)}.
+\vec{r} = \vec{q} - \vec{p} = \bigl(-5 - 3,\; 2 - (-7)\bigr) = \mathbf{(-8, 9)}.
 \]
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A) $(-2, -5)$:} suma $\vec{p} + \vec{q}$ en vez de restar.
+    \item \textbf{C) $(-8, -5)$:} no cambia el signo en $2 - (-7)$ y calcula $2 - 7 = -5$.
+    \item \textbf{D) $(8, -9)$:} invierte la resta y calcula $\vec{p} - \vec{q}$.
+\end{itemize}
 \end{solucion}
 
-\begin{solucion}{15}{D}
-\metadatosol{Resolver Problemas}{Oficial DEMRE (Forma 4828313)}
+\begin{solucion}{15}{C}
+\metadatosol{Resolver Problemas}{Original isomórfico Paidago}
+Aplicamos las dos transformaciones en orden exacto:
 \begin{align*}
-    \text{1. Traslación por } (a, -b): &\quad Q = (3 + a,\; 5 - b) \\
-    \text{2. Simetría eje } Y \text{ (cambia } x\text{):} &\quad \mathbf{(-3 - a,\; 5 - b)}.
+    \text{1. Traslación por } (-p, q): &\quad B = (-4 - p,\; 7 + q) \\
+    \text{2. Simetría eje } X \text{ (cambia signo de } y\text{):} &\quad B' = \bigl(-4 - p,\; -(7 + q)\bigr) = \mathbf{(-4 - p,\; -7 - q)}.
 \end{align*}
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A) $(4 + p, 7 + q)$:} refleja respecto al eje $Y$ en vez del eje $X$.
+    \item \textbf{B) $(-4 - p, -7 + q)$:} olvida distribuir el signo menos sobre $+q$.
+    \item \textbf{D) $(4 + p, -7 - q)$:} cambia ambas coordenadas (simetría respecto del origen).
+\end{itemize}
 \end{solucion}
 
-\begin{solucion}{16}{D}
-\metadatosol{Resolver Problemas}{Oficial DEMRE (Forma 4828313)}
-El simétrico de $(2, -6)$ respecto al eje $X$ es $(2, 6)$:
+\begin{solucion}{16}{A}
+\metadatosol{Resolver Problemas}{Original isomórfico Paidago}
+Al reflejar $(-5, 4)$ respecto del eje $Y$, solo cambia el signo de la abscisa: $(5, 4)$. Igualamos coordenadas:
 \[
-a = 2, \quad b - 2 = 6 \implies b = 8 \implies a + b = 2 + 8 = \mathbf{10}.
+m + 3 = 5 \implies m = 2, \qquad n = 4 \implies m - n = 2 - 4 = \mathbf{-2}.
 \]
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{B) $-4$:} refleja erróneamente respecto del eje $X$ usando $(-5, -4)$.
+    \item \textbf{C) $4$:} despeja mal $m + 3 = 5$ sumando $3$ ($m = 8$).
+    \item \textbf{D) $6$:} calcula $m + n$ en vez de $m - n$ (o refleja respecto del origen).
+\end{itemize}
 \end{solucion}
 
 \begin{solucion}{17}{B}

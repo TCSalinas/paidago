@@ -5,7 +5,7 @@
 
 \begin{document}
 
-\portadaMuno{EJERCICIOS PROPUESTOS PAES M1 \textbar\ MÓDULO 06}{Función Lineal, Afín y Modelamiento}{20 ejercicios progresivos: mecanización, análisis gráfico, tarifas reales y preguntas oficiales DEMRE}
+\portadaMuno{EJERCICIOS PROPUESTOS PAES M1 \textbar\ MÓDULO 06}{Función Lineal, Afín y Modelamiento}{20 ejercicios progresivos: mecanización, análisis gráfico, tarifas reales y desafíos originales Paidago}
 
 \begin{instrucciones}
 Resuelve sin calculadora identificando en cada problema el coeficiente de posición $n$ (valor inicial), la pendiente $m$ (tasa de cambio) y el dominio contextualizado. Las resoluciones detalladas se encuentran en el solucionario separado del Módulo 06.
@@ -65,26 +65,26 @@ Resuelve sin calculadora identificando en cada problema el coeficiente de posici
     \item $6$
 \end{opcionescols}
 
-\pregunta{5}{Oficial DEMRE \textbar\ Forma 4828313} Se presenta el comportamiento de una función en la siguiente tabla:
+\pregunta{5}{Original isomórfico Paidago \textbar\ Representar} En un laboratorio escolar en Valdivia se registra la temperatura $g(x)$ (en $^\circ\text{C}$) de una muestra según el minuto $x$, donde $x = 0$ marca el inicio de la medición:
 \begin{center}
 \small
 \begin{tabular}{lccccc}
 \toprule
 $x$ & $-1$ & $0$ & $1$ & $2$ & $3$ \\
 \midrule
-$f(x)$ & $4$ & $5$ & $6$ & $7$ & $8$ \\
+$g(x)$ & $-7$ & $-4$ & $-1$ & $2$ & $5$ \\
 \bottomrule
 \end{tabular}
 \end{center}
-¿Cuál expresión algebraica corresponde a la función de la tabla?
+¿Cuál expresión algebraica modela la función de la tabla?
 \begin{opcionescols}[4]
-    \item $f(x) = x - 5$
-    \item $f(x) = x + 5$
-    \item $f(x) = 2x + 5$
-    \item $f(x) = 2x - 5$
+    \item $g(x) = 3x + 4$
+    \item $g(x) = -4x + 3$
+    \item $g(x) = 3x - 4$
+    \item $g(x) = x - 4$
 \end{opcionescols}
 
-\pregunta{6}{Oficial DEMRE \textbar\ Forma 4828313} ¿Cuál de las siguientes funciones representa la recta del gráfico adjunto?
+\pregunta{6}{Original isomórfico Paidago \textbar\ Representar} ¿Cuál de las siguientes funciones representa la recta del gráfico adjunto?
 \begin{center}
 \begin{tikzpicture}
 \begin{axis}[
@@ -93,21 +93,21 @@ $f(x)$ & $4$ & $5$ & $6$ & $7$ & $8$ \\
     xlabel={$x$}, ylabel={$y$},
     xlabel style={at={(ticklabel* cs:1.01)}, anchor=west, font=\footnotesize},
     ylabel style={at={(ticklabel* cs:1.01)}, anchor=south, font=\footnotesize},
-    xmin=-2.5, xmax=3.5, ymin=-8.5, ymax=2.5,
-    xtick={-1,2}, ytick={-7,-5},
+    xmin=-1.8, xmax=3.5, ymin=-4.5, ymax=6.5,
+    xtick={-1,1,2}, ytick={-2,4},
     grid=both, grid style={line width=0.2pt, draw=gray!25}, clip=false
 ]
-\addplot[domain=-1.5:3.2, very thick, demreblue] {2*x - 5};
-\addplot[only marks, mark=*, mark size=2.2pt, estrategaorange] coordinates {(0,-5) (-1,-7)};
-\draw[dashed, gray] (-1,0) -- (-1,-7) -- (0,-7);
+\addplot[domain=-0.6:2.6, very thick, demreblue] {-3*x + 4};
+\addplot[only marks, mark=*, mark size=2.2pt, estrategaorange] coordinates {(0,4) (2,-2)};
+\draw[dashed, gray] (2,0) -- (2,-2) -- (0,-2);
 \end{axis}
 \end{tikzpicture}
 \end{center}
 \begin{opcionescols}[4]
-    \item $f(x) = -3x + 2$
-    \item $f(x) = 3x - 2$
-    \item $f(x) = 2x - 5$
-    \item $f(x) = -2x + 5$
+    \item $f(x) = -3x + 4$
+    \item $f(x) = 3x + 4$
+    \item $f(x) = -3x - 4$
+    \item $f(x) = 2x + 4$
 \end{opcionescols}
 
 \pregunta{7}{Propuesto \textbar\ Representar} ¿Cuál(es) de los siguientes gráficos corresponde(n) a una \textbf{función lineal} de la forma $f(x) = mx$ ($m \neq 0$)?
@@ -148,12 +148,12 @@ $f(x)$ & $4$ & $5$ & $6$ & $7$ & $8$ \\
     \item Si el valor de $x$ se duplica, entonces $g(x)$ siempre se duplica.
 \end{opciones}
 
-\pregunta{9}{Oficial DEMRE \textbar\ Forma 4828313} Considere las funciones reales $f(x) = 3x + 4$ y $g(x) = -1 - 2x$. Si el punto $(a, b)$ pertenece al gráfico de ambas funciones, ¿cuál es el valor de $a$?
+\pregunta{9}{Original isomórfico Paidago \textbar\ Resolver Problemas} Considere las funciones reales $f(x) = 4x - 5$ y $g(x) = 13 - 2x$. Si el punto $(p, q)$ pertenece a la gráfica de ambas funciones, ¿cuál es el valor de $p$?
 \begin{opcionescols}[4]
-    \item $-5$
-    \item $-1$
-    \item $3$
+    \item $-3$
     \item $7$
+    \item $9$
+    \item $3$
 \end{opcionescols}
 
 \pregunta{10}{Propuesto \textbar\ Resolver Problemas} Un servidor procesa datos a tasa constante tras una carga inicial: registra $120\text{ MB}$ a los $2$ segundos y $210\text{ MB}$ a los $5$ segundos. Si el volumen total se modela mediante una función afín, ¿cuántos megabytes por segundo ingresan al servidor?
@@ -182,32 +182,32 @@ $f(x)$ & $4$ & $5$ & $6$ & $7$ & $8$ \\
     \item $V(t) = 15(300 - t)$
 \end{opcionescols}
 
-\pregunta{13}{Oficial DEMRE \textbar\ PAES Invierno 2027} Una empresa contrata a una persona para publicar videos promocionales, pagándole $\$150.000$ fijos más $\$100.000$ por cada video publicado. ¿Cuál función modela el dinero total recibido tras publicar $x$ videos?
+\pregunta{13}{Original isomórfico Paidago \textbar\ Modelar} Un taller de serigrafía en Concepción cobra un cargo fijo de diseño de $\$18.000$ más $\$4.500$ por cada polera estampada. ¿Cuál de las siguientes funciones modela el costo total $C(x)$ (en pesos) al encargar $x$ poleras?
 \begin{opcionescols}[2]
-    \item $f(x) = 150.000x + 100.000$
-    \item $g(x) = 100.000x + 150.000$
-    \item $h(x) = 100.000(x + 150.000)$
-    \item $k(x) = x(100.000 + 150.000)$
+    \item $C(x) = 4.500x + 18.000$
+    \item $C(x) = 18.000x + 4.500$
+    \item $C(x) = 4.500(x + 18.000)$
+    \item $C(x) = (18.000 + 4.500)x$
 \end{opcionescols}
 
-\pregunta{14}{Oficial DEMRE \textbar\ PAES Invierno 2027} La siguiente tabla muestra la tarifa por minuto $p$ en dos estacionamientos, donde el cobro total por una estadía de $t$ minutos se calcula con la expresión $p \cdot (t - 15)$:
+\pregunta{14}{Original isomórfico Paidago \textbar\ Resolver Problemas} La siguiente tabla muestra la tarifa por minuto $k$ de dos aplicaciones de arriendo de bicicletas eléctricas en Providencia. En ambas, los primeros $10$ minutos no tienen costo adicional y el cobro total por un viaje de $t$ minutos ($t \ge 10$) se calcula con $k \cdot (t - 10)$:
 \begin{center}
 \small
 \begin{tabular}{lc}
 \toprule
-\textbf{Estacionamiento} & \textbf{Tarifa por minuto ($p$)} \\
+\textbf{Aplicación} & \textbf{Tarifa por minuto ($k$)} \\
 \midrule
-Centro comercial R & $\$16$ \\
-Centro comercial Q & $\$30$ \\
+Servicio A & $\$45$ \\
+Servicio B & $\$70$ \\
 \bottomrule
 \end{tabular}
 \end{center}
-Considerando una estadía de $55$ minutos, ¿cuánto más caro es estacionar en Q que en R?
+Si realizas un viaje de $38$ minutos, ¿cuánto más caro resulta usar el Servicio B que el Servicio A?
 \begin{opcionescols}[4]
-    \item $\$1.200$
-    \item $\$770$
-    \item $\$640$
-    \item $\$560$
+    \item $\$1.960$
+    \item $\$950$
+    \item $\$700$
+    \item $\$1.260$
 \end{opcionescols}
 
 \pregunta{15}{Propuesto \textbar\ Resolver Problemas} Un servicio de transporte cobra un monto fijo al subir más una tarifa por kilómetro recorrido. Por un viaje de $2\text{ km}$ cobra $\$3.000$ y por un viaje de $3\text{ km}$ cobra $\$4.000$. ¿Qué función afín modela el precio $f(x)$ para $x$ kilómetros?
@@ -234,63 +234,63 @@ Considerando una estadía de $55$ minutos, ¿cuánto más caro es estacionar en 
     \item $f(x) = 50x$
 \end{opcionescols}
 
-\pregunta{18}{Oficial DEMRE \textbar\ PAES Invierno 2027} En la gráfica adjunta se representa la posición (en kilómetros) de un automóvil respecto del origen en función del tiempo transcurrido (en horas).
+\pregunta{18}{Original isomórfico Paidago \textbar\ Representar} En la gráfica adjunta se representa la distancia (en kilómetros) a la que se encuentra una ciclista respecto de su casa en Temuco según el tiempo transcurrido (en horas) durante su entrenamiento.
 \begin{center}
 \begin{tikzpicture}
 \begin{axis}[
     width=0.58\linewidth, height=4.0cm,
     axis lines=middle,
-    xlabel={Tiempo (h)}, ylabel={Posición (km)},
+    xlabel={Tiempo (h)}, ylabel={Distancia (km)},
     xlabel style={at={(ticklabel* cs:1.01)}, anchor=west, font=\footnotesize},
     ylabel style={at={(ticklabel* cs:1.01)}, anchor=south, font=\footnotesize},
-    xmin=0, xmax=4.5, ymin=0, ymax=7.2,
-    xtick={1,1.5,2.5,3.5,4}, ytick={2,4,6},
-    xticklabels={$1$,$1{,}5$,$2{,}5$,$3{,}5$,$4$},
+    xmin=0, xmax=6.0, ymin=0, ymax=8.5,
+    xtick={1,2,3,4.5,5.5}, ytick={4,7},
+    xticklabels={$1$,$2$,$3$,$4{,}5$,$5{,}5$},
     grid=both, grid style={line width=0.2pt, draw=gray!25}, clip=false
 ]
-\addplot[very thick, demreblue] coordinates {(0,0) (1,4) (1.5,4) (2.5,6) (3.5,6) (4,0)};
-\addplot[only marks, mark=*, mark size=1.8pt, estrategaorange] coordinates {(1,4) (1.5,4) (2.5,6) (3.5,6)};
+\addplot[very thick, demreblue] coordinates {(0,0) (1,4) (2,4) (3,7) (4.5,7) (5.5,0)};
+\addplot[only marks, mark=*, mark size=1.8pt, estrategaorange] coordinates {(1,4) (2,4) (3,7) (4.5,7)};
 \end{axis}
 \end{tikzpicture}
 \end{center}
-¿Cuánto tiempo en total estuvo detenido el automóvil?
+¿Cuánto tiempo en total permaneció detenida la ciclista durante el recorrido?
 \begin{opcionescols}[4]
-    \item $0{,}5\text{ horas}$
+    \item $1{,}0\text{ hora}$
     \item $1{,}5\text{ horas}$
     \item $2{,}5\text{ horas}$
-    \item $3{,}5\text{ horas}$
+    \item $3{,}0\text{ horas}$
 \end{opcionescols}
 
-\pregunta{19}{Oficial DEMRE \textbar\ PAES Invierno 2027} El peso $p$ (en $\text{N}$) de un cuerpo se modela por $p = g \cdot m$, donde $m$ es su masa en $\text{kg}$. En Mercurio $g \approx 3{,}7\text{ m/s}^2$, mientras en la Tierra $g \approx 10\text{ m/s}^2$. ¿Cuál de los siguientes gráficos representa correctamente el peso en ambos planetas para masas $m \ge 0$?
+\pregunta{19}{Original isomórfico Paidago \textbar\ Representar} La distancia recorrida $d$ (en $\text{km}$) por dos trenes que parten desde una estación con rapidez constante se modela por $d = v \cdot t$, donde $t$ es el tiempo en horas ($t \ge 0$). Un tren expreso avanza a $120\text{ km/h}$ y un tren local a $55\text{ km/h}$. ¿Cuál de los siguientes gráficos representa correctamente la distancia de ambos trenes en función del tiempo?
 \begin{center}
 \begin{tikzpicture}[scale=0.72]
 \begin{scope}[shift={(0,0)}]
     \node[font=\small\bfseries] at (1.4,-0.55) {A)};
-    \draw[->, thick] (0,0) -- (2.9,0) node[right, font=\scriptsize] {$m$};
-    \draw[->, thick] (0,0) -- (0,2.3) node[above, font=\scriptsize] {$p$};
-    \draw[very thick, demreblue] (0,0) -- (1.8,2.1) node[right, font=\tiny] {Tierra};
-    \draw[very thick, estrategaorange] (0,0) -- (2.5,0.95) node[above, font=\tiny] {Mercurio};
+    \draw[->, thick] (0,0) -- (2.9,0) node[right, font=\scriptsize] {$t$};
+    \draw[->, thick] (0,0) -- (0,2.3) node[above, font=\scriptsize] {$d$};
+    \draw[very thick, estrategaorange] (0,0) -- (1.8,2.1) node[right, font=\tiny] {Local};
+    \draw[very thick, demreblue] (0,0) -- (2.5,0.95) node[above, font=\tiny] {Expreso};
 \end{scope}
 \begin{scope}[shift={(4.4,0)}]
     \node[font=\small\bfseries] at (1.4,-0.55) {B)};
-    \draw[->, thick] (0,0) -- (2.9,0) node[right, font=\scriptsize] {$m$};
-    \draw[->, thick] (0,0) -- (0,2.3) node[above, font=\scriptsize] {$p$};
-    \draw[very thick, estrategaorange] (0,0) -- (1.8,2.1) node[right, font=\tiny] {Mercurio};
-    \draw[very thick, demreblue] (0,0) -- (2.5,0.95) node[above, font=\tiny] {Tierra};
+    \draw[->, thick] (0,0) -- (2.9,0) node[right, font=\scriptsize] {$t$};
+    \draw[->, thick] (0,0) -- (0,2.3) node[above, font=\scriptsize] {$d$};
+    \draw[very thick, demreblue] (0,0.9) -- (2.4,2.1) node[right, font=\tiny] {Expreso};
+    \draw[very thick, estrategaorange] (0,0.4) -- (2.4,1.2) node[right, font=\tiny] {Local};
 \end{scope}
 \begin{scope}[shift={(8.8,0)}]
     \node[font=\small\bfseries] at (1.4,-0.55) {C)};
-    \draw[->, thick] (0,0) -- (2.9,0) node[right, font=\scriptsize] {$m$};
-    \draw[->, thick] (0,0) -- (0,2.3) node[above, font=\scriptsize] {$p$};
-    \draw[very thick, demreblue] (0,0.9) -- (2.4,2.1) node[right, font=\tiny] {Tierra};
-    \draw[very thick, estrategaorange] (0,0.4) -- (2.4,1.2) node[right, font=\tiny] {Mercurio};
+    \draw[->, thick] (0,0) -- (2.9,0) node[right, font=\scriptsize] {$t$};
+    \draw[->, thick] (0,0) -- (0,2.3) node[above, font=\scriptsize] {$d$};
+    \draw[very thick, demreblue] (0,1.2) -- (2.4,1.2) node[above, pos=0.7, font=\tiny] {Expreso};
+    \draw[very thick, estrategaorange] (0,0.5) -- (2.4,0.5) node[above, pos=0.7, font=\tiny] {Local};
 \end{scope}
 \begin{scope}[shift={(13.2,0)}]
     \node[font=\small\bfseries] at (1.4,-0.55) {D)};
-    \draw[->, thick] (0,0) -- (2.9,0) node[right, font=\scriptsize] {$m$};
-    \draw[->, thick] (0,0) -- (0,2.3) node[above, font=\scriptsize] {$p$};
-    \draw[very thick, demreblue] (0,1.2) -- (2.4,1.2) node[above, pos=0.7, font=\tiny] {Tierra};
-    \draw[very thick, estrategaorange] (0,0.5) -- (2.4,0.5) node[above, pos=0.7, font=\tiny] {Mercurio};
+    \draw[->, thick] (0,0) -- (2.9,0) node[right, font=\scriptsize] {$t$};
+    \draw[->, thick] (0,0) -- (0,2.3) node[above, font=\scriptsize] {$d$};
+    \draw[very thick, demreblue] (0,0) -- (1.8,2.1) node[right, font=\tiny] {Expreso};
+    \draw[very thick, estrategaorange] (0,0) -- (2.5,0.95) node[above, font=\tiny] {Local};
 \end{scope}
 \end{tikzpicture}
 \end{center}

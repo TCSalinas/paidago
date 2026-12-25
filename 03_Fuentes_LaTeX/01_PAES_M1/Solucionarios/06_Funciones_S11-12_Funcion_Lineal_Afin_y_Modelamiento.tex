@@ -13,10 +13,10 @@
 \begin{tabular}{cccccccccc}
 \toprule
 \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{10} \\
-\color{demreblue}\textbf{A} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{D} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{A} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{A} \\
+\color{demreblue}\textbf{A} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{D} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{A} & \color{demreblue}\textbf{A} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{D} & \color{demreblue}\textbf{A} \\
 \midrule
 \textbf{11} & \textbf{12} & \textbf{13} & \textbf{14} & \textbf{15} & \textbf{16} & \textbf{17} & \textbf{18} & \textbf{19} & \textbf{20} \\
-\color{demreblue}\textbf{C} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{D} & \color{demreblue}\textbf{A} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{A} & \color{demreblue}\textbf{C} \\
+\color{demreblue}\textbf{C} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{A} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{A} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{D} & \color{demreblue}\textbf{C} \\
 \midrule
 \textbf{21} & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
 \color{demreblue}\textbf{D} & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
@@ -57,21 +57,33 @@ m = \frac{\Delta y}{\Delta x} = \frac{10 - 4}{4 - 2} = \frac{6}{2} = \mathbf{3}.
 \]
 \end{solucion}
 
-\begin{solucion}{5}{B}
-\metadatosol{Representar}{Oficial DEMRE (Forma 4828313)}
-Cuando $x$ avanza $1$, $f(x)$ sube $1$ ($m = 1$), y en $x = 0$ se lee $f(0) = 5$ ($n = 5$):
+\begin{solucion}{5}{C}
+\metadatosol{Representar}{Original isomórfico Paidago}
+Observa cómo cambia $g(x)$ cada vez que $x$ avanza $1$ unidad: de $-7$ a $-4$, de $-4$ a $-1$, siempre sube $3$. Así la pendiente es $m = 3$. En $x = 0$ leemos el coeficiente de posición $n = g(0) = -4$:
 \[
-\mathbf{f(x) = x + 5}.
+\mathbf{g(x) = 3x - 4}.
 \]
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A) $3x + 4$:} cambia el signo del coeficiente de posición $n = -4$.
+    \item \textbf{B) $-4x + 3$:} intercambia pendiente $m$ y coeficiente de posición $n$.
+    \item \textbf{D) $x - 4$:} asume pendiente $m = 1$ sin verificar el salto real de $3$ unidades.
+\end{itemize}
 \end{solucion}
 
-\begin{solucion}{6}{C}
-\metadatosol{Representar}{Oficial DEMRE (Forma 4828313)}
-El corte con el eje $Y$ es $(0, -5)$, luego $n = -5$. Sustituimos $(-1, -7)$:
+\begin{solucion}{6}{A}
+\metadatosol{Representar}{Original isomórfico Paidago}
+La recta corta al eje $Y$ en $(0, 4)$, por lo que $n = 4$. Usando el punto $(2, -2)$ para hallar la pendiente $m$:
 \begin{align*}
-    m(-1) - 5 &= -7 \implies -m = -2 \implies m = 2 \\
-    \mathbf{f(x)} &= \mathbf{2x - 5}.
+    m(2) + 4 &= -2 \implies 2m = -6 \implies m = -3 \\
+    \mathbf{f(x)} &= \mathbf{-3x + 4}.
 \end{align*}
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{B) $3x + 4$:} pone pendiente positiva aunque la recta baja de izquierda a derecha.
+    \item \textbf{C) $-3x - 4$:} cambia el signo del corte con el eje $Y$ ($n = 4$).
+    \item \textbf{D) $2x + 4$:} confunde la coordenada $x = 2$ con la pendiente.
+\end{itemize}
 \end{solucion}
 
 \begin{solucion}{7}{A}
@@ -84,12 +96,18 @@ Una función lineal $f(x) = mx$ ($m \neq 0$) pasa por el origen $(0,0)$ con pend
 Como $n \neq 0$, el corte vertical es $(0, n) \neq (0, 0)$, por lo que la recta \textbf{no pasa por el origen}.
 \end{solucion}
 
-\begin{solucion}{9}{B}
-\metadatosol{Resolver Problemas}{Oficial DEMRE (Forma 4828313)}
-Igualamos ambas expresiones en $x = a$:
+\begin{solucion}{9}{D}
+\metadatosol{Resolver Problemas}{Original isomórfico Paidago}
+Como $(p, q)$ pertenece a ambas rectas, igualamos las dos expresiones en $x = p$:
 \[
-3a + 4 = -1 - 2a \implies 5a = -5 \implies a = \mathbf{-1}.
+4p - 5 = 13 - 2p \implies 6p = 18 \implies p = \mathbf{3}.
 \]
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A) $-3$:} error de signo al despejar $p$.
+    \item \textbf{B) $7$:} entrega la ordenada $q = f(3) = 4(3) - 5 = 7$ en lugar de la abscisa $p$.
+    \item \textbf{C) $9$:} resta $2p$ en vez de sumarlo al primer miembro ($2p = 18$).
+\end{itemize}
 \end{solucion}
 
 \begin{solucion}{10}{A}
@@ -112,19 +130,34 @@ Sueldo base fijo $\$400.000$ ($n$) más $\$25.000$ por artículo ($m$): $\mathbf
 Parte en $300\text{ mL}$ y disminuye $15\text{ mL}$ por minuto: $\mathbf{V(t) = 300 - 15t}$.
 \end{solucion}
 
-\begin{solucion}{13}{B}
-\metadatosol{Modelar}{Oficial DEMRE (PAES Invierno 2027)}
-Pago fijo $\$150.000$ más $\$100.000$ por cada video $x$: $\mathbf{g(x) = 100.000x + 150.000}$.
+\begin{solucion}{13}{A}
+\metadatosol{Modelar}{Original isomórfico Paidago}
+El cargo fijo de diseño ($\$18.000$) no depende de la cantidad de poleras, mientras que cada polera $x$ aporta $\$4.500$ adicionales: $\mathbf{C(x) = 4.500x + 18.000}$.
+
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{B) $18.000x + 4.500$:} intercambia el costo fijo y el costo por polera.
+    \item \textbf{C) $4.500(x + 18.000)$:} multiplica el costo fijo por $4.500$.
+    \item \textbf{D) $(18.000 + 4.500)x$:} hace depender el diseño fijo del número de poleras.
+\end{itemize}
 \end{solucion}
 
-\begin{solucion}{14}{D}
-\metadatosol{Resolver Problemas}{Oficial DEMRE (PAES Invierno 2027)}
-Para $t = 55\text{ min}$, los minutos cobrados son $t - 15 = 40$:
+\begin{solucion}{14}{C}
+\metadatosol{Resolver Problemas}{Original isomórfico Paidago}
+Para un viaje de $t = 38\text{ min}$, los minutos cobrados son $t - 10 = 28$:
 \begin{align*}
-    \text{Centro Q:} &\quad 30 \cdot 40 = \$1.200 \\
-    \text{Centro R:} &\quad 16 \cdot 40 = \$640 \\
-    \text{Diferencia:} &\quad \$1.200 - \$640 = \mathbf{\$560}.
+    \text{Servicio B:} &\quad 70 \cdot 28 = \$1.960 \\
+    \text{Servicio A:} &\quad 45 \cdot 28 = \$1.260 \\
+    \text{Diferencia:} &\quad \$1.960 - \$1.260 = \mathbf{\$700}.
 \end{align*}
+(También podías factorizar: $(70 - 45) \cdot 28 = 25 \cdot 28 = \$700$.)
+
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A) $\$1.960$:} entrega el cobro total del Servicio B sin restar el Servicio A.
+    \item \textbf{B) $\$950$:} olvida descontar los $10$ minutos sin costo: $(70 - 45)\cdot 38 = 950$.
+    \item \textbf{D) $\$1.260$:} entrega el cobro total del Servicio A.
+\end{itemize}
 \end{solucion}
 
 \begin{solucion}{15}{A}
@@ -146,19 +179,32 @@ Si pierde $2\text{ L/min}$, en $1\text{ hora}$ ($60\text{ min}$) pierde $2 \cdot
 Para $x > 100$, los primeros $100$ minutos están cubiertos por la base de $\$10.000$; solo se pagan a $\$50$ los $(x - 100)$ minutos extra: $\mathbf{f(x) = 50(x - 100) + 10.000}$.
 \end{solucion}
 
-\begin{solucion}{18}{B}
-\metadatosol{Representar}{Oficial DEMRE (PAES Invierno 2027)}
-El vehículo está detenido en los tramos horizontales ($m = 0$):
+\begin{solucion}{18}{C}
+\metadatosol{Representar}{Original isomórfico Paidago}
+La ciclista está detenida cuando su distancia no cambia (tramos horizontales, pendiente $m = 0$):
 \begin{align*}
-    \text{Tramo 1 (} t=1 \text{ a } t=1{,}5\text{):} &\quad 0{,}5\text{ h} \\
-    \text{Tramo 2 (} t=2{,}5 \text{ a } t=3{,}5\text{):} &\quad 1{,}0\text{ h} \\
-    \text{Total detenido:} &\quad 0{,}5 + 1{,}0 = \mathbf{1{,}5\text{ horas}}.
+    \text{Tramo 1 (} t = 1 \text{ a } t = 2\text{):} &\quad 2 - 1 = 1{,}0\text{ h} \\
+    \text{Tramo 2 (} t = 3 \text{ a } t = 4{,}5\text{):} &\quad 4{,}5 - 3 = 1{,}5\text{ h} \\
+    \text{Total detenida:} &\quad 1{,}0 + 1{,}5 = \mathbf{2{,}5\text{ horas}}.
 \end{align*}
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A) $1{,}0\text{ hora}$:} considera solo la primera pausa.
+    \item \textbf{B) $1{,}5\text{ horas}$:} considera solo la segunda pausa.
+    \item \textbf{D) $3{,}0\text{ horas}$:} suma el tiempo en que estuvo en movimiento ($1 + 1 + 1 = 3{,}0\text{ h}$).
+\end{itemize}
 \end{solucion}
 
-\begin{solucion}{19}{A}
-\metadatosol{Representar}{Oficial DEMRE (PAES Invierno 2027)}
-$p = g \cdot m$ es lineal (pasa por $(0, 0)$). Como $g_{\text{Tierra}} \approx 10 > g_{\text{Mercurio}} \approx 3{,}7$, la recta de la Tierra tiene mayor pendiente (\textbf{Gráfico A}).
+\begin{solucion}{19}{D}
+\metadatosol{Representar}{Original isomórfico Paidago}
+El modelo $d = v \cdot t$ es una función lineal, por lo que ambas rectas parten del origen $(0, 0)$. Como la rapidez del tren expreso ($120\text{ km/h}$) es mayor que la del tren local ($55\text{ km/h}$), la recta del expreso tiene mayor pendiente (es más empinada), lo que corresponde al \textbf{Gráfico D}.
+
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A) Gráfico A:} asigna mayor pendiente al tren local.
+    \item \textbf{B) Gráfico B:} parte desde valores distintos de $0$ (rectas afines, no lineales).
+    \item \textbf{C) Gráfico C:} dibuja rectas horizontales (distancia constante, rapidez $0$).
+\end{itemize}
 \end{solucion}
 
 \begin{solucion}{20}{C}
