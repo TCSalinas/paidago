@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-18.1 -225.4 240.1 245.9" width="240" height="246" role="img">
+<defs><marker id="arr-f229cb784b-334155" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155"/></marker></defs>
+<text x="202.1" y="0.0" fill="#334155" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">x</text>
+<path d="M 0.0 -0.0 L 194.2 -0.0" fill="none" stroke="#334155" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-f229cb784b-334155)"/>
+<text x="0.0" y="-204.8" fill="#334155" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">y</text>
+<path d="M 0.0 -0.0 L 0.0 -194.2" fill="none" stroke="#334155" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-f229cb784b-334155)"/>
+<path d="M 142.8 -171.4 L 85.7 -57.1 L 57.1 -85.7 Z" fill="#e7ebf0" stroke="none" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 142.8 -171.4 L 85.7 -57.1 L 57.1 -85.7 Z" fill="none" stroke="#133565" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 0.0 -57.1 L 177.1 -145.7" fill="none" stroke="#c8431a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="142.8" cy="-171.4" r="2.21" fill="#133565" stroke="none" stroke-width="1.1"/>
+<text x="150.7" y="-182.0" fill="#133565" font-size="10.5" font-weight="600" font-style="normal" text-anchor="start" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">A(5,6)</text>
+<circle cx="85.7" cy="-57.1" r="2.21" fill="#133565" stroke="none" stroke-width="1.1"/>
+<text x="93.6" y="-43.7" fill="#133565" font-size="10.5" font-weight="600" font-style="normal" text-anchor="start" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">B(3,2)</text>
+<circle cx="57.1" cy="-85.7" r="2.21" fill="#133565" stroke="none" stroke-width="1.1"/>
+<text x="49.2" y="-85.7" fill="#133565" font-size="10.5" font-weight="600" font-style="normal" text-anchor="end" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">C(2,3)</text>
+<circle cx="114.2" cy="-114.2" r="2.41" fill="#c8431a" stroke="none" stroke-width="1.1"/>
+<text x="119.6" y="-114.2" fill="#c8431a" font-size="10.5" font-weight="600" font-style="normal" text-anchor="start" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">M(4,4)</text>
+<text x="35.0" y="-89.1" fill="#c8431a" font-size="10.5" font-weight="600" font-style="normal" text-anchor="end" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">L</text>
+</svg>

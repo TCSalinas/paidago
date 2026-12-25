@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-58.1 -89.0 540.1 192.8" width="540" height="193" role="img">
+<defs><marker id="arr-bf41c40bc4-133565" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#133565"/></marker><marker id="arr-bf41c40bc4-1b6e4b" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1b6e4b"/></marker><marker id="arr-bf41c40bc4-b4232c" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b4232c"/></marker></defs>
+<text x="426.8" y="0.0" fill="#133565" font-size="10.5" font-weight="600" font-style="normal" text-anchor="start" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">Mes (t)</text>
+<path d="M 0.0 -0.0 L 418.9 -0.0" fill="none" stroke="#133565" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-bf41c40bc4-133565)"/>
+<path d="M 0.0 6.0 L 0.0 -6.0" fill="none" stroke="#133565" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="0.0" y="20.6" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">t=0</text>
+<path d="M 119.7 6.0 L 119.7 -6.0" fill="none" stroke="#133565" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="119.7" y="20.6" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">t=1</text>
+<path d="M 239.4 6.0 L 239.4 -6.0" fill="none" stroke="#133565" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="239.4" y="20.6" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">t=2</text>
+<path d="M 359.1 6.0 L 359.1 -6.0" fill="none" stroke="#133565" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="359.1" y="20.6" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">t=3</text>
+<text x="0.0" y="-68.5" fill="#1b6e4b" font-size="10.5" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">UF hoy: $40.000</text>
+<path d="M 0.0 -8.0 L 0.0 -57.9" fill="none" stroke="#1b6e4b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-bf41c40bc4-1b6e4b)"/>
+<text x="119.7" y="75.3" fill="#b4232c" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">Cuota 1: × 1,01</text>
+<path d="M 119.7 25.9 L 119.7 61.8" fill="none" stroke="#b4232c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-bf41c40bc4-b4232c)"/>
+<text x="239.4" y="79.3" fill="#b4232c" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">Cuota 2: × 1,01²</text>
+<path d="M 239.4 25.9 L 239.4 65.8" fill="none" stroke="#b4232c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-bf41c40bc4-b4232c)"/>
+<text x="359.1" y="83.3" fill="#b4232c" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">Cuota 3: × 1,01³</text>
+<path d="M 359.1 25.9 L 359.1 69.8" fill="none" stroke="#b4232c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-bf41c40bc4-b4232c)"/>
+<text x="199.5" y="-41.9" fill="#334155" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">Reajuste mensual compuesto por inflación (+1%)</text>
+</svg>

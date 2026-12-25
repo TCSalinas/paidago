@@ -838,7 +838,7 @@ OA: MA1M OA 01
     expect(fbData.agentPrompt).toContain("exercise_bank_cli.py");
 
     // generate-similar WITH GEMINI_API_KEY (mock fetch) -> always saved as draft & ai_isomorphic
-    env.GEMINI_API_KEY = "AIzaTestFakeKey1234567890123456789";
+    env.GEMINI_API_KEY = "test-gemini-mock-key-not-real";
     const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
       new Response(
         JSON.stringify({

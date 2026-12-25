@@ -34,7 +34,7 @@
       "name": "PAES M1",
       "fullName": "PAES Matemática 1",
       "shortLabel": "M1",
-      "description": "Prueba obligatoria · 7° básico a 2° medio.",
+      "description": "Prueba obligatoria · 7° básico a 2° medio · 2h20m (Adm. 2027: 65 / 2028: 55).",
       "order": 1,
       "sourceDir": "01_PAES_M1"
     },
@@ -44,7 +44,7 @@
       "name": "PAES M2",
       "fullName": "PAES Matemática 2",
       "shortLabel": "M2",
-      "description": "Prueba electiva · incluye Suficiencia de Datos.",
+      "description": "Prueba electiva · incluye Suficiencia de Datos · 2h20m (Adm. 2027: 55 / 2028: 40).",
       "order": 2,
       "sourceDir": "02_PAES_M2"
     },
@@ -64,7 +64,7 @@
       "name": "2° Medio",
       "fullName": "Matemática 2° Medio",
       "shortLabel": "2°M",
-      "description": "OA 01 al 12 · enlazado a módulos PAES.",
+      "description": "OA 01 al 12 · 4 unidades con clases, guías y solucionarios.",
       "order": 4,
       "sourceDir": "06_2do_Medio"
     },
@@ -74,7 +74,7 @@
       "name": "3° Medio",
       "fullName": "Matemática 3° Medio",
       "shortLabel": "3°M",
-      "description": "Circunferencia (OA 04) disponible · OA 01 al 03 en curso.",
+      "description": "Circunferencia (FG-MATE-3M-OAC-04) disponible · OAC-01 al 03 en curso.",
       "order": 5,
       "sourceDir": "05_3ro_Medio"
     },
@@ -84,7 +84,7 @@
       "name": "4° Medio",
       "fullName": "Matemática 4° Medio",
       "shortLabel": "4°M",
-      "description": "OA 01 al 04 · enlazado a módulos PAES M2.",
+      "description": "FG-MATE-4M-OAC-01 al 04 · 4 unidades con Suficiencia de Datos M2.",
       "order": 6,
       "sourceDir": "07_4to_Medio"
     }
@@ -122,7 +122,7 @@
       ],
       "stats": {
         "lessonSections": 2,
-        "questionCount": 20,
+        "questionCount": 22,
         "hasDataSufficiency": false,
         "hasOpenEnded": false,
         "figureCount": 5
@@ -162,7 +162,7 @@
       ],
       "stats": {
         "lessonSections": 2,
-        "questionCount": 20,
+        "questionCount": 21,
         "hasDataSufficiency": false,
         "hasOpenEnded": false,
         "figureCount": 5
@@ -200,7 +200,7 @@
       ],
       "stats": {
         "lessonSections": 2,
-        "questionCount": 20,
+        "questionCount": 21,
         "hasDataSufficiency": false,
         "hasOpenEnded": false,
         "figureCount": 3
@@ -314,7 +314,7 @@
       ],
       "stats": {
         "lessonSections": 2,
-        "questionCount": 20,
+        "questionCount": 21,
         "hasDataSufficiency": false,
         "hasOpenEnded": false,
         "figureCount": 7
@@ -471,14 +471,14 @@
       },
       "sectionTitles": [
         "Clase 19: Estadística, Medidas de Posición y Probabilidad",
-        "Clase 20: Táctica de Guerra y Protocolo de Prueba PAES"
+        "Clase 20: Estructura PAES 2027 vs. Reforma 2028 y Táctica de Prueba"
       ],
       "stats": {
         "lessonSections": 2,
-        "questionCount": 20,
+        "questionCount": 21,
         "hasDataSufficiency": false,
         "hasOpenEnded": false,
-        "figureCount": 4
+        "figureCount": 5
       }
     },
     {
@@ -581,10 +581,10 @@
       ],
       "stats": {
         "lessonSections": 1,
-        "questionCount": 17,
+        "questionCount": 19,
         "hasDataSufficiency": true,
         "hasOpenEnded": false,
-        "figureCount": 0
+        "figureCount": 1
       }
     },
     {
@@ -599,7 +599,7 @@
       "oas": [
         "MA2M OA 01",
         "MA2M OA 06",
-        "MA4M OA 01"
+        "FG-MATE-4M-OAC-01"
       ],
       "kind": "module",
       "estimatedMinutes": 40,
@@ -621,7 +621,7 @@
       ],
       "stats": {
         "lessonSections": 1,
-        "questionCount": 18,
+        "questionCount": 19,
         "hasDataSufficiency": true,
         "hasOpenEnded": false,
         "figureCount": 2
@@ -674,8 +674,8 @@
       "title": "Funciones Potencia, Exponencial y Logarítmica",
       "subtitle": "Dominios, asíntotas y curvas de crecimiento.",
       "oas": [
-        "MA3M OA 03",
-        "MA4M OA 03"
+        "FG-MATE-3M-OAC-03",
+        "FG-MATE-4M-OAC-03"
       ],
       "kind": "module",
       "estimatedMinutes": 45,
@@ -697,7 +697,7 @@
       ],
       "stats": {
         "lessonSections": 1,
-        "questionCount": 18,
+        "questionCount": 19,
         "hasDataSufficiency": true,
         "hasOpenEnded": false,
         "figureCount": 5
@@ -713,7 +713,7 @@
       "title": "Funciones Trigonométricas: Seno y Coseno",
       "subtitle": "Amplitud, período, desfase y gráficas.",
       "oas": [
-        "MA4M OA 03"
+        "FG-MATE-4M-OAC-03"
       ],
       "kind": "module",
       "estimatedMinutes": 40,
@@ -734,10 +734,10 @@
       ],
       "stats": {
         "lessonSections": 1,
-        "questionCount": 17,
+        "questionCount": 18,
         "hasDataSufficiency": true,
         "hasOpenEnded": false,
-        "figureCount": 3
+        "figureCount": 4
       }
     },
     {
@@ -826,7 +826,7 @@
       "title": "Relaciones Métricas en la Circunferencia",
       "subtitle": "Ángulos, cuerdas, secantes y tangentes.",
       "oas": [
-        "MA3M OA 04"
+        "FG-MATE-3M-OAC-04"
       ],
       "kind": "module",
       "estimatedMinutes": 40,
@@ -865,7 +865,7 @@
       "subtitle": "Esfera, distancia entre puntos y pendientes.",
       "oas": [
         "MA2M OA 07",
-        "MA4M OA 04"
+        "FG-MATE-4M-OAC-04"
       ],
       "kind": "module",
       "estimatedMinutes": 40,
@@ -886,10 +886,10 @@
       ],
       "stats": {
         "lessonSections": 1,
-        "questionCount": 17,
+        "questionCount": 18,
         "hasDataSufficiency": true,
         "hasOpenEnded": false,
-        "figureCount": 3
+        "figureCount": 4
       }
     },
     {
@@ -902,7 +902,7 @@
       "title": "Medidas de Dispersión y Probabilidad Condicional",
       "subtitle": "Varianza, desviación estándar y Bayes.",
       "oas": [
-        "MA3M OA 02"
+        "FG-MATE-3M-OAC-02"
       ],
       "kind": "module",
       "estimatedMinutes": 40,
@@ -923,7 +923,7 @@
       ],
       "stats": {
         "lessonSections": 1,
-        "questionCount": 18,
+        "questionCount": 20,
         "hasDataSufficiency": true,
         "hasOpenEnded": false,
         "figureCount": 3
@@ -977,7 +977,7 @@
       "subtitle": "Modelo binomial, puntaje Z y curva normal.",
       "oas": [
         "MA2M OA 10",
-        "MA4M OA 02"
+        "FG-MATE-4M-OAC-02"
       ],
       "kind": "module",
       "estimatedMinutes": 45,
@@ -1425,30 +1425,35 @@
       "order": 1,
       "code": "U1 · OA 01, 02, 07",
       "title": "Números Reales, Raíces, Logaritmos y Esfera",
-      "subtitle": "Reales, raíces, logaritmos y esfera.",
+      "subtitle": "Reales, raíces, logaritmos y esfera (novedad M2 2027).",
       "oas": [
         "MA2M OA 01",
         "MA2M OA 02",
         "MA2M OA 07"
       ],
-      "status": "coming_soon",
       "kind": "module",
+      "estimatedMinutes": 45,
+      "status": "published",
+      "hasLesson": true,
+      "hasPractice": true,
       "relatedModules": [
         "paes-m1-02",
         "paes-m2-01",
         "paes-m2-02",
         "paes-m2-09"
       ],
-      "hasLesson": false,
-      "hasPractice": false,
       "pdfPaths": {},
-      "sectionTitles": [],
+      "sectionTitles": [
+        "1. Cuando las fracciones no bastan: Números Reales y Raíces (MA2M OA 01)",
+        "2. Potencia, Raíz y Logaritmo: tres miradas a la misma historia (MA2M OA 02)",
+        "3. Geometría 3D en movimiento: La Esfera (MA2M OA 07)"
+      ],
       "stats": {
-        "lessonSections": 0,
-        "questionCount": 0,
+        "lessonSections": 3,
+        "questionCount": 14,
         "hasDataSufficiency": false,
-        "hasOpenEnded": false,
-        "figureCount": 0
+        "hasOpenEnded": true,
+        "figureCount": 7
       }
     },
     {
@@ -1459,29 +1464,35 @@
       "order": 2,
       "code": "U2 · OA 03–06",
       "title": "Función y Ecuación Cuadrática, Inversa e Interés Compuesto",
-      "subtitle": "Cuadrática, inversa e interés compuesto.",
+      "subtitle": "Cuadrática, inversa e interés compuesto recursivo.",
       "oas": [
         "MA2M OA 03",
         "MA2M OA 04",
         "MA2M OA 05",
         "MA2M OA 06"
       ],
-      "status": "coming_soon",
       "kind": "module",
+      "estimatedMinutes": 45,
+      "status": "published",
+      "hasLesson": true,
+      "hasPractice": true,
       "relatedModules": [
         "paes-m1-07",
         "paes-m2-02"
       ],
-      "hasLesson": false,
-      "hasPractice": false,
       "pdfPaths": {},
-      "sectionTitles": [],
+      "sectionTitles": [
+        "1. La curva que sube y baja: Función Cuadrática (MA2M OA 03)",
+        "2. Ecuación Cuadrática y Discriminante (MA2M OA 04)",
+        "3. Deshacer una regla: Función Inversa (MA2M OA 05)",
+        "4. Interés sobre interés: Cambio Porcentual e Interés Compuesto (MA2M OA 06)"
+      ],
       "stats": {
-        "lessonSections": 0,
-        "questionCount": 0,
+        "lessonSections": 4,
+        "questionCount": 14,
         "hasDataSufficiency": false,
-        "hasOpenEnded": false,
-        "figureCount": 0
+        "hasOpenEnded": true,
+        "figureCount": 5
       }
     },
     {
@@ -1492,26 +1503,31 @@
       "order": 3,
       "code": "U3 · OA 08–09",
       "title": "Razones Trigonométricas y Vectores",
-      "subtitle": "Razones trigonométricas y vectores.",
+      "subtitle": "Seno, coseno, tangente y proyección de vectores.",
       "oas": [
         "MA2M OA 08",
         "MA2M OA 09"
       ],
-      "status": "coming_soon",
       "kind": "module",
+      "estimatedMinutes": 40,
+      "status": "published",
+      "hasLesson": true,
+      "hasPractice": true,
       "relatedModules": [
         "paes-m2-07"
       ],
-      "hasLesson": false,
-      "hasPractice": false,
       "pdfPaths": {},
-      "sectionTitles": [],
+      "sectionTitles": [
+        "1. El secreto de la semejanza: ¿Qué es una razón trigonométrica? (MA2M OA 08)",
+        "2. Ángulos notables (30°, 45°, 60°) sin memorizar a ciegas",
+        "3. Vectores en el plano: Magnitud, dirección y proyección (MA2M OA 09)"
+      ],
       "stats": {
-        "lessonSections": 0,
-        "questionCount": 0,
+        "lessonSections": 3,
+        "questionCount": 14,
         "hasDataSufficiency": false,
-        "hasOpenEnded": false,
-        "figureCount": 0
+        "hasOpenEnded": true,
+        "figureCount": 6
       }
     },
     {
@@ -1522,28 +1538,33 @@
       "order": 4,
       "code": "U4 · OA 10–12",
       "title": "Variables Aleatorias, Combinatoria y Probabilidad en Sociedad",
-      "subtitle": "Variables aleatorias y combinatoria.",
+      "subtitle": "Variables aleatorias, combinatoria y toma de decisiones.",
       "oas": [
         "MA2M OA 10",
         "MA2M OA 11",
         "MA2M OA 12"
       ],
-      "status": "coming_soon",
       "kind": "module",
+      "estimatedMinutes": 40,
+      "status": "published",
+      "hasLesson": true,
+      "hasPractice": true,
       "relatedModules": [
         "paes-m2-11",
         "paes-m2-12"
       ],
-      "hasLesson": false,
-      "hasPractice": false,
       "pdfPaths": {},
-      "sectionTitles": [],
+      "sectionTitles": [
+        "1. Ponerle número al azar: Variables Aleatorias Finitas (MA2M OA 10)",
+        "2. Contar sin volverse loco: Permutaciones y Combinaciones (MA2M OA 11)",
+        "3. No te dejes engañar por un titular: Probabilidad Crítica (MA2M OA 12)"
+      ],
       "stats": {
-        "lessonSections": 0,
-        "questionCount": 0,
+        "lessonSections": 3,
+        "questionCount": 14,
         "hasDataSufficiency": false,
-        "hasOpenEnded": false,
-        "figureCount": 0
+        "hasOpenEnded": true,
+        "figureCount": 4
       }
     },
     {
@@ -1556,7 +1577,7 @@
       "title": "Elementos y Ángulos Básicos en la Circunferencia",
       "subtitle": "Elementos y ángulos del centro, inscrito y semiinscrito.",
       "oas": [
-        "MA3M OA 04"
+        "FG-MATE-3M-OAC-04"
       ],
       "kind": "module",
       "estimatedMinutes": 35,
@@ -1596,7 +1617,7 @@
       "title": "Ángulos Interior, Exterior, Circunscrito y Cuadrilátero Inscrito",
       "subtitle": "Ángulos interior, exterior y cuadrilátero inscrito.",
       "oas": [
-        "MA3M OA 04"
+        "FG-MATE-3M-OAC-04"
       ],
       "kind": "module",
       "estimatedMinutes": 35,
@@ -1637,7 +1658,7 @@
       "title": "Relaciones Métricas de Segmentos en la Circunferencia",
       "subtitle": "Teoremas de cuerdas, secantes y tangente-secante.",
       "oas": [
-        "MA3M OA 04"
+        "FG-MATE-3M-OAC-04"
       ],
       "kind": "module",
       "estimatedMinutes": 35,
@@ -1673,11 +1694,11 @@
       "axisId": "probabilidad_estadistica",
       "unitNumber": 2,
       "order": 4,
-      "code": "U2 · OA 02",
+      "code": "U2 · OAC 02",
       "title": "Medidas de Dispersión y Probabilidad Condicional",
       "subtitle": "Varianza, desviación estándar y prob. condicional.",
       "oas": [
-        "MA3M OA 02"
+        "FG-MATE-3M-OAC-02"
       ],
       "status": "coming_soon",
       "kind": "module",
@@ -1702,11 +1723,11 @@
       "axisId": "algebra_funciones",
       "unitNumber": 3,
       "order": 5,
-      "code": "U3 · OA 03",
+      "code": "U3 · OAC 03",
       "title": "Funciones Exponencial y Logarítmica",
       "subtitle": "Crecimiento exponencial y logarítmico.",
       "oas": [
-        "MA3M OA 03"
+        "FG-MATE-3M-OAC-03"
       ],
       "status": "coming_soon",
       "kind": "module",
@@ -1732,11 +1753,11 @@
       "axisId": "numeros",
       "unitNumber": 4,
       "order": 6,
-      "code": "U4 · OA 01",
+      "code": "U4 · OAC 01",
       "title": "Los Números Complejos",
       "subtitle": "Unidad imaginaria y operatoria en C.",
       "oas": [
-        "MA3M OA 01"
+        "FG-MATE-3M-OAC-01"
       ],
       "status": "coming_soon",
       "kind": "module",
@@ -1759,27 +1780,32 @@
       "axisId": "probabilidad_estadistica",
       "unitNumber": 1,
       "order": 1,
-      "code": "U1 · OA 02",
+      "code": "U1 · OAC 02",
       "title": "Decisiones en Situaciones de Incerteza (Binomial y Normal)",
-      "subtitle": "Modelos binomial y distribución normal.",
+      "subtitle": "Modelos binomial y normal · U2 decreto MINEDUC.",
       "oas": [
-        "MA4M OA 02"
+        "FG-MATE-4M-OAC-02"
       ],
-      "status": "coming_soon",
       "kind": "module",
+      "estimatedMinutes": 45,
+      "status": "published",
+      "hasLesson": true,
+      "hasPractice": true,
       "relatedModules": [
         "paes-m2-12"
       ],
-      "hasLesson": false,
-      "hasPractice": false,
       "pdfPaths": {},
-      "sectionTitles": [],
+      "sectionTitles": [
+        "1. Distribución Binomial: Contando Éxitos en Repeticiones",
+        "2. Distribución Normal y Regla Empírica",
+        "3. Puntaje Z y Toma de Decisiones bajo Incerteza"
+      ],
       "stats": {
-        "lessonSections": 0,
-        "questionCount": 0,
-        "hasDataSufficiency": false,
-        "hasOpenEnded": false,
-        "figureCount": 0
+        "lessonSections": 3,
+        "questionCount": 14,
+        "hasDataSufficiency": true,
+        "hasOpenEnded": true,
+        "figureCount": 5
       }
     },
     {
@@ -1788,27 +1814,32 @@
       "axisId": "numeros",
       "unitNumber": 2,
       "order": 2,
-      "code": "U2 · OA 01",
+      "code": "U2 · OAC 01",
       "title": "Toma de Decisiones Financieras y Económicas",
-      "subtitle": "Tasas de interés, ahorro y créditos.",
+      "subtitle": "Tasas de interés, ahorro y créditos · U1 decreto MINEDUC.",
       "oas": [
-        "MA4M OA 01"
+        "FG-MATE-4M-OAC-01"
       ],
-      "status": "coming_soon",
       "kind": "module",
+      "estimatedMinutes": 45,
+      "status": "published",
+      "hasLesson": true,
+      "hasPractice": true,
       "relatedModules": [
         "paes-m2-02"
       ],
-      "hasLesson": false,
-      "hasPractice": false,
       "pdfPaths": {},
-      "sectionTitles": [],
+      "sectionTitles": [
+        "1. Interés Simple vs. Interés Compuesto",
+        "2. Sueldo Líquido, Pensiones (AFP) e Indicadores Económicos (IPC y UF)",
+        "3. Ahorro Periódico, Créditos y Cuotas"
+      ],
       "stats": {
-        "lessonSections": 0,
-        "questionCount": 0,
-        "hasDataSufficiency": false,
-        "hasOpenEnded": false,
-        "figureCount": 0
+        "lessonSections": 3,
+        "questionCount": 14,
+        "hasDataSufficiency": true,
+        "hasOpenEnded": true,
+        "figureCount": 5
       }
     },
     {
@@ -1817,28 +1848,33 @@
       "axisId": "algebra_funciones",
       "unitNumber": 3,
       "order": 3,
-      "code": "U3 · OA 03",
+      "code": "U3 · OAC 03",
       "title": "Funciones Potencia y Trigonométricas (Seno y Coseno)",
       "subtitle": "Funciones potencia, seno y coseno.",
       "oas": [
-        "MA4M OA 03"
+        "FG-MATE-4M-OAC-03"
       ],
-      "status": "coming_soon",
       "kind": "module",
+      "estimatedMinutes": 45,
+      "status": "published",
+      "hasLesson": true,
+      "hasPractice": true,
       "relatedModules": [
         "paes-m2-04",
         "paes-m2-05"
       ],
-      "hasLesson": false,
-      "hasPractice": false,
       "pdfPaths": {},
-      "sectionTitles": [],
+      "sectionTitles": [
+        "1. Función Potencia de Exponente Entero: f(x) = a · x^n",
+        "2. De la Circunferencia Unitaria a sen(x) y cos(x)",
+        "3. Parámetros de una Onda: Amplitud, Período, Desfase y Eje Medio"
+      ],
       "stats": {
-        "lessonSections": 0,
-        "questionCount": 0,
-        "hasDataSufficiency": false,
-        "hasOpenEnded": false,
-        "figureCount": 0
+        "lessonSections": 3,
+        "questionCount": 14,
+        "hasDataSufficiency": true,
+        "hasOpenEnded": true,
+        "figureCount": 7
       }
     },
     {
@@ -1847,36 +1883,41 @@
       "axisId": "geometria",
       "unitNumber": 4,
       "order": 4,
-      "code": "U4 · OA 04",
+      "code": "U4 · OAC 04",
       "title": "Geometría con Coordenadas: Rectas y Circunferencias",
-      "subtitle": "Rectas, distancias y circunferencias.",
+      "subtitle": "Rectas (novedad M2 2027), distancias y circunferencias.",
       "oas": [
-        "MA4M OA 04"
+        "FG-MATE-4M-OAC-04"
       ],
-      "status": "coming_soon",
       "kind": "module",
+      "estimatedMinutes": 45,
+      "status": "published",
+      "hasLesson": true,
+      "hasPractice": true,
       "relatedModules": [
         "paes-m2-09"
       ],
-      "hasLesson": false,
-      "hasPractice": false,
       "pdfPaths": {},
-      "sectionTitles": [],
+      "sectionTitles": [
+        "1. Distancia, Punto Medio y Pendiente entre Dos Puntos",
+        "2. Rectas en el Plano: Paralelismo, Perpendicularidad e Intersección",
+        "3. Ecuación Cartesiana, General y Traslaciones de la Circunferencia"
+      ],
       "stats": {
-        "lessonSections": 0,
-        "questionCount": 0,
-        "hasDataSufficiency": false,
-        "hasOpenEnded": false,
-        "figureCount": 0
+        "lessonSections": 3,
+        "questionCount": 14,
+        "hasDataSufficiency": true,
+        "hasOpenEnded": true,
+        "figureCount": 5
       }
     }
   ],
   "summary": {
-    "publishedModules": 38,
-    "comingSoonModules": 11,
-    "totalQuestions": 786,
-    "totalFigures": 144,
-    "uniqueFigures": 141,
-    "processedTexFiles": 108
+    "publishedModules": 46,
+    "comingSoonModules": 3,
+    "totalQuestions": 912,
+    "totalFigures": 192,
+    "uniqueFigures": 189,
+    "processedTexFiles": 132
   }
 }

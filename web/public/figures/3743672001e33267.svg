@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-123.3 -207.6 287.5 330.9" width="288" height="331" role="img">
+<defs><marker id="arr-3743672001-334155" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155"/></marker><marker id="arr-3743672001-1b6e4b" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1b6e4b"/></marker></defs>
+<text x="144.3" y="0.0" fill="#334155" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">x</text>
+<path d="M -105.8 -0.0 L 136.4 -0.0" fill="none" stroke="#334155" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-3743672001-334155)"/>
+<text x="0.0" y="-187.0" fill="#334155" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">y</text>
+<path d="M 0.0 105.8 L 0.0 -176.4" fill="none" stroke="#334155" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-3743672001-334155)"/>
+<circle cx="47.0" cy="23.5" r="70.56" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="5,4"/>
+<circle cx="47.0" cy="23.5" r="2.48" fill="#334155" stroke="none" stroke-width="1.1"/>
+<text x="54.9" y="37.0" fill="#334155" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">C(2,-1)</text>
+<text x="3.9" y="-35.3" fill="#1b6e4b" font-size="10.5" font-weight="600" font-style="normal" text-anchor="end" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">v = (-3, 5)</text>
+<path d="M 47.0 23.5 L -23.5 -94.1" fill="none" stroke="#1b6e4b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-3743672001-1b6e4b)"/>
+<circle cx="-23.5" cy="-94.1" r="70.56" fill="none" stroke="#133565" stroke-width="2.1"/>
+<circle cx="-23.5" cy="-94.1" r="2.48" fill="#133565" stroke="none" stroke-width="1.1"/>
+<text x="-31.4" y="-104.7" fill="#133565" font-size="10.5" font-weight="600" font-style="normal" text-anchor="end" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">C&#x27;</text>
+</svg>

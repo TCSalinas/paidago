@@ -592,7 +592,10 @@ def parse_blocks(
 
 
 def extract_document_body(tex: str) -> tuple[str, str]:
-    m_sty = re.search(r"\\usepackage\{(?:[^}]*/)?(paes_estilo|estilo_1ro_medio|estilo_3ro_medio)\}", tex)
+    m_sty = re.search(
+        r"\\usepackage\{(?:[^}]*/)?(paes_estilo|estilo_1ro_medio|estilo_2do_medio|estilo_3ro_medio|estilo_4to_medio)\}",
+        tex,
+    )
     sty = m_sty.group(1) if m_sty else "paes_estilo"
     tex = strip_comments(tex)
     m_doc = re.search(r"\\begin\{document\}(.*)\\end\{document\}", tex, re.S)

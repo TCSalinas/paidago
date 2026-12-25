@@ -115,11 +115,18 @@ function normalizeStudentSummary(raw: unknown): AdminStudentSummary {
     createdAt: asString(r.createdAt ?? r.created_at),
     lastLoginAt: asNullableString(r.lastLoginAt ?? r.last_login_at),
     lessonsCompleted: asNumber(
-      r.lessonsCompleted ?? r.lessons_completed ?? metrics.lessonsCompleted,
+      r.lessonsCompleted ??
+        r.lessons_completed ??
+        metrics.lessonsCompleted ??
+        metrics.completedLessons,
       0,
     ),
     attemptsCount: asNumber(
-      r.attemptsCount ?? r.attempts_count ?? r.attempts ?? metrics.attemptsCount,
+      r.attemptsCount ??
+        r.attempts_count ??
+        r.attempts ??
+        metrics.attemptsCount ??
+        metrics.attemptCount,
       0,
     ),
     bestScorePct: asNullableNumber(
@@ -129,7 +136,11 @@ function normalizeStudentSummary(raw: unknown): AdminStudentSummary {
       r.avgScorePct ?? r.avg_score_pct ?? r.averageScorePct ?? metrics.avgScorePct,
     ),
     openErrorsCount: asNumber(
-      r.openErrorsCount ?? r.open_errors_count ?? r.openErrors ?? metrics.openErrorsCount,
+      r.openErrorsCount ??
+        r.open_errors_count ??
+        r.openErrors ??
+        metrics.openErrorsCount ??
+        metrics.openErrors,
       0,
     ),
     lastActivityAt: asNullableString(
@@ -381,7 +392,10 @@ export async function getAdminOverview(): Promise<AdminOverview> {
       0,
     ),
     verifiedExercises: asNumber(
-      kpis.verifiedExercises ?? kpis.exercisesVerified ?? exercisesObj.verified,
+      kpis.verifiedExercises ??
+        kpis.exercisesVerified ??
+        exercisesObj.verified ??
+        exercisesObj.verifiedByPython,
       0,
     ),
     attemptsLast7Days: asNumber(

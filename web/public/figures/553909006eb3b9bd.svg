@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-78.0 -205.9 314.1 283.9" width="314" height="284" role="img">
+<defs><marker id="arr-553909006e-334155" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155"/></marker><marker id="arr-553909006e-1b6e4b" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1b6e4b"/></marker></defs>
+<text x="216.2" y="0.0" fill="#334155" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">x</text>
+<path d="M -53.8 -0.0 L 208.3 -0.0" fill="none" stroke="#334155" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-553909006e-334155)"/>
+<text x="0.0" y="-185.3" fill="#334155" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">y</text>
+<path d="M 0.0 47.0 L 0.0 -174.7" fill="none" stroke="#334155" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-553909006e-334155)"/>
+<circle cx="0.0" cy="-0.0" r="60.48" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="5,4"/>
+<circle cx="0.0" cy="-0.0" r="2.36" fill="#334155" stroke="none" stroke-width="1.1"/>
+<text x="-7.9" y="13.4" fill="#334155" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">O(0,0)</text>
+<text x="42.5" y="-52.6" fill="#1b6e4b" font-size="10.5" font-weight="600" font-style="normal" text-anchor="end" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">v = (h, k)</text>
+<path d="M 0.0 -0.0 L 100.8 -84.0" fill="none" stroke="#1b6e4b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-553909006e-1b6e4b)"/>
+<circle cx="100.8" cy="-84.0" r="60.48" fill="none" stroke="#133565" stroke-width="2.1"/>
+<circle cx="100.8" cy="-84.0" r="2.72" fill="#133565" stroke="none" stroke-width="1.1"/>
+<text x="100.8" y="-70.6" fill="#133565" font-size="10.5" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">C(h,k)</text>
+<text x="117.1" y="-112.7" fill="#c8431a" font-size="10.5" font-weight="600" font-style="normal" text-anchor="end" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">r</text>
+<path d="M 100.8 -84.0 L 149.2 -120.3" fill="none" stroke="#c8431a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="149.2" cy="-120.3" r="2.72" fill="#c8431a" stroke="none" stroke-width="1.1"/>
+<text x="157.1" y="-130.9" fill="#c8431a" font-size="10.5" font-weight="600" font-style="normal" text-anchor="start" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">P(x,y)</text>
+<path d="M 100.8 -84.0 L 149.2 -84.0 L 149.2 -120.3" fill="none" stroke="#334155" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2,3"/>
+</svg>

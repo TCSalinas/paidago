@@ -91,6 +91,7 @@ const updateStudentSchema = z.object({
 
 const resetPasswordSchema = z.object({
   password: z.string().min(8, "La contraseña temporal debe tener al menos 8 caracteres.").max(128).optional(),
+  temporaryPassword: z.string().min(8, "La contraseña temporal debe tener al menos 8 caracteres.").max(128).optional(),
 });
 
 const createLessonSchema = z.object({
@@ -407,7 +408,7 @@ export async function handleAdminRoutes(
       env.DB.prepare("SELECT COUNT(*) AS total_batches FROM ingestion_batches").first<{ total_batches: number }>(),
       buildMergedLessonsCatalog(env, request.url),
       env.DB.prepare(
-        `SELECT a.id, a.user_id, u.display_name, u.email, a.module_id, a.track_id, a.mode, a.score_pct, a.total_questions, a.completed_at
+        `SELECT a.id, a.user_id, u.display_name, u.email, a.module_id, a.track_id, a.mode, a.score_pct, a.correct_count, a.total_questions, a.completed_at
          FROM quiz_attempts a
          JOIN users u ON u.id = a.user_id
          ORDER BY a.completed_at DESC
@@ -424,6 +425,7 @@ export async function handleAdminRoutes(
     const lessons = mergedLessons.lessons;
     const baseLessons = lessons.filter((l) => !l.isCustom).length;
     const customLessons = lessons.filter((l) => l.isCustom).length;
+    const overriddenLessons = lessons.filter((l) => l.isOverridden && !l.isCustom).length;
     const draftLessons = lessons.filter((l) => l.status === "draft").length;
     const hiddenLessons = lessons.filter((l) => l.status === "hidden").length;
 
@@ -437,6 +439,7 @@ export async function handleAdminRoutes(
           total: lessons.length,
           base: baseLessons,
           custom: customLessons,
+          overridden: overriddenLessons,
           draft: draftLessons,
           hidden: hiddenLessons,
           published: lessons.filter((l) => l.status === "published").length,
@@ -446,6 +449,7 @@ export async function handleAdminRoutes(
           published: Number(exerciseCounts?.published || 0),
           draft: Number(exerciseCounts?.draft || 0),
           archived: Number(exerciseCounts?.archived || 0),
+          verified: Number(exerciseCounts?.verified || 0),
           verifiedByPython: Number(exerciseCounts?.verified || 0),
         },
         attemptsLast7Days: Number(attemptCounts?.attempts_7d || 0),
@@ -465,6 +469,7 @@ export async function handleAdminRoutes(
           trackId: r.track_id,
           mode: r.mode,
           scorePct: r.score_pct,
+          correctCount: Number(r.correct_count || 0),
           totalQuestions: r.total_questions,
           completedAt: r.completed_at,
         })),
@@ -709,7 +714,7 @@ export async function handleAdminRoutes(
       if (!parsed.success) {
         return errorResponse("VALIDATION_ERROR", parsed.error.issues[0]?.message || "Contraseña inválida.", 400, request, env);
       }
-      chosenPassword = parsed.data.password;
+      chosenPassword = parsed.data.password ?? parsed.data.temporaryPassword;
     }
 
     const temporaryPassword = chosenPassword || generateTemporaryPassword();

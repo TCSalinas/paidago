@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-37.5 -121.5 262.4 154.0" width="262" height="154" role="img">
+
+<path d="M -19.9 -0.0 L 207.5 -0.0" fill="none" stroke="#334155" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="155.6" y="-91.8" width="27.9" height="91.8" rx="0.0" fill="#e7ebf0" stroke="#133565" stroke-width="1.5"/>
+<path d="M 63.8 -91.8 L 155.6 -91.8" fill="none" stroke="#334155" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,4"/>
+<path d="M 16.0 -0.0 L 155.6 -91.8" fill="none" stroke="#b4232c" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 47.9 -0.0 L 47.9 -1.1 L 47.8 -2.3 L 47.7 -3.4 L 47.5 -4.6 L 47.4 -5.7 L 47.1 -6.8 L 46.9 -8.0 L 46.6 -9.1 L 46.2 -10.2 L 45.8 -11.2 L 45.4 -12.3 L 44.9 -13.4 L 44.4 -14.4 L 43.9 -15.4 L 43.3 -16.4 L 42.7 -17.4" fill="none" stroke="#1b6e4b" stroke-width="1.5" stroke-linecap="round"/>
+<text x="48.7" y="-11.3" fill="#1b6e4b" font-size="10.5" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">Elevación α</text>
+<path d="M 123.7 -91.8 L 123.7 -90.6 L 123.8 -89.5 L 123.9 -88.3 L 124.0 -87.2 L 124.2 -86.1 L 124.4 -84.9 L 124.7 -83.8 L 125.0 -82.7 L 125.4 -81.6 L 125.7 -80.5 L 126.2 -79.5 L 126.6 -78.4 L 127.1 -77.4 L 127.7 -76.4 L 128.2 -75.4 L 128.8 -74.4" fill="none" stroke="#c8431a" stroke-width="1.5" stroke-linecap="round"/>
+<text x="122.9" y="-78.5" fill="#c8431a" font-size="10.5" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">Depresión α</text>
+<text x="16.0" y="12.0" fill="#334155" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">Observador</text>
+<text x="169.6" y="-100.9" fill="#133565" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">Azotea</text>
+</svg>
