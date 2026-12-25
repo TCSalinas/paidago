@@ -1480,7 +1480,13 @@ def _sanitize_svg(svg: str) -> str:
 
 def compile_tier1_tex(tikz_code: str, sty_name: str, latex_root: Path) -> tuple[str | None, float, float]:
     """Nivel 1: compila con pdflatex + dvisvgm/pdftocairo si están instalados."""
-    allowed_stys = {"paes_estilo", "estilo_1ro_medio", "estilo_3ro_medio"}
+    allowed_stys = {
+        "paes_estilo",
+        "estilo_1ro_medio",
+        "estilo_2do_medio",
+        "estilo_3ro_medio",
+        "estilo_4to_medio",
+    }
     if sty_name not in allowed_stys or not shutil.which("pdflatex"):
         return None, 0.0, 0.0
     converter = "dvisvgm" if shutil.which("dvisvgm") else ("pdftocairo" if shutil.which("pdftocairo") else None)

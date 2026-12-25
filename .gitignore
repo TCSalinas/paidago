@@ -49,3 +49,6 @@ coverage/
 .DS_Store
 Thumbs.db
 *.tsbuildinfo
+
+# Deep Research Bridge (private local research)
+.research/

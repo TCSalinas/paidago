@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0",
+  "mode": "private",
+  "research_dir": ".research",
+  "gemini_account_index": 1,
+  "gdrive_readonly_only": true,
+  "created_at": "2026-12-25T07:20:48Z"
+}

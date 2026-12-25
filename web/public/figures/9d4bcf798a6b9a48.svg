@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-231.7 -121.7 463.4 155.1" width="463" height="155" role="img">
+<defs><marker id="arr-9d4bcf798a-334155" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155"/></marker><marker id="arr-9d4bcf798a-0076a8" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0076a8"/></marker></defs>
+<rect x="-79.8" y="-104.2" width="159.6" height="31.9" rx="4.0" fill="#eceff3" stroke="#133565" stroke-width="1.5"/>
+<text x="0.0" y="-88.2" fill="#133565" font-size="12.0" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">Potencia: 2³ = 8</text>
+<rect x="-214.2" y="-16.0" width="159.6" height="31.9" rx="4.0" fill="#edf3f1" stroke="#1b6e4b" stroke-width="1.5"/>
+<text x="-134.4" y="0.0" fill="#1b6e4b" font-size="12.0" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">Raíz cúbica de 8 = 2</text>
+<rect x="54.6" y="-16.0" width="159.6" height="31.9" rx="4.0" fill="#fbf0ed" stroke="#c8431a" stroke-width="1.5"/>
+<text x="134.4" y="0.0" fill="#c8431a" font-size="12.0" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">Logaritmo: log₂ 8 = 3</text>
+<text x="-81.4" y="-44.5" fill="#334155" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">Busca base</text>
+<path d="M -37.8 -71.4 L -109.2 -17.6" fill="none" stroke="#334155" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-start="url(#arr-9d4bcf798a-334155)" marker-end="url(#arr-9d4bcf798a-334155)"/>
+<text x="81.4" y="-44.5" fill="#334155" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">Busca exponente</text>
+<path d="M 37.8 -71.4 L 109.2 -17.6" fill="none" stroke="#334155" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-start="url(#arr-9d4bcf798a-334155)" marker-end="url(#arr-9d4bcf798a-334155)"/>
+<text x="0.0" y="-9.2" fill="#0076a8" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">Exponente 1/3</text>
+<path d="M -52.5 -0.0 L 52.5 -0.0" fill="none" stroke="#0076a8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,4" marker-start="url(#arr-9d4bcf798a-0076a8)" marker-end="url(#arr-9d4bcf798a-0076a8)"/>
+</svg>

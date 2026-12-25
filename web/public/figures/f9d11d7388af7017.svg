@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-51.9 -196.5 325.2 241.5" width="325" height="242" role="img">
+<defs><marker id="arr-f9d11d7388-334155" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155"/></marker></defs>
+<text x="221.4" y="0.0" fill="#334155" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">x</text>
+<path d="M -34.4 -0.0 L 213.5 -0.0" fill="none" stroke="#334155" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-f9d11d7388-334155)"/>
+<text x="0.0" y="-175.9" fill="#334155" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">y</text>
+<path d="M 0.0 27.6 L 0.0 -165.3" fill="none" stroke="#334155" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-f9d11d7388-334155)"/>
+<path d="M 34.4 -0.0 L 34.4 -148.1" fill="none" stroke="#cbd5e1" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 68.9 -0.0 L 68.9 -148.1" fill="none" stroke="#cbd5e1" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 103.3 -0.0 L 103.3 -148.1" fill="none" stroke="#cbd5e1" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 137.8 -0.0 L 137.8 -148.1" fill="none" stroke="#cbd5e1" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 172.2 -0.0 L 172.2 -148.1" fill="none" stroke="#cbd5e1" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 0.0 -34.4 L 189.4 -34.4" fill="none" stroke="#cbd5e1" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 0.0 -68.9 L 189.4 -68.9" fill="none" stroke="#cbd5e1" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 0.0 -103.3 L 189.4 -103.3" fill="none" stroke="#cbd5e1" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 0.0 -137.8 L 189.4 -137.8" fill="none" stroke="#cbd5e1" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 34.4 -34.4 L 172.2 -34.4 L 172.2 -137.8" fill="none" stroke="#1b6e4b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,4"/>
+<path d="M 34.4 -34.4 L 172.2 -137.8" fill="none" stroke="#133565" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 162.6 -34.4 L 162.6 -44.1 L 172.2 -44.1" fill="none" stroke="#334155" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="34.4" cy="-34.4" r="3.15" fill="#133565" stroke="none" stroke-width="1.1"/>
+<text x="26.6" y="-21.0" fill="#133565" font-size="10.5" font-weight="600" font-style="normal" text-anchor="end" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">A(x₁, y₁)</text>
+<circle cx="172.2" cy="-137.8" r="3.15" fill="#133565" stroke="none" stroke-width="1.1"/>
+<text x="180.1" y="-148.4" fill="#133565" font-size="10.5" font-weight="600" font-style="normal" text-anchor="start" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">B(x₂, y₂)</text>
+<circle cx="103.3" cy="-86.1" r="3.15" fill="#c8431a" stroke="none" stroke-width="1.1"/>
+<text x="95.4" y="-96.7" fill="#c8431a" font-size="10.5" font-weight="600" font-style="normal" text-anchor="end" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">M</text>
+<text x="103.3" y="-18.2" fill="#1b6e4b" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">Δ x = x₂ - x₁</text>
+<text x="182.8" y="-86.1" fill="#1b6e4b" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">Δ y = y₂ - y₁</text>
+<text x="71.3" y="-81.2" fill="#133565" font-size="10.5" font-weight="600" font-style="normal" text-anchor="end" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">d</text>
+</svg>

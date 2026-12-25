@@ -592,7 +592,10 @@ def parse_blocks(
 
 
 def extract_document_body(tex: str) -> tuple[str, str]:
-    m_sty = re.search(r"\\usepackage\{(?:[^}]*/)?(paes_estilo|estilo_1ro_medio|estilo_3ro_medio)\}", tex)
+    m_sty = re.search(
+        r"\\usepackage\{(?:[^}]*/)?(paes_estilo|estilo_1ro_medio|estilo_2do_medio|estilo_3ro_medio|estilo_4to_medio)\}",
+        tex,
+    )
     sty = m_sty.group(1) if m_sty else "paes_estilo"
     tex = strip_comments(tex)
     m_doc = re.search(r"\\begin\{document\}(.*)\\end\{document\}", tex, re.S)
@@ -775,9 +778,11 @@ def parse_guide_and_solution(
         return figure_cb(tikz_code, caption, s_sty)
 
     master_keys: dict[int, str] = {}
-    m_tab = re.search(r"\\begin\{tabular\}\{[^}]*\}(.*?)\\end\{tabular\}", s_body, re.S)
+    m_tab = re.search(r"\\begin\{tabular\}", s_body)
     if m_tab:
-        tab_text = re.sub(r"\\(toprule|midrule|bottomrule|hline)", "", m_tab.group(1))
+        _col_spec, t_start = read_braced(s_body, m_tab.end())
+        tab_inner, _t_end = find_env_end(s_body, t_start, "tabular")
+        tab_text = re.sub(r"\\(toprule|midrule|bottomrule|hline)", "", tab_inner)
         rows = [r.strip() for r in tab_text.split(r"\\") if r.strip()]
         pending_nums: list[int | None] = []
         for row in rows:

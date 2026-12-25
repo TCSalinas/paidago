@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-17.5 -97.3 183.6 138.9" width="184" height="139" role="img">
+
+<path d="M 0.0 -0.0 L 138.1 -0.0 L 138.1 -79.8 Z" fill="#f3f5f7" stroke="#133565" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 0.0 -0.0 L 69.0 -0.0 L 69.0 -39.9 Z" fill="#e8f0ed" stroke="#1b6e4b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 61.0 -0.0 L 61.0 -8.0 L 69.0 -8.0" fill="none" stroke="#1b6e4b" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 130.1 -0.0 L 130.1 -8.0 L 138.1 -8.0" fill="none" stroke="#133565" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 27.9 -0.0 L 27.9 -0.9 L 27.9 -1.8 L 27.8 -2.7 L 27.7 -3.6 L 27.6 -4.5 L 27.4 -5.4 L 27.2 -6.3 L 27.0 -7.2 L 26.7 -8.1 L 26.4 -9.0 L 26.1 -9.8 L 25.8 -10.7 L 25.4 -11.5 L 25.0 -12.4 L 24.6 -13.2 L 24.2 -14.0" fill="none" stroke="#b4232c" stroke-width="1.5" stroke-linecap="round"/>
+<text x="28.7" y="-12.9" fill="#b4232c" font-size="10.5" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">30°</text>
+<text x="75.5" y="-19.9" fill="#1b6e4b" font-size="10.5" font-weight="600" font-style="normal" text-anchor="start" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">1</text>
+<text x="32.5" y="-30.0" fill="#1b6e4b" font-size="10.5" font-weight="600" font-style="normal" text-anchor="end" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">2</text>
+<text x="146.0" y="-39.9" fill="#133565" font-size="11.0" font-weight="600" font-style="normal" text-anchor="start" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">2</text>
+<text x="94.4" y="-68.2" fill="#133565" font-size="11.0" font-weight="600" font-style="normal" text-anchor="end" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">4</text>
+<text x="71.8" y="20.7" fill="#334155" font-size="11.0" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">1/2 = 2/4 = sen 30°</text>
+</svg>

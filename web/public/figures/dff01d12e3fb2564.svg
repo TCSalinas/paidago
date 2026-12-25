@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-35.6 -150.1 241.7 182.7" width="242" height="183" role="img">
+<defs><marker id="arr-dff01d12e3-334155" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155"/></marker><marker id="arr-dff01d12e3-b4232c" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b4232c"/></marker></defs>
+<text x="149.0" y="0.0" fill="#334155" font-size="11.0" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">x (m/s)</text>
+<path d="M -11.3 -0.0 L 143.6 -0.0" fill="none" stroke="#334155" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-dff01d12e3-334155)"/>
+<text x="0.0" y="-129.3" fill="#334155" font-size="11.0" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">y (m/s)</text>
+<path d="M 0.0 11.3 L 0.0 -121.0" fill="none" stroke="#334155" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-dff01d12e3-334155)"/>
+<path d="M 60.5 -104.7 L 60.5 -0.0" fill="none" stroke="#133565" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,4"/>
+<path d="M 60.5 -104.7 L 0.0 -104.7" fill="none" stroke="#1b6e4b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,4"/>
+<text x="24.9" y="-60.7" fill="#b4232c" font-size="11.0" font-weight="600" font-style="normal" text-anchor="end" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">20 m/s</text>
+<path d="M 0.0 -0.0 L 60.5 -104.7" fill="none" stroke="#b4232c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-dff01d12e3-b4232c)"/>
+<path d="M 26.5 -0.0 L 26.4 -1.7 L 26.2 -3.5 L 26.0 -5.2 L 25.6 -6.8 L 25.1 -8.5 L 24.4 -10.1 L 23.7 -11.7 L 22.9 -13.2 L 22.0 -14.7 L 21.0 -16.1 L 19.9 -17.4 L 18.7 -18.7 L 17.4 -19.9 L 16.1 -21.0 L 14.7 -22.0 L 13.2 -22.9" fill="none" stroke="#c8431a" stroke-width="1.5" stroke-linecap="round"/>
+<text x="28.8" y="-14.9" fill="#c8431a" font-size="10.5" font-weight="600" font-style="normal" text-anchor="start" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">60°</text>
+<text x="60.5" y="12.0" fill="#133565" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">vₓ</text>
+<text x="-6.4" y="-104.7" fill="#1b6e4b" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">vᵧ</text>
+</svg>

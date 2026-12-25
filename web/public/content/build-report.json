@@ -1,17 +1,17 @@
 {
-  "processedTexFiles": 108,
-  "totalTexOnDisk": 108,
+  "processedTexFiles": 132,
+  "totalTexOnDisk": 132,
   "unprocessedTexFiles": [],
-  "totalQuestions": 786,
+  "totalQuestions": 912,
   "questionTypes": {
-    "multiple_choice": 666,
-    "data_sufficiency": 32,
+    "multiple_choice": 755,
+    "data_sufficiency": 45,
     "graph_choice": 3,
-    "open_ended": 85
+    "open_ended": 109
   },
-  "totalFigures": 144,
-  "uniqueFigures": 141,
+  "totalFigures": 192,
+  "uniqueFigures": 189,
   "figureTiers": {
-    "tier2a_transpiler": 144
+    "tier2a_transpiler": 192
   }
 }
