@@ -51,7 +51,14 @@ export default {
         } catch {
           return errorResponse("INVALID_KEY", "Ruta de PDF inválida.", 400, request, env);
         }
-        const allowedPrefixes = ["01_PAES_M1/", "02_PAES_M2/", "04_1ro_Medio/", "05_3ro_Medio/"];
+        const allowedPrefixes = [
+          "01_PAES_M1/",
+          "02_PAES_M2/",
+          "04_1ro_Medio/",
+          "05_3ro_Medio/",
+          "06_2do_Medio/",
+          "07_4to_Medio/",
+        ];
         const hasBadChars =
           !key ||
           key.startsWith("/") ||

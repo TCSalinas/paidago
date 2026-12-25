@@ -23,9 +23,9 @@
   --bg-canvas: var(--p-porcelain-50);
   --bg-surface: var(--p-white);
   --bg-surface-subtle: var(--p-mist-100);
-  --bg-capsule: rgba(255, 255, 255, 0.88);
-  --capsule-highlight: rgba(255, 255, 255, 0.72);
-  --bg-chrome: rgba(244, 245, 247, 0.88);
+  --bg-capsule: rgba(255, 255, 255, 0.92);
+  --capsule-highlight: rgba(255, 255, 255, 0.78);
+  --bg-chrome: rgba(244, 245, 247, 0.92);
 
   --text-primary: var(--p-obsidian-950);
   --text-muted: var(--p-slate-600);
@@ -100,9 +100,9 @@
   --bg-canvas: #090a0d;
   --bg-surface: #12141a;
   --bg-surface-subtle: #1b1e28;
-  --bg-capsule: rgba(18, 20, 26, 0.88);
-  --capsule-highlight: rgba(255, 255, 255, 0.08);
-  --bg-chrome: rgba(9, 10, 13, 0.88);
+  --bg-capsule: rgba(18, 20, 26, 0.92);
+  --capsule-highlight: rgba(255, 255, 255, 0.09);
+  --bg-chrome: rgba(9, 10, 13, 0.92);
 
   --text-primary: #f5f7fa;
   --text-muted: #969ead;
@@ -350,26 +350,36 @@ button, [role="button"] {
     transition-duration: 130ms;
   }
 
+  .progress-bar-fill {
+    height: 100%;
+    width: 100%;
+    transform-origin: left center;
+    transition: transform 280ms var(--ease-out);
+    will-change: transform;
+  }
+
   .dialog-popup {
     opacity: 1;
+    overscroll-behavior: contain;
     transform: scale(1) translateY(0);
     transition: opacity 200ms var(--ease-out), transform 220ms var(--ease-out);
   }
   .dialog-popup[data-starting-style] {
     opacity: 0;
-    transform: scale(0.96) translateY(6px);
+    transform: scale(0.95) translateY(6px);
   }
   .dialog-popup[data-ending-style] {
     opacity: 0;
     transform: scale(0.97) translateY(4px);
     pointer-events: none;
-    transition-duration: 140ms;
+    transition-duration: 130ms;
   }
 
   .drawer-popup {
     opacity: 1;
+    overscroll-behavior: contain;
     transform: translateY(0);
-    transition: transform 280ms var(--ease-drawer), opacity 200ms var(--ease-out);
+    transition: transform 260ms var(--ease-drawer), opacity 190ms var(--ease-out);
   }
   .drawer-popup[data-starting-style] {
     opacity: 0;
@@ -379,7 +389,7 @@ button, [role="button"] {
     opacity: 0;
     transform: translateY(24px);
     pointer-events: none;
-    transition-duration: 170ms;
+    transition-duration: 160ms;
   }
 
   @media (hover: hover) and (pointer: fine) {

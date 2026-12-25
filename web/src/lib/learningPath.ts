@@ -132,3 +132,16 @@ export function getNextRecommendedModule(
   if (pending) return { mod: pending, allCompleted: false };
   return { mod: seq[0], allCompleted: true };
 }
+
+const TRACK_DESCRIPTION_FALLBACKS: Partial<Record<TrackInfo["id"], string>> = {
+  "2m": "MA2M OA 01 al 12 · Reales, cuadrática, trigonometría y probabilidad.",
+  "4m": "FG-MATE-4M-OAC-01 al 04 · Finanzas, incerteza, funciones y rectas.",
+};
+
+export function getCleanTrackDescription(track: TrackInfo): string {
+  const raw = track.description || "";
+  if (/enlazado|pr[oó]ximamente/i.test(raw)) {
+    return TRACK_DESCRIPTION_FALLBACKS[track.id] || raw.replace(/\s*·?\s*enlazado[^.]*\.?/i, ".").trim();
+  }
+  return raw;
+}

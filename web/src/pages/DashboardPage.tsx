@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { DashboardSkeleton } from "../components/Skeletons";
 import { useApp } from "../lib/store";
 import { computeStreak } from "../lib/storage";
+import { useDocumentMeta } from "../lib/useDocumentMeta";
 
 const DEMRE_SKILLS = [
   "Resolver problemas",
@@ -15,6 +16,12 @@ const DEMRE_SKILLS = [
 
 export function DashboardPage() {
   const { manifest, manifestLoading, manifestError, state } = useApp();
+
+  useDocumentMeta({
+    title: "Tu progreso",
+    description: "Revisa tus clases completadas, racha diaria y precisión por eje y habilidad DEMRE.",
+    canonicalPath: "/progreso",
+  });
 
   const streak = useMemo(() => computeStreak(state.activity), [state.activity]);
   const openErrors = useMemo(
@@ -121,7 +128,7 @@ export function DashboardPage() {
                       </span>
                     </div>
                     <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-surface-subtle)]">
-                      <div className="h-full rounded-full bg-[var(--text-primary)] transition-[width] duration-300" style={{ width: `${pct}%` }} />
+                      <div className="progress-bar-fill rounded-full bg-[var(--text-primary)]" style={{ transform: `scaleX(${pct / 100})` }} />
                     </div>
                   </div>
                 );
@@ -167,7 +174,7 @@ export function DashboardPage() {
             <p className="text-[14.5px] text-[var(--text-muted)]">
               Entrega una guía para ver tu precisión por habilidad.
             </p>
-            <Link to="/ruta/paes-m1" className="btn-secondary !h-10 text-[13.5px]">
+            <Link to="/ruta/paes-m1" className="btn-secondary min-h-[44px] text-[13.5px] md:min-h-[38px]">
               Ir a PAES M1
             </Link>
           </div>
@@ -185,9 +192,9 @@ export function DashboardPage() {
                   </div>
                   <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-surface-subtle)]">
                     <div
-                      className="h-full rounded-full transition-[width] duration-300"
+                      className="progress-bar-fill rounded-full"
                       style={{
-                        width: `${pct}%`,
+                        transform: `scaleX(${pct / 100})`,
                         backgroundColor: pct >= 70 ? "var(--sem-tip)" : pct >= 45 ? "var(--sem-bridge)" : "var(--sem-alert)",
                       }}
                     />

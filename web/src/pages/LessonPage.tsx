@@ -21,6 +21,7 @@ import { loadModuleDetail, resolvePdfUrl } from "../lib/contentLoader";
 import { getModuleNeighbors } from "../lib/learningPath";
 import { getScrollBehavior } from "../lib/scroll";
 import { useApp } from "../lib/store";
+import { useDocumentMeta } from "../lib/useDocumentMeta";
 import type { ModuleDetail } from "../types/content";
 
 export function LessonPage() {
@@ -41,6 +42,12 @@ export function LessonPage() {
     () => (mod ? getModuleNeighbors(manifest, mod.id) : null),
     [manifest, mod],
   );
+
+  useDocumentMeta({
+    title: mod?.lesson?.title || mod?.title || meta?.title,
+    description: mod?.lesson?.subtitle || mod?.subtitle || meta?.subtitle,
+    canonicalPath: moduleId ? `/clase/${moduleId}` : undefined,
+  });
 
   useEffect(() => {
     if (!moduleId) return;
@@ -159,7 +166,7 @@ export function LessonPage() {
         <Drawer.Root open={tocOpen} onOpenChange={setTocOpen} swipeDirection="down">
           <Drawer.Trigger
             aria-label="Abrir índice"
-            className="pressable inline-flex h-11 items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 text-[13px] font-medium text-[var(--text-primary)] lg:hidden"
+            className="pressable inline-flex h-11 items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 text-[13px] font-medium text-[var(--text-primary)] lg:hidden"
           >
             <List size={15} strokeWidth={1.75} />
             <span>Índice</span>
@@ -211,9 +218,9 @@ export function LessonPage() {
         <a
           href={pdfUrl}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           aria-label="Descargar PDF"
-          className="pressable inline-flex h-11 items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 text-[13px] font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] md:h-9"
+          className="pressable inline-flex h-11 items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 text-[13px] font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] md:h-9"
         >
           <Download size={14} strokeWidth={1.75} />
           <span className="hidden sm:inline">PDF</span>

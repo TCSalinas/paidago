@@ -13,13 +13,17 @@
     <title>Paidago — Matemática Media y PAES Chile</title>
     <meta
       name="description"
-      content="Clases, guías con solucionario y simulacros de Matemática para 1° a 4° Medio y PAES M1/M2."
+      content="Clases, guías con solucionario paso a paso y simulacros de Matemática para 1° a 4° Medio y PAES M1/M2 en Chile."
     />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://paidago.cl/" />
+    <meta property="og:site_name" content="Paidago" />
     <meta property="og:title" content="Paidago — Matemática Media y PAES Chile" />
     <meta
       property="og:description"
       content="Estudia 1° a 4° Medio y prepara PAES M1/M2 con clases, ejercicios interactivos y repaso de errores."
     />
+    <meta property="og:url" content="https://paidago.cl/" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_CL" />
     <meta name="twitter:card" content="summary" />
@@ -36,21 +40,7 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
-    <script>
-      (function () {
-        try {
-          var saved = localStorage.getItem("paidago_theme");
-          var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-          var theme = saved === "dark" || saved === "light" ? saved : (prefersDark ? "dark" : "light");
-          document.documentElement.dataset.theme = theme;
-          var color = theme === "dark" ? "#090A0D" : "#F4F5F7";
-          var metas = document.querySelectorAll('meta[name="theme-color"]');
-          for (var i = 0; i < metas.length; i++) metas[i].setAttribute("content", color);
-        } catch (e) {
-          document.documentElement.dataset.theme = "light";
-        }
-      })();
-    </script>
+    <script src="%BASE_URL%theme-init.js"></script>
   </head>
   <body>
     <a href="#main-content" class="skip-link">Saltar al contenido</a>

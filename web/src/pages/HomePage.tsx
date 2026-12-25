@@ -3,13 +3,18 @@ import { ChevronRight, Clock } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { HomeSkeleton } from "../components/Skeletons";
-import { getModuleStepState, getNextRecommendedModule } from "../lib/learningPath";
+import { getCleanTrackDescription, getModuleStepState, getNextRecommendedModule } from "../lib/learningPath";
 import { useApp } from "../lib/store";
 import { computeStreak } from "../lib/storage";
+import { useDocumentMeta } from "../lib/useDocumentMeta";
 import type { TrackId } from "../types/content";
 
 export function HomePage() {
   const { manifest, manifestLoading, manifestError, state } = useApp();
+
+  useDocumentMeta({
+    canonicalPath: "/",
+  });
 
   const publishedTracks = useMemo(() => {
     if (!manifest) return [];
@@ -184,8 +189,8 @@ export function HomePage() {
             <div className="w-full max-w-[280px] space-y-2.5 pt-2">
               <div className="h-1 w-full overflow-hidden rounded-full bg-[var(--bg-surface-subtle)]">
                 <div
-                  className="h-full rounded-full bg-[var(--text-primary)] transition-[width] duration-300"
-                  style={{ width: `${activeStats.pct}%` }}
+                  className="progress-bar-fill rounded-full bg-[var(--text-primary)]"
+                  style={{ transform: `scaleX(${activeStats.pct / 100})` }}
                 />
               </div>
               <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[13px] text-[var(--text-muted)]">
@@ -210,7 +215,7 @@ export function HomePage() {
               {openErrors > 0 && (
                 <Link
                   to="/repaso"
-                  className="inline-flex min-h-[44px] items-center font-medium text-[var(--accent-soft-text)] underline underline-offset-4 md:min-h-[32px]"
+                  className="inline-flex min-h-[44px] items-center font-medium text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-[var(--text-primary)] md:min-h-[32px]"
                 >
                   {openErrors} {openErrors === 1 ? "error para repasar" : "errores para repasar"}
                 </Link>
@@ -249,15 +254,15 @@ export function HomePage() {
                       {track.fullName}
                     </h3>
                     <p className="text-[14px] leading-[1.55] text-[var(--text-muted)]">
-                      {track.description}
+                      {getCleanTrackDescription(track)}
                     </p>
                   </div>
 
                   <div className="mt-6 space-y-2.5">
                     <div className="h-1 w-full overflow-hidden rounded-full bg-[var(--bg-surface-subtle)]">
                       <div
-                        className="h-full rounded-full bg-[var(--text-primary)] transition-[width] duration-300"
-                        style={{ width: `${st.pct}%` }}
+                        className="progress-bar-fill rounded-full bg-[var(--text-primary)]"
+                        style={{ transform: `scaleX(${st.pct / 100})` }}
                       />
                     </div>
                     <div className="flex items-center justify-between gap-2 text-[12.5px] text-[var(--text-muted)]">
@@ -301,7 +306,7 @@ export function HomePage() {
                       {!hasContent && (
                         <span className="inline-flex items-center gap-1">
                           <Clock size={12} strokeWidth={1.75} />
-                          Próximamente
+                          En preparación
                         </span>
                       )}
                     </div>
@@ -309,7 +314,7 @@ export function HomePage() {
                       {track.name}
                     </h3>
                     <p className="text-[13.5px] leading-[1.5] text-[var(--text-muted)]">
-                      {track.description}
+                      {getCleanTrackDescription(track)}
                     </p>
                   </div>
 

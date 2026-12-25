@@ -1,6 +1,7 @@
 export function HomeSkeleton() {
   return (
-    <div className="space-y-12 py-2">
+    <div role="status" aria-busy="true" className="space-y-12 py-2">
+      <span className="sr-only">Cargando inicio…</span>
       <div className="flex flex-col items-center space-y-5 py-6 sm:py-12">
         <div className="skeleton h-11 w-80 max-w-full rounded-full" />
         <div className="skeleton h-4 w-48 rounded-full" />
@@ -30,7 +31,8 @@ export function HomeSkeleton() {
 
 export function LessonSkeleton() {
   return (
-    <div className="grid grid-cols-1 gap-10 py-4 lg:grid-cols-[1fr_220px]">
+    <div role="status" aria-busy="true" className="grid grid-cols-1 gap-10 py-4 lg:grid-cols-[1fr_220px]">
+      <span className="sr-only">Cargando clase…</span>
       <div className="mx-auto w-full max-w-[66ch] space-y-5">
         <div className="skeleton h-4 w-36 rounded-full" />
         <div className="skeleton h-10 w-4/5 rounded-[14px]" />
@@ -52,7 +54,8 @@ export function LessonSkeleton() {
 
 export function TrackSkeleton() {
   return (
-    <div className="space-y-6 py-2">
+    <div role="status" aria-busy="true" className="space-y-6 py-2">
+      <span className="sr-only">Cargando ruta…</span>
       <div className="flex gap-2 overflow-hidden">
         {Array.from({ length: 6 }).map((_, i) => (
           <div key={i} className="skeleton h-10 w-24 shrink-0 rounded-full" />
@@ -74,7 +77,8 @@ export function TrackSkeleton() {
 
 export function DashboardSkeleton() {
   return (
-    <div className="space-y-8 py-2">
+    <div role="status" aria-busy="true" className="space-y-8 py-2">
+      <span className="sr-only">Cargando progreso…</span>
       <div className="skeleton h-9 w-44 rounded-[12px]" />
       <div className="grid grid-cols-2 gap-4 border-y border-[var(--border-subtle)] py-5 sm:grid-cols-4">
         {Array.from({ length: 4 }).map((_, i) => (
@@ -94,7 +98,8 @@ export function DashboardSkeleton() {
 
 export function PracticeSkeleton() {
   return (
-    <div className="mx-auto max-w-[760px] space-y-5 py-2">
+    <div role="status" aria-busy="true" className="mx-auto max-w-[760px] space-y-5 py-2">
+      <span className="sr-only">Cargando ejercicios…</span>
       <div className="skeleton h-10 w-full rounded-full" />
       <div className="skeleton h-1 w-full rounded-full" />
       <div className="skeleton h-44 w-full rounded-[20px]" />
@@ -110,7 +115,8 @@ export function PracticeSkeleton() {
 
 export function ErrorBankSkeleton() {
   return (
-    <div className="space-y-6 py-2">
+    <div role="status" aria-busy="true" className="space-y-6 py-2">
+      <span className="sr-only">Cargando repaso de errores…</span>
       <div className="border-b border-[var(--border-subtle)] pb-4">
         <div className="skeleton h-9 w-52 rounded-[12px]" />
       </div>
