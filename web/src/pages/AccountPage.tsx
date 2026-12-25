@@ -1,26 +1,40 @@
 import clsx from "clsx";
-import { Cloud, Download, LogOut, RefreshCw, Trash2, Upload } from "lucide-react";
-import { useRef, useState, type FormEvent } from "react";
+import {
+  Check,
+  Cloud,
+  Download,
+  LogOut,
+  RefreshCw,
+  SlidersHorizontal,
+  Trash2,
+  Upload,
+} from "lucide-react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { Link } from "react-router-dom";
 import { toast } from "sonner";
 import { ConfirmDialog } from "../components/ConfirmDialog";
+import { COURSE_TRACK_OPTIONS } from "../lib/blockText";
 import { useApp } from "../lib/store";
 import { useDocumentMeta } from "../lib/useDocumentMeta";
 
 export function AccountPage() {
   useDocumentMeta({
     title: "Cuenta",
-    description: "Sincroniza tu avance en la nube o administra copias de seguridad locales en Paidago.",
+    description:
+      "Sincroniza tu avance en la nube, elige tu curso o administra copias de seguridad locales en Paidago.",
     canonicalPath: "/cuenta",
   });
   const {
     state,
     user,
+    isAdmin,
     apiConfigured,
     syncing,
     lastSyncAt,
     syncMessage,
     register,
     login,
+    updateProfile,
     logout,
     syncNow,
     importJsonBackup,
@@ -31,10 +45,27 @@ export function AccountPage() {
   const [displayName, setDisplayName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [courseLevel, setCourseLevel] = useState("paes-m1");
+  const [cohortCode, setCohortCode] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
+
+  // Campos de edición de perfil autenticado
+  const [profileName, setProfileName] = useState("");
+  const [profileCourse, setProfileCourse] = useState("paes-m1");
+  const [profileCohort, setProfileCohort] = useState("");
+  const [savingProfile, setSavingProfile] = useState(false);
+
   const [confirmReset, setConfirmReset] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (user) {
+      setProfileName(user.displayName || "");
+      setProfileCourse(user.courseLevel || user.preferredTrack || "paes-m1");
+      setProfileCohort(user.cohortCode || "");
+    }
+  }, [user]);
 
   const localSummary = {
     lessons: Object.values(state.progress).filter((p) => p.lessonCompleted).length,
@@ -49,8 +80,12 @@ export function AccountPage() {
     setSubmitting(true);
     try {
       if (authMode === "register") {
-        await register(email.trim(), password, displayName.trim());
-        toast.success("Cuenta creada y progreso guardado");
+        await register(email.trim(), password, displayName.trim(), {
+          courseLevel,
+          preferredTrack: courseLevel,
+          cohortCode: cohortCode.trim() || undefined,
+        });
+        toast.success("Cuenta creada y progreso sincronizado");
       } else {
         await login(email.trim(), password);
         toast.success("Sesión iniciada");
@@ -60,6 +95,28 @@ export function AccountPage() {
       setFormError(err instanceof Error ? err.message : "No se pudo completar.");
     } finally {
       setSubmitting(false);
+    }
+  };
+
+  const handleSaveProfile = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!profileName.trim()) {
+      toast.error("Ingresa tu nombre");
+      return;
+    }
+    setSavingProfile(true);
+    try {
+      await updateProfile({
+        displayName: profileName.trim(),
+        courseLevel: profileCourse,
+        preferredTrack: profileCourse,
+        cohortCode: profileCohort.trim() ? profileCohort.trim() : null,
+      });
+      toast.success("Perfil actualizado");
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "No se pudo guardar el perfil");
+    } finally {
+      setSavingProfile(false);
     }
   };
 
@@ -88,6 +145,9 @@ export function AccountPage() {
     reader.readAsText(file);
   };
 
+  const courseLabel = (id: string | undefined) =>
+    COURSE_TRACK_OPTIONS.find((c) => c.id === id)?.label || id || "PAES M1";
+
   return (
     <div className="mx-auto max-w-2xl space-y-6">
       <header className="space-y-1">
@@ -96,8 +156,8 @@ export function AccountPage() {
         </h1>
         <p className="text-[15px] text-[var(--text-muted)]">
           {user
-            ? "Tu avance se sincroniza con tu cuenta."
-            : "Tu avance se guarda en este dispositivo."}
+            ? "Tu avance se sincroniza automáticamente con tu cuenta."
+            : "Tu avance se guarda en este dispositivo hasta que inicies sesión."}
         </p>
       </header>
 
@@ -129,12 +189,36 @@ export function AccountPage() {
         </div>
       </section>
 
+      {/* Acceso directo a Administración cuando la cuenta es admin/teacher */}
+      {user && isAdmin && (
+        <section className="card-surface flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="min-w-0 space-y-1">
+            <h2 className="font-display text-[17.5px] font-bold text-[var(--text-primary)]">
+              Panel de Administración
+            </h2>
+            <p className="text-[14px] leading-[1.55] text-[var(--text-muted)]">
+              Gestiona alumnos, cohortes, clases con vista previa KaTeX y el banco de ejercicios.
+            </p>
+          </div>
+          <Link to="/admin" className="btn-primary shrink-0 self-start sm:self-center">
+            <SlidersHorizontal size={16} strokeWidth={1.75} />
+            Abrir panel
+          </Link>
+        </section>
+      )}
+
       {user ? (
-        <section className="card-surface space-y-4 p-5">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="min-w-0">
-              <p className="truncate text-[16px] font-semibold text-[var(--text-primary)]">{user.displayName}</p>
+        <section className="card-surface space-y-5 p-5">
+          <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
+            <div className="min-w-0 space-y-0.5">
+              <p className="truncate text-[16px] font-semibold text-[var(--text-primary)]">
+                {user.displayName}
+              </p>
               <p className="break-all text-[14px] text-[var(--text-muted)]">{user.email}</p>
+              <p className="font-mono-tabular text-[12.5px] text-[var(--text-muted)]">
+                {courseLabel(user.courseLevel || user.preferredTrack)}
+                {user.cohortCode ? ` · Cohorte ${user.cohortCode}` : ""}
+              </p>
             </div>
             <span className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--sem-tip)]">
               <Cloud size={15} strokeWidth={1.75} />
@@ -142,44 +226,129 @@ export function AccountPage() {
             </span>
           </div>
 
-          {syncMessage && (
-            <p className="text-[13.5px] text-[var(--text-muted)]">{syncMessage}</p>
-          )}
-          {lastSyncAt && (
-            <p className="text-[12.5px] text-[var(--text-muted)]">
-              Última sincronización: {new Date(lastSyncAt).toLocaleTimeString("es-CL")}
-            </p>
-          )}
+          {/* Edición de perfil: nombre, curso y cohorte */}
+          <form onSubmit={handleSaveProfile} className="space-y-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="sm:col-span-2">
+                <label
+                  htmlFor="prof-name"
+                  className="mb-1 block text-[13.5px] font-medium text-[var(--text-primary)]"
+                >
+                  Nombre
+                </label>
+                <input
+                  id="prof-name"
+                  type="text"
+                  required
+                  value={profileName}
+                  onChange={(e) => setProfileName(e.target.value)}
+                  className="h-11 w-full rounded-[12px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3.5 text-[16px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-cta)]/35"
+                />
+              </div>
 
-          <div className="flex flex-wrap gap-2.5 pt-1">
-            <button
-              type="button"
-              onClick={async () => {
-                const ok = await syncNow();
-                if (ok) toast.success("Progreso sincronizado");
-                else toast.error("No pudimos sincronizar ahora");
-              }}
-              disabled={syncing}
-              className="btn-primary"
-            >
-              <RefreshCw size={15} strokeWidth={1.75} className={syncing ? "animate-spin" : ""} />
-              {syncing ? "Sincronizando..." : "Sincronizar"}
-            </button>
-            <button
-              type="button"
-              onClick={async () => {
-                await logout();
-                toast("Sesión cerrada");
-              }}
-              className="btn-secondary"
-            >
-              <LogOut size={15} strokeWidth={1.75} />
-              Cerrar sesión
-            </button>
-          </div>
+              <div>
+                <label
+                  htmlFor="prof-course"
+                  className="mb-1 block text-[13.5px] font-medium text-[var(--text-primary)]"
+                >
+                  Curso principal
+                </label>
+                <select
+                  id="prof-course"
+                  value={profileCourse}
+                  onChange={(e) => setProfileCourse(e.target.value)}
+                  className="h-11 w-full rounded-[12px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3 text-[16px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-cta)]/35"
+                >
+                  {COURSE_TRACK_OPTIONS.map((opt) => (
+                    <option key={opt.id} value={opt.id}>
+                      {opt.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="prof-cohort"
+                  className="mb-1 block text-[13.5px] font-medium text-[var(--text-primary)]"
+                >
+                  Código de grupo / cohorte (opcional)
+                </label>
+                <input
+                  id="prof-cohort"
+                  type="text"
+                  value={profileCohort}
+                  onChange={(e) => setProfileCohort(e.target.value)}
+                  placeholder="Ej: 4MA-2027"
+                  className="h-11 w-full rounded-[12px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3.5 font-mono-tabular text-[16px] text-[var(--text-primary)] placeholder:font-sans placeholder:text-[var(--text-muted)] focus:border-[var(--accent-cta)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-cta)]/35"
+                />
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5 pt-1">
+              <button
+                type="submit"
+                disabled={savingProfile}
+                className="btn-secondary"
+              >
+                <Check size={15} strokeWidth={2} />
+                {savingProfile ? "Guardando..." : "Guardar perfil"}
+              </button>
+              <button
+                type="button"
+                onClick={async () => {
+                  const ok = await syncNow();
+                  if (ok) toast.success("Progreso sincronizado");
+                  else toast.error("No pudimos sincronizar ahora");
+                }}
+                disabled={syncing}
+                className={clsx(isAdmin ? "btn-secondary" : "btn-primary")}
+              >
+                <RefreshCw
+                  size={15}
+                  strokeWidth={1.75}
+                  className={syncing ? "animate-spin" : ""}
+                />
+                {syncing ? "Sincronizando..." : "Sincronizar"}
+              </button>
+              <button
+                type="button"
+                onClick={async () => {
+                  await logout();
+                  toast("Sesión cerrada");
+                }}
+                className="btn-secondary"
+              >
+                <LogOut size={15} strokeWidth={1.75} />
+                Cerrar sesión
+              </button>
+            </div>
+          </form>
+
+          {(syncMessage || lastSyncAt) && (
+            <div className="space-y-0.5 border-t border-[var(--border-subtle)] pt-3">
+              {syncMessage && (
+                <p className="text-[13.5px] text-[var(--text-muted)]">{syncMessage}</p>
+              )}
+              {lastSyncAt && (
+                <p className="text-[12.5px] text-[var(--text-muted)]">
+                  Última sincronización: {new Date(lastSyncAt).toLocaleTimeString("es-CL")}
+                </p>
+              )}
+            </div>
+          )}
         </section>
       ) : apiConfigured ? (
         <section className="card-surface space-y-4 p-5">
+          {syncMessage && (
+            <p
+              role="alert"
+              className="rounded-[12px] border border-[var(--sem-alert-border)] bg-[var(--sem-alert-bg)] px-3.5 py-2.5 text-[14px] text-[var(--sem-alert)]"
+            >
+              {syncMessage}
+            </p>
+          )}
+
           <div className="flex gap-2 border-b border-[var(--border-subtle)] pb-3">
             <button
               type="button"
@@ -217,24 +386,73 @@ export function AccountPage() {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             {authMode === "register" && (
-              <div>
-                <label htmlFor="acc-name" className="mb-1 block text-[14px] font-medium text-[var(--text-primary)]">
-                  Nombre
-                </label>
-                <input
-                  id="acc-name"
-                  type="text"
-                  required
-                  value={displayName}
-                  onChange={(e) => setDisplayName(e.target.value)}
-                  autoComplete="name"
-                  className="h-11 w-full rounded-[12px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3.5 text-[16px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-cta)]/35"
-                />
-              </div>
+              <>
+                <div>
+                  <label
+                    htmlFor="acc-name"
+                    className="mb-1 block text-[14px] font-medium text-[var(--text-primary)]"
+                  >
+                    Nombre
+                  </label>
+                  <input
+                    id="acc-name"
+                    type="text"
+                    required
+                    value={displayName}
+                    onChange={(e) => setDisplayName(e.target.value)}
+                    autoComplete="name"
+                    className="h-11 w-full rounded-[12px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3.5 text-[16px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-cta)]/35"
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label
+                      htmlFor="acc-course"
+                      className="mb-1 block text-[14px] font-medium text-[var(--text-primary)]"
+                    >
+                      Curso
+                    </label>
+                    <select
+                      id="acc-course"
+                      value={courseLevel}
+                      onChange={(e) => setCourseLevel(e.target.value)}
+                      className="h-11 w-full rounded-[12px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3 text-[16px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-cta)]/35"
+                    >
+                      {COURSE_TRACK_OPTIONS.map((opt) => (
+                        <option key={opt.id} value={opt.id}>
+                          {opt.label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="acc-cohort"
+                      className="mb-1 block text-[14px] font-medium text-[var(--text-primary)]"
+                    >
+                      Código de grupo / cohorte{" "}
+                      <span className="font-normal text-[var(--text-muted)]">(opcional)</span>
+                    </label>
+                    <input
+                      id="acc-cohort"
+                      type="text"
+                      value={cohortCode}
+                      onChange={(e) => setCohortCode(e.target.value)}
+                      placeholder="Ej: 4MA-2027"
+                      className="h-11 w-full rounded-[12px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3.5 font-mono-tabular text-[16px] text-[var(--text-primary)] placeholder:font-sans placeholder:text-[var(--text-muted)] focus:border-[var(--accent-cta)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-cta)]/35"
+                    />
+                  </div>
+                </div>
+              </>
             )}
 
             <div>
-              <label htmlFor="acc-email" className="mb-1 block text-[14px] font-medium text-[var(--text-primary)]">
+              <label
+                htmlFor="acc-email"
+                className="mb-1 block text-[14px] font-medium text-[var(--text-primary)]"
+              >
                 Correo
               </label>
               <input
@@ -250,7 +468,10 @@ export function AccountPage() {
             </div>
 
             <div>
-              <label htmlFor="acc-password" className="mb-1 block text-[14px] font-medium text-[var(--text-primary)]">
+              <label
+                htmlFor="acc-password"
+                className="mb-1 block text-[14px] font-medium text-[var(--text-primary)]"
+              >
                 Contraseña
               </label>
               <input
@@ -288,10 +509,14 @@ export function AccountPage() {
       {/* Respaldo local */}
       <section className="card-surface space-y-3 p-5">
         <h2 className="text-[14px] font-semibold text-[var(--text-primary)]">
-          Copia de seguridad
+          Copia de seguridad local
         </h2>
         <div className="flex flex-wrap gap-2">
-          <button type="button" onClick={handleExport} className="btn-secondary !h-11 text-[13.5px] md:!h-9">
+          <button
+            type="button"
+            onClick={handleExport}
+            className="btn-secondary !h-11 text-[13.5px] md:!h-9"
+          >
             <Download size={15} strokeWidth={1.75} />
             Descargar copia
           </button>

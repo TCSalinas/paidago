@@ -1,7 +1,7 @@
 export type TrackId = "1m" | "2m" | "3m" | "4m" | "paes-m1" | "paes-m2";
 export type TrackCategory = "media" | "paes";
 export type AxisId = "numeros" | "algebra_funciones" | "geometria" | "probabilidad_estadistica";
-export type ModuleStatus = "published" | "in_progress" | "coming_soon";
+export type ModuleStatus = "published" | "in_progress" | "coming_soon" | "draft" | "hidden";
 export type ModuleKind = "module" | "simulacro" | "extra";
 
 export interface AxisInfo {
@@ -260,10 +260,17 @@ export interface StudyState {
   lastVisited: { moduleId: string; route: string; label: string; at: string } | null;
 }
 
+export type UserRole = "student" | "teacher" | "admin";
+
 export interface UserProfile {
   id: string;
   email: string;
   displayName: string;
-  role: "student" | "teacher";
+  role: UserRole;
   preferredTrack: string;
+  courseLevel?: string;
+  cohortCode?: string | null;
+  isActive?: boolean;
+  createdAt?: string;
+  lastLoginAt?: string | null;
 }

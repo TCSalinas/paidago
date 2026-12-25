@@ -6,6 +6,7 @@ import {
   Moon,
   RotateCcw,
   Search,
+  SlidersHorizontal,
   Sun,
   User,
 } from "lucide-react";
@@ -15,17 +16,18 @@ import { useApp } from "../lib/store";
 import { SearchModal } from "./SearchModal";
 
 export function AppShell({ children }: { children: ReactNode }) {
-  const { theme, toggleTheme, state } = useApp();
+  const { theme, toggleTheme, state, isAdmin } = useApp();
   const [searchOpen, setSearchOpen] = useState(false);
   const location = useLocation();
 
   const openErrorsCount = Object.values(state.errors).filter((e) => !e.resolved).length;
+  const isAdminRoute = location.pathname.startsWith("/admin");
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
   }, [location.pathname]);
 
-  const navItems = [
+  const studentNavItems = [
     { to: "/", label: "Inicio", icon: Compass, end: true },
     { to: "/ruta/paes-m1", label: "Rutas", icon: BookOpen, matchPrefix: "/ruta" },
     { to: "/progreso", label: "Progreso", icon: BarChart3 },
@@ -33,7 +35,14 @@ export function AppShell({ children }: { children: ReactNode }) {
     { to: "/cuenta", label: "Cuenta", icon: User },
   ];
 
-  const isNavActive = (item: (typeof navItems)[number]) =>
+  const desktopNavItems = isAdmin
+    ? [
+        ...studentNavItems,
+        { to: "/admin", label: "Admin", icon: SlidersHorizontal, matchPrefix: "/admin" },
+      ]
+    : studentNavItems;
+
+  const isNavActive = (item: (typeof desktopNavItems)[number]) =>
     item.matchPrefix
       ? location.pathname.startsWith(item.matchPrefix)
       : item.end
@@ -69,7 +78,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <span className="mx-1 h-4 w-px bg-[var(--border-subtle)]" aria-hidden="true" />
 
           <nav aria-label="Navegación principal" className="flex items-center gap-0.5">
-            {navItems.map((item) => {
+            {desktopNavItems.map((item) => {
               const active = isNavActive(item);
               return (
                 <Link
@@ -147,6 +156,22 @@ export function AppShell({ children }: { children: ReactNode }) {
         </Link>
 
         <div className="flex items-center gap-2">
+          {isAdmin && (
+            <Link
+              to="/admin"
+              aria-label="Panel de administración"
+              aria-current={isAdminRoute ? "page" : undefined}
+              className={clsx(
+                "glass-capsule pressable inline-flex h-11 items-center gap-1.5 rounded-full px-3.5 text-[13px] font-semibold",
+                isAdminRoute
+                  ? "border-[var(--text-primary)] !bg-[var(--text-primary)] text-[var(--bg-canvas)]"
+                  : "text-[var(--text-primary)]",
+              )}
+            >
+              <SlidersHorizontal size={16} strokeWidth={1.75} />
+              <span>Admin</span>
+            </Link>
+          )}
           <button
             type="button"
             onClick={() => setSearchOpen(true)}
@@ -172,7 +197,10 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       <main
         id="main-content"
-        className="mx-auto w-full max-w-[1040px] flex-1 px-4 pb-[calc(6.75rem+env(safe-area-inset-bottom,0px))] pt-4 sm:px-6 md:pb-16 md:pt-8"
+        className={clsx(
+          "mx-auto w-full flex-1 px-4 pb-[calc(6.75rem+env(safe-area-inset-bottom,0px))] pt-4 sm:px-6 md:pb-16 md:pt-8",
+          isAdminRoute ? "max-w-[1160px]" : "max-w-[1040px]",
+        )}
       >
         {children}
       </main>
@@ -189,13 +217,13 @@ export function AppShell({ children }: { children: ReactNode }) {
         className="pointer-events-none fixed inset-x-0 bottom-0 z-20 h-24 bg-gradient-to-t from-[var(--bg-canvas)] via-[var(--bg-canvas)]/85 to-transparent md:hidden"
       />
 
-      {/* Móvil: dock flotante translúcido */}
+      {/* Móvil: dock flotante translúcido (5 íconos intactos) */}
       <nav
         aria-label="Navegación móvil"
         className="glass-capsule fixed inset-x-3 bottom-[max(10px,env(safe-area-inset-bottom,0px))] z-30 rounded-[24px] px-1.5 py-1 md:hidden"
       >
         <div className="grid grid-cols-5 gap-0.5">
-          {navItems.map((item) => {
+          {studentNavItems.map((item) => {
             const Icon = item.icon;
             const customActive = item.matchPrefix
               ? location.pathname.startsWith(item.matchPrefix)

@@ -8,6 +8,7 @@ import {
   ClipboardList,
   Download,
   List,
+  PenLine,
   X,
 } from "lucide-react";
 import { motion, useScroll, useSpring } from "motion/react";
@@ -27,7 +28,7 @@ import type { ModuleDetail } from "../types/content";
 export function LessonPage() {
   const { moduleId } = useParams<{ moduleId: string }>();
   const navigate = useNavigate();
-  const { manifest, getModuleMeta, state, markLessonCompleted, toggleBookmark, setLastVisited } = useApp();
+  const { manifest, getModuleMeta, state, isAdmin, markLessonCompleted, toggleBookmark, setLastVisited } = useApp();
   const [mod, setMod] = useState<ModuleDetail | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -102,9 +103,17 @@ export function LessonPage() {
         <p className="mt-1.5 text-[14.5px] text-[var(--text-muted)]">
           {error || "Este módulo aún no tiene clase escrita."}
         </p>
-        <Link to={mod?.practice ? `/practica/${mod.id}` : "/"} className="btn-primary mt-5 inline-flex">
-          {mod?.practice ? "Ir a los ejercicios" : "Volver al inicio"}
-        </Link>
+        <div className="mt-5 flex flex-wrap justify-center gap-2.5">
+          <Link to={mod?.practice ? `/practica/${mod.id}` : "/"} className="btn-primary inline-flex">
+            {mod?.practice ? "Ir a los ejercicios" : "Volver al inicio"}
+          </Link>
+          {isAdmin && moduleId && (
+            <Link to={`/admin/clases/${moduleId}`} className="btn-secondary inline-flex">
+              <PenLine size={15} strokeWidth={1.75} />
+              Editar clase
+            </Link>
+          )}
+        </div>
       </div>
     );
   }
@@ -139,6 +148,15 @@ export function LessonPage() {
 
   const headerActions = (
     <>
+      {isAdmin && (
+        <Link
+          to={`/admin/clases/${mod.id}`}
+          className="pressable inline-flex h-11 items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 text-[13px] font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] md:h-9"
+        >
+          <PenLine size={14} strokeWidth={1.75} />
+          <span>Editar clase</span>
+        </Link>
+      )}
       <button
         type="button"
         onClick={() => {
