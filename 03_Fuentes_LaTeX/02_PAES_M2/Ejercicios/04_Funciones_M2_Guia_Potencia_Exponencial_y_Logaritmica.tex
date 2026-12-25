@@ -180,27 +180,27 @@ $M$ (g) & $100$ & $50$ & $25$ & $12{,}5$ \\
     \item $0{,}8\,\%$
 \end{opcionescols}
 
-\preguntaMdos{15}{PAES M2 Regular 2026 (Adaptada) \textbar\ Representar} En la figura se representa la gráfica de $f(x) = a\cdot b^{x-2}$ (con $a, b > 0$), la cual pasa por $(2, 4)$ y $(3, 12)$. ¿Cuál expresión representa a $f(x + 1)$?
+\preguntaMdos{15}{Original isomórfico Paidago \textbar\ FG-MATE-3M-OAC-03 \textbar\ Representar} En la figura se representa la gráfica de $g(x) = a\cdot b^{x-1}$ (con $a, b > 0$), la cual pasa por $(1, 5)$ y $(3, 20)$. ¿Cuál de las siguientes expresiones representa a $g(x - 1)$?
 \begin{center}
 \begin{tikzpicture}
 \begin{axis}[
     width=5.2cm, height=3.8cm,
-    axis lines=middle, xmin=0, xmax=3.6, ymin=0, ymax=14.5,
-    xtick={2,3}, ytick={4,12}, tick label style={font=\tiny}
+    axis lines=middle, xmin=0, xmax=3.6, ymin=0, ymax=23,
+    xtick={1,3}, ytick={5,20}, tick label style={font=\tiny}
 ]
-    \addplot[domain=0:3.15, samples=50, very thick, m2purple] {4*(3^(x-2))};
-    \fill[m2purple] (axis cs:2,4) circle (2pt);
-    \fill[m2purple] (axis cs:3,12) circle (2pt);
-    \draw[dashed, gray] (axis cs:2,0) -- (axis cs:2,4) -- (axis cs:0,4);
-    \draw[dashed, gray] (axis cs:3,0) -- (axis cs:3,12) -- (axis cs:0,12);
+    \addplot[domain=0:3.15, samples=50, very thick, m2purple] {5*(2^(x-1))};
+    \fill[m2purple] (axis cs:1,5) circle (2pt);
+    \fill[m2purple] (axis cs:3,20) circle (2pt);
+    \draw[dashed, gray] (axis cs:1,0) -- (axis cs:1,5) -- (axis cs:0,5);
+    \draw[dashed, gray] (axis cs:3,0) -- (axis cs:3,20) -- (axis cs:0,20);
 \end{axis}
 \end{tikzpicture}
 \end{center}
 \begin{opcionescols}[4]
-    \item $4 \cdot 3^{x-1}$
-    \item $3 \cdot 4^{x-1}$
-    \item $4 \cdot 3^{x-3}$
-    \item $12 \cdot 3^x$
+    \item $5 \cdot 2^x$
+    \item $2 \cdot 5^{x-2}$
+    \item $5 \cdot 4^{x-2}$
+    \item $5 \cdot 2^{x-2}$
 \end{opcionescols}
 
 \preguntaMdos{16}{Propuesto \textbar\ Argumentar} ¿Cuál es la asíntota vertical de la función $f(x) = \log(2x - 6)$?

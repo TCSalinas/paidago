@@ -13,7 +13,7 @@
 \begin{tabular}{ccccccccc}
 \toprule
 \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} \\
-\color{m2purple}\textbf{A} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{A} \\
+\color{m2purple}\textbf{B} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{A} \\
 \midrule
 \textbf{10} & \textbf{11} & \textbf{12} & \textbf{13} & \textbf{14} & \textbf{15} & \textbf{16} & \textbf{17} & -- \\
 \color{m2purple}\textbf{C} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{A} & -- \\
@@ -23,12 +23,18 @@
 
 \seccionMdos{Resoluciones Paso a Paso}
 
-\begin{solucionMdos}{1}{A}
-\metadatosol{Modelar}{PAES M2 Regular 2026 (P49)}
-Con $n = 10$, $k = 6$ y $p = \frac{1}{2}$, aplicamos la fórmula binomial:
+\begin{solucionMdos}{1}{B}
+\metadatosol{Modelar}{Original isomórfico Paidago (FG-MATE-4M-OAC-02)}
+Con $n = 12$ ensayos independientes, $k = 5$ aciertos, $p = \frac{1}{4}$ y $1 - p = \frac{3}{4}$ ($n - k = 7$ errores), aplicamos la fórmula binomial:
 \[
-    P(X = 6) = \binom{10}{6}\left(\frac{1}{2}\right)^6\left(\frac{1}{2}\right)^{10 - 6} = \mathbf{\binom{10}{6}\left(\frac{1}{2}\right)^6\left(\frac{1}{2}\right)^4}.
+    P(X = 5) = \binom{12}{5}\left(\frac{1}{4}\right)^5\left(\frac{3}{4}\right)^{12 - 5} = \mathbf{\binom{12}{5}\left(\frac{1}{4}\right)^5\left(\frac{3}{4}\right)^7}.
 \]
+\textbf{Análisis de distractores:}
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{A):} omite el coeficiente binomial $\binom{12}{5}$, que cuenta en qué posiciones ocurren los $5$ aciertos.
+    \item \textbf{C):} intercambia las probabilidades de éxito ($\frac{1}{4}$) y fracaso ($\frac{3}{4}$), calculando $P(X = 7)$.
+    \item \textbf{D):} usa $n = 12$ como exponente de éxito en vez de $k = 5$ (los exponentes deben sumar $n = 12$).
+\end{itemize}
 \end{solucionMdos}
 
 \begin{solucionMdos}{2}{C}
@@ -57,9 +63,15 @@ A lo más $1$ defectuoso significa $X = 0$ o $X = 1$ en $B(3,\; 0{,}2)$:
 \]
 \end{solucionMdos}
 
-\begin{solucionMdos}{6}{A}
-\metadatosol{Representar}{PAES M2 Regular 2026 (P50)}
-Como ambas comparten la misma desviación estándar $\theta$, las dos campanas tienen exactamente la misma forma, ancho y altura máxima. Al cambiar la media de $\mu$ a $\mu + 0{,}3$, la curva $g$ solo se traslada hacia la derecha, correspondiente a la opción \textbf{A}.
+\begin{solucionMdos}{6}{C}
+\metadatosol{Representar}{Original isomórfico Paidago (FG-MATE-4M-OAC-02)}
+Al conservar la misma desviación estándar $\sigma$, ambas campanas tienen exactamente la misma forma, ancho y altura máxima. Como la media de $g$ es $\mu - 0{,}7 < \mu$, la curva segmentada $g$ es simplemente la curva sólida $f$ trasladada hacia la \textbf{izquierda}, tal como muestra la opción \textbf{C}.
+\textbf{Análisis de distractores:}
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{A):} deja ambas centradas en $\mu$ y adelgaza $g$ (confunde restar a la media con achicar $\sigma$).
+    \item \textbf{B):} traslada $g$ hacia la derecha de $f$ (invierte el signo del desplazamiento o intercambia $f$ y $g$).
+    \item \textbf{D):} traslada hacia la izquierda, pero además aplana y ensancha $g$ como si $\sigma$ hubiera aumentado.
+\end{itemize}
 \end{solucionMdos}
 
 \begin{solucionMdos}{7}{C}

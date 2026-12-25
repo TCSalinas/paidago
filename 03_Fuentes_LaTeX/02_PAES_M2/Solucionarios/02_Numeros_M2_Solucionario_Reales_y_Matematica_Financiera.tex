@@ -16,7 +16,7 @@
 \color{m2purple}\textbf{C} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{B} \\
 \midrule
 \textbf{10} & \textbf{11} & \textbf{12} & \textbf{13} & \textbf{14} & \textbf{15} & \textbf{16} & \textbf{17} & \textbf{18} \\
-\color{m2purple}\textbf{B} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{C} \\
+\color{m2purple}\textbf{B} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{C} \\
 \midrule
 \textbf{19} & -- & -- & -- & -- & -- & -- & -- & -- \\
 \color{m2purple}\textbf{A} & -- & -- & -- & -- & -- & -- & -- & -- \\
@@ -111,9 +111,20 @@ Depreciar $20\,\%$ anual equivale a retener el $80\,\%$ cada año: $1 - 0{,}20 =
 La tasa es semestral ($5\,\%$), por lo que $3$ años equivalen a $t = 3 \cdot 2 = 6$ semestres: $\mathbf{\$200.000 \cdot (1{,}05)^6}$.
 \end{solucionMdos}
 
-\begin{solucionMdos}{13}{C}
-\metadatosol{Modelar}{PAES M2 Regular 2026 (P14)}
-En $1$ año ($12$ meses): el interés ganado en $P$ es $M(1{,}005)^{12} - M$, y en $Q$ es $M(1{,}05)^1 - M$. Al restarlos, $-M$ se cancela y queda $\mathbf{M(1{,}005^{12} - 1{,}05)}$.
+\begin{solucionMdos}{13}{B}
+\metadatosol{Modelar}{Original isomórfico Paidago (MA2M OA 06)}
+En $1$ año hay $4$ trimestres, así que el factor de capitalización de $R$ es $(1 + 0{,}02)^4 = 1{,}02^4$ y el de $S$ es $1 + 0{,}07 = 1{,}07$. El interés ganado (monto final menos capital inicial) es:
+\begin{align*}
+    I_R &= K \cdot 1{,}02^4 - K, \qquad I_S = K \cdot 1{,}07 - K \\
+    I_R - I_S &= \bigl(K \cdot 1{,}02^4 - K\bigr) - \bigl(K \cdot 1{,}07 - K\bigr) = \mathbf{\$K \cdot (1{,}02^4 - 1{,}07)}.
+\end{align*}
+Nota que $1{,}02^4 = 1{,}08243216 > 1{,}07$, por lo que $R$ sí supera a $S$.
+\textbf{Análisis de distractores:}
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{A) $\$K \cdot (0{,}02^4 - 0{,}07)$:} eleva la tasa $0{,}02$ en lugar del factor de crecimiento $1 + 0{,}02 = 1{,}02$.
+    \item \textbf{C) $\$K \cdot (1{,}02 - 1{,}07)^4$:} resta las bases antes de aplicar el exponente $4$, ignorando la jerarquía de operaciones.
+    \item \textbf{D) $\$K \cdot (0{,}2^4 - 0{,}7)$:} escribe mal los porcentajes ($2\,\% = 0{,}02$, no $0{,}2$; $7\,\% = 0{,}07$, no $0{,}7$) y además omite el $1$ en el factor.
+\end{itemize}
 \end{solucionMdos}
 
 \begin{solucionMdos}{14}{B}
@@ -134,13 +145,15 @@ Calculamos sueldo imponible, descuento total y sueldo líquido:
 \end{align*}
 \end{solucionMdos}
 
-\begin{solucionMdos}{16}{A}
-\metadatosol{Argumentar}{PAES M2 Regular 2026 (P51)}
+\begin{solucionMdos}{16}{B}
+\metadatosol{Argumentar}{Original isomórfico Paidago (MA2M OA 01)}
+Como $m$ y $n$ son irracionales, ninguno vale $0$ (pues $0 \in \Q$), así que $\frac{m}{n}$ siempre está bien definido.
 \begin{itemize}[leftmargin=1.4em]
-    \item \textbf{(1) por sí sola:} De $p^2 = q^2$ y $p \neq q$, necesariamente $p = -q$. Entonces $p + q = 0 \implies (p + q)^2 = 0 \in \Q$. \textbf{Suficiente.}
-    \item \textbf{(2) por sí sola:} Si $p = \sqrt{2}$ y $q = \sqrt{3}$, $(p+q)^2 = 5 + 2\sqrt{6} \notin \Q$, mientras que si $q = -\sqrt{2}$ da $0 \in \Q$. \textbf{Insuficiente.}
+    \item \textbf{(1) por sí sola:} Si $m = 2\sqrt{2}$ y $n = \sqrt{2}$ (ambos irracionales, $m \neq -n$), se cumple $m^2 = 8 \in \Q$, $n^2 = 2 \in \Q$ y $\frac{m}{n} = 2 \in \Q$. En cambio, si $m = \sqrt{2}$ y $n = \sqrt{3}$, también $m^2 = 2 \in \Q$ y $n^2 = 3 \in \Q$, pero $\frac{m}{n} = \frac{\sqrt{6}}{3} \notin \Q$. \textbf{Insuficiente.}
+    \item \textbf{(2) por sí sola:} De $m^2 = n^2$ se obtiene $m^2 - n^2 = (m - n)(m + n) = 0$. Como el enunciado garantiza $m \neq -n$ ($m + n \neq 0$), necesariamente $m = n$. Luego $\frac{m}{n} = \frac{n}{n} = 1 \in \Q$. \textbf{Suficiente.}
 \end{itemize}
-\textbf{Conclusión:} \textbf{(1) por sí sola}.
+\textbf{Análisis de distractores:} A) no prueba un contraejemplo con dos raíces distintas ($\sqrt{2}$ y $\sqrt{3}$); C) y E) no factorizan $m^2 = n^2$ usando $m \neq -n$; D) supone que ambas condiciones aseguran un cociente racional.\\
+\textbf{Conclusión:} \textbf{(2) por sí sola}.
 \end{solucionMdos}
 
 \begin{solucionMdos}{17}{C}

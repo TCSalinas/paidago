@@ -16,7 +16,7 @@
 \color{m2purple}\textbf{B} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{D} \\
 \midrule
 \textbf{10} & \textbf{11} & \textbf{12} & \textbf{13} & \textbf{14} & \textbf{15} & \textbf{16} & \textbf{17} & \textbf{18} \\
-\color{m2purple}\textbf{C} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{D} \\
+\color{m2purple}\textbf{C} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{D} \\
 \midrule
 \textbf{19} & -- & -- & -- & -- & -- & -- & -- & -- \\
 \color{m2purple}\textbf{B} & -- & -- & -- & -- & -- & -- & -- & -- \\
@@ -122,13 +122,20 @@ Como $2 = \frac{10}{5}$, usamos el complemento a base $10$:
 \]
 \end{solucionMdos}
 
-\begin{solucionMdos}{13}{A}
-\metadatosol{Modelar}{PAES M2 Regular 2026 (P31)}
-A los $p$ metros se cumple $I(p) = \frac{1}{5}I_0$. Simplificamos $I_0$ y aplicamos $\log_2$:
+\begin{solucionMdos}{13}{C}
+\metadatosol{Modelar}{Original isomórfico Paidago (MA2M OA 02)}
+Al cabo de $h$ horas se cumple $C(h) = \frac{1}{4}C_0$. Simplificamos $C_0$ (positivo), escribimos $0{,}2 = \frac{1}{5}$ y aplicamos $\log_3$ en ambos lados:
 \begin{align*}
-    2^{-0{,}1p} &= \frac{1}{5} \\
-    -\frac{1}{10}p &= \log_2\!\left(\frac{1}{5}\right) \implies \mathbf{p = -10\log_2\!\left(\frac{1}{5}\right)}.
+    C_0 \cdot 3^{-0{,}2h} &= \frac{1}{4}C_0 \implies 3^{-\frac{1}{5}h} = \frac{1}{4} \\
+    -\frac{1}{5}h &= \log_3\!\left(\frac{1}{4}\right) \implies \mathbf{h = -5\log_3\!\left(\frac{1}{4}\right)}.
 \end{align*}
+Como $\log_3\!\left(\frac{1}{4}\right) < 0$, el signo menos hace que $h > 0$ (equivale a $5\log_3(4) \approx 6{,}31$ horas).
+\textbf{Análisis de distractores:}
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{A) $-5\log_3(4)$:} escribe $4$ en lugar de $\frac{1}{4}$, obteniendo un tiempo negativo ($-6{,}31$ h).
+    \item \textbf{B) $-5\log_3\!\left(\frac{3}{4}\right)$:} confunde «se reduce a la cuarta parte» con «disminuye en una cuarta parte» (lo que dejaría $\frac{3}{4}$).
+    \item \textbf{D) $-5\log_3\!\left(\frac{4}{3}\right)$:} comete el error anterior y además invierte la fracción, dando un valor negativo.
+\end{itemize}
 \end{solucionMdos}
 
 \begin{solucionMdos}{14}{D}

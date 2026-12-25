@@ -71,7 +71,7 @@ Se aplica cuando repites un ensayo \textbf{independiente} exactamente $\mathbf{n
 \begin{minipage}[t]{0.37\textwidth}
 \vspace{0pt}
 \begin{center}
-\textbf{\scriptsize Tabla Oficial DEMRE ($Z \sim N(0,1)$)}\\[3pt]
+\textbf{\scriptsize Tabla de Referencia ($Z \sim N(0,1)$)}\\[3pt]
 \scriptsize
 \begin{tabular}{cc}
 \toprule
@@ -95,7 +95,7 @@ $2{,}58$ & $0{,}995$ \\
 \end{definicion}
 
 \newpage
-\begin{atajo}[Los 3 Movimientos Clave con la Tabla Oficial DEMRE]
+\begin{atajo}[Los 3 Movimientos Clave con la Tabla Normal Estándar]
 \begin{enumerate}[leftmargin=1.4em]
     \item \textbf{Cola derecha $P(Z > z)$:} $1 - P(Z \le z)$ (la tabla siempre acumula desde $-\infty$ hasta $z$).
     \item \textbf{Valor negativo $P(Z \le -z)$:} Por simetría es igual a la cola derecha de $+z$, es decir $\mathbf{1 - P(Z \le z)}$.
@@ -103,14 +103,14 @@ $2{,}58$ & $0{,}995$ \\
 \end{enumerate}
 \end{atajo}
 
-\begin{ejemplo}{1. Binomial PAES M2, estandarización y despeje inverso desde percentil}
+\begin{ejemplo}{1. Binomial original isomórfico, estandarización y despeje inverso desde percentil}
 \begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
-    \item \textbf{Modelo Binomial:} Se responde al azar una prueba de $10$ preguntas Verdadero/Falso ($p = \frac{1}{2}$). ¿Probabilidad de acertar exactamente $6$?
+    \item \textbf{Modelo Binomial (Original isomórfico Paidago):} En un ensayo de selección múltiple de $4$ alternativas por pregunta ($p = \frac{1}{4}$), se responden al azar $12$ preguntas independientes. ¿Cuál es la probabilidad de acertar exactamente $5$?
     \[
-        \mathbf{P(X = 6) = \binom{10}{6}\left(\frac{1}{2}\right)^6\left(\frac{1}{2}\right)^4}.
+        \mathbf{P(X = 5) = \binom{12}{5}\left(\frac{1}{4}\right)^5\left(\frac{3}{4}\right)^7}.
     \]
 
-    \item \textbf{Cola negativa en tabla DEMRE:} Si $X \sim N(500,\; 100)$, calcula $P(X \le 372)$.
+    \item \textbf{Cola negativa en tabla normal estándar:} Si $X \sim N(500,\; 100)$, calcula $P(X \le 372)$.
     \begin{align*}
         z &= \frac{372 - 500}{100} = -1{,}28 \\
         P(Z \le -1{,}28) &= 1 - P(Z \le 1{,}28) = 1 - 0{,}900 = \mathbf{0{,}100}\;\;(10\,\%).

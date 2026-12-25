@@ -16,7 +16,7 @@
 \color{m2purple}\textbf{B} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{A} \\
 \midrule
 \textbf{10} & \textbf{11} & \textbf{12} & \textbf{13} & \textbf{14} & \textbf{15} & \textbf{16} & \textbf{17} & \textbf{18} \\
-\color{m2purple}\textbf{D} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{C} \\
+\color{m2purple}\textbf{D} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{C} \\
 \midrule
 \textbf{19} & \textbf{20} & -- & -- & -- & -- & -- & -- & -- \\
 \color{m2purple}\textbf{B} & \color{m2purple}\textbf{C} & -- & -- & -- & -- & -- & -- & -- \\
@@ -92,12 +92,18 @@ La condición restringe el universo a quienes aprobaron ($45 + 25 = 70$ personas
 Espacio muestral condicionado a par: $\{2, 4, 6\}$ ($3$ casos). El único número primo allí es el $2$ ($1$ caso favorable): $P = \mathbf{\frac{1}{3}}$.
 \end{solucionMdos}
 
-\begin{solucionMdos}{11}{D}
-\metadatosol{Resolver Problemas}{PAES M2 Regular 2026 (P47)}
-Hay $1.830$ conformes y $3.000 - 1.830 = 1.170$ no conformes. Sin reemplazo, tener \textbf{solo una} conforme ocurre en dos órdenes equiprobables (C--N o N--C):
+\begin{solucionMdos}{11}{C}
+\metadatosol{Resolver Problemas}{Original isomórfico Paidago (FG-MATE-3M-OAC-02)}
+Hay $1.620$ asistentes a favor (F) y $2.500 - 1.620 = 880$ en contra (C). Como se eligen dos personas \textbf{distintas} (sin reposición), «exactamente una a favor» puede ocurrir en dos órdenes excluyentes (F--C o C--F):
 \[
-    2 \cdot \left(\frac{1.830}{3.000} \cdot \frac{1.170}{2.999}\right) = \mathbf{\frac{3.660}{3.000} \cdot \frac{1.170}{2.999}}.
+    P = \frac{1.620}{2.500}\cdot\frac{880}{2.499} + \frac{880}{2.500}\cdot\frac{1.620}{2.499} = 2\cdot\frac{1.620}{2.500}\cdot\frac{880}{2.499} = \mathbf{\frac{3.240}{2.500}\cdot\frac{880}{2.499}}.
 \]
+\textbf{Análisis de distractores:}
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{A) $\frac{1.620}{2.500}\cdot\frac{880}{2.499}$:} considera un solo orden (F--C) y olvida sumar el caso C--F (falta el factor $2$).
+    \item \textbf{B) $\frac{1.620}{2.500}\cdot\frac{880}{2.500}$:} mantiene $2.500$ en el segundo denominador (con reposición) y además omite el factor $2$.
+    \item \textbf{D) $\frac{1.620}{2.500}$:} entrega solo la probabilidad de que una única persona votara a favor.
+\end{itemize}
 \end{solucionMdos}
 
 \begin{solucionMdos}{12}{C}
@@ -132,11 +138,13 @@ Calculamos primero la intersección y luego invertimos el condicionamiento:
 \end{solucionMdos}
 
 \begin{solucionMdos}{16}{B}
-\metadatosol{Argumentar}{PAES M2 Regular 2026 (P55)}
+\metadatosol{Argumentar}{Original isomórfico Paidago (FG-MATE-3M-OAC-02)}
+Como ninguno de los conjuntos es constante, ambos tienen desviación estándar positiva ($\sigma_P > 0$ y $\sigma_Q > 0$).
 \begin{itemize}[leftmargin=1.4em]
-    \item \textbf{(1) por sí sola:} Mayor varianza no implica mayor promedio ($\{1, 9\}$ tiene $\bar{x}=5$ y $\sigma^2=16$, mientras $\{10, 10\}$ tiene $\bar{x}=10$ y $\sigma^2=0$). \textbf{Insuficiente.}
-    \item \textbf{(2) por sí sola:} Como $B$ tiene datos positivos ($\bar{x}_B > 0$) y cada dato de $A$ es el triple del de $B$, entonces $\bar{x}_A = 3\bar{x}_B > \bar{x}_B$. \textbf{Suficiente.}
+    \item \textbf{(1) por sí sola:} Un mayor promedio no obliga a mayor dispersión. Contraejemplos: $P = \{98, 102\}$ ($\bar{x}_P = 100,\; \sigma_P = 2$) y $Q = \{0, 20\}$ ($\bar{x}_Q = 10,\; \sigma_Q = 10$) dan $\sigma_P < \sigma_Q$; en cambio $P = \{90, 110\}$ ($\bar{x}_P = 100,\; \sigma_P = 10$) y $Q = \{8, 12\}$ ($\bar{x}_Q = 10,\; \sigma_Q = 2$) dan $\sigma_P > \sigma_Q$. \textbf{Insuficiente.}
+    \item \textbf{(2) por sí sola:} Bajo $p_i = -2q_i + 15$, sumar $15$ no altera la dispersión y multiplicar por $-2$ escala la desviación estándar por $|-2| = 2$: $\sigma_P = 2\sigma_Q$. Como $\sigma_Q > 0$, se cumple estrictamente $\sigma_P = 2\sigma_Q > \sigma_Q$. \textbf{Suficiente.}
 \end{itemize}
+\textbf{Análisis de distractores:} A) confunde promedio con dispersión; C) y E) no aplican $\sigma_{aQ + b} = |a|\sigma_Q$ (creen que el signo negativo o el $+15$ impiden comparar); D) valida erróneamente (1).\\
 \textbf{Conclusión:} \textbf{(2) por sí sola}.
 \end{solucionMdos}
 

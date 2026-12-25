@@ -16,7 +16,7 @@
 \color{m2purple}\textbf{B} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{A} \\
 \midrule
 \textbf{10} & \textbf{11} & \textbf{12} & \textbf{13} & \textbf{14} & \textbf{15} & \textbf{16} & \textbf{17} & \textbf{18} \\
-\color{m2purple}\textbf{A} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{C} \\
+\color{m2purple}\textbf{A} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{B} & \color{m2purple}\textbf{D} & \color{m2purple}\textbf{C} & \color{m2purple}\textbf{A} & \color{m2purple}\textbf{C} \\
 \midrule
 \textbf{19} & -- & -- & -- & -- & -- & -- & -- & -- \\
 \color{m2purple}\textbf{B} & -- & -- & -- & -- & -- & -- & -- & -- \\
@@ -107,14 +107,20 @@ Evaluamos ambos puntos dados:
 El factor $0{,}8 = 1 - 0{,}20$ indica que retiene el $80\,\%$ anual, es decir, pierde un $\mathbf{20\,\%}$ cada año.
 \end{solucionMdos}
 
-\begin{solucionMdos}{15}{A}
-\metadatosol{Representar}{PAES M2 Regular 2026 (P30)}
-Hallamos $a$ y $b$ y luego evaluamos en $x + 1$:
+\begin{solucionMdos}{15}{D}
+\metadatosol{Representar}{Original isomórfico Paidago (FG-MATE-3M-OAC-03)}
+Usamos primero el punto $(1, 5)$ para hallar $a$, luego $(3, 20)$ para hallar $b > 0$ y finalmente evaluamos en $x - 1$:
 \begin{align*}
-    f(2) &= a\cdot b^0 = a = 4 \\
-    f(3) &= 4\cdot b^{3-2} = 12 \implies b = 3 \implies f(x) = 4\cdot 3^{x-2} \\
-    f(x + 1) &= 4\cdot 3^{(x + 1) - 2} = \mathbf{4\cdot 3^{x - 1}}.
+    g(1) &= a \cdot b^{1-1} = a = 5 \\
+    g(3) &= 5 \cdot b^{3-1} = 20 \implies b^2 = 4 \implies b = 2 \quad (b > 0) \\
+    g(x) &= 5 \cdot 2^{x-1} \implies g(x - 1) = 5 \cdot 2^{(x - 1) - 1} = \mathbf{5 \cdot 2^{x - 2}}.
 \end{align*}
+\textbf{Análisis de distractores:}
+\begin{itemize}[leftmargin=1.4em]
+    \item \textbf{A) $5 \cdot 2^x$:} suma $1$ al exponente en lugar de restarlo (calcula $g(x+1)$).
+    \item \textbf{B) $2 \cdot 5^{x-2}$:} intercambia el coeficiente inicial $a = 5$ con la base $b = 2$.
+    \item \textbf{C) $5 \cdot 4^{x-2}$:} olvida extraer la raíz cuadrada en $b^2 = 4$ y usa $b = 4$.
+\end{itemize}
 \end{solucionMdos}
 
 \begin{solucionMdos}{16}{C}
