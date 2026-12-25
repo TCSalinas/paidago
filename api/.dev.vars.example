@@ -1,8 +1,17 @@
 # Copia este archivo como api/.dev.vars para desarrollo local (NUNCA lo subas a git)
 JWT_SECRET=reemplazar-por-secreto-aleatorio-largo-de-al-menos-32-bytes
+
+# Opcional: clave estática para ingesta vía CLI local / Antigravity (header X-Ingest-Key)
+# INGEST_API_KEY=reemplazar-por-clave-de-ingesta-larga-y-aleatoria
+
+# Opcional: activa generación de ejercicios similares isomórficos e ingesta PDF/imagen con Gemini
+# GEMINI_API_KEY=reemplazar-por-api-key-de-google-ai-studio
+# GEMINI_MODEL=gemini-2.5-flash
+
 # Opcional: activa login con Google OAuth
 # GOOGLE_CLIENT_ID=
 # GOOGLE_CLIENT_SECRET=
+
 # Opcional: activa protección anti-bot Cloudflare Turnstile en registro/login
 # TURNSTILE_SITE_KEY=
 # TURNSTILE_SECRET_KEY=

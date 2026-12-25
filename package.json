@@ -18,6 +18,12 @@
     "typecheck:api": "npm --workspace=api run typecheck",
     "test:web": "npm --workspace=web run test",
     "test:api": "npm --workspace=api run test",
+    "test:scripts": "python3 -m unittest scripts/test_exercise_bank_cli.py",
+    "db:migrate:local": "npm --workspace=api run db:migrate:local",
+    "db:seed:generate": "python3 scripts/generate_d1_seed.py",
+    "db:seed:local": "python3 scripts/generate_d1_seed.py && npx --workspace=api wrangler d1 execute paidago-db --local --file=seed/seed_exercises.sql",
+    "dev:full": "npx --workspace=api wrangler dev --local --port 8787",
+    "deploy:cloudflare": "bash scripts/deploy_cloudflare.sh",
     "verify:all": "npm run hygiene:check && npm run content:validate && npm run typecheck:web && npm run typecheck:api && npm run build:web && npm run test:web && npm run test:api"
   },
   "engines": {

@@ -18,15 +18,19 @@ import type {
   UserProfile,
 } from "../types/content";
 import {
+  ApiClientError,
   apiRequest,
+  getAuthTokens,
+  isAdminUser,
   isApiConfigured,
   loadStoredTokens,
   saveStoredTokens,
+  subscribeAuthUpdates,
   type AuthResponse,
   type AuthTokens,
   type RemoteUserState,
 } from "./apiClient";
-import { loadManifest } from "./contentLoader";
+import { clearContentCache, loadManifest } from "./contentLoader";
 import {
   THEME_KEY,
   createEmptyState,
@@ -39,14 +43,31 @@ import {
 
 type Theme = "light" | "dark";
 
+export interface RegisterOptions {
+  preferredTrack?: string;
+  courseLevel?: string;
+  cohortCode?: string;
+  turnstileToken?: string;
+}
+
+export interface UpdateProfileInput {
+  displayName?: string;
+  preferredTrack?: string;
+  courseLevel?: string;
+  cohortCode?: string | null;
+}
+
 interface AppContextValue {
   manifest: Manifest | null;
   manifestLoading: boolean;
   manifestError: string | null;
+  refreshManifest: () => Promise<void>;
   state: StudyState;
   theme: Theme;
   toggleTheme: () => void;
   user: UserProfile | null;
+  isAdmin: boolean;
+  authLoading: boolean;
   apiConfigured: boolean;
   syncing: boolean;
   lastSyncAt: string | null;
@@ -57,8 +78,14 @@ interface AppContextValue {
   resolveError: (questionKey: string, resolved: boolean) => void;
   toggleBookmark: (item: BookmarkItem) => void;
   setLastVisited: (moduleId: string, route: string, label: string) => void;
-  register: (email: string, password: string, displayName: string, turnstileToken?: string) => Promise<void>;
+  register: (
+    email: string,
+    password: string,
+    displayName: string,
+    optionsOrTurnstile?: RegisterOptions | string,
+  ) => Promise<void>;
   login: (email: string, password: string, turnstileToken?: string) => Promise<void>;
+  updateProfile: (patch: UpdateProfileInput) => Promise<UserProfile>;
   logout: () => Promise<void>;
   syncNow: () => Promise<boolean>;
   importJsonBackup: (raw: string) => void;
@@ -66,6 +93,9 @@ interface AppContextValue {
 }
 
 const AppContext = createContext<AppContextValue | null>(null);
+
+const DISABLED_ACCOUNT_MSG =
+  "Tu cuenta fue desactivada. Consulta con tu profesor o administrador.";
 
 export function AppProvider({ children }: { children: ReactNode }) {
   const [manifest, setManifest] = useState<Manifest | null>(null);
@@ -79,13 +109,30 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const [tokens, setTokens] = useState<AuthTokens | null>(() => loadStoredTokens());
   const [user, setUser] = useState<UserProfile | null>(null);
+  const [authLoading, setAuthLoading] = useState<boolean>(() =>
+    Boolean(isApiConfigured() && loadStoredTokens()),
+  );
   const [syncing, setSyncing] = useState(false);
   const [lastSyncAt, setLastSyncAt] = useState<string | null>(null);
   const [syncMessage, setSyncMessage] = useState<string | null>(null);
 
   const apiConfigured = isApiConfigured();
+  const isAdmin = isAdminUser(user);
 
-  // Cargar manifest una vez
+  const refreshManifest = useCallback(async () => {
+    clearContentCache();
+    try {
+      const m = await loadManifest({ force: true });
+      setManifest(m);
+      setManifestError(null);
+    } catch (err) {
+      setManifestError(err instanceof Error ? err.message : "Error cargando el catálogo.");
+    } finally {
+      setManifestLoading(false);
+    }
+  }, []);
+
+  // Cargar manifest inicial
   useEffect(() => {
     let active = true;
     loadManifest()
@@ -104,6 +151,21 @@ export function AppProvider({ children }: { children: ReactNode }) {
     return () => {
       active = false;
     };
+  }, []);
+
+  // Suscribirse a rotaciones automáticas de token o revocaciones (ej. 403 ACCOUNT_DISABLED)
+  useEffect(() => {
+    return subscribeAuthUpdates((nextTokens, nextUser, reasonCode) => {
+      setTokens(nextTokens);
+      if (!nextTokens) {
+        setUser(null);
+        if (reasonCode === "ACCOUNT_DISABLED") {
+          setSyncMessage(DISABLED_ACCOUNT_MSG);
+        }
+      } else if (nextUser) {
+        setUser(nextUser);
+      }
+    });
   }, []);
 
   // Persistir estado local en cada cambio
@@ -129,34 +191,40 @@ export function AppProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
-  // Verificar sesión guardada al iniciar
+  // Verificar sesión guardada al iniciar (apiRequest ya gestiona refresh en 401)
   useEffect(() => {
-    if (!apiConfigured || !tokens) return;
+    if (!apiConfigured || !tokens) {
+      setAuthLoading(false);
+      return;
+    }
     let cancelled = false;
+    setAuthLoading(true);
     apiRequest<{ user: UserProfile }>("/api/auth/me", {}, tokens)
       .then((res) => {
-        if (!cancelled) setUser(res.user);
+        if (!cancelled) {
+          setUser(res.user);
+          const refreshed = getAuthTokens();
+          if (refreshed) setTokens(refreshed);
+        }
       })
-      .catch(async () => {
-        // Intentar refresh
-        try {
-          const ref = await apiRequest<AuthResponse>("/api/auth/refresh", {
-            method: "POST",
-            body: JSON.stringify({ refreshToken: tokens.refreshToken }),
-          });
-          if (!cancelled) {
-            const nextTokens = { accessToken: ref.accessToken, refreshToken: ref.refreshToken };
-            setTokens(nextTokens);
-            saveStoredTokens(nextTokens);
-            setUser(ref.user);
-          }
-        } catch {
-          if (!cancelled) {
-            setTokens(null);
-            saveStoredTokens(null);
-            setUser(null);
+      .catch((err) => {
+        if (cancelled) return;
+        const isDisabled =
+          err instanceof ApiClientError &&
+          (err.code === "ACCOUNT_DISABLED" || err.status === 403);
+        const isUnauthorized =
+          err instanceof ApiClientError && err.status === 401;
+        if (isDisabled || isUnauthorized || !getAuthTokens()) {
+          setTokens(null);
+          saveStoredTokens(null);
+          setUser(null);
+          if (isDisabled) {
+            setSyncMessage(DISABLED_ACCOUNT_MSG);
           }
         }
+      })
+      .finally(() => {
+        if (!cancelled) setAuthLoading(false);
       });
     return () => {
       cancelled = true;
@@ -180,8 +248,17 @@ export function AppProvider({ children }: { children: ReactNode }) {
         setState((prev) => mergeRemoteIntoState(prev, res.state));
         setLastSyncAt(new Date().toISOString());
         setSyncMessage("Progreso sincronizado con tu cuenta.");
+        const latest = getAuthTokens();
+        if (latest) setTokens(latest);
         return true;
       } catch (err) {
+        if (err instanceof ApiClientError && err.code === "ACCOUNT_DISABLED") {
+          setTokens(null);
+          saveStoredTokens(null);
+          setUser(null);
+          setSyncMessage(DISABLED_ACCOUNT_MSG);
+          return false;
+        }
         setSyncMessage(err instanceof Error ? err.message : "No se pudo sincronizar.");
         return false;
       } finally {
@@ -192,16 +269,42 @@ export function AppProvider({ children }: { children: ReactNode }) {
   );
 
   const syncNow = useCallback(async (): Promise<boolean> => {
-    if (!tokens) return false;
-    return runSync(tokens, state);
+    const activeTokens = getAuthTokens() ?? tokens;
+    if (!activeTokens) return false;
+    return runSync(activeTokens, state);
   }, [tokens, state, runSync]);
 
   const register = useCallback(
-    async (email: string, password: string, displayName: string, turnstileToken?: string) => {
-      const res = await apiRequest<AuthResponse>("/api/auth/register", {
-        method: "POST",
-        body: JSON.stringify({ email, password, displayName, turnstileToken }),
-      });
+    async (
+      email: string,
+      password: string,
+      displayName: string,
+      optionsOrTurnstile?: RegisterOptions | string,
+    ) => {
+      const opts: RegisterOptions =
+        typeof optionsOrTurnstile === "string"
+          ? { turnstileToken: optionsOrTurnstile }
+          : optionsOrTurnstile || {};
+      const courseLevel = opts.courseLevel || opts.preferredTrack || "paes-m1";
+      const preferredTrack = opts.preferredTrack || courseLevel;
+      const cohortCode = opts.cohortCode?.trim() ? opts.cohortCode.trim() : undefined;
+
+      const res = await apiRequest<AuthResponse>(
+        "/api/auth/register",
+        {
+          method: "POST",
+          body: JSON.stringify({
+            email,
+            password,
+            displayName,
+            preferredTrack,
+            courseLevel,
+            cohortCode,
+            turnstileToken: opts.turnstileToken,
+          }),
+        },
+        null,
+      );
       const nextTokens = { accessToken: res.accessToken, refreshToken: res.refreshToken };
       setTokens(nextTokens);
       saveStoredTokens(nextTokens);
@@ -213,26 +316,61 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const login = useCallback(
     async (email: string, password: string, turnstileToken?: string) => {
-      const res = await apiRequest<AuthResponse>("/api/auth/login", {
-        method: "POST",
-        body: JSON.stringify({ email, password, turnstileToken }),
-      });
-      const nextTokens = { accessToken: res.accessToken, refreshToken: res.refreshToken };
-      setTokens(nextTokens);
-      saveStoredTokens(nextTokens);
-      setUser(res.user);
-      await runSync(nextTokens, state);
+      try {
+        const res = await apiRequest<AuthResponse>(
+          "/api/auth/login",
+          {
+            method: "POST",
+            body: JSON.stringify({ email, password, turnstileToken }),
+          },
+          null,
+        );
+        const nextTokens = { accessToken: res.accessToken, refreshToken: res.refreshToken };
+        setTokens(nextTokens);
+        saveStoredTokens(nextTokens);
+        setUser(res.user);
+        await runSync(nextTokens, state);
+      } catch (err) {
+        if (err instanceof ApiClientError && err.code === "ACCOUNT_DISABLED") {
+          throw new Error(DISABLED_ACCOUNT_MSG);
+        }
+        throw err;
+      }
     },
     [runSync, state],
   );
 
+  const updateProfile = useCallback(
+    async (patch: UpdateProfileInput): Promise<UserProfile> => {
+      const activeTokens = getAuthTokens() ?? tokens;
+      if (!activeTokens) throw new Error("Debes iniciar sesión.");
+      const res = await apiRequest<{ user?: UserProfile } & Partial<UserProfile>>(
+        "/api/auth/me",
+        {
+          method: "PATCH",
+          body: JSON.stringify(patch),
+        },
+        activeTokens,
+      );
+      const updated = (res.user || (res as unknown as UserProfile)) as UserProfile;
+      setUser((prev) => ({ ...(prev || updated), ...updated }));
+      return updated;
+    },
+    [tokens],
+  );
+
   const logout = useCallback(async () => {
-    if (apiConfigured && tokens) {
+    const activeTokens = getAuthTokens() ?? tokens;
+    if (apiConfigured && activeTokens) {
       try {
-        await apiRequest("/api/auth/logout", {
-          method: "POST",
-          body: JSON.stringify({ refreshToken: tokens.refreshToken }),
-        });
+        await apiRequest(
+          "/api/auth/logout",
+          {
+            method: "POST",
+            body: JSON.stringify({ refreshToken: activeTokens.refreshToken }),
+          },
+          activeTokens,
+        );
       } catch {
         // ignore network error on logout
       }
@@ -279,7 +417,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
           activity: touchActivity(prev),
         };
       });
-      if (apiConfigured && tokens && user) {
+      const activeTokens = getAuthTokens() ?? tokens;
+      if (apiConfigured && activeTokens && user) {
         apiRequest(
           `/api/progress/module/${encodeURIComponent(mod.id)}`,
           {
@@ -290,7 +429,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
               lessonCompleted: completed,
             }),
           },
-          tokens,
+          activeTokens,
         ).catch(() => {});
       }
     },
@@ -316,7 +455,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
               resolved: false,
               lastSeenAt: attempt.completedAt,
             };
-          } else if (attempt.mode === "error_review" && ans.isCorrect && nextErrors[ans.questionKey]) {
+          } else if (
+            attempt.mode === "error_review" &&
+            ans.isCorrect &&
+            nextErrors[ans.questionKey]
+          ) {
             nextErrors[ans.questionKey] = {
               ...nextErrors[ans.questionKey],
               resolved: true,
@@ -347,11 +490,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
           activity: touchActivity(prev),
         };
       });
-      if (apiConfigured && tokens && user) {
+      const activeTokens = getAuthTokens() ?? tokens;
+      if (apiConfigured && activeTokens && user) {
         apiRequest(
           "/api/attempts",
           { method: "POST", body: JSON.stringify({ ...attempt, studyDate: todayChile() }) },
-          tokens,
+          activeTokens,
         ).catch(() => {});
       }
     },
@@ -376,11 +520,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
           },
         };
       });
-      if (apiConfigured && tokens && user) {
+      const activeTokens = getAuthTokens() ?? tokens;
+      if (apiConfigured && activeTokens && user) {
         apiRequest(
           "/api/errors/resolve",
           { method: "POST", body: JSON.stringify({ questionKey, resolved }) },
-          tokens,
+          activeTokens,
         ).catch(() => {});
       }
     },
@@ -400,11 +545,20 @@ export function AppProvider({ children }: { children: ReactNode }) {
         }
         return { ...prev, bookmarks: next };
       });
-      if (apiConfigured && tokens && user) {
+      const activeTokens = getAuthTokens() ?? tokens;
+      if (apiConfigured && activeTokens && user) {
         if (removed) {
-          apiRequest(`/api/bookmarks/${encodeURIComponent(item.itemKey)}`, { method: "DELETE" }, tokens).catch(() => {});
+          apiRequest(
+            `/api/bookmarks/${encodeURIComponent(item.itemKey)}`,
+            { method: "DELETE" },
+            activeTokens,
+          ).catch(() => {});
         } else {
-          apiRequest("/api/bookmarks", { method: "POST", body: JSON.stringify(item) }, tokens).catch(() => {});
+          apiRequest(
+            "/api/bookmarks",
+            { method: "POST", body: JSON.stringify(item) },
+            activeTokens,
+          ).catch(() => {});
         }
       }
     },
@@ -435,11 +589,27 @@ export function AppProvider({ children }: { children: ReactNode }) {
         : null;
     setState((prev) => ({
       version: 1,
-      progress: parsed.progress && typeof parsed.progress === "object" && !Array.isArray(parsed.progress) ? { ...prev.progress, ...parsed.progress } : prev.progress,
-      attempts: Array.isArray(parsed.attempts) ? [...parsed.attempts, ...prev.attempts].slice(0, 200) : prev.attempts,
-      errors: parsed.errors && typeof parsed.errors === "object" && !Array.isArray(parsed.errors) ? { ...prev.errors, ...parsed.errors } : prev.errors,
-      bookmarks: parsed.bookmarks && typeof parsed.bookmarks === "object" && !Array.isArray(parsed.bookmarks) ? { ...prev.bookmarks, ...parsed.bookmarks } : prev.bookmarks,
-      activity: parsed.activity && typeof parsed.activity === "object" && !Array.isArray(parsed.activity) ? { ...prev.activity, ...parsed.activity } : prev.activity,
+      progress:
+        parsed.progress && typeof parsed.progress === "object" && !Array.isArray(parsed.progress)
+          ? { ...prev.progress, ...parsed.progress }
+          : prev.progress,
+      attempts: Array.isArray(parsed.attempts)
+        ? [...parsed.attempts, ...prev.attempts].slice(0, 200)
+        : prev.attempts,
+      errors:
+        parsed.errors && typeof parsed.errors === "object" && !Array.isArray(parsed.errors)
+          ? { ...prev.errors, ...parsed.errors }
+          : prev.errors,
+      bookmarks:
+        parsed.bookmarks &&
+        typeof parsed.bookmarks === "object" &&
+        !Array.isArray(parsed.bookmarks)
+          ? { ...prev.bookmarks, ...parsed.bookmarks }
+          : prev.bookmarks,
+      activity:
+        parsed.activity && typeof parsed.activity === "object" && !Array.isArray(parsed.activity)
+          ? { ...prev.activity, ...parsed.activity }
+          : prev.activity,
       lastVisited: safeLastVisited ?? prev.lastVisited,
     }));
   }, []);
@@ -461,10 +631,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
       manifest,
       manifestLoading,
       manifestError,
+      refreshManifest,
       state,
       theme,
       toggleTheme,
       user,
+      isAdmin,
+      authLoading,
       apiConfigured,
       syncing,
       lastSyncAt,
@@ -477,6 +650,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setLastVisited,
       register,
       login,
+      updateProfile,
       logout,
       syncNow,
       importJsonBackup,
@@ -486,10 +660,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
       manifest,
       manifestLoading,
       manifestError,
+      refreshManifest,
       state,
       theme,
       toggleTheme,
       user,
+      isAdmin,
+      authLoading,
       apiConfigured,
       syncing,
       lastSyncAt,
@@ -502,6 +679,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setLastVisited,
       register,
       login,
+      updateProfile,
       logout,
       syncNow,
       importJsonBackup,

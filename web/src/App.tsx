@@ -2,6 +2,7 @@ import { MotionConfig } from "motion/react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { Toaster } from "sonner";
 import "sonner/dist/styles.css";
+import { AdminLayout } from "./components/AdminLayout";
 import { AppShell } from "./components/AppShell";
 import { AppProvider, useApp } from "./lib/store";
 import { AccountPage } from "./pages/AccountPage";
@@ -11,6 +12,12 @@ import { HomePage } from "./pages/HomePage";
 import { LessonPage } from "./pages/LessonPage";
 import { PracticePage } from "./pages/PracticePage";
 import { TrackPage } from "./pages/TrackPage";
+import { AdminExercisesPage } from "./pages/admin/AdminExercisesPage";
+import { AdminLessonEditorPage } from "./pages/admin/AdminLessonEditorPage";
+import { AdminLessonsPage } from "./pages/admin/AdminLessonsPage";
+import { AdminOverviewPage } from "./pages/admin/AdminOverviewPage";
+import { AdminStudentDetailPage } from "./pages/admin/AdminStudentDetailPage";
+import { AdminStudentsPage } from "./pages/admin/AdminStudentsPage";
 
 function AppToaster() {
   const { theme } = useApp();
@@ -46,6 +53,16 @@ export function App() {
               <Route path="/progreso" element={<DashboardPage />} />
               <Route path="/repaso" element={<ErrorBankPage />} />
               <Route path="/cuenta" element={<AccountPage />} />
+
+              <Route path="/admin" element={<AdminLayout />}>
+                <Route index element={<AdminOverviewPage />} />
+                <Route path="alumnos" element={<AdminStudentsPage />} />
+                <Route path="alumnos/:userId" element={<AdminStudentDetailPage />} />
+                <Route path="clases" element={<AdminLessonsPage />} />
+                <Route path="clases/:moduleId" element={<AdminLessonEditorPage />} />
+                <Route path="ejercicios" element={<AdminExercisesPage />} />
+              </Route>
+
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </AppShell>

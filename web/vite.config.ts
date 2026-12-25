@@ -121,6 +121,14 @@ function githubPagesArtifactsPlugin(): Plugin {
 export default defineConfig({
   base: process.env.VITE_BASE_PATH || "/",
   plugins: [react(), tailwindcss(), localPdfsPlugin(), githubPagesArtifactsPlugin()],
+  server: {
+    proxy: {
+      "/api": {
+        target: "http://127.0.0.1:8787",
+        changeOrigin: true,
+      },
+    },
+  },
   build: {
     target: "es2022",
     sourcemap: false,

@@ -36,6 +36,8 @@ articles-34359_programa.pdf
 *.synctex.gz
 *.dvi
 scripts/.figure_cache/
+__pycache__/
+*.py[cod]
 
 # --- Node / Frontend / Cloudflare Workers ---
 node_modules/
@@ -43,6 +45,8 @@ web/dist/
 web/public/pdfs/
 api/.wrangler/
 api/.dev.vars
+api/seed/
+api/worker-configuration.d.ts
 .wrangler/
 .cloudflare/
 coverage/

@@ -108,7 +108,7 @@ function safeJsonParse<T>(raw: unknown, fallback: T): T {
   }
 }
 
-async function fetchFullUserState(db: D1Database, userId: string) {
+export async function fetchFullUserState(db: D1Database, userId: string) {
   const [progressRes, attemptsRes, errorsRes, bookmarksRes, activityRes] = await Promise.all([
     db.prepare(
       "SELECT module_id, track_id, axis_id, lesson_completed, lesson_completed_at, guide_completed, best_score_pct, last_accessed_at FROM progress_modules WHERE user_id = ?",

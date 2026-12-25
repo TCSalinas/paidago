@@ -1,5 +1,13 @@
-import { buildCorsHeaders, errorResponse, isOriginDisallowed, jsonResponse } from "./lib/http";
+import {
+  buildCorsHeaders,
+  errorResponse,
+  isOriginDisallowed,
+  jsonResponse,
+  logStructuredError,
+} from "./lib/http";
+import { handleAdminRoutes } from "./routes/admin";
 import { handleAuthRoutes } from "./routes/auth";
+import { handleContentRoutes } from "./routes/content";
 import { handleStudyRoutes } from "./routes/study";
 import type { Env } from "./types";
 
@@ -8,6 +16,14 @@ export default {
     const url = new URL(request.url);
     const { pathname } = url;
 
+    // Non-API routes are served by Cloudflare Workers Static Assets when configured
+    if (!pathname.startsWith("/api/")) {
+      if (env.ASSETS) {
+        return env.ASSETS.fetch(request);
+      }
+      return errorResponse("NOT_FOUND", "Ruta no encontrada.", 404, request, env);
+    }
+
     if (request.method === "OPTIONS") {
       if (isOriginDisallowed(request, env)) {
         return errorResponse("CORS_FORBIDDEN", "Origen no autorizado.", 403, request, env);
@@ -15,18 +31,33 @@ export default {
       return new Response(null, { status: 204, headers: buildCorsHeaders(request, env) });
     }
 
-    if (pathname.startsWith("/api/") && isOriginDisallowed(request, env)) {
+    if (isOriginDisallowed(request, env)) {
       return errorResponse("CORS_FORBIDDEN", "Origen no autorizado.", 403, request, env);
     }
 
     try {
       if (pathname === "/api/health" && request.method === "GET") {
         await env.DB.prepare("SELECT 1 AS ok").first();
-        return jsonResponse({ ok: true, service: "paidago-api", timestamp: new Date().toISOString() }, 200, request, env);
+        return jsonResponse(
+          { ok: true, service: "paidago-api", timestamp: new Date().toISOString() },
+          200,
+          request,
+          env,
+        );
       }
 
       if (pathname.startsWith("/api/auth/")) {
         const res = await handleAuthRoutes(request, env, pathname);
+        if (res) return res;
+      }
+
+      if (pathname.startsWith("/api/content/")) {
+        const res = await handleContentRoutes(request, env, pathname);
+        if (res) return res;
+      }
+
+      if (pathname.startsWith("/api/admin/")) {
+        const res = await handleAdminRoutes(request, env, pathname);
         if (res) return res;
       }
 
@@ -82,7 +113,7 @@ export default {
 
       return errorResponse("NOT_FOUND", "Ruta no encontrada.", 404, request, env);
     } catch (err) {
-      console.error(JSON.stringify({ level: "error", path: pathname, message: String(err) }));
+      logStructuredError({ path: pathname, method: request.method, code: "INTERNAL_ERROR", status: 500, err });
       return errorResponse("INTERNAL_ERROR", "Ocurrió un error interno. Intenta nuevamente.", 500, request, env);
     }
   },

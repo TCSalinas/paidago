@@ -5,6 +5,7 @@ import {
   ChevronRight,
   ClipboardList,
   Clock,
+  PenLine,
   Timer,
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -18,7 +19,7 @@ import type { AxisId, ManifestModule } from "../types/content";
 
 export function TrackPage() {
   const { trackId } = useParams<{ trackId: string }>();
-  const { manifest, manifestLoading, state, getModuleMeta } = useApp();
+  const { manifest, manifestLoading, state, isAdmin, getModuleMeta } = useApp();
   const [selectedAxis, setSelectedAxis] = useState<AxisId | "all">("all");
   const tabStripRef = useRef<HTMLDivElement | null>(null);
   const activeTabRef = useRef<HTMLAnchorElement | null>(null);
@@ -199,9 +200,9 @@ export function TrackPage() {
           )}
 
           {/* Secuencia natural: 1. Teoría → 2. Ejercicios */}
-          {!isComingSoon && (
+          {(!isComingSoon || isAdmin) && (
             <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[var(--border-subtle)] pt-3.5">
-              {mod.hasLesson && (
+              {!isComingSoon && mod.hasLesson && (
                 <Link
                   to={`/clase/${mod.id}`}
                   className={clsx(
@@ -220,7 +221,7 @@ export function TrackPage() {
                 </Link>
               )}
 
-              {mod.hasLesson && mod.hasPractice && (
+              {!isComingSoon && mod.hasLesson && mod.hasPractice && (
                 <ChevronRight
                   size={15}
                   strokeWidth={1.75}
@@ -229,7 +230,7 @@ export function TrackPage() {
                 />
               )}
 
-              {mod.hasPractice && (
+              {!isComingSoon && mod.hasPractice && (
                 <Link
                   to={`/practica/${mod.id}`}
                   className={clsx(
@@ -249,6 +250,16 @@ export function TrackPage() {
                     Ejercicios ({mod.stats.questionCount})
                     {prog?.bestScorePct != null ? ` · ${Math.round(prog.bestScorePct)}%` : ""}
                   </span>
+                </Link>
+              )}
+
+              {isAdmin && (
+                <Link
+                  to={`/admin/clases/${mod.id}`}
+                  className="pressable ml-auto inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2 text-[13px] font-medium text-[var(--text-muted)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] md:min-h-[38px]"
+                >
+                  <PenLine size={13.5} strokeWidth={1.75} />
+                  <span>Editar clase</span>
                 </Link>
               )}
             </div>
@@ -296,6 +307,12 @@ export function TrackPage() {
               {mod.kind === "simulacro"
                 ? `Simulacro (${mod.stats.questionCount})`
                 : `Practicar (${mod.stats.questionCount})`}
+            </Link>
+          )}
+          {isAdmin && (
+            <Link to={`/admin/clases/${mod.id}`} className="btn-secondary flex-1 sm:flex-none">
+              <PenLine size={14} strokeWidth={1.75} />
+              Editar clase
             </Link>
           )}
         </div>
