@@ -22,23 +22,6 @@ export function AppShell({ children }: { children: ReactNode }) {
   const openErrorsCount = Object.values(state.errors).filter((e) => !e.resolved).length;
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        setSearchOpen(true);
-      } else if (
-        e.key === "/" &&
-        !["INPUT", "TEXTAREA", "SELECT"].includes((document.activeElement?.tagName || "").toUpperCase())
-      ) {
-        e.preventDefault();
-        setSearchOpen(true);
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
-
-  useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
   }, [location.pathname]);
 
@@ -101,14 +84,11 @@ export function AppShell({ children }: { children: ReactNode }) {
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              aria-label="Buscar tema u OA"
+              aria-label="Buscar tema"
               className="pressable inline-flex h-11 items-center gap-2 rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-[13.5px] text-[var(--text-muted)] md:h-9"
             >
               <Search size={15} strokeWidth={1.75} />
-              <span className="hidden lg:inline">Buscar...</span>
-              <kbd className="hidden rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-1.5 py-0.5 font-mono-tabular text-[10.5px] text-[var(--text-muted)] lg:inline">
-                ⌘K
-              </kbd>
+              <span className="hidden sm:inline">Buscar</span>
             </button>
             <button
               type="button"
@@ -136,7 +116,6 @@ export function AppShell({ children }: { children: ReactNode }) {
       <footer className="hidden border-t border-[var(--border-subtle)] py-5 md:block">
         <div className="mx-auto flex max-w-[1160px] items-center justify-between px-6 text-[13px] text-[var(--text-muted)]">
           <p>Paidago · Matemática Media y PAES Chile</p>
-          <p>Guardado en este dispositivo</p>
         </div>
       </footer>
 

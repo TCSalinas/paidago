@@ -49,7 +49,7 @@
 ## 4. Stack UI y Motion (`pick-ui-library`)
 
 - **Primitivos accesibles:** `@base-ui/react` (`Dialog`, `AlertDialog`, `Drawer` táctil).
-- **Buscador global (`⌘K` / `Ctrl+K`):** `cmdk` con filtro sin tildes.
+- **Buscador global:** `cmdk` con filtro sin tildes.
 - **Notificaciones sutiles:** `sonner` (una sola instancia `<Toaster />`, tema sincronizado y `mobileOffset` sobre la barra móvil).
 - **Motion interrumpible:** `motion` con `<MotionConfig reducedMotion="user">` y barra de lectura GPU-only (`scaleX`).
 - **Utilidades de clases:** `clsx`.

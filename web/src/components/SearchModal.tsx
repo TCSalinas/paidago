@@ -64,15 +64,12 @@ export function SearchModal({ open, onClose }: { open: boolean; onClose: () => v
                 <Search size={18} strokeWidth={1.75} className="shrink-0 text-[var(--text-muted)]" />
                 <Command.Input
                   autoFocus
-                  placeholder="Buscar tema, OA 4, logaritmos o Pitágoras..."
+                  placeholder="¿Qué quieres estudiar? Ej: logaritmos, Pitágoras, OA 4"
                   className="h-13 w-full min-w-0 bg-transparent text-[16px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus-visible:outline-none"
                 />
-                <kbd className="hidden shrink-0 rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-1.5 py-0.5 font-mono-tabular text-[11px] text-[var(--text-muted)] sm:inline">
-                  Esc
-                </kbd>
                 <Dialog.Close
                   aria-label="Cerrar buscador"
-                  className="pressable inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[6px] text-[var(--text-muted)] sm:hidden"
+                  className="pressable inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[6px] text-[var(--text-muted)] hover:bg-[var(--bg-surface-subtle)] hover:text-[var(--text-primary)] md:h-9 md:w-9"
                 >
                   <X size={18} strokeWidth={1.75} />
                 </Dialog.Close>
