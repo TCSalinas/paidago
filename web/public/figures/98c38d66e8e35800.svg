@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-39.5 -91.8 210.8 125.8" width="211" height="126" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-39.5 -91.8 199.0 125.8" width="199" height="126" role="img">
 
 <rect x="0.0" y="-51.4" width="102.8" height="51.4" rx="0.0" fill="#e7ebf0" stroke="#133565" stroke-width="1.5"/>
 <path d="M 102.8 -0.0 L 137.1 -22.8 L 137.1 -74.3 L 102.8 -51.4 Z" fill="#e0eff5" stroke="#133565" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 0.0 -51.4 L 34.3 -74.3 L 137.1 -74.3 L 102.8 -51.4 Z" fill="#f3f5f7" stroke="#133565" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="51.4" y="13.4" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">4 m</text>
-<text x="127.8" y="2.0" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">2,5 m</text>
+<text x="51.4" y="13.4" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">6 m</text>
+<text x="127.8" y="2.0" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">4 m</text>
 <text x="-7.9" y="-25.7" fill="#132238" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">2 m</text>
 </svg>
