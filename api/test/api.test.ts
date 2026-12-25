@@ -805,6 +805,19 @@ OA: MA1M OA 01
     expect(simRes.matches.length).toBeGreaterThanOrEqual(2);
     expect(simRes.matches[0].axisId).toBe("numeros");
 
+    // Local similarity also accepts valid timing-safe X-Ingest-Key and rejects invalid key
+    const simBadKey = await req("/api/admin/exercises/ex-m1-pct-01/similar?limit=5", {
+      headers: { "X-Ingest-Key": "wrong-key" },
+    });
+    expect(simBadKey.status).toBe(401);
+    const simKeyRes = await req("/api/admin/exercises/ex-m1-pct-01/similar?limit=5", {
+      headers: { "X-Ingest-Key": env.INGEST_API_KEY! },
+    });
+    expect(simKeyRes.status).toBe(200);
+    const simKeyData = (await simKeyRes.json()) as { matches: Array<{ id: string; axisId: string }> };
+    expect(simKeyData.matches.length).toBe(simRes.matches.length);
+    expect(simKeyData.matches[0].id).toBe(simRes.matches[0].id);
+
     // generate-similar without GEMINI_API_KEY -> local_fallback (200)
     const fallbackRes = await req("/api/admin/exercises/ex-m1-pct-01/generate-similar", {
       method: "POST",

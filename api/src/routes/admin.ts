@@ -344,14 +344,17 @@ export async function handleAdminRoutes(
 ): Promise<Response | null> {
   const url = new URL(request.url);
 
-  // Special dual-auth boundary ONLY for the 4 exercise routes listed in the frozen contract
+  // Special dual-auth boundary for the exercise routes used by Admin JWT and CLI X-Ingest-Key
   const isExercisesListRoute = pathname === "/api/admin/exercises" && (request.method === "GET" || request.method === "POST");
   const isExercisePutMatch = pathname.match(/^\/api\/admin\/exercises\/([A-Za-z0-9._:-]+)$/);
   const isExerciseUpdateRoute = Boolean(isExercisePutMatch && request.method === "PUT");
   const isExerciseIngestRoute = pathname === "/api/admin/exercises/ingest" && request.method === "POST";
+  const isExerciseSimilarRoute = Boolean(
+    request.method === "GET" && /^\/api\/admin\/exercises\/([A-Za-z0-9._:-]+)\/similar$/.test(pathname),
+  );
 
   let authUserId: string | null = null;
-  if (isExercisesListRoute || isExerciseUpdateRoute || isExerciseIngestRoute) {
+  if (isExercisesListRoute || isExerciseUpdateRoute || isExerciseIngestRoute || isExerciseSimilarRoute) {
     const gate = await requireAdminOrIngestKey(request, env);
     if (!gate.ok) {
       return errorResponse(gate.code, gate.message, gate.status, request, env);
