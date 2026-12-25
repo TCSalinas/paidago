@@ -9,9 +9,11 @@ import {
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import { PaesReformCard } from "../components/PaesReformCard";
 import { TrackSkeleton } from "../components/Skeletons";
-import { getModuleStepState, getNextRecommendedModule } from "../lib/learningPath";
+import { getCleanTrackDescription, getModuleStepState, getNextRecommendedModule } from "../lib/learningPath";
 import { useApp } from "../lib/store";
+import { useDocumentMeta } from "../lib/useDocumentMeta";
 import type { AxisId, ManifestModule } from "../types/content";
 
 export function TrackPage() {
@@ -38,6 +40,12 @@ export function TrackPage() {
     () => manifest?.tracks.find((t) => t.id === trackId),
     [manifest, trackId],
   );
+
+  useDocumentMeta({
+    title: track ? track.fullName : undefined,
+    description: track ? getCleanTrackDescription(track) : undefined,
+    canonicalPath: track ? `/ruta/${track.id}` : undefined,
+  });
 
   const trackModules = useMemo(
     () =>
@@ -128,7 +136,7 @@ export function TrackPage() {
         {/* Tarjeta horizontal del módulo con secuencia Teoría → Ejercicios */}
         <article
           className={clsx(
-            "card-surface flex-1 p-5",
+            "card-surface min-w-0 flex-1 p-5",
             isComingSoon && "bg-[var(--bg-surface-subtle)]/50",
             isNext && "border-[var(--border-strong)]",
           )}
@@ -142,14 +150,14 @@ export function TrackPage() {
                 <span>·</span>
                 <span>{axisName(mod.axisId)}</span>
                 {isNext && (
-                  <span className="font-semibold text-[var(--accent-soft-text)]">
+                  <span className="font-semibold text-[var(--text-primary)]">
                     · Siguiente
                   </span>
                 )}
                 {isComingSoon && (
                   <span className="inline-flex items-center gap-1">
                     <Clock size={12} strokeWidth={1.75} />
-                    Próximamente
+                    En preparación
                   </span>
                 )}
               </div>
@@ -197,7 +205,7 @@ export function TrackPage() {
                 <Link
                   to={`/clase/${mod.id}`}
                   className={clsx(
-                    "pressable inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-full border px-4 py-2 text-[13.5px] font-medium md:min-h-[38px]",
+                    "pressable inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-[var(--radius-control)] border px-4 py-2 text-[13.5px] font-medium md:min-h-[38px]",
                     prog?.lessonCompleted
                       ? "border-[var(--sem-tip-border)] bg-[var(--sem-tip-bg)] text-[var(--sem-tip)]"
                       : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-primary)] hover:border-[var(--border-strong)]",
@@ -225,7 +233,7 @@ export function TrackPage() {
                 <Link
                   to={`/practica/${mod.id}`}
                   className={clsx(
-                    "pressable inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-full border px-4 py-2 text-[13.5px] font-medium md:min-h-[38px]",
+                    "pressable inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-[var(--radius-control)] border px-4 py-2 text-[13.5px] font-medium md:min-h-[38px]",
                     prog?.guideCompleted
                       ? "border-[var(--sem-tip-border)] bg-[var(--sem-tip-bg)] text-[var(--sem-tip)]"
                       : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-primary)] hover:border-[var(--border-strong)]",
@@ -331,13 +339,15 @@ export function TrackPage() {
           <h1 className="font-display text-[clamp(1.75rem,3.6vw,2.4rem)] font-bold text-[var(--text-primary)]">
             {track.fullName}
           </h1>
-          <p className="max-w-xl text-[15px] text-[var(--text-muted)]">{track.description}</p>
+          <p className="max-w-xl text-[15px] text-[var(--text-muted)]">
+            {getCleanTrackDescription(track)}
+          </p>
           {publishedCount > 0 && (
             <div className="flex max-w-sm items-center gap-3 pt-0.5">
               <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--bg-surface-subtle)]">
                 <div
-                  className="h-full rounded-full bg-[var(--text-primary)] transition-[width] duration-300"
-                  style={{ width: `${pct}%` }}
+                  className="progress-bar-fill rounded-full bg-[var(--text-primary)]"
+                  style={{ transform: `scaleX(${pct / 100})` }}
                 />
               </div>
               <span className="font-mono-tabular text-[12.5px] font-medium text-[var(--text-primary)]">
@@ -356,6 +366,9 @@ export function TrackPage() {
         )}
       </section>
 
+      {/* Ficha sobria PAES Admisión 2027 vs Reforma Admisión 2028 */}
+      <PaesReformCard trackId={track.id} />
+
       {/* Filtro por eje */}
       <div className="flex flex-wrap gap-2">
         <button
@@ -363,7 +376,7 @@ export function TrackPage() {
           aria-pressed={selectedAxis === "all"}
           onClick={() => setSelectedAxis("all")}
           className={clsx(
-            "pressable h-11 rounded-full border px-4 text-[13.5px] font-medium md:h-9",
+            "pressable h-11 rounded-[var(--radius-control)] border px-4 text-[13.5px] font-medium md:h-9",
             selectedAxis === "all"
               ? "border-[var(--text-primary)] bg-[var(--bg-surface-subtle)] text-[var(--text-primary)]"
               : "border-[var(--border-subtle)] bg-transparent text-[var(--text-muted)] hover:text-[var(--text-primary)]",
@@ -378,7 +391,7 @@ export function TrackPage() {
             aria-pressed={selectedAxis === ax.id}
             onClick={() => setSelectedAxis(ax.id)}
             className={clsx(
-              "pressable h-11 rounded-full border px-4 text-[13.5px] font-medium md:h-9",
+              "pressable h-11 rounded-[var(--radius-control)] border px-4 text-[13.5px] font-medium md:h-9",
               selectedAxis === ax.id
                 ? "border-[var(--text-primary)] bg-[var(--bg-surface-subtle)] text-[var(--text-primary)]"
                 : "border-[var(--border-subtle)] bg-transparent text-[var(--text-muted)] hover:text-[var(--text-primary)]",

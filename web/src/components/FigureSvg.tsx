@@ -34,7 +34,7 @@ export function FigureSvg({
           <a
             href={fallbackPdfUrl}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="btn-secondary mt-3 inline-flex text-[14px]"
           >
             <FileText size={16} strokeWidth={1.75} />

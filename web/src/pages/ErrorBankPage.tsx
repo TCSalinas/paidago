@@ -8,6 +8,7 @@ import { ContentBlocks, InlineNodes } from "../components/MathText";
 import { ErrorBankSkeleton } from "../components/Skeletons";
 import { loadModuleDetail, resolvePdfUrl } from "../lib/contentLoader";
 import { useApp } from "../lib/store";
+import { useDocumentMeta } from "../lib/useDocumentMeta";
 import type { ErrorBankItem, ModuleDetail, QuestionItem } from "../types/content";
 
 function formatLastAnswer(val: string | null): string {
@@ -20,6 +21,11 @@ function formatLastAnswer(val: string | null): string {
 
 export function ErrorBankPage() {
   const { manifest, manifestLoading, manifestError, state, resolveError } = useApp();
+  useDocumentMeta({
+    title: "Repaso de errores",
+    description: "Reintenta las preguntas que fallaste en guías y simulacros con solucionario paso a paso.",
+    canonicalPath: "/repaso",
+  });
   const [filterTrack, setFilterTrack] = useState<string>("all");
   const [showResolved, setShowResolved] = useState(false);
 
@@ -104,7 +110,7 @@ export function ErrorBankPage() {
             aria-pressed={filterTrack === "all"}
             onClick={() => setFilterTrack("all")}
             className={clsx(
-              "pressable h-11 rounded-full border px-4 text-[13.5px] font-medium md:h-9",
+              "pressable h-11 rounded-[var(--radius-control)] border px-4 text-[13.5px] font-medium md:h-9",
               filterTrack === "all"
                 ? "border-[var(--text-primary)] bg-[var(--bg-surface-subtle)] text-[var(--text-primary)]"
                 : "border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-primary)]",
@@ -121,7 +127,7 @@ export function ErrorBankPage() {
                 aria-pressed={filterTrack === t.id}
                 onClick={() => setFilterTrack(t.id)}
                 className={clsx(
-                  "pressable h-11 rounded-full border px-4 text-[13.5px] font-medium md:h-9",
+                  "pressable h-11 rounded-[var(--radius-control)] border px-4 text-[13.5px] font-medium md:h-9",
                   filterTrack === t.id
                     ? "border-[var(--text-primary)] bg-[var(--bg-surface-subtle)] text-[var(--text-primary)]"
                     : "border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-primary)]",
@@ -137,7 +143,7 @@ export function ErrorBankPage() {
           aria-pressed={showResolved}
           onClick={() => setShowResolved((v) => !v)}
           className={clsx(
-            "pressable inline-flex h-11 items-center gap-2 rounded-full border px-4 text-[13.5px] font-medium md:h-9",
+            "pressable inline-flex h-11 items-center gap-2 rounded-[var(--radius-control)] border px-4 text-[13.5px] font-medium md:h-9",
             showResolved
               ? "border-[var(--sem-tip-border)] bg-[var(--sem-tip-bg)] text-[var(--sem-tip)]"
               : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-muted)] hover:text-[var(--text-primary)]",
@@ -250,8 +256,8 @@ export function ErrorBankPage() {
                     }}
                   >
                     {picked === activeQuestion.correctAnswer
-                      ? `Correcta (${activeQuestion.correctAnswer}).`
-                      : `Incorrecta · Clave: ${activeQuestion.correctAnswer}.`}
+                      ? `¡Bien! Marcaste ${activeQuestion.correctAnswer}. Abre el desarrollo si quieres confirmar el método.`
+                      : `Casi: elegiste ${picked}, pero la clave es ${activeQuestion.correctAnswer}. Revisa el desarrollo para ubicar la trampa.`}
                   </p>
                 )}
 
@@ -288,9 +294,9 @@ export function ErrorBankPage() {
                     <motion.div
                       initial={{ opacity: 0, y: -4 }}
                       animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -4, transition: { duration: 0.1 } }}
-                      transition={{ duration: 0.16, ease: [0.23, 1, 0.32, 1] }}
-                      className="rounded-[14px] border border-[var(--sem-tip-border)] bg-[var(--sem-tip-bg)] p-4 text-[14.5px]"
+                      exit={{ opacity: 0, y: -4, transition: { duration: 0.11 } }}
+                      transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
+                      className="rounded-[12px] border-t border-[var(--sem-tip-border)] bg-[var(--sem-tip-bg)] p-4 text-[14.5px]"
                     >
                       <ContentBlocks blocks={activeQuestion.solutionBlocks} fallbackPdfUrl={activePdfUrls.sol} />
                     </motion.div>

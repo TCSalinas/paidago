@@ -4,8 +4,14 @@ import { useRef, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { ConfirmDialog } from "../components/ConfirmDialog";
 import { useApp } from "../lib/store";
+import { useDocumentMeta } from "../lib/useDocumentMeta";
 
 export function AccountPage() {
+  useDocumentMeta({
+    title: "Cuenta",
+    description: "Sincroniza tu avance en la nube o administra copias de seguridad locales en Paidago.",
+    canonicalPath: "/cuenta",
+  });
   const {
     state,
     user,
@@ -183,7 +189,7 @@ export function AccountPage() {
                 setFormError(null);
               }}
               className={clsx(
-                "pressable h-11 rounded-full px-4 text-[14px] font-semibold md:h-9",
+                "pressable h-11 rounded-[var(--radius-control)] px-4 text-[14px] font-semibold md:h-9",
                 authMode === "register"
                   ? "bg-[var(--bg-surface-subtle)] text-[var(--text-primary)]"
                   : "text-[var(--text-muted)]",
@@ -199,7 +205,7 @@ export function AccountPage() {
                 setFormError(null);
               }}
               className={clsx(
-                "pressable h-11 rounded-full px-4 text-[14px] font-semibold md:h-9",
+                "pressable h-11 rounded-[var(--radius-control)] px-4 text-[14px] font-semibold md:h-9",
                 authMode === "login"
                   ? "bg-[var(--bg-surface-subtle)] text-[var(--text-primary)]"
                   : "text-[var(--text-muted)]",

@@ -428,7 +428,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
       parsed.lastVisited &&
       typeof parsed.lastVisited.route === "string" &&
       parsed.lastVisited.route.startsWith("/") &&
-      !parsed.lastVisited.route.startsWith("//")
+      !parsed.lastVisited.route.startsWith("//") &&
+      !parsed.lastVisited.route.includes("\\") &&
+      !/[\u0000-\u001f]/.test(parsed.lastVisited.route)
         ? parsed.lastVisited
         : null;
     setState((prev) => ({

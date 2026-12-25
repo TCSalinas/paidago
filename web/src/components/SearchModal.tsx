@@ -97,7 +97,7 @@ export function SearchModal({ open, onClose }: { open: boolean; onClose: () => v
                         onSelect={() => handleSelect(mod.id, mod.trackId, mod.status, mod.hasLesson)}
                         className="flex cursor-pointer items-center gap-3 rounded-[12px] px-3 py-2.5 text-left"
                       >
-                        <span className="shrink-0 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-2.5 py-0.5 font-mono-tabular text-[11px] font-semibold text-[var(--text-primary)]">
+                        <span className="shrink-0 rounded-[var(--radius-tag)] border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-2 py-0.5 font-mono-tabular text-[11px] font-semibold text-[var(--text-primary)]">
                           {trackLabel(mod.trackId)}
                         </span>
                         <div className="min-w-0 flex-1">
@@ -107,7 +107,7 @@ export function SearchModal({ open, onClose }: { open: boolean; onClose: () => v
                           <p className="truncate text-[12.5px] text-[var(--text-muted)]">
                             {mod.code}
                             {mod.status !== "published"
-                              ? " · Próximamente"
+                              ? " · En preparación"
                               : mod.stats.questionCount > 0
                                 ? ` · ${mod.stats.questionCount} ej.`
                                 : ""}
@@ -142,7 +142,7 @@ export function SearchModal({ open, onClose }: { open: boolean; onClose: () => v
                         onSelect={() => handleSelect(mod.id, mod.trackId, mod.status, mod.hasLesson)}
                         className="flex cursor-pointer items-center gap-3 rounded-[12px] px-3 py-2.5 text-left"
                       >
-                        <span className="shrink-0 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-2.5 py-0.5 font-mono-tabular text-[11px] font-semibold text-[var(--text-primary)]">
+                        <span className="shrink-0 rounded-[var(--radius-tag)] border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-2 py-0.5 font-mono-tabular text-[11px] font-semibold text-[var(--text-primary)]">
                           {trackLabel(mod.trackId)}
                         </span>
                         <div className="min-w-0 flex-1">
@@ -152,7 +152,7 @@ export function SearchModal({ open, onClose }: { open: boolean; onClose: () => v
                           <p className="truncate text-[12.5px] text-[var(--text-muted)]">
                             {mod.code}
                             {mod.status !== "published"
-                              ? " · Próximamente"
+                              ? " · En preparación"
                               : mod.stats.questionCount > 0
                                 ? ` · ${mod.stats.questionCount} ej.`
                                 : ""}

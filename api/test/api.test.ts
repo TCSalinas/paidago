@@ -72,11 +72,38 @@ describe("Paidago API (Worker + SQLite D1)", () => {
     return worker.fetch(r, env);
   }
 
-  it("health check responde 200", async () => {
+  it("health check responde 200 con headers de seguridad", async () => {
     const res = await req("/api/health");
     expect(res.status).toBe(200);
+    expect(res.headers.get("X-Content-Type-Options")).toBe("nosniff");
+    expect(res.headers.get("X-Frame-Options")).toBe("DENY");
+    expect(res.headers.get("Referrer-Policy")).toBe("strict-origin-when-cross-origin");
+    expect(res.headers.get("Cross-Origin-Resource-Policy")).toBe("cross-origin");
+    expect(res.headers.get("Content-Security-Policy")).toContain("frame-ancestors 'none'");
     const body = (await res.json()) as { ok: boolean };
     expect(body.ok).toBe(true);
+  });
+
+  it("permite prefijos R2 de 2° y 4° Medio y bloquea path traversal", async () => {
+    const fetchedKeys: string[] = [];
+    env.PDF_BUCKET = {
+      get: async (key: string) => {
+        fetchedKeys.push(key);
+        return null;
+      },
+    } as unknown as R2Bucket;
+
+    const r2m = await req("/api/pdfs/06_2do_Medio/Clases/01.pdf");
+    expect(r2m.status).toBe(404);
+    const r4m = await req("/api/pdfs/07_4to_Medio/Clases/01.pdf");
+    expect(r4m.status).toBe(404);
+    const badRaw = await req("/api/pdfs/06_2do_Medio/../../secret.pdf");
+    expect(badRaw.status).toBe(404);
+    const badBackslash = await req("/api/pdfs/06_2do_Medio/..%5csecret.pdf");
+    expect(badBackslash.status).toBe(400);
+    const badExt = await req("/api/pdfs/06_2do_Medio/Clases/01.txt");
+    expect(badExt.status).toBe(400);
+    expect(fetchedKeys).toEqual(["06_2do_Medio/Clases/01.pdf", "07_4to_Medio/Clases/01.pdf"]);
   });
 
   it("bloquea origen CORS no autorizado", async () => {

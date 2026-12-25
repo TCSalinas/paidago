@@ -6,6 +6,9 @@ import { KATEX_MACROS } from "../lib/katexMacros";
 import type { ContentBlock, InlineNode } from "../types/content";
 import { CalloutBox } from "./CalloutBox";
 import { FigureSvg } from "./FigureSvg";
+import { NestedSurfaceContext } from "./SurfaceNesting";
+
+const MAX_TEX_LENGTH = 20_000;
 
 function escapeHtml(raw: string): string {
   return raw
@@ -16,7 +19,14 @@ function escapeHtml(raw: string): string {
     .replace(/'/g, "&#39;");
 }
 
+/**
+ * KaTeX se ejecuta con `trust: false` (bloquea \href, \url, \htmlClass, \htmlStyle, \htmlId),
+ * `maxExpand: 1000` y `maxSize: 20` para evitar XSS y DoS por expansión de macros.
+ */
 function renderKatexHtml(tex: string, displayMode: boolean): string {
+  if (!tex || tex.length > MAX_TEX_LENGTH) {
+    return escapeHtml(tex.slice(0, 500));
+  }
   try {
     return katex.renderToString(tex, {
       displayMode,
@@ -86,7 +96,7 @@ export function InlineNodes({ nodes }: { nodes: InlineNode[] }) {
             return (
               <span
                 key={idx}
-                className="inline-block rounded-full border border-[var(--border-subtle)] px-2 py-0.5 text-[12px] font-medium text-[var(--text-muted)]"
+                className="inline-block rounded-[var(--radius-tag)] border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-2 py-0.5 text-[12px] font-medium text-[var(--text-muted)]"
               >
                 {node.value}
               </span>
@@ -115,18 +125,23 @@ function ExampleDisclosure({
       className="my-6 rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5"
       style={{ minWidth: 0, overflowWrap: "anywhere" }}
     >
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="min-w-0 flex-1 text-[14.5px] font-semibold text-[var(--text-primary)]">
-          Ejemplo guiado · {title}
-        </p>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="min-w-0 flex-1 space-y-0.5">
+          <p className="text-[12.5px] font-medium text-[var(--text-muted)]">
+            Pensar primero · Intenta resolverlo antes de abrir la pauta
+          </p>
+          <p className="font-display text-[15.5px] font-bold leading-snug text-[var(--text-primary)]">
+            {title}
+          </p>
+        </div>
 
         <button
           type="button"
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
-          className="pressable inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 text-[13.5px] font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] md:min-h-[36px]"
+          className="pressable inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 self-start rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 text-[13.5px] font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] sm:self-center md:min-h-[36px]"
         >
-          <span>{open ? "Ocultar ejemplo" : "Ver ejemplo"}</span>
+          <span>{open ? "Ocultar resolución" : "Ver resolución"}</span>
           <ChevronDown
             size={15}
             strokeWidth={1.75}
@@ -140,11 +155,13 @@ function ExampleDisclosure({
           <motion.div
             initial={{ opacity: 0, y: -4 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4, transition: { duration: 0.1 } }}
-            transition={{ duration: 0.16, ease: [0.23, 1, 0.32, 1] }}
+            exit={{ opacity: 0, y: -4, transition: { duration: 0.11 } }}
+            transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
             className="mt-4 space-y-3 border-t border-[var(--border-subtle)] pt-4 text-[15px]"
           >
-            <ContentBlocks blocks={blocks} fallbackPdfUrl={fallbackPdfUrl} />
+            <NestedSurfaceContext.Provider value={true}>
+              <ContentBlocks blocks={blocks} fallbackPdfUrl={fallbackPdfUrl} />
+            </NestedSurfaceContext.Provider>
           </motion.div>
         )}
       </AnimatePresence>

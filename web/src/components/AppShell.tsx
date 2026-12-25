@@ -85,7 +85,14 @@ export function AppShell({ children }: { children: ReactNode }) {
                 >
                   <span>{item.label}</span>
                   {typeof item.badge === "number" && item.badge > 0 && (
-                    <span className="rounded-full bg-[var(--accent-cta)] px-1.5 py-0.5 font-mono-tabular text-[11px] font-semibold leading-none text-[var(--accent-cta-text)]">
+                    <span
+                      className={clsx(
+                        "rounded-[6px] px-1.5 py-0.5 font-mono-tabular text-[11px] font-semibold leading-none",
+                        active
+                          ? "bg-[var(--bg-canvas)] text-[var(--text-primary)]"
+                          : "bg-[var(--bg-surface-subtle)] text-[var(--text-primary)]",
+                      )}
+                    >
                       {item.badge > 99 ? "99+" : item.badge}
                     </span>
                   )}
@@ -211,7 +218,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 <span className="relative">
                   <Icon size={20} strokeWidth={1.75} />
                   {typeof item.badge === "number" && item.badge > 0 && (
-                    <span className="absolute -right-2.5 -top-1 rounded-full bg-[var(--accent-cta)] px-1.5 font-mono-tabular text-[10px] font-semibold leading-[15px] text-[var(--accent-cta-text)]">
+                    <span className="absolute -right-2.5 -top-1 rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-1 font-mono-tabular text-[10px] font-semibold leading-[15px] text-[var(--text-primary)]">
                       {item.badge > 99 ? "99+" : item.badge}
                     </span>
                   )}
