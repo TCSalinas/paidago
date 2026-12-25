@@ -1,0 +1,229 @@
+\documentclass[11pt]{article}
+\usepackage{../../estilo_4to_medio}
+
+\setencabezado{Matemática 4° Medio FG — Solucionario 1 (FG-MATE-4M-OAC-02)}{Incerteza: Binomial y Normal}
+
+\begin{document}
+
+\portada{Matemática 4° Medio FG · Solucionario · FG-MATE-4M-OAC-02}{Solucionario Guía 1: Incerteza, Binomial y Normal}{Tabla maestra de claves (P1--P12) y desarrollos paso a paso con análisis de distractores}
+
+\seccion{Tabla Maestra de Claves (Selección Múltiple y Suficiencia de Datos)}
+
+\begin{center}
+\small
+\begin{tabular}{@{}cccccccccccc@{}}
+\toprule
+\textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{10} & \textbf{11} & \textbf{12} \\
+\midrule
+\textbf{B} & \textbf{C} & \textbf{A} & \textbf{B} & \textbf{C} & \textbf{C} & \textbf{D} & \textbf{C} & \textbf{A} & \textbf{C} & \textbf{D} & \textbf{E} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\seccion{Resoluciones Paso a Paso}
+
+\begin{solucion}{1}{B}
+\metadatosol{Modelar · FG-MATE-4M-OAC-02}{Original isomórfico · Paidago 4°M}
+Con $n = 6$ tiros independientes y probabilidad de éxito $p = 0{,}7$ (fracaso $1 - p = 0{,}3$), para $k = 4$ éxitos:
+\[
+P(X = 4) = \binom{6}{4} \cdot (0{,}7)^4 \cdot (0{,}3)^2.
+\]
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A (incorrecta):} omite el factor $\binom{6}{4} = 15$, midiendo solo una secuencia particular (por ejemplo, encestar los $4$ primeros y fallar los $2$ últimos).
+    \item \textbf{C (incorrecta):} intercambia las probabilidades de éxito y fracaso ($0{,}3^4 \cdot 0{,}7^2$ corresponde a $2$ aciertos, no $4$).
+    \item \textbf{D (incorrecta):} multiplica por $k = 4$ en lugar del número combinatorio $\binom{6}{4} = 15$.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{2}{C}
+\metadatosol{Resolver problemas · FG-MATE-4M-OAC-02}{Original isomórfico · Paidago 4°M}
+Para $X \sim B(100,\; 0{,}2)$ con $n = 100$, $p = 0{,}2$ y $1 - p = 0{,}8$:
+\[
+\mu = np = 100 \cdot 0{,}2 = 20, \qquad \sigma^2 = np(1-p) = 20 \cdot 0{,}8 = 16, \qquad \sigma = \sqrt{16} = 4.
+\]
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A (incorrecta):} entrega la \emph{varianza} ($\sigma^2 = 16$) sin extraer la raíz cuadrada.
+    \item \textbf{B (incorrecta):} divide la varianza por $2$ en vez de calcular $\sqrt{16}$.
+    \item \textbf{D (incorrecta):} usa la probabilidad de fracaso $1 - p = 0{,}8$ para calcular $\mu = 80$.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{3}{A}
+\metadatosol{Resolver problemas · FG-MATE-4M-OAC-02}{Original isomórfico · Paidago 4°M}
+Sea $X$ el número de ampolletas defectuosas en $n = 3$ ensayos con $p = 0{,}1$. «Al menos una defectuosa» es el complemento de «ninguna defectuosa»:
+\[
+P(X \ge 1) = 1 - P(X = 0) = 1 - (0{,}9)^3 = 1 - 0{,}729 = 0{,}271.
+\]
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{B (incorrecta):} suma linealmente $3 \cdot 0{,}1 = 0{,}300$ ignorando la intersección de eventos independientes (esperanza no es probabilidad).
+    \item \textbf{C (incorrecta):} entrega $P(X = 0) = 0{,}729$, olvidando restar de $1$.
+    \item \textbf{D (incorrecta):} calcula $1 - (0{,}1)^3 = 0{,}999$, que corresponde a «no salgan todas defectuosas».
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{4}{B}
+\metadatosol{Representar · FG-MATE-4M-OAC-02}{Original isomórfico · Paidago 4°M}
+Del gráfico para $B(4,\; 0{,}5)$, leemos $P(X = 3) = 0{,}25 = \frac{4}{16}$ y $P(X = 4) = 0{,}0625 = \frac{1}{16}$. Como son eventos mutuamente excluyentes:
+\[
+P(X \ge 3) = \frac{4}{16} + \frac{1}{16} = \frac{5}{16}.
+\]
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A (incorrecta):} toma solo $P(X = 3) = \frac{1}{4}$, interpretando «al menos $3$» como «exactamente $3$».
+    \item \textbf{C (incorrecta):} lee la barra de la moda $P(X = 2) = \frac{3}{8}$.
+    \item \textbf{D (incorrecta):} calcula el complemento $P(X \le 2) = \frac{11}{16}$ en vez de $P(X \ge 3)$.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{5}{C}
+\metadatosol{Resolver problemas · FG-MATE-4M-OAC-02}{Original isomórfico · Paidago 4°M}
+Convertimos los extremos a distancias respecto de la media $\mu = 400$ en múltiplos de $\sigma = 25$:
+\[
+350 = 400 - 2(25) = \mu - 2\sigma, \qquad 450 = 400 + 2(25) = \mu + 2\sigma.
+\]
+Por la regla empírica $68\,\%$--$95\,\%$--$99{,}7\,\%$, el intervalo $[\mu - 2\sigma,\; \mu + 2\sigma]$ concentra aproximadamente el \textbf{$95\,\%$} de los datos.
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A (incorrecta):} corresponde a $\mu \pm \sigma$ ($[375, 425]$).
+    \item \textbf{B (incorrecta):} confunde el intervalo central de $95\,\%$ con el valor habitual de confianza de $90\,\%$.
+    \item \textbf{D (incorrecta):} corresponde a $\mu \pm 3\sigma$ ($[325, 475]$).
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{6}{C}
+\metadatosol{Resolver problemas · FG-MATE-4M-OAC-02}{Original isomórfico · Paidago 4°M}
+Con $\mu = 500$ y $\sigma = 10$, el intervalo $[490,\; 520]$ va desde $\mu - \sigma$ hasta $\mu + 2\sigma$. Por simetría de la campana normal:
+\begin{itemize}
+    \item Entre $\mu - \sigma$ y $\mu$ hay $\frac{68\,\%}{2} = 34\,\%$.
+    \item Entre $\mu$ y $\mu + 2\sigma$ hay $\frac{95\,\%}{2} = 47{,}5\,\%$.
+\end{itemize}
+Sumamos ambas mitades: $34\,\% + 47{,}5\,\% = \mathbf{81{,}5\,\%}$.
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A (incorrecta):} considera solo el tramo $[\mu, \mu + 2\sigma] = 47{,}5\,\%$.
+    \item \textbf{B (incorrecta):} trunca el extremo superior y entrega el $68\,\%$ de $[\mu - \sigma, \mu + \sigma]$.
+    \item \textbf{D (incorrecta):} supone simetría en $\mu \pm 2\sigma$ ($95\,\%$) sin notar que el extremo inferior es $490 = \mu - \sigma$.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{7}{D}
+\metadatosol{Argumentar · FG-MATE-4M-OAC-02}{Original isomórfico · Paidago 4°M}
+Estandarizamos ambos puntajes para comparar sus posiciones relativas:
+\[
+Z_A = \frac{74 - 62}{6} = \frac{12}{6} = 2{,}0, \qquad Z_B = \frac{82 - 70}{8} = \frac{12}{8} = 1{,}5.
+\]
+Como $Z_A > Z_B$, Martín se ubicó más arriba dentro de la distribución de la prueba A.
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A (incorrecta):} compara puntajes brutos sin considerar que las medias y dispersiones son distintas.
+    \item \textbf{B (incorrecta):} mira solo la diferencia absoluta ($+12$ puntos en ambas) sin dividir por $\sigma$.
+    \item \textbf{C (incorrecta):} una desviación estándar mayor hace que $+12$ puntos representen \emph{menos} avance relativo, no más.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{8}{C}
+\metadatosol{Resolver problemas · FG-MATE-4M-OAC-02}{Original isomórfico · Paidago 4°M}
+Estandarizamos $x = 48{,}4$ en $X \sim N(42,\; 5)$:
+\[
+z = \frac{48{,}4 - 42}{5} = \frac{6{,}4}{5} = 1{,}28.
+\]
+Como la tabla entrega el área a la \emph{izquierda}, la cola derecha es:
+\[
+P(X > 48{,}4) = P(Z > 1{,}28) = 1 - P(Z \le 1{,}28) = 1 - 0{,}900 = 0{,}100.
+\]
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A y B (incorrectas):} corresponden a $1 - P(Z \le 1{,}96)$ y $1 - P(Z \le 1{,}64)$ sin calcular $z = 1{,}28$.
+    \item \textbf{D (incorrecta):} entrega el valor directo de tabla $P(Z \le 1{,}28) = 0{,}900$, olvidando restar de $1$.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{9}{A}
+\metadatosol{Modelar · FG-MATE-4M-OAC-02}{Original isomórfico · Paidago 4°M}
+Calculamos la probabilidad de incumplimiento ($X < 490$) para cada máquina:
+\begin{align*}
+Z_1 &= \frac{490 - 500}{5} = -2{,}00 \implies P(X_1 < 490) = 1 - 0{,}977 = 0{,}023 \;\;(2{,}3\,\%), \\
+Z_2 &= \frac{490 - 502{,}8}{10} = -1{,}28 \implies P(X_2 < 490) = 1 - 0{,}900 = 0{,}100 \;\;(10{,}0\,\%).
+\end{align*}
+Por lo tanto, conviene elegir \textbf{$M_1$}, cuya menor dispersión reduce drásticamente el riesgo de paquetes bajo la norma.
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{B (incorrecta):} decide mirando solo la media e ignora que la desviación estándar de $M_2$ duplica a la de $M_1$.
+    \item \textbf{C (incorrecta):} invierte los porcentajes calculados entre $M_1$ y $M_2$.
+    \item \textbf{D (incorrecta):} cree erróneamente que cualquier media mayor que $490$ g garantiza igual probabilidad de rechazo.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{10}{C}
+\metadatosol{Argumentar · FG-MATE-4M-OAC-02}{Original isomórfico · Paidago 4°M}
+Sabemos que $\operatorname{Var}(X) = np(1-p) = E(X)\cdot(1-p)$.
+\begin{itemize}
+    \item \textbf{(1) por sí sola:} $E(X) = np = 12$ no fija $p$ (por ejemplo, $p = 0{,}5 \implies \operatorname{Var} = 6$, mientras $p = 0{,}2 \implies \operatorname{Var} = 9{,}6$). \textbf{Insuficiente.}
+    \item \textbf{(2) por sí sola:} $p = 0{,}4$ no fija $n$, así que $n(0{,}4)(0{,}6) = 0{,}24n$ queda indeterminado. \textbf{Insuficiente.}
+    \item \textbf{Ambas juntas (1) y (2):} como $np = 12$ y $p = 0{,}4$, entonces $n = \frac{12}{0{,}4} = 30$ y $\operatorname{Var}(X) = 12 \cdot 0{,}6 = 7{,}2$. \textbf{Suficiente.}
+\end{itemize}
+\textbf{Errores por distractor:} elegir \textbf{A} o \textbf{B} supone que una sola ecuación determina dos incógnitas ($n$ y $p$); \textbf{D} repite ese error en ambas; \textbf{E} pasa por alto que $\operatorname{Var}(X) = E(X)(1-p)$.
+\end{solucion}
+
+\begin{solucion}{11}{D}
+\metadatosol{Argumentar · FG-MATE-4M-OAC-02}{Original isomórfico · Paidago 4°M}
+\begin{itemize}
+    \item \textbf{(1) por sí sola:} con $\mu = 60$ y $\sigma = 10$, estandarizamos $Z = \frac{70 - 60}{10} = 1{,}00$, de donde $P(X > 70) = 1 - 0{,}841 = 0{,}159$. \textbf{Suficiente.}
+    \item \textbf{(2) por sí sola:} como $P(Z \le 1{,}00) = 0{,}841$, por simetría $P(Z \le -1{,}00) = 1 - 0{,}841 = 0{,}159$. El dato $P(X \le 50) = 0{,}159$ implica $\frac{50 - \mu}{10} = -1{,}00 \implies \mu = 60$. Con ello nuevamente $P(X > 70) = 0{,}159$. \textbf{Suficiente.}
+\end{itemize}
+Por lo tanto, \textbf{cada una por sí sola, (1) ó (2)}.
+\textbf{Errores por distractor:} elegir \textbf{A} o \textbf{C} ocurre al no aprovechar la simetría de la normal en (2) para despejar $\mu = 60$; \textbf{B} olvida que (1) entrega directamente los dos parámetros; \textbf{E} no utiliza el valor de tabla entregado.
+\end{solucion}
+
+\begin{solucion}{12}{E}
+\metadatosol{Argumentar · FG-MATE-4M-OAC-02}{Original isomórfico · Paidago 4°M}
+Para calcular $P(X > 600)$ necesitamos estandarizar $Z = \frac{600 - \mu}{\sigma}$, lo que exige conocer \textbf{tanto $\mu$ como $\sigma$}.
+\begin{itemize}
+    \item \textbf{(1) por sí sola:} fija $\mu = 550$, pero no da información sobre $\sigma$. \textbf{Insuficiente.}
+    \item \textbf{(2) por sí sola:} en toda distribución normal la mediana coincide con la media, por lo que saber que la mediana es $550$ solo repite que $\mu = 550$, sin informar $\sigma$. \textbf{Insuficiente.}
+    \item \textbf{Ambas juntas (1) y (2):} siguen sin entregar la dispersión $\sigma$. Si $\sigma = 25$, $Z = 2$ ($\sim 2{,}3\,\%$); si $\sigma = 50$, $Z = 1$ ($\sim 15{,}9\,\%$). \textbf{Insuficiente.}
+\end{itemize}
+\textbf{Errores por distractor:} elegir \textbf{C} es la trampa típica de creer que media y mediana entregan dos parámetros distintos cuando en la normal son idénticos; \textbf{A}, \textbf{B} y \textbf{D} ignoran que sin $\sigma$ no existe puntaje $Z$.
+\end{solucion}
+
+\begin{solucion}{13}{Desarrollo}
+\metadatosol{Modelar · FG-MATE-4M-OAC-02}{Original isomórfico · Paidago 4°M}
+Con $X \sim B(5,\; 0{,}2)$ ($1 - p = 0{,}8$):
+\begin{enumerate}[label=\alph*)]
+    \item Probabilidades exactas:
+    \begin{align*}
+    P(X = 0) &= \binom{5}{0}(0{,}2)^0(0{,}8)^5 = 0{,}32768, \\
+    P(X = 1) &= \binom{5}{1}(0{,}2)^1(0{,}8)^4 = 5 \cdot 0{,}2 \cdot 0{,}4096 = 0{,}40960.
+    \end{align*}
+    \item Por complemento:
+    \[
+    P(X \ge 2) = 1 - [P(X = 0) + P(X = 1)] = 1 - (0{,}32768 + 0{,}40960) = 1 - 0{,}73728 = 0{,}26272.
+    \]
+    \item Medidas resumen: $\mu = 5 \cdot 0{,}2 = 1$ sensor fallido en promedio; $\sigma = \sqrt{5 \cdot 0{,}2 \cdot 0{,}8} = \sqrt{0{,}8} \approx 0{,}894$ sensores. La regla «a lo más $1$ sensor fallido» tiene probabilidad $P(X \le 1) = 0{,}73728$ ($73{,}7\,\%$), por lo que \textbf{sí aprueba} el lote en más del $70\,\%$ de las ocasiones.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{14}{Desarrollo}
+\metadatosol{Argumentar · FG-MATE-4M-OAC-02}{Original isomórfico · Paidago 4°M}
+Modelo: $X \sim N(620,\; 80)$.
+\begin{enumerate}[label=\alph*)]
+    \item El $5\,\%$ superior deja el $95\,\%$ bajo el puntaje de corte: $P(Z \le z) = 0{,}950 \implies z = 1{,}64$. Despejamos $X$:
+    \[
+    X = \mu + z\sigma = 620 + 1{,}64 \cdot 80 = 620 + 131{,}2 = 751{,}2 \text{ puntos}.
+    \]
+    \item Estandarizamos ambos extremos:
+    \[
+    z_1 = \frac{540 - 620}{80} = -1{,}00, \qquad z_2 = \frac{780 - 620}{80} = 2{,}00.
+    \]
+    Con la tabla de referencia: $P(Z \le -1{,}00) = 1 - 0{,}841 = 0{,}159$ y $P(Z \le 2{,}00) = 0{,}977$. Luego:
+    \[
+    P(540 \le X \le 780) = 0{,}977 - 0{,}159 = 0{,}818 \;\;(81{,}8\,\%).
+    \]
+    \item El $5\,\%$ de $1.500$ postulantes equivale aproximadamente a $0{,}05 \cdot 1.500 = 75$ estudiantes sobre el corte. Como solo hay $60$ becas disponibles, \textbf{habrá suficientes postulantes calificados} e incluso $15$ estudiantes quedarán en lista de espera (sobran postulantes respecto de los cupos).
+\end{enumerate}
+\end{solucion}
+
+\end{document}

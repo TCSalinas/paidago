@@ -1,0 +1,166 @@
+\documentclass[11pt]{article}
+\usepackage{../../estilo_4to_medio}
+
+\setencabezado{Matemática 4° Medio FG — Guía 3 (FG-MATE-4M-OAC-03)}{Función Potencia y Trigonométricas}
+
+\begin{document}
+
+\portada{Matemática 4° Medio FG · Guía de Práctica · FG-MATE-4M-OAC-03}{Guía 3: Función Potencia y Funciones Trigonométricas}{14 ejercicios originales isomórficos: 9 de selección múltiple (A--D), 3 de Suficiencia de Datos (A--E) y 2 de desarrollo}
+
+\begin{instrucciones}
+\begin{itemize}
+    \item Esta guía contiene \textbf{14 ejercicios originales} alineados con el objetivo oficial \textbf{FG-MATE-4M-OAC-03} (Unidad 3 en decreto MINEDUC; módulo 3 en Paidago, ID \texttt{4m-u3-potencia-trig}).
+    \item Trabaja los ángulos trigonométricos en \textbf{radianes} salvo cuando se pida convertir a grados. No uses calculadora.
+    \item En selección múltiple marca una alternativa (A--D). En desarrollo muestra todos los pasos algebraicos y justifica tus interpretaciones gráficas.
+\end{itemize}
+\end{instrucciones}
+
+\begin{suficienciabox}
+En las preguntas 10 a 12 determina si los datos del enunciado junto con \textbf{(1)} y/o \textbf{(2)} bastan para responder con certeza. Distingue qué parámetros afectan el eje vertical ($a, b$) y cuáles afectan el eje horizontal ($c, d$).
+\end{suficienciabox}
+
+\seccion{I. Selección Múltiple (Preguntas 1 a 9)}
+
+\pregunta{1}{FG-MATE-4M-OAC-03 · Representar · Original isomórfico} Para la función potencia $f(x) = -2x^4$, ¿cuáles son su \textbf{dominio} y su \textbf{recorrido}, respectivamente?
+\begin{opcionescols}[2]
+    \item $\R$ y $(-\infty, 0]$
+    \item $\R$ y $[0, +\infty)$
+    \item $\R \setminus \{0\}$ y $(-\infty, 0)$
+    \item $(-\infty, 0]$ y $\R$
+\end{opcionescols}
+
+\pregunta{2}{FG-MATE-4M-OAC-03 · Argumentar · Original isomórfico} Respecto de la función potencia $f(x) = 3x^{-2} = \dfrac{3}{x^2}$, ¿cuál de las siguientes afirmaciones es \textbf{verdadera}?
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=6.2cm, height=3.4cm,
+    axis lines=middle, xmin=-3, xmax=3, ymin=-1, ymax=8,
+    xtick={-2,-1,1,2}, ytick={3,6}, grid=major, xlabel={x}, ylabel={y}
+]
+    \addplot[domain=-2.8:-0.65, very thick, azulinst] {3/(x^2)};
+    \addplot[domain=0.65:2.8, very thick, azulinst] {3/(x^2)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{opciones}
+    \item Es una función impar porque su exponente es negativo.
+    \item El punto $(0, 3)$ pertenece a su gráfica.
+    \item Su recorrido es todos los números reales $\R$.
+    \item Es una función par, tiene asíntota vertical en $x = 0$ y su recorrido es $(0, +\infty)$.
+\end{opciones}
+
+\pregunta{3}{FG-MATE-4M-OAC-03 · Resolver problemas · Original isomórfico} La intensidad lumínica $I$ (en lux) que llega a una mesa desde un foco varía según el modelo de potencia $I(d) = k \cdot d^{-2}$, donde $d$ es la distancia en metros al foco ($d > 0$). Si a $d = 2$ metros la intensidad es de $180$ lux, ¿cuál será la intensidad a $d = 6$ metros?
+\begin{opcionescols}[4]
+    \item $15$ lux
+    \item $20$ lux
+    \item $60$ lux
+    \item $540$ lux
+\end{opcionescols}
+
+\pregunta{4}{FG-MATE-4M-OAC-03 · Resolver problemas · Original isomórfico} Al convertir el ángulo $\theta = \dfrac{5\pi}{6}$ radianes a grados sexagesimales y evaluar $\sen(\theta)$, se obtiene respectivamente:
+\begin{opcionescols}[4]
+    \item $120^\circ$ y $\dfrac{\sqrt{3}}{2}$
+    \item $150^\circ$ y $-\dfrac{1}{2}$
+    \item $150^\circ$ y $\dfrac{1}{2}$
+    \item $300^\circ$ y $-\dfrac{\sqrt{3}}{2}$
+\end{opcionescols}
+
+\pregunta{5}{FG-MATE-4M-OAC-03 · Resolver problemas · Original isomórfico} Considera la función trigonométrica $f(x) = 3 - 4\sen(2x + \pi)$. ¿Cuáles son su \textbf{amplitud} y su \textbf{período}, respectivamente?
+\begin{opcionescols}[4]
+    \item $4$ y $\pi$
+    \item $-4$ y $\pi$
+    \item $2$ y $\dfrac{\pi}{2}$
+    \item $4$ y $4\pi$
+\end{opcionescols}
+
+\pregunta{6}{FG-MATE-4M-OAC-03 · Representar · Original isomórfico} ¿Cuál es el \textbf{recorrido} de la función $g(x) = -2 + 5\cos\!\left(3x - \dfrac{\pi}{4}\right)$?
+\begin{opcionescols}[4]
+    \item $[-5, 5]$
+    \item $[-3, 7]$
+    \item $[-5, 3]$
+    \item $[-7, 3]$
+\end{opcionescols}
+
+\pregunta{7}{FG-MATE-4M-OAC-03 · Representar · Original isomórfico} El siguiente gráfico corresponde a una función de la forma $y = a + b\sen(cx)$ con $b > 0$ y $c > 0$. Según los valores máximos, mínimos y la duración del ciclo observado, ¿cuál ecuación representa a la curva?
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=8.6cm, height=3.8cm,
+    axis lines=middle,
+    xmin=-0.2, xmax=6.5,
+    ymin=-1.8, ymax=3.8,
+    xtick={0,1.57,3.14,4.71,6.28},
+    ytick={-1,1,3},
+    grid=major,
+    xlabel={x (rad)},
+    ylabel={y}
+]
+    \addplot[domain=0:6.28, very thick, naranjainst] {1 + 2*sin(deg(2*x))};
+    \fill[azulinst] (axis cs:0,1) circle (2.2pt);
+    \fill[azulinst] (axis cs:3.14,1) circle (2.2pt);
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{opcionescols}[2]
+    \item $y = 1 + 2\sen(x)$
+    \item $y = 1 + 2\sen(2x)$
+    \item $y = 2 + \sen(2x)$
+    \item $y = 1 + 2\cos(2x)$
+\end{opcionescols}
+
+\pregunta{8}{FG-MATE-4M-OAC-03 · Resolver problemas · Original isomórfico} La función $h(x) = 2\cos\!\left(3x - \dfrac{\pi}{2}\right)$ se obtiene trasladando horizontalmente la gráfica de $y = 2\cos(3x)$. ¿Cuál es la magnitud y sentido exactos de ese \textbf{desfase}?
+\begin{opcionescols}[2]
+    \item $\dfrac{\pi}{2}$ unidades hacia la derecha
+    \item $\dfrac{\pi}{2}$ unidades hacia la izquierda
+    \item $\dfrac{\pi}{6}$ unidades hacia la derecha
+    \item $\dfrac{\pi}{6}$ unidades hacia la izquierda
+\end{opcionescols}
+
+\pregunta{9}{FG-MATE-4M-OAC-03 · Modelar · Original isomórfico} La altura de la marea (en metros) en una caleta se modela mediante $h(t) = 1{,}8 + 1{,}2\cos\!\left(\dfrac{\pi}{6}t\right)$, con $t \ge 0$ medido en horas desde una marea alta. ¿Cuántas horas después de $t = 0$ la marea alcanza por \textbf{primera vez} una altura de $1{,}2$ metros?
+\begin{opcionescols}[4]
+    \item $2$ horas
+    \item $3$ horas
+    \item $3{,}5$ horas
+    \item $4$ horas
+\end{opcionescols}
+
+\seccion{II. Suficiencia de Datos PAES M2 (Preguntas 10 a 12)}
+
+\pregunta{10}{FG-MATE-4M-OAC-03 · Argumentar · Suficiencia de Datos} Considera la función potencia $f(x) = a \cdot x^n$, con $a \in \R \setminus \{0\}$ y $n \in \Z \setminus \{0\}$. Se puede afirmar con certeza que $f$ es una \textbf{función par con recorrido $(-\infty, 0)$} si se sabe que:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+    \item $a < 0$.
+    \item $n$ es un entero par negativo.
+\end{enumerate}
+\opcionesSuficiencia
+
+\pregunta{11}{FG-MATE-4M-OAC-03 · Argumentar · Suficiencia de Datos} Sea $g(x) = a + b\sen(cx + d)$ una función sinusoidal con $b \neq 0$ y $c \neq 0$. Se pueden determinar simultáneamente la \textbf{amplitud} y el \textbf{período} de $g$ si se sabe que:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+    \item $|b| = 3$ y $c = -4$.
+    \item el valor máximo de $g$ es $8$ y su valor mínimo es $2$.
+\end{enumerate}
+\opcionesSuficiencia
+
+\pregunta{12}{FG-MATE-4M-OAC-03 · Argumentar · Suficiencia de Datos} Sea $h(x) = b\cos(cx)$ con $b > 0$ y $c > 0$. Se puede determinar el \textbf{recorrido} exacto de la función $h$ si se sabe que:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+    \item $c = 2$.
+    \item $h(0) = 5$.
+\end{enumerate}
+\opcionesSuficiencia
+
+\seccion{III. Desarrollo Escrito (Preguntas 13 y 14)}
+
+\pregunta{13}{FG-MATE-4M-OAC-03 · Modelar · Original isomórfico} En un día despejado de otoño en Calama, la temperatura ambiente varía de forma sinusoidal con un ciclo de $24$ horas: alcanza su \textbf{mínimo de $8^\circ\text{C}$} a las $4{:}00$ ($t = 4$) y su \textbf{máximo de $24^\circ\text{C}$} a las $16{:}00$ ($t = 16$).
+\begin{enumerate}[label=\alph*)]
+    \item Determina el eje medio $a$, la amplitud $A$ y la frecuencia angular $c$ para escribir el modelo $T(t) = a - A\cos\!\bigl(c(t - 4)\bigr)$.
+    \item Verifica evaluando que $T(4) = 8^\circ\text{C}$ y $T(16) = 24^\circ\text{C}$.
+    \item Calcula la temperatura estimada a las $10{:}00$ ($t = 10$) y al mediodía ($t = 12$).
+\end{enumerate}
+
+\pregunta{14}{FG-MATE-4M-OAC-03 · Argumentar · Original isomórfico} Compara las funciones potencia $f(x) = 2x^3$ y $g(x) = 2x^{-2} = \dfrac{2}{x^2}$.
+\begin{enumerate}[label=\alph*)]
+    \item Indica dominio, recorrido, simetría y asíntotas de cada función.
+    \item Determina algebraicamente el único punto de intersección entre ambas gráficas.
+    \item Explica con palabras qué ocurre con los valores de $f(x)$ y $g(x)$ cuando $x$ se acerca a $0$ por la derecha ($x \to 0^+$) y cuando $x$ crece indefinidamente ($x \to +\infty$).
+\end{enumerate}
+
+\end{document}

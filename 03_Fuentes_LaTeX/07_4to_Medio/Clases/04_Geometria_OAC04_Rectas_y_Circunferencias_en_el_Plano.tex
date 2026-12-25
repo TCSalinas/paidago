@@ -1,0 +1,179 @@
+\documentclass[11pt]{article}
+\usepackage{../../estilo_4to_medio}
+
+\setencabezado{Matemática 4° Medio FG — FG-MATE-4M-OAC-04}{Unidad 4: Rectas y Circunferencias en el Plano}
+
+\begin{document}
+
+\portada{Matemática 4° Medio FG · Geometría · FG-MATE-4M-OAC-04}{Rectas y Circunferencias en el Plano}{Novedad PAES M2 2027: distancia, punto medio, pendientes, intersección, ecuación y traslación de la circunferencia}
+
+\begin{panorama}[Panorama y Objetivos de Aprendizaje (FG-MATE-4M-OAC-04)]
+Este módulo corresponde directamente a la \textbf{Unidad 4} de las Bases Curriculares oficiales del MINEDUC (\texttt{curriculumnacional.cl}), objetivo \textbf{FG-MATE-4M-OAC-04} (ID \texttt{4m-u4-geometria-analitica}).
+
+\textbf{Novedad clave PAES M2 Admisión 2027:} según el temario oficial del DEMRE (\texttt{demre.cl}), \textbf{Rectas en el plano} (posición relativa, paralelismo, perpendicularidad y distancia) se incorporó como novedad explícita en PAES M2 Admisión 2027 (junto con Esfera de 2° Medio, heredando Cilindros y Semejanza de M1).
+
+Al terminar esta clase podrás:
+\begin{itemize}
+    \item Calcular \textbf{distancia}, \textbf{punto medio} y \textbf{pendiente} entre dos puntos del plano cartesiano comprendiendo su origen pitagórico.
+    \item Determinar ecuaciones de rectas \textbf{paralelas}, \textbf{perpendiculares} y su punto de \textbf{intersección}.
+    \item Deducir y transformar entre la \textbf{ecuación cartesiana (canónica)} y la \textbf{ecuación general} de la circunferencia completando cuadrados.
+    \item Aplicar \textbf{traslaciones vectoriales} a circunferencias y verificar siempre el vértice del ángulo recto antes de usar el punto medio de la hipotenusa.
+\end{itemize}
+\end{panorama}
+
+\begin{estratega}[La geometría analítica es solo Pitágoras con coordenadas]
+No necesitas memorizar cinco fórmulas sueltas sin sentido. Cuando ubicas dos puntos $A(x_1, y_1)$ y $B(x_2, y_2)$ en una cuadrícula, entre ellos se esconde un \textbf{triángulo rectángulo} de catetos $\Delta x = x_2 - x_1$ y $\Delta y = y_2 - y_1$. De ese único triángulo nacen al mismo tiempo la \textbf{pendiente} (qué tan empinada es la hipotenusa), la \textbf{distancia} (el teorema de Pitágoras) y la \textbf{ecuación de la circunferencia}.
+\end{estratega}
+
+\seccion{1. Distancia, Punto Medio y Pendiente entre Dos Puntos}
+
+\begin{definicion}{Tres Herramientas Fundamentales en el Plano}
+Dados dos puntos $A(x_1, y_1)$ y $B(x_2, y_2)$ en $\R^2$:
+\begin{itemize}
+    \item \textbf{Distancia:} $d(A, B) = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$ (Pitágoras aplicado a $\Delta x$ y $\Delta y$).
+    \item \textbf{Punto medio:} $M = \left(\dfrac{x_1 + x_2}{2},\; \dfrac{y_1 + y_2}{2}\right)$ (promedio de las abscisas y promedio de las ordenadas).
+    \item \textbf{Pendiente ($x_1 \neq x_2$):} $m = \dfrac{y_2 - y_1}{x_2 - x_1}$ (cuánto sube o baja $y$ por cada $1$ unidad que avanzas hacia la derecha en $x$).
+\end{itemize}
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.82]
+    \draw[thick, ->, darkgray] (-1,0) -- (6.2,0) node[right, font=\scriptsize] {$x$};
+    \draw[thick, ->, darkgray] (0,-0.8) -- (0,4.8) node[above, font=\scriptsize] {$y$};
+    % Cuadricula suave
+    \foreach \gx in {1,2,3,4,5}{\draw[bordergray, thin] (\gx,0) -- (\gx,4.3);}
+    \foreach \gy in {1,2,3,4}{\draw[bordergray, thin] (0,\gy) -- (5.5,\gy);}
+    % Puntos A, B y triangulo rectangulo
+    \coordinate (A) at (1,1);
+    \coordinate (B) at (5,4);
+    \coordinate (C) at (5,1);
+    \draw[dashed, verdeinst, thick] (A) -- (C) -- (B);
+    \draw[very thick, azulinst] (A) -- (B);
+    % Marca de angulo recto en C
+    \draw[thick, darkgray] (4.72,1) -- (4.72,1.28) -- (5,1.28);
+    \fill[azulinst] (A) circle (2.6pt) node[below left, font=\scriptsize\bfseries] {$A(x_1, y_1)$};
+    \fill[azulinst] (B) circle (2.6pt) node[above right, font=\scriptsize\bfseries] {$B(x_2, y_2)$};
+    \fill[naranjainst] (3,2.5) circle (2.6pt) node[above left, font=\scriptsize\bfseries] {$M$};
+    \node[below, font=\scriptsize, verdeinst] at (3,0.92) {$\Delta x = x_2 - x_1$};
+    \node[right, font=\scriptsize, verdeinst] at (5.08,2.5) {$\Delta y = y_2 - y_1$};
+    \node[above left, font=\scriptsize\bfseries, azulinst] at (2.3,2.05) {$d$};
+\end{tikzpicture}
+\end{center}
+
+\seccion{2. Rectas en el Plano: Paralelismo, Perpendicularidad e Intersección}
+
+Toda recta no vertical puede escribirse en forma \textbf{principal} ($y = mx + n$, donde $n$ es el corte con el eje $Y$) o en forma \textbf{general} ($Ax + By + C = 0$). Si conoces un punto $(x_1, y_1)$ y la pendiente $m$, usas la ecuación punto--pendiente:
+\[
+y - y_1 = m(x - x_1).
+\]
+Desde la forma general $Ax + By + C = 0$ (con $B \neq 0$), despejas $y$ y lees directo la pendiente: $m = -\dfrac{A}{B}$.
+
+\begin{definicion}{Posición Relativa entre Dos Rectas $L_1: y = m_1 x + n_1$ y $L_2: y = m_2 x + n_2$}
+\begin{itemize}
+    \item \textbf{Paralelas distintas ($L_1 \parallel L_2$, sin intersección):} $m_1 = m_2$ y $n_1 \neq n_2$.
+    \item \textbf{Coincidentes (la misma recta, infinitos puntos en común):} $m_1 = m_2$ y $n_1 = n_2$.
+    \item \textbf{Secantes (se cortan en un único punto):} $m_1 \neq m_2$. Su punto de intersección se encuentra resolviendo el sistema $2 \times 2$ formado por ambas ecuaciones.
+    \item \textbf{Perpendiculares ($L_1 \perp L_2$, forman $90^\circ$):} $m_1 \cdot m_2 = -1$ (es decir, $m_2 = -\frac{1}{m_1}$, «invierte la fracción y cambia el signo»). Caso especial: una recta horizontal ($y = c$) es perpendicular a una vertical ($x = k$).
+\end{itemize}
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=8.0cm, height=4.4cm,
+    axis lines=middle,
+    xmin=-1, xmax=5.5,
+    ymin=-1, ymax=5.5,
+    xtick={1,2,3,4,5},
+    ytick={1,2,3,4,5},
+    grid=major,
+    xlabel={x},
+    ylabel={y}
+]
+    \addplot[domain=-0.5:5, very thick, azulinst] {0.5*x + 0.5};
+    \addlegendentry{L1: m = 1/2}
+    \addplot[domain=-0.5:5, thick, dashed, verdeinst] {0.5*x + 2.5};
+    \addlegendentry{Paralela: m = 1/2}
+    \addplot[domain=0:3.5, very thick, naranjainst] {-2*x + 5.5};
+    \addlegendentry{Perpend.: m = -2}
+    \fill[alerta] (axis cs:2,1.5) circle (2.4pt);
+    \node[font=\scriptsize, alerta] at (axis cs:2.9,1.25) {Corte (2; 1,5)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{demretip}[Trampa PAES M2: punto medio de la hipotenusa]
+En todo triángulo rectángulo, el \textbf{circuncentro} (centro de la circunferencia que pasa por sus tres vértices) coincide con el punto medio de la \textbf{hipotenusa}, nunca de un cateto. \textbf{¡Nunca adivines a ojo cuál es el ángulo de $90^\circ$!} Verifica siempre primero qué par de lados cumple perpendicularidad:
+\begin{itemize}
+    \item Mediante pendientes: $m_{PQ} \cdot m_{QR} = -1$ (entonces el ángulo recto está en $Q$ y la hipotenusa es $\seg{PR}$).
+    \item O mediante producto punto de vectores: $\vec{QP} \cdot \vec{QR} = 0$.
+\end{itemize}
+\end{demretip}
+
+\seccion{3. Ecuación Cartesiana, General y Traslaciones de la Circunferencia}
+
+Una circunferencia de centro $C(h, k)$ y radio $r > 0$ reúne todos los puntos $P(x, y)$ cuya distancia a $C$ vale exactamente $r$. Aplicando la fórmula de distancia y elevando al cuadrado ambos lados nace su ecuación cartesiana:
+
+\begin{definicion}{Ecuaciones de la Circunferencia y Traslaciones}
+\begin{itemize}
+    \item \textbf{Ecuación cartesiana (canónica):} $(x - h)^2 + (y - k)^2 = r^2$, con centro $C(h, k)$ y radio $r$.
+    \item \textbf{Ecuación general:} al desarrollar los binomios aparece $x^2 + y^2 + Dx + Ey + F = 0$. Para recuperar centro y radio debes \textbf{completar cuadrados}: agrupa las $x$, agrupa las $y$, y suma $\left(\frac{D}{2}\right)^2$ y $\left(\frac{E}{2}\right)^2$ a ambos lados.
+    \item \textbf{Posición de un punto $P(x_0, y_0)$:} evalúa $S = (x_0 - h)^2 + (y_0 - k)^2$. Si $S < r^2$ es \emph{interior}; si $S = r^2$ pertenece a la circunferencia; si $S > r^2$ es \emph{exterior}.
+    \item \textbf{Traslación por un vector $\vec{v} = (a, b)$:} el radio \textbf{no cambia}; solo se traslada el centro a $C'(h + a,\; k + b)$.
+\end{itemize}
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.80]
+    \draw[thick, ->, darkgray] (-1.6,0) -- (6.2,0) node[right, font=\scriptsize] {$x$};
+    \draw[thick, ->, darkgray] (0,-1.4) -- (0,5.2) node[above, font=\scriptsize] {$y$};
+    % Circunferencia centrada en origen (referencia punteada)
+    \draw[dashed, darkgray, thick] (0,0) circle (1.8);
+    \fill[darkgray] (0,0) circle (2pt) node[below left, font=\scriptsize] {$O(0,0)$};
+    % Vector traslacion
+    \draw[->, very thick, verdeinst] (0,0) -- (3.0,2.5) node[midway, above left, font=\scriptsize\bfseries] {v = (h, k)};
+    % Circunferencia trasladada
+    \draw[very thick, azulinst] (3.0,2.5) circle (1.8);
+    \fill[azulinst] (3.0,2.5) circle (2.3pt) node[below, font=\scriptsize\bfseries] {$C(h,k)$};
+    % Radio y punto P
+    \coordinate (P) at (4.44,3.58);
+    \draw[thick, naranjainst] (3.0,2.5) -- (P) node[midway, above left, font=\scriptsize\bfseries] {$r$};
+    \fill[naranjainst] (P) circle (2.3pt) node[above right, font=\scriptsize\bfseries] {$P(x,y)$};
+    \draw[dotted, thick, darkgray] (3.0,2.5) -- (4.44,2.5) -- (P);
+\end{tikzpicture}
+\end{center}
+
+\begin{ojoerror}[Signos opuestos y el radio al cuadrado]
+En $(x + 3)^2 + (y - 5)^2 = 16$:
+\begin{itemize}
+    \item Como la fórmula lleva signos menos $(x - h)$ y $(y - k)$, reescribimos $x + 3 = x - (-3)$: el centro es \textbf{$C(-3, 5)$}, \textbf{no} $(3, -5)$.
+    \item El número de la derecha es $r^2$, \textbf{no} $r$: el radio es $\sqrt{16} = \mathbf{4}$, no $16$.
+\end{itemize}
+\end{ojoerror}
+
+\begin{ejemplo}{Completar cuadrados y hallar la recta tangente}
+\textbf{Pensar primero:} Considera la circunferencia $x^2 + y^2 - 6x + 8y - 11 = 0$. Antes de completar cuadrados, pregúntate: ¿cuánto vale la mitad del coeficiente de $x$ ($-6$) y la mitad del coeficiente de $y$ ($+8$)? Eso nos anticipa enseguida las coordenadas del centro.
+
+\textbf{¿Por qué completamos cuadrados?} Porque la forma general esconde el centro y el radio; la forma canónica los muestra a simple vista.
+\begin{enumerate}
+    \item Agrupamos y pasamos $-11$ a la derecha: $(x^2 - 6x) + (y^2 + 8y) = 11$.
+    \item Sumamos $(-3)^2 = 9$ y $4^2 = 16$ en \textbf{ambos lados} (para no alterar la igualdad):
+    \[
+    (x^2 - 6x + 9) + (y^2 + 8y + 16) = 11 + 9 + 16 = 36.
+    \]
+    \item Factorizamos los trinomios cuadrados perfectos:
+    \[
+    (x - 3)^2 + (y + 4)^2 = 6^2.
+    \]
+    El centro es \textbf{$C(3, -4)$} y el radio es \textbf{$r = 6$}.
+    \item Extra — recuerda 3° Medio (OA 04): la recta tangente en un punto $T$ de la circunferencia es \textbf{perpendicular} al radio $\seg{CT}$, así que $m_{\text{tang}} = -\frac{1}{m_{CT}}$.
+\end{enumerate}
+\end{ejemplo}
+
+\begin{puenteMdos}{Cómo aparece FG-MATE-4M-OAC-04 en PAES M2}
+En la PAES Regular Admisión 2027 (65 preg. M1 / 55 preg. M2, 2h20m), Geometría representó $\sim 17\,\%$ en las selecciones publicadas M2 2025--2026 (\texttt{demre.cl}), y \textbf{Rectas en el plano} fue incorporada como novedad oficial en M2 2027. En Suficiencia de Datos suelen evaluar si distingues rectas \textbf{paralelas distintas} de rectas \textbf{coincidentes}, o si notas que la ecuación general $x^2 + y^2 + Dx + Ey + F = 0$ exige conocer $D$, $E$ y $F$ para fijar el radio.
+
+\textbf{Nota normativa:} La Reforma Admisión 2028 (anunciada el 21 de diciembre de 2026, aplicable desde 2027) reduce M1 a 55 preguntas y M2 a 40 manteniendo 2h20m, con aporte obligatorio de M1 al puntaje M2 al rendir ambas en la misma aplicación (\texttt{demre.cl}).
+\end{puenteMdos}
+
+\end{document}

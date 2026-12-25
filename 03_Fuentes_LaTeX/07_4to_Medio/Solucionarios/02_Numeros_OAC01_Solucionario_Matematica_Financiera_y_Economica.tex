@@ -1,0 +1,244 @@
+\documentclass[11pt]{article}
+\usepackage{../../estilo_4to_medio}
+
+\setencabezado{Matemática 4° Medio FG — Solucionario 2 (FG-MATE-4M-OAC-01)}{Matemática Financiera y Económica}
+
+\begin{document}
+
+\portada{Matemática 4° Medio FG · Solucionario · FG-MATE-4M-OAC-01}{Solucionario Guía 2: Matemática Financiera y Económica}{Tabla maestra de claves (P1--P12) y desarrollos paso a paso con análisis de distractores}
+
+\seccion{Tabla Maestra de Claves (Selección Múltiple y Suficiencia de Datos)}
+
+\begin{center}
+\small
+\begin{tabular}{@{}cccccccccccc@{}}
+\toprule
+\textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{10} & \textbf{11} & \textbf{12} \\
+\midrule
+\textbf{C} & \textbf{D} & \textbf{B} & \textbf{A} & \textbf{C} & \textbf{B} & \textbf{D} & \textbf{A} & \textbf{B} & \textbf{A} & \textbf{C} & \textbf{B} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\seccion{Resoluciones Paso a Paso}
+
+\begin{solucion}{1}{C}
+\metadatosol{Resolver problemas · FG-MATE-4M-OAC-01}{Original isomórfico · Paidago 4°M}
+Calculamos ambos montos al cabo de $3$ años con $C_0 = \$200.000$ e $i = 0{,}10$:
+\begin{align*}
+C_{\text{simple}} &= 200.000 \cdot (1 + 0{,}10 \cdot 3) = 200.000 \cdot 1{,}30 = \$260.000, \\
+C_{\text{compuesto}} &= 200.000 \cdot (1{,}10)^3 = 200.000 \cdot 1{,}331 = \$266.200.
+\end{align*}
+La diferencia positiva es $\$266.200 - \$260.000 = \mathbf{\$6.200}$.
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A (incorrecta):} supone que ambos regímenes rinden igual cuando comparten tasa y plazo.
+    \item \textbf{B (incorrecta):} corresponde solo a la diferencia al año 2 ($200.000 \cdot 0{,}01 = \$2.000$).
+    \item \textbf{D (incorrecta):} entrega el interés total ganado en la cuenta compuesta ($\$66.200$), no la diferencia frente a la simple.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{2}{D}
+\metadatosol{Modelar · FG-MATE-4M-OAC-01}{Original isomórfico · Paidago 4°M}
+Como la tasa es \emph{mensual} ($0{,}8\,\% = 0{,}008$), debemos convertir el plazo a meses: $2$ años $= 24$ meses. El factor de capitalización es $1 + 0{,}008 = 1{,}008$, dando:
+\[
+C_{24} = \$P \cdot (1{,}008)^{24}.
+\]
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A (incorrecta):} confunde $0{,}8\,\%$ ($0{,}008$) con $8\,\%$ ($0{,}08$).
+    \item \textbf{B (incorrecta):} usa $n = 2$ (años) sin homogenizar la unidad temporal a meses.
+    \item \textbf{C (incorrecta):} plantea un modelo de interés \emph{simple} en vez de compuesto.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{3}{B}
+\metadatosol{Resolver problemas · FG-MATE-4M-OAC-01}{Original isomórfico · Paidago 4°M}
+La inflación es acumulativa (compuesta): cada año aplica sobre el precio del cierre del año anterior.
+\[
+P_{\text{final}} = 80.000 \cdot 1{,}05 \cdot 1{,}10 = 84.000 \cdot 1{,}10 = \mathbf{\$92.400}.
+\]
+Nota: la inflación acumulada fue $15{,}5\,\%$, no $15\,\%$.
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A (incorrecta):} suma porcentajes linealmente ($5\,\% + 10\,\% = 15\,\% \implies 80.000 \cdot 1{,}15 = \$92.000$).
+    \item \textbf{C (incorrecta):} calcula el $10\,\%$ de $80.000$ más un doble redondeo incorrecto ($+\$800$).
+    \item \textbf{D (incorrecta):} añade $\$15.000$ directos confundiendo $15\,\%$ con $\$15.000$.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{4}{A}
+\metadatosol{Resolver problemas · FG-MATE-4M-OAC-01}{Original isomórfico · Paidago 4°M}
+Aplicamos dos reajustes consecutivos de $+0{,}5\,\%$ (factor $1{,}005$):
+\begin{align*}
+\text{Mes 1:} &\quad 38.000 \cdot 1{,}005 = 38.000 + 190 = \$38.190{,}00, \\
+\text{Mes 2:} &\quad 38.190 \cdot 1{,}005 = 38.190 + 190{,}95 = \mathbf{\$38.380{,}95}.
+\end{align*}
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{B (incorrecta):} aplica interés simple ($2 \cdot 0{,}5\,\% = 1\,\% \implies +\$380$), omitiendo el $\$0{,}95$ de reajuste sobre reajuste.
+    \item \textbf{C (incorrecta):} calcula solo $1$ mes de reajuste ($\$38.190$).
+    \item \textbf{D (incorrecta):} duplica el porcentaje a $1\,\%$ mensual ($+2\,\%$ simple).
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{5}{C}
+\metadatosol{Resolver problemas · FG-MATE-4M-OAC-01}{Original isomórfico · Paidago 4°M}
+Dividimos el factor salarial nominal por el factor de precios (IPC):
+\[
+1 + i_{\text{real}} = \frac{1{,}08}{1{,}05} = \frac{108}{105} = \frac{36}{35} = 1 + \frac{1}{35} \implies i_{\text{real}} = \frac{1}{35} \approx 0{,}02857 = \mathbf{+2{,}86\,\%}.
+\]
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A (incorrecta):} resta directamente $8\,\% - 5\,\% = 3\,\%$, olvidando dividir por $(1 + \pi)$.
+    \item \textbf{B (incorrecta):} divide erróneamente por $1{,}08$ en lugar de $1{,}05$ ($\frac{3}{108} \approx 2{,}78\,\%$).
+    \item \textbf{D (incorrecta):} multiplica factores ($1{,}08 \cdot 1{,}05 - 1 = 13{,}40\,\%$) en vez de dividirlos.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{6}{B}
+\metadatosol{Resolver problemas · FG-MATE-4M-OAC-01}{Original isomórfico · Paidago 4°M}
+Sumamos los descuentos legales porcentuales:
+\[
+11{,}45\,\% + 7\,\% + 0{,}6\,\% = 19{,}05\,\%.
+\]
+Calculamos el monto descontado sobre $\$800.000$ y lo restamos:
+\[
+800.000 \cdot 0{,}1905 = \$152.400 \implies \text{Líquido} = 800.000 - 152.400 = \mathbf{\$647.600}.
+\]
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A (incorrecta):} omite el seguro de cesantía ($0{,}6\,\% = \$4.800$).
+    \item \textbf{C (incorrecta):} redondea el descuento total a $19\,\%$ ($\$152.000$).
+    \item \textbf{D (incorrecta):} usa solo $10\,\%$ de AFP sin la comisión referencial ($1{,}45\,\%$) ni cesantía ($0{,}6\,\%$), descontando $17\,\%$.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{7}{D}
+\metadatosol{Resolver problemas · FG-MATE-4M-OAC-01}{Original isomórfico · Paidago 4°M}
+Calculamos el costo total de cada plan:
+\begin{align*}
+\text{Plan A:} &\quad 6 \cdot 112.000 = \$672.000, \\
+\text{Plan B:} &\quad 12 \cdot 60.000 = \$720.000.
+\end{align*}
+Diferencia B vs. A: $\$720.000 - \$672.000 = \mathbf{\$48.000}$. Recargo del Plan A sobre $\$600.000$:
+\[
+\frac{672.000 - 600.000}{600.000} = \frac{72.000}{600.000} = 0{,}12 = \mathbf{12\,\%}.
+\]
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A (incorrecta):} confunde el recargo del Plan B ($20\,\%$) con el del Plan A ($12\,\%$).
+    \item \textbf{B (incorrecta):} resta la diferencia entre cuotas ($112.000 - 60.000 = \$52.000$) en lugar de totales.
+    \item \textbf{C (incorrecta):} entrega el recargo en pesos del Plan A ($\$72.000$) en vez de la diferencia entre planes.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{8}{A}
+\metadatosol{Modelar · FG-MATE-4M-OAC-01}{Original isomórfico · Paidago 4°M}
+Cada depósito capitaliza durante el tiempo que permanece invertido:
+\begin{itemize}
+    \item El aporte del inicio del Año 1 permanece \textbf{$2$ años}: $100.000 \cdot (1{,}05)^2 = 100.000 \cdot 1{,}1025 = \$110.250$.
+    \item El aporte del inicio del Año 2 permanece \textbf{$1$ año}: $100.000 \cdot (1{,}05)^1 = \$105.000$.
+\end{itemize}
+Saldo total al cierre del Año 2: $\$110.250 + \$105.000 = \mathbf{\$215.250}$.
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{B (incorrecta):} aplica interés simple de $5\,\%$ al total de $\$200.000$ ($+\$10.000$).
+    \item \textbf{C (incorrecta):} olvida capitalizar el segundo depósito (lo deja en $\$100.000$).
+    \item \textbf{D (incorrecta):} capitaliza erróneamente los $\$200.000$ completos por $2$ años ($200.000 \cdot 1{,}05^2$).
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{9}{B}
+\metadatosol{Resolver problemas · FG-MATE-4M-OAC-01}{Original isomórfico · Paidago 4°M}
+Planteamos la ecuación de interés compuesto con $n = 2$ y despejamos la tasa anual $r > 0$:
+\[
+500.000(1 + r)^2 = 605.000 \implies (1 + r)^2 = \frac{605}{500} = 1{,}21 \implies 1 + r = \sqrt{1{,}21} = 1{,}1 \implies \mathbf{r = 10\,\%}.
+\]
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A (incorrecta):} divide el crecimiento total ($10\,\%$) por $2$, confundiendo con interés simple.
+    \item \textbf{C (incorrecta):} divide la variación acumulada ($21\,\%$) por $2$, ignorando la raíz cuadrada.
+    \item \textbf{D (incorrecta):} reporta la variación acumulada de los $2$ años ($21\,\%$) como si fuera la tasa anual.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{10}{A}
+\metadatosol{Argumentar · FG-MATE-4M-OAC-01}{Original isomórfico · Paidago 4°M}
+Para hallar el tiempo $t$ en que el capital se duplica, planteamos $C_t = 2C_0$:
+\[
+2C_0 = C_0(1 + i)^t.
+\]
+Como $C_0 > 0$, dividimos ambos lados por $C_0$ y el capital inicial se \textbf{cancela}: $2 = (1 + i)^t$.
+\begin{itemize}
+    \item \textbf{(1) por sí sola:} entrega $i = 0{,}02$, quedando $1{,}02^t = 2$, lo cual determina únicamente $t$ (usando logaritmos, $t = \frac{\log 2}{\log 1{,}02}$). \textbf{Suficiente.}
+    \item \textbf{(2) por sí sola:} fija $C_0 = \$1.500.000$, pero sin la tasa $i$ es imposible saber cuánto tardará en duplicarse. \textbf{Insuficiente.}
+\end{itemize}
+\textbf{Errores por distractor:} elegir \textbf{C} es la trampa clásica de ver dos incógnitas ($C_0$ e $i$) y olvidar que $C_0$ se simplifica; \textbf{B}, \textbf{D} y \textbf{E} ignoran que la ecuación queda $2 = 1{,}02^t$.
+\end{solucion}
+
+\begin{solucion}{11}{C}
+\metadatosol{Argumentar · FG-MATE-4M-OAC-01}{Original isomórfico · Paidago 4°M}
+El poder adquisitivo real aumenta si y solo si $1 + i_{\text{real}} = \frac{1 + i_{\text{nom}}}{1 + \pi} > 1$, lo que equivale a comparar $i_{\text{nom}}$ con $\pi$.
+\begin{itemize}
+    \item \textbf{(1) por sí sola:} sabemos $i_{\text{nom}} = 6\,\%$, pero si $\pi = 8\,\%$ perdió poder real y si $\pi = 2\,\%$ ganó. \textbf{Insuficiente.}
+    \item \textbf{(2) por sí sola:} sabemos $\pi = 4{,}5\,\%$, pero desconocemos cuánto varió el sueldo nominal. \textbf{Insuficiente.}
+    \item \textbf{Ambas juntas (1) y (2):} $\frac{1{,}06}{1{,}045} > 1$, por lo que \textbf{sí} aumentó (en aprox. $+1{,}44\,\%$). \textbf{Suficiente.}
+\end{itemize}
+\textbf{Errores por distractor:} elegir \textbf{A} confunde aumento nominal con aumento real; \textbf{B} olvida que la inflación sola no indica el cambio salarial; \textbf{D} y \textbf{E} no vinculan ambos indicadores.
+\end{solucion}
+
+\begin{solucion}{12}{B}
+\metadatosol{Argumentar · FG-MATE-4M-OAC-01}{Original isomórfico · Paidago 4°M}
+Sean $B_2$ y $B_1$ los sueldos imponibles ($B_2 > B_1$). Cada sueldo líquido es el $81\,\%$ ($1 - 0{,}19$) del imponible, por lo que:
+\[
+L_2 - L_1 = 0{,}81B_2 - 0{,}81B_1 = 0{,}81(B_2 - B_1).
+\]
+\begin{itemize}
+    \item \textbf{(1) por sí sola:} conocer $L_2 = \$972.000$ (de donde $B_2 = \$1.200.000$) no entrega ninguna información sobre $L_1$ ni $B_1$. \textbf{Insuficiente.}
+    \item \textbf{(2) por sí sola:} conocer $B_2 - B_1 = \$250.000$ basta para calcular $L_2 - L_1 = 0{,}81 \cdot 250.000 = \$202.500$, sin necesitar los montos individuales. \textbf{Suficiente.}
+\end{itemize}
+\textbf{Errores por distractor:} elegir \textbf{C} ocurre al no factorizar $0{,}81(B_2 - B_1)$ y creer que se requieren ambos sueldos por separado; \textbf{A}, \textbf{D} y \textbf{E} no aplican la linealidad del descuento.
+\end{solucion}
+
+\begin{solucion}{13}{Desarrollo}
+\metadatosol{Modelar · FG-MATE-4M-OAC-01}{Original isomórfico · Paidago 4°M}
+Primero notamos que $2{,}5\text{ UF}$ al valor actual de hoy equivalen a $2{,}5 \cdot 40.000 = \$100.000$.
+\begin{enumerate}[label=\alph*)]
+    \item Con inflación mensual de $+2\,\%$ compuesto:
+    \begin{align*}
+    \text{Cuota 1:} &\quad 100.000 \cdot 1{,}02 = \$102.000{,}00, \\
+    \text{Cuota 2:} &\quad 100.000 \cdot (1{,}02)^2 = 100.000 \cdot 1{,}0404 = \$104.040{,}00, \\
+    \text{Cuota 3:} &\quad 100.000 \cdot (1{,}02)^3 = 100.000 \cdot 1{,}061208 = \$106.120{,}80.
+    \end{align*}
+    Total Opción B: $\$312.160{,}80$. Total Opción A: $3 \cdot 105.000 = \$315.000$. Bajo ese escenario de inflación, \textbf{conviene la Opción B} (ahorro aproximado de $\$2.839$).
+    \item Con inflación mensual de $+4\,\%$ compuesto:
+    \begin{align*}
+    \text{Cuota 1:} &\quad 100.000 \cdot 1{,}04 = \$104.000{,}00, \\
+    \text{Cuota 2:} &\quad 100.000 \cdot (1{,}04)^2 = 100.000 \cdot 1{,}0816 = \$108.160{,}00, \\
+    \text{Cuota 3:} &\quad 100.000 \cdot (1{,}04)^3 = 100.000 \cdot 1{,}124864 = \$112.486{,}40.
+    \end{align*}
+    Total Opción B: $\$324.646{,}40 > \$315.000$. Ahora la Opción B resulta $\$9.646{,}40$ más cara que la A. El riesgo de endeudarse en UF teniendo ingresos fijos en pesos es que una aceleración imprevista del IPC encarece las cuotas mientras el sueldo no sube al mismo ritmo.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{14}{Desarrollo}
+\metadatosol{Resolver problemas · FG-MATE-4M-OAC-01}{Original isomórfico · Paidago 4°M}
+\begin{enumerate}[label=\alph*)]
+    \item Cada aporte capitaliza al $5\,\%$ anual compuesto según los años que permanece en el fondo:
+    \begin{align*}
+    \text{Aporte 1 (3 años):} &\quad 120.000 \cdot (1{,}05)^3 = 120.000 \cdot 1{,}157625 = \$138.915, \\
+    \text{Aporte 2 (2 años):} &\quad 120.000 \cdot (1{,}05)^2 = 120.000 \cdot 1{,}1025 = \$132.300, \\
+    \text{Aporte 3 (1 año):} &\quad 120.000 \cdot (1{,}05)^1 = \$126.000.
+    \end{align*}
+    Saldo total al finalizar el Año 3: $138.915 + 132.300 + 126.000 = \mathbf{\$397.215}$. (Equivale a la suma geométrica $120.000 \cdot 1{,}05 \cdot \frac{1{,}05^3 - 1}{0{,}05}$.)
+    \item Si hubiera depositado los $\$360.000$ juntos al inicio del Año 1: $360.000 \cdot (1{,}05)^3 = \mathbf{\$416.745}$. La diferencia de $\$19.530$ se explica porque al aportar de forma escalonada, el segundo y tercer depósito tuvieron menos años para generar «interés sobre interés».
+    \item Para un capital $C_0 > 0$ durante $20$ años, $C_0$ se simplifica y la razón entre ambos montos finales es:
+    \[
+    \frac{C_0(1{,}06)^{20}}{C_0(1{,}05)^{20}} = \left(\frac{1{,}06}{1{,}05}\right)^{20} = \left(\frac{106}{105}\right)^{20}.
+    \]
+    Aunque $1$ punto porcentual anual parezca menor, elevado a la potencia $20$ se amplifica de forma considerable ($\approx 1{,}21$, es decir cerca de un $21\,\%$ más de saldo final).
+\end{enumerate}
+\end{solucion}
+
+\end{document}

@@ -1,0 +1,245 @@
+\documentclass[11pt]{article}
+\usepackage{../../estilo_4to_medio}
+
+\setencabezado{Matemática 4° Medio FG — Solucionario 4 (FG-MATE-4M-OAC-04)}{Rectas y Circunferencias en el Plano}
+
+\begin{document}
+
+\portada{Matemática 4° Medio FG · Solucionario · FG-MATE-4M-OAC-04}{Solucionario Guía 4: Rectas y Circunferencias en el Plano}{Tabla maestra de claves (P1--P12) y desarrollos paso a paso con análisis de distractores}
+
+\seccion{Tabla Maestra de Claves (Selección Múltiple y Suficiencia de Datos)}
+
+\begin{center}
+\small
+\begin{tabular}{@{}cccccccccccc@{}}
+\toprule
+\textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{10} & \textbf{11} & \textbf{12} \\
+\midrule
+\textbf{B} & \textbf{C} & \textbf{A} & \textbf{D} & \textbf{B} & \textbf{C} & \textbf{A} & \textbf{D} & \textbf{C} & \textbf{D} & \textbf{C} & \textbf{B} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\seccion{Resoluciones Paso a Paso}
+
+\begin{solucion}{1}{B}
+\metadatosol{Resolver problemas · FG-MATE-4M-OAC-04}{Original isomórfico · Paidago 4°M}
+Con $A(-3, 2)$ y $B(5, -4)$:
+\begin{align*}
+d(A, B) &= \sqrt{(5 - (-3))^2 + (-4 - 2)^2} = \sqrt{8^2 + (-6)^2} = \sqrt{64 + 36} = \sqrt{100} = \mathbf{10}, \\
+M &= \left(\frac{-3 + 5}{2},\; \frac{2 + (-4)}{2}\right) = \mathbf{(1, -1)}.
+\end{align*}
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A (incorrecta):} resta coordenadas en el punto medio ($\frac{5-(-3)}{2}, \frac{-4-2}{2}$) en lugar de sumarlas.
+    \item \textbf{C (incorrecta):} suma $|8| + |-6| = 14$ (distancia Manhattan) en vez de aplicar Pitágoras.
+    \item \textbf{D (incorrecta):} usa $(5-3)^2 + (4-2)^2 = 8$ y olvida el signo negativo de $y_2 = -4$ en el punto medio.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{2}{C}
+\metadatosol{Resolver problemas · FG-MATE-4M-OAC-04}{Original isomórfico · Paidago 4°M}
+Despejamos $L_1: 3x - 2y = 8 \implies y = \frac{3}{2}x - 4$, luego $m_1 = \frac{3}{2}$. Una recta paralela conserva $m = \frac{3}{2}$ y pasa por $P(4, 1)$:
+\[
+y - 1 = \frac{3}{2}(x - 4) \implies 2y - 2 = 3x - 12 \implies \mathbf{3x - 2y - 10 = 0}.
+\]
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A (incorrecta):} es la misma recta $L_1$ (no pasa por $P(4, 1)$, ya que $3(4) - 2(1) = 10 \neq 8$).
+    \item \textbf{B (incorrecta):} calcula la recta \emph{perpendicular} por $P(4, 1)$ ($m = -\frac{2}{3}$).
+    \item \textbf{D (incorrecta):} cambia erróneamente el signo de la pendiente a $m = -\frac{3}{2}$.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{3}{A}
+\metadatosol{Resolver problemas · FG-MATE-4M-OAC-04}{Original isomórfico · Paidago 4°M}
+En $2x + 5y = 10$, la pendiente es $m_1 = -\frac{2}{5}$. Para que sea perpendicular, $m_2 = -\frac{1}{m_1} = \frac{5}{2}$. Pasando por $(2, -3)$:
+\[
+y - (-3) = \frac{5}{2}(x - 2) \implies y + 3 = \frac{5}{2}x - 5 \implies \mathbf{y = \frac{5}{2}x - 8}.
+\]
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{B (incorrecta):} invierte la fracción pero olvida cambiar el signo ($m = -\frac{5}{2}$).
+    \item \textbf{C (incorrecta):} cambia el signo pero no invierte la fracción ($m = \frac{2}{5}$).
+    \item \textbf{D (incorrecta):} encuentra la recta \emph{paralela} en vez de la perpendicular.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{4}{D}
+\metadatosol{Resolver problemas · FG-MATE-4M-OAC-04}{Original isomórfico · Paidago 4°M}
+Resolvemos el sistema sustituyendo $y = 2x - 1$ en $x + y = 8$:
+\[
+x + (2x - 1) = 8 \implies 3x = 9 \implies x = 3, \qquad y = 2(3) - 1 = 5.
+\]
+Así, $P = (3, 5)$. Calculamos la distancia hasta $Q(0, 1)$:
+\[
+d(P, Q) = \sqrt{(3 - 0)^2 + (5 - 1)^2} = \sqrt{9 + 16} = \sqrt{25} = \mathbf{5}.
+\]
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A y B (incorrectas):} entregan solo uno de los catetos ($|\Delta x| = 3$ o $|\Delta y| = 4$).
+    \item \textbf{C (incorrecta):} calcula la distancia al origen $(0, 0)$ ($\sqrt{9 + 25} = \sqrt{34}$) en lugar de $Q(0, 1)$.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{5}{B}
+\metadatosol{Representar · FG-MATE-4M-OAC-04}{Original isomórfico · Paidago 4°M}
+Comparando $(x + 3)^2 + (y - 5)^2 = 16$ con la forma canónica $(x - h)^2 + (y - k)^2 = r^2$:
+\[
+h = -3, \qquad k = 5, \qquad r = \sqrt{16} = 4.
+\]
+Centro \textbf{$C(-3, 5)$} y radio \textbf{$r = 4$}.
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A (incorrecta):} toma los signos tal cual aparecen en el paréntesis ($3, -5$).
+    \item \textbf{C (incorrecta):} confunde $r^2 = 16$ con el radio $r$.
+    \item \textbf{D (incorrecta):} invierte signos y divide $16$ por $2$ en vez de sacar raíz cuadrada.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{6}{C}
+\metadatosol{Resolver problemas · FG-MATE-4M-OAC-04}{Original isomórfico · Paidago 4°M}
+Completamos cuadrados en $x^2 - 6x + y^2 + 8y = 11$ sumando $(-3)^2 = 9$ y $4^2 = 16$ a ambos lados:
+\[
+(x - 3)^2 + (y + 4)^2 = 11 + 9 + 16 = 36 = 6^2.
+\]
+Por lo tanto, \textbf{$C(3, -4)$} y \textbf{$r = 6$}.
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A (incorrecta):} invierte los signos del centro al leer $(x - 3)^2 + (y + 4)^2$.
+    \item \textbf{B (incorrecta):} olvida sumar $9$ y $16$ al lado derecho al completar cuadrados.
+    \item \textbf{D (incorrecta):} resta $9$ y $16$ o suma solo $3$ en lugar de $9$ y $16$ ($11 - 9 + 16$ u otro balance incorrecto; aquí $\sqrt{14}$ resulta de restar el término lineal $11 + 3$).
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{7}{A}
+\metadatosol{Modelar · FG-MATE-4M-OAC-04}{Original isomórfico · Paidago 4°M}
+Primero hallamos centro y radio originales completando cuadrados en $x^2 - 4x + y^2 + 2y = 4$:
+\[
+(x - 2)^2 + (y + 1)^2 = 4 + 4 + 1 = 9 \implies C(2, -1),\quad r = 3.
+\]
+Al trasladar con $\vec{v} = (-3, 5)$, el radio se mantiene ($r = 3$, $r^2 = 9$) y el nuevo centro es:
+\[
+C' = (2 + (-3),\; -1 + 5) = (-1, 4) \implies \mathbf{(x + 1)^2 + (y - 4)^2 = 9}.
+\]
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{B (incorrecta):} confunde los signos al pasar de $C'(-1, 4)$ a la ecuación canónica.
+    \item \textbf{C (incorrecta):} \emph{resta} el vector $\vec{v}$ en vez de sumarlo ($(2+3, -1-5) = (5, -6)$).
+    \item \textbf{D (incorrecta):} escribe $r = 3$ a la derecha en lugar de $r^2 = 9$.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{8}{D}
+\metadatosol{Resolver problemas · FG-MATE-4M-OAC-04}{Original isomórfico · Paidago 4°M}
+La circunferencia tiene centro $C(1, -2)$ y radio $r = 5$ (verificamos: $(4-1)^2 + (2+2)^2 = 9 + 16 = 25$). La pendiente del radio $\seg{CT}$ es:
+\[
+m_{CT} = \frac{2 - (-2)}{4 - 1} = \frac{4}{3}.
+\]
+La recta tangente en $T$ es perpendicular al radio, así que $m_t = -\frac{3}{4}$. Con $T(4, 2)$:
+\[
+y - 2 = -\frac{3}{4}(x - 4) \implies 4y - 8 = -3x + 12 \implies \mathbf{3x + 4y - 20 = 0}.
+\]
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A (incorrecta):} es la ecuación de la recta del \emph{radio} $\seg{CT}$, no de la tangente.
+    \item \textbf{B (incorrecta):} olvida cambiar el signo de la pendiente ($m = \frac{3}{4}$).
+    \item \textbf{C (incorrecta):} error de signo al pasar $-12$ a la derecha ($8 + 8 = 16$ en vez de $20$).
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{9}{C}
+\metadatosol{Argumentar · FG-MATE-4M-OAC-04}{Original isomórfico · Paidago 4°M}
+\textbf{Paso 1 (verificar ángulo recto):} calculamos las pendientes de los tres lados (o productos punto):
+\[
+m_{PQ} = \frac{4 - 2}{3 - (-1)} = \frac{2}{4} = \frac{1}{2}, \qquad m_{QR} = \frac{0 - 4}{5 - 3} = -2.
+\]
+Como $m_{PQ} \cdot m_{QR} = \frac{1}{2} \cdot (-2) = -1$, el ángulo recto está en \textbf{$Q(3, 4)$} y la hipotenusa es \textbf{$\seg{PR}$}.
+
+\textbf{Paso 2 (punto medio de la hipotenusa):}
+\[
+M = \left(\frac{-1 + 5}{2},\; \frac{2 + 0}{2}\right) = (2, 1).
+\]
+\textbf{Paso 3 (recta por $M(2, 1)$ y $Q(3, 4)$):}
+\[
+m_{MQ} = \frac{4 - 1}{3 - 2} = 3 \implies y - 4 = 3(x - 3) \implies \mathbf{y = 3x - 5}.
+\]
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A (incorrecta):} usa la pendiente perpendicular $m = -\frac{1}{3}$ pasando por $Q(3, 4)$.
+    \item \textbf{B (incorrecta):} asume sin verificar que el ángulo recto está en $R$, tomando el punto medio de $\seg{PQ} = (1, 3)$ y uniéndolo con $R(5, 0)$ ($m = -\frac{3}{4}$).
+    \item \textbf{D (incorrecta):} invierte el signo de la pendiente ($m = -3$) pasando por $Q(3, 4)$.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{10}{D}
+\metadatosol{Argumentar · FG-MATE-4M-OAC-04}{Original isomórfico · Paidago 4°M}
+\begin{itemize}
+    \item \textbf{(1) por sí sola:} la recta $2x - y + 7 = 0$ tiene forma principal $y = 2x + 7$ ($m_1 = 2$). Al ser perpendicular, $m_L = -\frac{1}{2}$. \textbf{Suficiente.}
+    \item \textbf{(2) por sí sola:} ahora conocemos dos puntos distintos de $L$: $A(1, 3)$ y $(7, 0)$, luego $m_L = \frac{0 - 3}{7 - 1} = \frac{-3}{6} = -\frac{1}{2}$. \textbf{Suficiente.}
+\end{itemize}
+Por lo tanto, \textbf{cada una por sí sola, (1) ó (2)}.
+\textbf{Errores por distractor:} elegir \textbf{A} olvida que dos puntos fijan la pendiente; \textbf{B} no despeja $m_1 = 2$ de la forma general en (1); \textbf{C} y \textbf{E} creen que se necesitan ambos datos a la vez.
+\end{solucion}
+
+\begin{solucion}{11}{C}
+\metadatosol{Argumentar · FG-MATE-4M-OAC-04}{Original isomórfico · Paidago 4°M}
+Al completar cuadrados en $x^2 + y^2 + Dx + Ey + F = 0$, obtenemos:
+\[
+\left(x + \frac{D}{2}\right)^2 + \left(y + \frac{E}{2}\right)^2 = \left(\frac{D}{2}\right)^2 + \left(\frac{E}{2}\right)^2 - F = r^2.
+\]
+\begin{itemize}
+    \item \textbf{(1) por sí sola:} fija el centro $(2, -3)$ y da $r^2 = 4 + 9 - F = 13 - F$, que depende de $F$. \textbf{Insuficiente.}
+    \item \textbf{(2) por sí sola:} fija $F = -12$, dejando $D$ y $E$ desconocidos. \textbf{Insuficiente.}
+    \item \textbf{Ambas juntas (1) y (2):} $r^2 = (-2)^2 + 3^2 - (-12) = 4 + 9 + 12 = 25 \implies r = 5$. \textbf{Suficiente.}
+\end{itemize}
+\textbf{Errores por distractor:} elegir \textbf{B} cree erróneamente que el término constante $F$ por sí solo da el radio; \textbf{A} y \textbf{D} olvidan la dependencia en $F$; \textbf{E} no completa cuadrados.
+\end{solucion}
+
+\begin{solucion}{12}{B}
+\metadatosol{Argumentar · FG-MATE-4M-OAC-04}{Original isomórfico · Paidago 4°M}
+Escribimos ambas rectas en forma principal:
+\[
+L_1: y = -\frac{a}{2}x + 3, \qquad L_2: y = -\frac{3}{b}x + \frac{9}{b}.
+\]
+Para ser \textbf{paralelas no coincidentes} deben cumplir: $m_1 = m_2$ ($\frac{a}{2} = \frac{3}{b} \iff ab = 6$) \textbf{y además} $n_1 \neq n_2$ ($\frac{9}{b} \neq 3 \iff b \neq 3$).
+\begin{itemize}
+    \item \textbf{(1) por sí sola:} $ab = 6$ asegura igual pendiente, pero admite dos casos opuestos: si $a = 1, b = 6$, son paralelas no coincidentes ($y = -\frac{1}{2}x + 3$ vs. $y = -\frac{1}{2}x + \frac{3}{2}$); si $a = 2, b = 3$, son \textbf{coincidentes} ($x + y = 3$ en ambas). \textbf{Insuficiente.}
+    \item \textbf{(2) por sí sola:} $a = 2$ y $b = 3$ entrega $L_1: x + y = 3$ y $L_2: x + y = 3$. Son la misma recta (coincidentes), lo que permite responder con certeza \textbf{NO} son paralelas no coincidentes. \textbf{Suficiente.}
+\end{itemize}
+\textbf{Errores por distractor:} elegir \textbf{A} o \textbf{D} olvida verificar el intercepto ($n_1 \neq n_2$) para descartar coincidencia; \textbf{C} cree que falta (1) cuando (2) ya fija ambos parámetros; \textbf{E} no advierte que responder un «NO» definitivo también es suficiencia.
+\end{solucion}
+
+\begin{solucion}{13}{Desarrollo}
+\metadatosol{Resolver problemas · FG-MATE-4M-OAC-04}{Original isomórfico · Paidago 4°M}
+\begin{enumerate}[label=\alph*)]
+    \item Calculamos las pendientes desde $C(4, 2)$ hacia $A(1, 5)$ y $B(7, 5)$:
+    \[
+    m_{CA} = \frac{5 - 2}{1 - 4} = \frac{3}{-3} = -1, \qquad m_{CB} = \frac{5 - 2}{7 - 4} = \frac{3}{3} = 1.
+    \]
+    Como $m_{CA} \cdot m_{CB} = (-1)(1) = -1$ (o $\vec{CA} \cdot \vec{CB} = (-3)(3) + (3)(3) = 0$), el ángulo recto está en el vértice \textbf{$C(4, 2)$} y la hipotenusa es $\seg{AB}$.
+    \item El centro es el punto medio de la hipotenusa $\seg{AB}$: $M = \left(\frac{1+7}{2}, \frac{5+5}{2}\right) = (4, 5)$. El radio es $r = d(M, A) = 4 - 1 = 3$ (verificamos $d(M, C) = 5 - 2 = 3$). Ecuación cartesiana:
+    \[
+    (x - 4)^2 + (y - 5)^2 = 9.
+    \]
+    \item Evaluamos $D(6, 7)$: $(6 - 4)^2 + (7 - 5)^2 = 2^2 + 2^2 = 8 < 9$, por lo tanto $D$ está \textbf{dentro} de la circunferencia. El radio $\seg{MC}$ une $(4, 5)$ con $(4, 2)$ y es \textbf{vertical}; por perpendicularidad, la recta tangente en $C(4, 2)$ es horizontal: \textbf{$y = 2$}.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{14}{Desarrollo}
+\metadatosol{Modelar · FG-MATE-4M-OAC-04}{Original isomórfico · Paidago 4°M}
+\begin{enumerate}[label=\alph*)]
+    \item Despejamos ambas pendientes: $L_1: y = 2x + 4 \implies m_1 = 2$; $L_2: y = -\frac{1}{2}x + 4 \implies m_2 = -\frac{1}{2}$. Como $m_1 \cdot m_2 = 2 \cdot \left(-\frac{1}{2}\right) = -1$, demostramos que \textbf{$L_1 \perp L_2$}.
+    \item Intersección $P$: ambas cortan al eje $Y$ en $y = 4$, así que $2x + 4 = -\frac{1}{2}x + 4 \implies x = 0$, $y = 4$, luego \textbf{$P(0, 4)$}. Cortes con el eje $X$ ($y = 0$):
+    \begin{itemize}
+        \item $L_1$: $2x + 4 = 0 \implies x = -2 \implies \mathbf{A(-2, 0)}$.
+        \item $L_2$: $x - 8 = 0 \implies x = 8 \implies \mathbf{B(8, 0)}$.
+    \end{itemize}
+    \item Como $A$ y $B$ están sobre el eje $X$, la base mide $AB = 8 - (-2) = 10$ y la altura desde $P(0, 4)$ es $4$. Área: $\frac{10 \cdot 4}{2} = \mathbf{20}$ unidades cuadradas. Dado que el ángulo recto está en $P$, la hipotenusa es $\seg{AB}$; su punto medio (circuncentro) es $M = \left(\frac{-2 + 8}{2}, 0\right) = \mathbf{(3, 0)}$ y su radio es $r = \frac{AB}{2} = \mathbf{5}$. Verificamos:
+    \[
+    d(M, P) = \sqrt{(3 - 0)^2 + (0 - 4)^2} = \sqrt{9 + 16} = \sqrt{25} = 5 = r.
+    \]
+\end{enumerate}
+\end{solucion}
+
+\end{document}
