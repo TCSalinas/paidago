@@ -19,6 +19,14 @@ import { useDocumentMeta } from "../../lib/useDocumentMeta";
 import type { AdminCohort, AdminStudentDetail } from "../../types/admin";
 import type { ActivityDay } from "../../types/content";
 
+function parseApiDate(iso: string): Date {
+  const trimmed = iso.trim();
+  if (/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}(:\d{2}(\.\d+)?)?$/.test(trimmed)) {
+    return new Date(`${trimmed.replace(" ", "T")}Z`);
+  }
+  return new Date(trimmed);
+}
+
 function formatDateTime(iso: string | null | undefined): string {
   if (!iso) return "—";
   try {
@@ -28,7 +36,7 @@ function formatDateTime(iso: string | null | undefined): string {
       year: "numeric",
       hour: "2-digit",
       minute: "2-digit",
-    }).format(new Date(iso));
+    }).format(parseApiDate(iso));
   } catch {
     return iso;
   }
@@ -298,7 +306,7 @@ export function AdminStudentDetailPage() {
               id="st-course"
               value={courseLevel}
               onChange={(e) => setCourseLevel(e.target.value)}
-              className="h-11 w-full rounded-[12px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3 text-[15px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none"
+              className="h-11 w-full rounded-[12px] border border-[var(--border-control)] bg-[var(--bg-canvas)] pl-3 pr-9 text-[15px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none"
             >
               {COURSE_TRACK_OPTIONS.map((opt) => (
                 <option key={opt.id} value={opt.id}>
@@ -319,7 +327,7 @@ export function AdminStudentDetailPage() {
               id="st-cohort"
               value={cohortCode}
               onChange={(e) => setCohortCode(e.target.value)}
-              className="h-11 w-full rounded-[12px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3 text-[15px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none"
+              className="h-11 w-full rounded-[12px] border border-[var(--border-control)] bg-[var(--bg-canvas)] pl-3 pr-9 text-[15px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none"
             >
               <option value="">Sin cohorte</option>
               {cohorts.map((ch) => (
@@ -537,7 +545,7 @@ export function AdminStudentDetailPage() {
                 </Dialog.Title>
                 <Dialog.Close
                   aria-label="Cerrar"
-                  className="pressable inline-flex h-9 w-9 items-center justify-center rounded-full text-[var(--text-muted)] hover:bg-[var(--bg-surface-subtle)]"
+                  className="pressable inline-flex h-11 w-11 items-center justify-center rounded-full text-[var(--text-muted)] hover:bg-[var(--bg-surface-subtle)] md:h-9 md:w-9"
                 >
                   <X size={17} strokeWidth={1.75} />
                 </Dialog.Close>
@@ -552,7 +560,7 @@ export function AdminStudentDetailPage() {
                 <button
                   type="button"
                   onClick={handleCopyPwd}
-                  className="btn-secondary shrink-0 !min-h-[38px] !px-3"
+                  className="btn-secondary shrink-0 !min-h-[44px] !px-3 md:!min-h-[38px]"
                 >
                   {copiedPwd ? (
                     <>

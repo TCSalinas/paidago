@@ -17,13 +17,21 @@ import { COURSE_TRACK_OPTIONS } from "../../lib/blockText";
 import { useDocumentMeta } from "../../lib/useDocumentMeta";
 import type { AdminCohort, AdminStudentSummary } from "../../types/admin";
 
+function parseApiDate(iso: string): Date {
+  const trimmed = iso.trim();
+  if (/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}(:\d{2}(\.\d+)?)?$/.test(trimmed)) {
+    return new Date(`${trimmed.replace(" ", "T")}Z`);
+  }
+  return new Date(trimmed);
+}
+
 function formatRelative(iso: string | null): string {
   if (!iso) return "Sin registro";
   try {
     return new Intl.DateTimeFormat("es-CL", {
       day: "2-digit",
       month: "short",
-    }).format(new Date(iso));
+    }).format(parseApiDate(iso));
   } catch {
     return iso;
   }
@@ -161,7 +169,7 @@ export function AdminStudentsPage() {
       </header>
 
       {/* Barra de búsqueda y filtros */}
-      <section className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_160px_170px_150px]">
+      <section className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_205px_220px_205px]">
         <div className="relative">
           <Search
             size={16}
@@ -183,7 +191,7 @@ export function AdminStudentsPage() {
           aria-label="Filtrar por curso"
           value={trackFilter}
           onChange={(e) => setTrackFilter(e.target.value)}
-          className="h-11 w-full rounded-[12px] border border-[var(--border-control)] bg-[var(--bg-surface)] px-3 text-[14.5px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none"
+          className="h-11 w-full rounded-[12px] border border-[var(--border-control)] bg-[var(--bg-surface)] pl-3 pr-9 text-[14.5px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none"
         >
           <option value="">Todos los cursos</option>
           {COURSE_TRACK_OPTIONS.map((opt) => (
@@ -197,7 +205,7 @@ export function AdminStudentsPage() {
           aria-label="Filtrar por cohorte"
           value={cohortFilter}
           onChange={(e) => setCohortFilter(e.target.value)}
-          className="h-11 w-full rounded-[12px] border border-[var(--border-control)] bg-[var(--bg-surface)] px-3 text-[14.5px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none"
+          className="h-11 w-full rounded-[12px] border border-[var(--border-control)] bg-[var(--bg-surface)] pl-3 pr-9 text-[14.5px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none"
         >
           <option value="">Todas las cohortes</option>
           {cohorts.map((ch) => (
@@ -211,7 +219,7 @@ export function AdminStudentsPage() {
           aria-label="Filtrar por estado"
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="h-11 w-full rounded-[12px] border border-[var(--border-control)] bg-[var(--bg-surface)] px-3 text-[14.5px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none"
+          className="h-11 w-full rounded-[12px] border border-[var(--border-control)] bg-[var(--bg-surface)] pl-3 pr-9 text-[14.5px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none"
         >
           <option value="">Todos los estados</option>
           <option value="active">Activos</option>
@@ -445,7 +453,7 @@ export function AdminStudentsPage() {
                         id="ch-track"
                         value={newTrack}
                         onChange={(e) => setNewTrack(e.target.value)}
-                        className="h-11 w-full rounded-[12px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3 text-[15px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none"
+                        className="h-11 w-full rounded-[12px] border border-[var(--border-control)] bg-[var(--bg-canvas)] pl-3 pr-9 text-[15px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none"
                       >
                         {COURSE_TRACK_OPTIONS.map((opt) => (
                           <option key={opt.id} value={opt.id}>

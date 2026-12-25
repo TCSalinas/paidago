@@ -345,8 +345,8 @@ export function AdminLessonsPage() {
       </header>
 
       {/* Filtros */}
-      <section className="grid grid-cols-1 gap-2.5 sm:grid-cols-[minmax(0,1fr)_170px_170px]">
-        <div className="relative">
+      <section className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_210px_210px]">
+        <div className="relative sm:col-span-2 lg:col-span-1">
           <Search
             size={16}
             strokeWidth={1.75}
@@ -367,7 +367,7 @@ export function AdminLessonsPage() {
           aria-label="Filtrar por ruta"
           value={trackFilter}
           onChange={(e) => setTrackFilter(e.target.value)}
-          className="h-11 w-full rounded-[12px] border border-[var(--border-control)] bg-[var(--bg-surface)] px-3 text-[14.5px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none"
+          className="h-11 w-full rounded-[12px] border border-[var(--border-control)] bg-[var(--bg-surface)] pl-3 pr-9 text-[14.5px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none"
         >
           <option value="">Todas las rutas</option>
           {COURSE_TRACK_OPTIONS.map((opt) => (
@@ -381,7 +381,7 @@ export function AdminLessonsPage() {
           aria-label="Filtrar por estado"
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="h-11 w-full rounded-[12px] border border-[var(--border-control)] bg-[var(--bg-surface)] px-3 text-[14.5px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none"
+          className="h-11 w-full rounded-[12px] border border-[var(--border-control)] bg-[var(--bg-surface)] pl-3 pr-9 text-[14.5px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none"
         >
           <option value="">Todos los estados</option>
           <option value="published">Publicada</option>
@@ -443,7 +443,7 @@ export function AdminLessonsPage() {
 
                   <Link
                     to={`/admin/clases/${lesson.id}`}
-                    className="block font-display text-[17.5px] font-bold text-[var(--text-primary)] hover:underline"
+                    className="inline-flex min-h-[44px] items-center font-display text-[17.5px] font-bold text-[var(--text-primary)] hover:underline md:block md:min-h-0"
                   >
                     {lesson.title}
                   </Link>
@@ -517,7 +517,7 @@ export function AdminLessonsPage() {
                 </Dialog.Title>
                 <Dialog.Close
                   aria-label="Cerrar"
-                  className="pressable inline-flex h-10 w-10 items-center justify-center rounded-full text-[var(--text-muted)] hover:bg-[var(--bg-surface-subtle)]"
+                  className="pressable inline-flex h-11 w-11 items-center justify-center rounded-full text-[var(--text-muted)] hover:bg-[var(--bg-surface-subtle)] md:h-10 md:w-10"
                 >
                   <X size={18} strokeWidth={1.75} />
                 </Dialog.Close>
@@ -572,7 +572,7 @@ export function AdminLessonsPage() {
                       id="nl-track"
                       value={newTrack}
                       onChange={(e) => setNewTrack(e.target.value as TrackId)}
-                      className="h-11 w-full rounded-[12px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3 text-[15px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none"
+                      className="h-11 w-full rounded-[12px] border border-[var(--border-control)] bg-[var(--bg-canvas)] pl-3 pr-9 text-[15px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none"
                     >
                       {COURSE_TRACK_OPTIONS.map((opt) => (
                         <option key={opt.id} value={opt.id}>
@@ -593,7 +593,7 @@ export function AdminLessonsPage() {
                       id="nl-axis"
                       value={newAxis}
                       onChange={(e) => setNewAxis(e.target.value as AxisId)}
-                      className="h-11 w-full rounded-[12px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3 text-[15px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none"
+                      className="h-11 w-full rounded-[12px] border border-[var(--border-control)] bg-[var(--bg-canvas)] pl-3 pr-9 text-[15px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none"
                     >
                       {AXIS_OPTIONS.map((opt) => (
                         <option key={opt.id} value={opt.id}>
@@ -648,7 +648,7 @@ export function AdminLessonsPage() {
                       id="nl-kind"
                       value={newKind}
                       onChange={(e) => setNewKind(e.target.value as ModuleKind)}
-                      className="h-11 w-full rounded-[12px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-2.5 text-[14px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none"
+                      className="h-11 w-full rounded-[12px] border border-[var(--border-control)] bg-[var(--bg-canvas)] pl-2.5 pr-8 text-[14px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none"
                     >
                       <option value="module">Módulo</option>
                       <option value="simulacro">Simulacro</option>

@@ -613,7 +613,7 @@ export function AdminExercisesPage() {
               aria-pressed={tab === "bank"}
               onClick={() => switchTab("bank")}
               className={clsx(
-                "pressable min-h-[40px] rounded-full px-4 text-[13.5px] font-medium md:min-h-[34px]",
+                "pressable min-h-[44px] rounded-full px-4 text-[13.5px] font-medium md:min-h-[34px]",
                 tab === "bank"
                   ? "bg-[var(--text-primary)] text-[var(--bg-canvas)]"
                   : "text-[var(--text-muted)]",
@@ -626,7 +626,7 @@ export function AdminExercisesPage() {
               aria-pressed={tab === "ingest"}
               onClick={() => switchTab("ingest")}
               className={clsx(
-                "pressable min-h-[40px] rounded-full px-4 text-[13.5px] font-medium md:min-h-[34px]",
+                "pressable min-h-[44px] rounded-full px-4 text-[13.5px] font-medium md:min-h-[34px]",
                 tab === "ingest"
                   ? "bg-[var(--text-primary)] text-[var(--bg-canvas)]"
                   : "text-[var(--text-muted)]",
@@ -648,7 +648,7 @@ export function AdminExercisesPage() {
       {tab === "bank" ? (
         <>
           {/* Filtros */}
-          <section className="card-surface grid grid-cols-1 gap-2.5 p-4 sm:grid-cols-2 lg:grid-cols-5">
+          <section className="card-surface grid grid-cols-1 gap-2.5 p-4 sm:grid-cols-2 lg:grid-cols-6">
             <div className="relative sm:col-span-2 lg:col-span-2">
               <Search
                 size={15}
@@ -665,7 +665,7 @@ export function AdminExercisesPage() {
                 }}
                 placeholder="Buscar en enunciado o tags"
                 aria-label="Buscar ejercicios"
-                className="h-10 w-full rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] pl-9 pr-3 text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-cta)] focus:outline-none"
+                className="h-11 w-full rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] pl-9 pr-3 text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-cta)] focus:outline-none md:h-10"
               />
             </div>
 
@@ -676,7 +676,7 @@ export function AdminExercisesPage() {
                 setTrack(e.target.value);
                 resetFilterOffset();
               }}
-              className="h-10 rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-2.5 text-[13.5px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none"
+              className="h-11 rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] pl-2.5 pr-8 text-[13.5px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none md:h-10"
             >
               <option value="">Todos los cursos</option>
               {COURSE_TRACK_OPTIONS.map((opt) => (
@@ -693,7 +693,7 @@ export function AdminExercisesPage() {
                 setModuleIdFilter(e.target.value);
                 resetFilterOffset();
               }}
-              className="h-10 rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-2.5 text-[13.5px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none"
+              className="h-11 rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] pl-2.5 pr-8 text-[13.5px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none md:h-10"
             >
               <option value="">Todos los módulos</option>
               {moduleOptions.map((m) => (
@@ -710,7 +710,7 @@ export function AdminExercisesPage() {
                 setAxis(e.target.value);
                 resetFilterOffset();
               }}
-              className="h-10 rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-2.5 text-[13.5px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none"
+              className="h-11 rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] pl-2.5 pr-8 text-[13.5px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none md:h-10"
             >
               <option value="">Todos los ejes</option>
               {AXIS_OPTIONS.map((opt) => (
@@ -729,7 +729,7 @@ export function AdminExercisesPage() {
               }}
               placeholder="OA (ej. MA1M OA 04)"
               aria-label="Filtrar por OA"
-              className="h-10 rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3 font-mono-tabular text-[13.5px] text-[var(--text-primary)] placeholder:font-sans placeholder:text-[var(--text-muted)] focus:border-[var(--accent-cta)] focus:outline-none"
+              className="h-11 rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3 font-mono-tabular text-[13.5px] text-[var(--text-primary)] placeholder:font-sans placeholder:text-[var(--text-muted)] focus:border-[var(--accent-cta)] focus:outline-none md:h-10"
             />
 
             <select
@@ -739,7 +739,7 @@ export function AdminExercisesPage() {
                 setSkill(e.target.value);
                 resetFilterOffset();
               }}
-              className="h-10 rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-2.5 text-[13.5px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none"
+              className="h-11 rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] pl-2.5 pr-8 text-[13.5px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none md:h-10 lg:col-span-2"
             >
               <option value="">Todas las habilidades</option>
               {SKILL_OPTIONS.map((sk) => (
@@ -756,7 +756,7 @@ export function AdminExercisesPage() {
                 setQType(e.target.value);
                 resetFilterOffset();
               }}
-              className="h-10 rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-2.5 text-[13.5px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none"
+              className="h-11 rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] pl-2.5 pr-8 text-[13.5px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none md:h-10"
             >
               <option value="">Todos los tipos</option>
               <option value="multiple_choice">Alternativas</option>
@@ -772,7 +772,7 @@ export function AdminExercisesPage() {
                 setDifficulty(e.target.value);
                 resetFilterOffset();
               }}
-              className="h-10 rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-2.5 text-[13.5px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none"
+              className="h-11 rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] pl-2.5 pr-8 text-[13.5px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none md:h-10"
             >
               <option value="">Toda dificultad</option>
               <option value="basica">Básica</option>
@@ -780,38 +780,37 @@ export function AdminExercisesPage() {
               <option value="alta">Alta</option>
             </select>
 
-            <div className="grid grid-cols-2 gap-2">
-              <select
-                aria-label="Estado"
-                value={statusFilter}
-                onChange={(e) => {
-                  setStatusFilter(e.target.value);
-                  resetFilterOffset();
-                }}
-                className="h-10 rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-2 text-[13px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none"
-              >
-                <option value="">Estado</option>
-                <option value="published">Publicado</option>
-                <option value="draft">Borrador</option>
-                <option value="archived">Archivado</option>
-              </select>
-              <select
-                aria-label="Origen"
-                value={originFilter}
-                onChange={(e) => {
-                  setOriginFilter(e.target.value);
-                  resetFilterOffset();
-                }}
-                className="h-10 rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-2 text-[13px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none"
-              >
-                <option value="">Origen</option>
-                <option value="seed">Base</option>
-                <option value="admin_manual">Manual</option>
-                <option value="ingested">Ingestado</option>
-                <option value="ai_isomorphic">IA</option>
-                <option value="agent_verified">Verificado</option>
-              </select>
-            </div>
+            <select
+              aria-label="Estado"
+              value={statusFilter}
+              onChange={(e) => {
+                setStatusFilter(e.target.value);
+                resetFilterOffset();
+              }}
+              className="h-11 rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] pl-2.5 pr-8 text-[13.5px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none md:h-10"
+            >
+              <option value="">Todos los estados</option>
+              <option value="published">Publicado</option>
+              <option value="draft">Borrador</option>
+              <option value="archived">Archivado</option>
+            </select>
+
+            <select
+              aria-label="Origen"
+              value={originFilter}
+              onChange={(e) => {
+                setOriginFilter(e.target.value);
+                resetFilterOffset();
+              }}
+              className="h-11 rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] pl-2.5 pr-8 text-[13.5px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none md:h-10"
+            >
+              <option value="">Todos los orígenes</option>
+              <option value="seed">Base</option>
+              <option value="admin_manual">Manual</option>
+              <option value="ingested">Ingestado</option>
+              <option value="ai_isomorphic">IA</option>
+              <option value="agent_verified">Verificado</option>
+            </select>
           </section>
 
           {error && (
@@ -955,7 +954,7 @@ export function AdminExercisesPage() {
                 type="button"
                 disabled={offset === 0}
                 onClick={() => setOffset(Math.max(0, offset - PAGE_LIMIT))}
-                className="btn-secondary !min-h-[40px] disabled:opacity-45"
+                className="btn-secondary !min-h-[44px] disabled:opacity-45 md:!min-h-[38px]"
               >
                 Anterior
               </button>
@@ -966,7 +965,7 @@ export function AdminExercisesPage() {
                 type="button"
                 disabled={offset + PAGE_LIMIT >= total}
                 onClick={() => setOffset(offset + PAGE_LIMIT)}
-                className="btn-secondary !min-h-[40px] disabled:opacity-45"
+                className="btn-secondary !min-h-[44px] disabled:opacity-45 md:!min-h-[38px]"
               >
                 Siguiente
               </button>
@@ -1013,7 +1012,7 @@ export function AdminExercisesPage() {
                   id="ing-fmt"
                   value={ingestFormat}
                   onChange={(e) => setIngestFormat(e.target.value as IngestionFormat)}
-                  className="h-11 w-full rounded-[12px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3 text-[14.5px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none"
+                  className="h-11 w-full rounded-[12px] border border-[var(--border-control)] bg-[var(--bg-canvas)] pl-3 pr-9 text-[14.5px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none"
                 >
                   <option value="latex">LaTeX Paidago (.tex)</option>
                   <option value="json">JSON estructurado (.json)</option>
@@ -1026,7 +1025,7 @@ export function AdminExercisesPage() {
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
-              <label className="btn-secondary cursor-pointer !min-h-[42px]">
+              <label className="btn-secondary cursor-pointer !min-h-[44px] md:!min-h-[40px]">
                 <Upload size={15} strokeWidth={1.75} />
                 <span>Subir archivo</span>
                 <input
@@ -1078,7 +1077,7 @@ export function AdminExercisesPage() {
                   id="ing-track"
                   value={ingestTrack}
                   onChange={(e) => setIngestTrack(e.target.value as TrackId)}
-                  className="h-10 w-full rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-2.5 text-[14px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none"
+                  className="h-11 w-full rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] pl-2.5 pr-8 text-[14px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none md:h-10"
                 >
                   {COURSE_TRACK_OPTIONS.map((opt) => (
                     <option key={opt.id} value={opt.id}>
@@ -1098,7 +1097,7 @@ export function AdminExercisesPage() {
                   id="ing-axis"
                   value={ingestAxis}
                   onChange={(e) => setIngestAxis(e.target.value as AxisId)}
-                  className="h-10 w-full rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-2.5 text-[14px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none"
+                  className="h-11 w-full rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] pl-2.5 pr-8 text-[14px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none md:h-10"
                 >
                   {AXIS_OPTIONS.map((opt) => (
                     <option key={opt.id} value={opt.id}>
@@ -1118,7 +1117,7 @@ export function AdminExercisesPage() {
                   id="ing-mod"
                   value={ingestModuleId}
                   onChange={(e) => setIngestModuleId(e.target.value)}
-                  className="h-10 w-full rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-2.5 text-[14px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none"
+                  className="h-11 w-full rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] pl-2.5 pr-8 text-[14px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none md:h-10"
                 >
                   <option value="">Sin módulo asignado</option>
                   {moduleOptions.map((m) => (
@@ -1143,7 +1142,7 @@ export function AdminExercisesPage() {
                   value={ingestOas}
                   onChange={(e) => setIngestOas(e.target.value)}
                   placeholder="MA1M OA 04"
-                  className="h-10 w-full rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3 font-mono-tabular text-[13.5px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none"
+                  className="h-11 w-full rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3 font-mono-tabular text-[13.5px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none md:h-10"
                 />
               </div>
               <div>
@@ -1157,7 +1156,7 @@ export function AdminExercisesPage() {
                   id="ing-diff"
                   value={ingestDifficulty}
                   onChange={(e) => setIngestDifficulty(e.target.value as ExerciseDifficulty)}
-                  className="h-10 w-full rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-2.5 text-[14px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none"
+                  className="h-11 w-full rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] pl-2.5 pr-8 text-[14px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none md:h-10"
                 >
                   <option value="basica">Básica</option>
                   <option value="media">Media</option>
@@ -1175,7 +1174,7 @@ export function AdminExercisesPage() {
                   id="ing-status"
                   value={ingestStatus}
                   onChange={(e) => setIngestStatus(e.target.value as ExerciseStatus)}
-                  className="h-10 w-full rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-2.5 text-[14px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none"
+                  className="h-11 w-full rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] pl-2.5 pr-8 text-[14px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none md:h-10"
                 >
                   <option value="draft">Borrador (recomendado)</option>
                   <option value="published">Publicado</option>
@@ -1213,7 +1212,11 @@ export function AdminExercisesPage() {
                     </div>
                     <p className="font-mono-tabular text-[12px] text-[var(--text-muted)]">
                       {b.inputFormat.toUpperCase()} ·{" "}
-                      {new Date(b.createdAt).toLocaleDateString("es-CL")}
+                      {new Date(
+                        /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}/.test(b.createdAt.trim())
+                          ? `${b.createdAt.trim().replace(" ", "T")}Z`
+                          : b.createdAt,
+                      ).toLocaleDateString("es-CL")}
                     </p>
                   </li>
                 ))}
@@ -1239,7 +1242,7 @@ export function AdminExercisesPage() {
                 </Drawer.Title>
                 <Drawer.Close
                   aria-label="Cerrar editor"
-                  className="pressable inline-flex h-10 w-10 items-center justify-center rounded-full text-[var(--text-muted)] hover:bg-[var(--bg-surface-subtle)]"
+                  className="pressable inline-flex h-11 w-11 items-center justify-center rounded-full text-[var(--text-muted)] hover:bg-[var(--bg-surface-subtle)] md:h-10 md:w-10"
                 >
                   <X size={18} strokeWidth={1.75} />
                 </Drawer.Close>
@@ -1256,7 +1259,7 @@ export function AdminExercisesPage() {
                         onChange={(e) =>
                           setForm((f) => ({ ...f, trackId: e.target.value as TrackId }))
                         }
-                        className="h-10 w-full rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-2.5 text-[14px] text-[var(--text-primary)]"
+                        className="h-11 w-full rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] pl-2.5 pr-8 text-[14px] text-[var(--text-primary)] md:h-10"
                       >
                         {COURSE_TRACK_OPTIONS.map((opt) => (
                           <option key={opt.id} value={opt.id}>
@@ -1274,7 +1277,7 @@ export function AdminExercisesPage() {
                         onChange={(e) =>
                           setForm((f) => ({ ...f, axisId: e.target.value as AxisId }))
                         }
-                        className="h-10 w-full rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-2.5 text-[14px] text-[var(--text-primary)]"
+                        className="h-11 w-full rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] pl-2.5 pr-8 text-[14px] text-[var(--text-primary)] md:h-10"
                       >
                         {AXIS_OPTIONS.map((opt) => (
                           <option key={opt.id} value={opt.id}>
@@ -1292,7 +1295,7 @@ export function AdminExercisesPage() {
                         onChange={(e) =>
                           setForm((f) => ({ ...f, moduleId: e.target.value }))
                         }
-                        className="h-10 w-full rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-2.5 text-[14px] text-[var(--text-primary)]"
+                        className="h-11 w-full rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] pl-2.5 pr-8 text-[14px] text-[var(--text-primary)] md:h-10"
                       >
                         <option value="">Sin módulo</option>
                         {moduleOptions.map((m) => (
@@ -1317,7 +1320,7 @@ export function AdminExercisesPage() {
                             questionType: e.target.value as QuestionType,
                           }))
                         }
-                        className="h-10 w-full rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-2 text-[13.5px] text-[var(--text-primary)]"
+                        className="h-11 w-full rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] pl-2.5 pr-8 text-[13.5px] text-[var(--text-primary)] md:h-10"
                       >
                         <option value="multiple_choice">Alternativas</option>
                         <option value="data_sufficiency">Suficiencia</option>
@@ -1337,7 +1340,7 @@ export function AdminExercisesPage() {
                             difficulty: e.target.value as ExerciseDifficulty,
                           }))
                         }
-                        className="h-10 w-full rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-2 text-[13.5px] text-[var(--text-primary)]"
+                        className="h-11 w-full rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] pl-2.5 pr-8 text-[13.5px] text-[var(--text-primary)] md:h-10"
                       >
                         <option value="basica">Básica</option>
                         <option value="media">Media</option>
@@ -1351,7 +1354,7 @@ export function AdminExercisesPage() {
                       <select
                         value={form.skill}
                         onChange={(e) => setForm((f) => ({ ...f, skill: e.target.value }))}
-                        className="h-10 w-full rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-2 text-[13.5px] text-[var(--text-primary)]"
+                        className="h-11 w-full rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] pl-2.5 pr-8 text-[13.5px] text-[var(--text-primary)] md:h-10"
                       >
                         {SKILL_OPTIONS.map((sk) => (
                           <option key={sk} value={sk}>
@@ -1372,7 +1375,7 @@ export function AdminExercisesPage() {
                             status: e.target.value as ExerciseStatus,
                           }))
                         }
-                        className="h-10 w-full rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-2 text-[13.5px] text-[var(--text-primary)]"
+                        className="h-11 w-full rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] pl-2.5 pr-8 text-[13.5px] text-[var(--text-primary)] md:h-10"
                       >
                         <option value="draft">Borrador</option>
                         <option value="published">Publicado</option>
@@ -1409,7 +1412,7 @@ export function AdminExercisesPage() {
                             onChange={(e) =>
                               setForm((f) => ({ ...f, correctAnswer: e.target.value }))
                             }
-                            className="h-9 rounded-[8px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-2 font-mono-tabular text-[13px] text-[var(--text-primary)]"
+                            className="h-11 rounded-[8px] border border-[var(--border-control)] bg-[var(--bg-canvas)] pl-2.5 pr-8 font-mono-tabular text-[13px] text-[var(--text-primary)] md:h-9"
                           >
                             {form.optionsText.map((o) => (
                               <option key={o.key} value={o.key}>
@@ -1555,7 +1558,7 @@ export function AdminExercisesPage() {
                 </Drawer.Title>
                 <Drawer.Close
                   aria-label="Cerrar similares"
-                  className="pressable inline-flex h-10 w-10 items-center justify-center rounded-full text-[var(--text-muted)] hover:bg-[var(--bg-surface-subtle)]"
+                  className="pressable inline-flex h-11 w-11 items-center justify-center rounded-full text-[var(--text-muted)] hover:bg-[var(--bg-surface-subtle)] md:h-10 md:w-10"
                 >
                   <X size={18} strokeWidth={1.75} />
                 </Drawer.Close>
@@ -1612,7 +1615,7 @@ export function AdminExercisesPage() {
                         onChange={(e) =>
                           setGenDifficulty(e.target.value as "" | ExerciseDifficulty)
                         }
-                        className="h-10 w-full rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-2.5 text-[14px] text-[var(--text-primary)]"
+                        className="h-11 w-full rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] pl-2.5 pr-8 text-[14px] text-[var(--text-primary)] md:h-10"
                       >
                         <option value="">Igual al original</option>
                         <option value="basica">Básica</option>
@@ -1651,7 +1654,7 @@ export function AdminExercisesPage() {
                             <button
                               type="button"
                               onClick={() => handlePublishItem(g)}
-                              className="btn-primary !min-h-[38px] !px-3.5 text-[13px]"
+                              className="btn-primary !min-h-[44px] !px-3.5 text-[13px] md:!min-h-[38px]"
                             >
                               <Check size={14} strokeWidth={2} />
                               Aprobar y publicar
@@ -1667,7 +1670,7 @@ export function AdminExercisesPage() {
                               setSimilarTarget(null);
                               openEditDrawer(g);
                             }}
-                            className="btn-secondary !min-h-[38px] !px-3 text-[13px]"
+                            className="btn-secondary !min-h-[44px] !px-3 text-[13px] md:!min-h-[38px]"
                           >
                             Editar
                           </button>
@@ -1703,7 +1706,7 @@ export function AdminExercisesPage() {
                               toast.error("No se pudo copiar");
                             }
                           }}
-                          className="btn-secondary !min-h-[38px] !px-3 text-[13px]"
+                          className="btn-secondary !min-h-[44px] !px-3 text-[13px] md:!min-h-[38px]"
                         >
                           <Copy size={14} strokeWidth={1.75} />
                           Copiar prompt para Antigravity
@@ -1737,7 +1740,12 @@ export function AdminExercisesPage() {
                             </span>
                             {m.similarityScore != null && (
                               <span className="font-mono-tabular font-semibold text-[var(--text-primary)]">
-                                {Math.round(m.similarityScore * 100)}% afinidad
+                                {Math.round(
+                                  m.similarityScore <= 1
+                                    ? m.similarityScore * 100
+                                    : m.similarityScore,
+                                )}
+                                % afinidad
                               </span>
                             )}
                           </div>

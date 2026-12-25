@@ -74,6 +74,14 @@ function downloadTextFile(filename: string, content: string, mime: string) {
   URL.revokeObjectURL(url);
 }
 
+function parseApiDate(iso: string): Date {
+  const trimmed = iso.trim();
+  if (/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}(:\d{2}(\.\d+)?)?$/.test(trimmed)) {
+    return new Date(`${trimmed.replace(" ", "T")}Z`);
+  }
+  return new Date(trimmed);
+}
+
 function formatDate(iso: string): string {
   try {
     return new Intl.DateTimeFormat("es-CL", {
@@ -81,7 +89,7 @@ function formatDate(iso: string): string {
       month: "short",
       hour: "2-digit",
       minute: "2-digit",
-    }).format(new Date(iso));
+    }).format(parseApiDate(iso));
   } catch {
     return iso;
   }
@@ -479,7 +487,7 @@ export function AdminLessonEditorPage() {
           <div className="flex flex-wrap items-center gap-2 text-[13px] text-[var(--text-muted)]">
             <Link
               to="/admin/clases"
-              className="inline-flex items-center gap-1 hover:text-[var(--text-primary)]"
+              className="inline-flex min-h-[44px] items-center gap-1 hover:text-[var(--text-primary)] md:min-h-0"
             >
               <ChevronLeft size={15} strokeWidth={1.75} />
               Clases
@@ -606,7 +614,7 @@ export function AdminLessonEditorPage() {
               id="ed-status"
               value={status}
               onChange={(e) => setStatus(e.target.value as ModuleStatus)}
-              className="h-11 w-full rounded-[12px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3 text-[14.5px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none"
+              className="h-11 w-full rounded-[12px] border border-[var(--border-control)] bg-[var(--bg-canvas)] pl-3 pr-9 text-[14.5px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none"
             >
               <option value="published">Publicada</option>
               <option value="draft">Borrador</option>
@@ -641,7 +649,7 @@ export function AdminLessonEditorPage() {
               id="ed-track"
               value={trackId}
               onChange={(e) => setTrackId(e.target.value as TrackId)}
-              className="h-11 w-full rounded-[12px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3 text-[14.5px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none"
+              className="h-11 w-full rounded-[12px] border border-[var(--border-control)] bg-[var(--bg-canvas)] pl-3 pr-9 text-[14.5px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none"
             >
               {COURSE_TRACK_OPTIONS.map((opt) => (
                 <option key={opt.id} value={opt.id}>
@@ -662,7 +670,7 @@ export function AdminLessonEditorPage() {
               id="ed-axis"
               value={axisId}
               onChange={(e) => setAxisId(e.target.value as AxisId)}
-              className="h-11 w-full rounded-[12px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3 text-[14.5px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none"
+              className="h-11 w-full rounded-[12px] border border-[var(--border-control)] bg-[var(--bg-canvas)] pl-3 pr-9 text-[14.5px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none"
             >
               {AXIS_OPTIONS.map((opt) => (
                 <option key={opt.id} value={opt.id}>
@@ -789,7 +797,7 @@ export function AdminLessonEditorPage() {
                 aria-pressed={editorMode === "visual"}
                 onClick={() => switchMode("visual")}
                 className={clsx(
-                  "pressable min-h-[40px] rounded-full px-3.5 text-[13px] font-medium md:min-h-[32px]",
+                  "pressable min-h-[44px] rounded-full px-3.5 text-[13px] font-medium md:min-h-[32px]",
                   editorMode === "visual"
                     ? "bg-[var(--bg-surface-subtle)] text-[var(--text-primary)]"
                     : "text-[var(--text-muted)]",
@@ -802,7 +810,7 @@ export function AdminLessonEditorPage() {
                 aria-pressed={editorMode === "text"}
                 onClick={() => switchMode("text")}
                 className={clsx(
-                  "pressable min-h-[40px] rounded-full px-3.5 text-[13px] font-medium md:min-h-[32px]",
+                  "pressable min-h-[44px] rounded-full px-3.5 text-[13px] font-medium md:min-h-[32px]",
                   editorMode === "text"
                     ? "bg-[var(--bg-surface-subtle)] text-[var(--text-primary)]"
                     : "text-[var(--text-muted)]",
@@ -819,7 +827,7 @@ export function AdminLessonEditorPage() {
                 aria-pressed={mobilePane === "edit"}
                 onClick={() => setMobilePane("edit")}
                 className={clsx(
-                  "pressable min-h-[40px] rounded-full px-3 text-[13px] font-medium",
+                  "pressable min-h-[44px] rounded-full px-3 text-[13px] font-medium",
                   mobilePane === "edit"
                     ? "bg-[var(--text-primary)] text-[var(--bg-canvas)]"
                     : "text-[var(--text-muted)]",
@@ -832,7 +840,7 @@ export function AdminLessonEditorPage() {
                 aria-pressed={mobilePane === "preview"}
                 onClick={() => setMobilePane("preview")}
                 className={clsx(
-                  "pressable min-h-[40px] rounded-full px-3 text-[13px] font-medium",
+                  "pressable min-h-[44px] rounded-full px-3 text-[13px] font-medium",
                   mobilePane === "preview"
                     ? "bg-[var(--text-primary)] text-[var(--bg-canvas)]"
                     : "text-[var(--text-muted)]",
@@ -935,7 +943,7 @@ export function AdminLessonEditorPage() {
                     <button
                       type="button"
                       onClick={() => addBlock(createParagraphBlock(""))}
-                      className="btn-secondary !min-h-[40px] !px-3 text-[13px]"
+                      className="btn-secondary !min-h-[44px] !px-3 text-[13px] md:!min-h-[38px]"
                     >
                       <Plus size={14} strokeWidth={1.75} />
                       Párrafo
@@ -943,7 +951,7 @@ export function AdminLessonEditorPage() {
                     <button
                       type="button"
                       onClick={() => addBlock(createSubheadingBlock("Nuevo subtítulo"))}
-                      className="btn-secondary !min-h-[40px] !px-3 text-[13px]"
+                      className="btn-secondary !min-h-[44px] !px-3 text-[13px] md:!min-h-[38px]"
                     >
                       <Plus size={14} strokeWidth={1.75} />
                       Subtítulo
@@ -951,7 +959,7 @@ export function AdminLessonEditorPage() {
                     <button
                       type="button"
                       onClick={() => addBlock(createMathDisplayBlock("x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}"))}
-                      className="btn-secondary !min-h-[40px] !px-3 text-[13px]"
+                      className="btn-secondary !min-h-[44px] !px-3 text-[13px] md:!min-h-[38px]"
                     >
                       <Plus size={14} strokeWidth={1.75} />
                       Fórmula
@@ -959,7 +967,7 @@ export function AdminLessonEditorPage() {
                     <button
                       type="button"
                       onClick={() => addBlock(createCalloutBlock("definicion"))}
-                      className="btn-secondary !min-h-[40px] !px-3 text-[13px]"
+                      className="btn-secondary !min-h-[44px] !px-3 text-[13px] md:!min-h-[38px]"
                     >
                       <Plus size={14} strokeWidth={1.75} />
                       Recuadro
@@ -974,7 +982,7 @@ export function AdminLessonEditorPage() {
                           ),
                         )
                       }
-                      className="btn-secondary !min-h-[40px] !px-3 text-[13px]"
+                      className="btn-secondary !min-h-[44px] !px-3 text-[13px] md:!min-h-[38px]"
                     >
                       <Plus size={14} strokeWidth={1.75} />
                       Ejemplo
@@ -982,7 +990,7 @@ export function AdminLessonEditorPage() {
                     <button
                       type="button"
                       onClick={() => addBlock(createListBlock(["Primer punto", "Segundo punto"]))}
-                      className="btn-secondary !min-h-[40px] !px-3 text-[13px]"
+                      className="btn-secondary !min-h-[44px] !px-3 text-[13px] md:!min-h-[38px]"
                     >
                       <Plus size={14} strokeWidth={1.75} />
                       Lista
@@ -1039,7 +1047,7 @@ export function AdminLessonEditorPage() {
                 </Drawer.Title>
                 <Drawer.Close
                   aria-label="Cerrar historial"
-                  className="pressable inline-flex h-10 w-10 items-center justify-center rounded-full text-[var(--text-muted)] hover:bg-[var(--bg-surface-subtle)]"
+                  className="pressable inline-flex h-11 w-11 items-center justify-center rounded-full text-[var(--text-muted)] hover:bg-[var(--bg-surface-subtle)] md:h-10 md:w-10"
                 >
                   <X size={18} strokeWidth={1.75} />
                 </Drawer.Close>
@@ -1058,7 +1066,7 @@ export function AdminLessonEditorPage() {
                     <button
                       type="button"
                       onClick={() => setConfirmRestoreBase(true)}
-                      className="btn-secondary shrink-0 !min-h-[38px] !px-3 text-[13px]"
+                      className="btn-secondary shrink-0 !min-h-[44px] !px-3 text-[13px] md:!min-h-[38px]"
                     >
                       <RotateCcw size={14} strokeWidth={1.75} />
                       Restaurar base
@@ -1088,7 +1096,7 @@ export function AdminLessonEditorPage() {
                         <button
                           type="button"
                           onClick={() => setRevisionToRestore(rev)}
-                          className="btn-secondary shrink-0 !min-h-[38px] !px-3 text-[13px]"
+                          className="btn-secondary shrink-0 !min-h-[44px] !px-3 text-[13px] md:!min-h-[38px]"
                         >
                           Restaurar
                         </button>
@@ -1182,7 +1190,7 @@ function BlockEditorCard({
             disabled={index === 0}
             onClick={() => onMove(-1)}
             aria-label="Subir bloque"
-            className="pressable inline-flex h-8 w-8 items-center justify-center rounded-[8px] text-[var(--text-muted)] hover:bg-[var(--bg-surface-subtle)] hover:text-[var(--text-primary)] disabled:opacity-35"
+            className="pressable inline-flex h-11 w-11 items-center justify-center rounded-[8px] text-[var(--text-muted)] hover:bg-[var(--bg-surface-subtle)] hover:text-[var(--text-primary)] disabled:opacity-35 md:h-8 md:w-8"
           >
             <ArrowUp size={14} strokeWidth={1.75} />
           </button>
@@ -1191,7 +1199,7 @@ function BlockEditorCard({
             disabled={index === total - 1}
             onClick={() => onMove(1)}
             aria-label="Bajar bloque"
-            className="pressable inline-flex h-8 w-8 items-center justify-center rounded-[8px] text-[var(--text-muted)] hover:bg-[var(--bg-surface-subtle)] hover:text-[var(--text-primary)] disabled:opacity-35"
+            className="pressable inline-flex h-11 w-11 items-center justify-center rounded-[8px] text-[var(--text-muted)] hover:bg-[var(--bg-surface-subtle)] hover:text-[var(--text-primary)] disabled:opacity-35 md:h-8 md:w-8"
           >
             <ArrowDown size={14} strokeWidth={1.75} />
           </button>
@@ -1199,7 +1207,7 @@ function BlockEditorCard({
             type="button"
             onClick={onDuplicate}
             aria-label="Duplicar bloque"
-            className="pressable inline-flex h-8 w-8 items-center justify-center rounded-[8px] text-[var(--text-muted)] hover:bg-[var(--bg-surface-subtle)] hover:text-[var(--text-primary)]"
+            className="pressable inline-flex h-11 w-11 items-center justify-center rounded-[8px] text-[var(--text-muted)] hover:bg-[var(--bg-surface-subtle)] hover:text-[var(--text-primary)] md:h-8 md:w-8"
           >
             <Copy size={13.5} strokeWidth={1.75} />
           </button>
@@ -1207,7 +1215,7 @@ function BlockEditorCard({
             type="button"
             onClick={onDelete}
             aria-label="Eliminar bloque"
-            className="pressable inline-flex h-8 w-8 items-center justify-center rounded-[8px] text-[var(--sem-alert)] hover:bg-[var(--sem-alert-bg)]"
+            className="pressable inline-flex h-11 w-11 items-center justify-center rounded-[8px] text-[var(--sem-alert)] hover:bg-[var(--sem-alert-bg)] md:h-8 md:w-8"
           >
             <Trash2 size={14} strokeWidth={1.75} />
           </button>
@@ -1256,7 +1264,7 @@ function BlockEditorCard({
               onChange={(e) =>
                 onChange({ ...block, variant: e.target.value as CalloutVariant })
               }
-              className="h-10 w-full rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-2.5 text-[14px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none"
+              className="h-11 w-full rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] pl-2.5 pr-9 text-[14px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none md:h-10"
             >
               {CALLOUT_VARIANTS.map((v) => (
                 <option key={v} value={v}>

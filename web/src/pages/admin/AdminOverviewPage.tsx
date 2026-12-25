@@ -1,6 +1,5 @@
 import clsx from "clsx";
 import {
-  ArrowRight,
   BookOpen,
   ClipboardList,
   RefreshCw,
@@ -13,6 +12,14 @@ import { getAdminOverview } from "../../lib/adminApi";
 import { useDocumentMeta } from "../../lib/useDocumentMeta";
 import type { AdminOverview } from "../../types/admin";
 
+function parseApiDate(iso: string): Date {
+  const trimmed = iso.trim();
+  if (/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}(:\d{2}(\.\d+)?)?$/.test(trimmed)) {
+    return new Date(`${trimmed.replace(" ", "T")}Z`);
+  }
+  return new Date(trimmed);
+}
+
 function formatShortDate(iso: string | null | undefined): string {
   if (!iso) return "—";
   try {
@@ -21,7 +28,7 @@ function formatShortDate(iso: string | null | undefined): string {
       month: "short",
       hour: "2-digit",
       minute: "2-digit",
-    }).format(new Date(iso));
+    }).format(parseApiDate(iso));
   } catch {
     return iso;
   }
@@ -154,9 +161,8 @@ export function AdminOverviewPage() {
               Revisa puntajes, errores abiertos, notas privadas y administra códigos de grupo.
             </p>
           </div>
-          <span className="inline-flex items-center gap-1 text-[13.5px] font-semibold text-[var(--accent-soft-text)]">
+          <span className="inline-flex items-center text-[13.5px] font-semibold text-[var(--accent-soft-text)]">
             Abrir directorio
-            <ArrowRight size={14} strokeWidth={1.75} />
           </span>
         </Link>
 
@@ -173,9 +179,8 @@ export function AdminOverviewPage() {
               Crea módulos nuevos, edita con vista previa KaTeX y restaura versiones anteriores.
             </p>
           </div>
-          <span className="inline-flex items-center gap-1 text-[13.5px] font-semibold text-[var(--accent-soft-text)]">
+          <span className="inline-flex items-center text-[13.5px] font-semibold text-[var(--accent-soft-text)]">
             Gestionar clases
-            <ArrowRight size={14} strokeWidth={1.75} />
           </span>
         </Link>
 
@@ -196,9 +201,8 @@ export function AdminOverviewPage() {
               Filtra preguntas por OA, ingesta archivos o genera variantes isomórficas en borrador.
             </p>
           </div>
-          <span className="inline-flex items-center gap-1 text-[13.5px] font-semibold text-[var(--accent-soft-text)]">
+          <span className="inline-flex items-center text-[13.5px] font-semibold text-[var(--accent-soft-text)]">
             Abrir banco
-            <ArrowRight size={14} strokeWidth={1.75} />
           </span>
         </Link>
       </section>
@@ -212,7 +216,7 @@ export function AdminOverviewPage() {
             </h2>
             <Link
               to="/admin/alumnos"
-              className="text-[13px] font-medium text-[var(--text-muted)] underline underline-offset-4 hover:text-[var(--text-primary)]"
+              className="inline-flex min-h-[44px] items-center text-[13px] font-medium text-[var(--text-muted)] underline underline-offset-4 hover:text-[var(--text-primary)] md:min-h-0"
             >
               Ver alumnos
             </Link>
@@ -232,7 +236,7 @@ export function AdminOverviewPage() {
                   <div className="min-w-0">
                     <Link
                       to={`/admin/alumnos/${att.userId}`}
-                      className="block truncate text-[14.5px] font-medium text-[var(--text-primary)] hover:underline"
+                      className="inline-flex min-h-[44px] max-w-full items-center truncate text-[14.5px] font-medium text-[var(--text-primary)] hover:underline md:block md:min-h-0"
                     >
                       {att.studentName}
                     </Link>
@@ -265,7 +269,7 @@ export function AdminOverviewPage() {
             </h2>
             <Link
               to="/admin/ejercicios?tab=ingest"
-              className="text-[13px] font-medium text-[var(--text-muted)] underline underline-offset-4 hover:text-[var(--text-primary)]"
+              className="inline-flex min-h-[44px] items-center text-[13px] font-medium text-[var(--text-muted)] underline underline-offset-4 hover:text-[var(--text-primary)] md:min-h-0"
             >
               Ingestar
             </Link>
