@@ -48,17 +48,44 @@ export function timingSafeEqual(a: Uint8Array, b: Uint8Array): boolean {
   return diff === 0;
 }
 
-export async function sha256Hex(input: string): Promise<string> {
+export async function sha256Bytes(input: string): Promise<Uint8Array> {
   const digest = await crypto.subtle.digest("SHA-256", encoder.encode(input));
-  return Array.from(new Uint8Array(digest))
+  return new Uint8Array(digest);
+}
+
+export async function sha256Hex(input: string): Promise<string> {
+  const bytes = await sha256Bytes(input);
+  return Array.from(bytes)
     .map((b) => b.toString(16).padStart(2, "0"))
     .join("");
+}
+
+export async function timingSafeEqualStrings(a: string, b: string): Promise<boolean> {
+  if (!a || !b) return false;
+  const [hashA, hashB] = await Promise.all([sha256Bytes(a), sha256Bytes(b)]);
+  return timingSafeEqual(hashA, hashB);
 }
 
 export function generateOpaqueToken(byteLen = 32): string {
   const buf = new Uint8Array(byteLen);
   crypto.getRandomValues(buf);
   return bytesToBase64Url(buf);
+}
+
+export function generateTemporaryPassword(): string {
+  const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789";
+  // 57 chars; reject bytes >= 228 (57 * 4) to avoid modulo bias
+  const picks: string[] = [];
+  const buf = new Uint8Array(32);
+  while (picks.length < 12) {
+    crypto.getRandomValues(buf);
+    for (let i = 0; i < buf.length && picks.length < 12; i += 1) {
+      if (buf[i] < 228) {
+        picks.push(alphabet[buf[i] % alphabet.length]);
+      }
+    }
+  }
+  return `Pd-${picks.slice(0, 4).join("")}-${picks.slice(4, 8).join("")}-${picks.slice(8, 12).join("")}`;
 }
 
 export async function hashPassword(password: string): Promise<string> {
@@ -99,7 +126,7 @@ async function importHmacKey(secret: string): Promise<CryptoKey> {
   );
 }
 
-export async function signAccessJwt(user: AuthUser, secret: string, ttlSeconds = 3600): Promise<string> {
+export async function signAccessJwt(user: Pick<AuthUser, "id" | "email" | "displayName" | "role">, secret: string, ttlSeconds = 3600): Promise<string> {
   const now = Math.floor(Date.now() / 1000);
   const header = bytesToBase64Url(encoder.encode(JSON.stringify({ alg: "HS256", typ: "JWT" })));
   const payloadObj: JwtPayload = {
