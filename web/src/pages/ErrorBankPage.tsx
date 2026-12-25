@@ -104,10 +104,10 @@ export function ErrorBankPage() {
             aria-pressed={filterTrack === "all"}
             onClick={() => setFilterTrack("all")}
             className={clsx(
-              "pressable h-11 rounded-[6px] border px-3 text-[13.5px] font-medium md:h-9",
+              "pressable h-11 rounded-full border px-4 text-[13.5px] font-medium md:h-9",
               filterTrack === "all"
                 ? "border-[var(--text-primary)] bg-[var(--bg-surface-subtle)] text-[var(--text-primary)]"
-                : "border-[var(--border-subtle)] text-[var(--text-muted)]",
+                : "border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-primary)]",
             )}
           >
             Todos
@@ -121,10 +121,10 @@ export function ErrorBankPage() {
                 aria-pressed={filterTrack === t.id}
                 onClick={() => setFilterTrack(t.id)}
                 className={clsx(
-                  "pressable h-11 rounded-[6px] border px-3 text-[13.5px] font-medium md:h-9",
+                  "pressable h-11 rounded-full border px-4 text-[13.5px] font-medium md:h-9",
                   filterTrack === t.id
                     ? "border-[var(--text-primary)] bg-[var(--bg-surface-subtle)] text-[var(--text-primary)]"
-                    : "border-[var(--border-subtle)] text-[var(--text-muted)]",
+                    : "border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-primary)]",
                 )}
               >
                 {t.name}
@@ -137,10 +137,10 @@ export function ErrorBankPage() {
           aria-pressed={showResolved}
           onClick={() => setShowResolved((v) => !v)}
           className={clsx(
-            "pressable inline-flex h-11 items-center gap-2 rounded-[6px] border px-3 text-[13.5px] font-medium md:h-9",
+            "pressable inline-flex h-11 items-center gap-2 rounded-full border px-4 text-[13.5px] font-medium md:h-9",
             showResolved
               ? "border-[var(--sem-tip-border)] bg-[var(--sem-tip-bg)] text-[var(--sem-tip)]"
-              : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-muted)]",
+              : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-muted)] hover:text-[var(--text-primary)]",
           )}
         >
           <span
@@ -164,8 +164,8 @@ export function ErrorBankPage() {
           <motion.section
             initial={{ opacity: 0, y: -4 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+            exit={{ opacity: 0, y: -4, transition: { duration: 0.1 } }}
+            transition={{ duration: 0.16, ease: [0.23, 1, 0.32, 1] }}
             className="card-surface space-y-4 p-5 sm:p-6"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -225,7 +225,7 @@ export function ErrorBankPage() {
                           type="button"
                           aria-pressed={isPick}
                           onClick={() => setPicked(opt.key)}
-                          className="pressable flex min-h-[48px] items-center gap-2.5 rounded-[8px] border px-3.5 py-2.5 text-left"
+                          className="pressable flex min-h-[50px] items-center gap-2.5 rounded-[12px] border px-3.5 py-2.5 text-left"
                           style={{ borderColor, backgroundColor: bg }}
                         >
                           <span className="font-mono-tabular text-[13px] font-semibold">{opt.key})</span>
@@ -242,7 +242,7 @@ export function ErrorBankPage() {
                   <p
                     role="status"
                     aria-live="polite"
-                    className="rounded-[8px] border px-3.5 py-2.5 text-[14px] font-medium"
+                    className="rounded-[12px] border px-3.5 py-2.5 text-[14px] font-medium"
                     style={{
                       borderColor: picked === activeQuestion.correctAnswer ? "var(--sem-tip-border)" : "var(--sem-alert-border)",
                       backgroundColor: picked === activeQuestion.correctAnswer ? "var(--sem-tip-bg)" : "var(--sem-alert-bg)",
@@ -288,9 +288,9 @@ export function ErrorBankPage() {
                     <motion.div
                       initial={{ opacity: 0, y: -4 }}
                       animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -4 }}
-                      transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-                      className="rounded-[8px] border border-[var(--sem-tip-border)] bg-[var(--sem-tip-bg)] p-4 text-[14.5px]"
+                      exit={{ opacity: 0, y: -4, transition: { duration: 0.1 } }}
+                      transition={{ duration: 0.16, ease: [0.23, 1, 0.32, 1] }}
+                      className="rounded-[14px] border border-[var(--sem-tip-border)] bg-[var(--sem-tip-bg)] p-4 text-[14.5px]"
                     >
                       <ContentBlocks blocks={activeQuestion.solutionBlocks} fallbackPdfUrl={activePdfUrls.sol} />
                     </motion.div>

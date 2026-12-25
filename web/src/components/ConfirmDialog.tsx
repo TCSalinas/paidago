@@ -25,9 +25,9 @@ export function ConfirmDialog({
   return (
     <AlertDialog.Root open={open} onOpenChange={onOpenChange}>
       <AlertDialog.Portal>
-        <AlertDialog.Backdrop className="fixed inset-0 z-50 bg-[var(--bg-backdrop)] backdrop-blur-xs transition-opacity duration-150" />
+        <AlertDialog.Backdrop className="dialog-backdrop fixed inset-0 z-50 bg-[var(--bg-backdrop)] backdrop-blur-xs" />
         <AlertDialog.Viewport className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          <AlertDialog.Popup className="panel-enter w-full max-w-md rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-elevated)] focus:outline-none">
+          <AlertDialog.Popup className="dialog-popup w-full max-w-md rounded-[20px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-elevated)] focus:outline-none">
             <AlertDialog.Title className="font-display text-[19px] font-bold text-[var(--text-primary)]">
               {title}
             </AlertDialog.Title>

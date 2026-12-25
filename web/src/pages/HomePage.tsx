@@ -1,44 +1,98 @@
 import clsx from "clsx";
-import { BookOpen, Check, ChevronRight, ClipboardList, Clock } from "lucide-react";
-import { useMemo } from "react";
+import { ChevronRight, Clock } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { HomeSkeleton } from "../components/Skeletons";
 import { getModuleStepState, getNextRecommendedModule } from "../lib/learningPath";
 import { useApp } from "../lib/store";
 import { computeStreak } from "../lib/storage";
+import type { TrackId } from "../types/content";
 
 export function HomePage() {
   const { manifest, manifestLoading, manifestError, state } = useApp();
+
+  const publishedTracks = useMemo(() => {
+    if (!manifest) return [];
+    return manifest.tracks.filter((t) =>
+      manifest.modules.some((m) => m.trackId === t.id && m.status === "published"),
+    );
+  }, [manifest]);
+
+  const initialTrackId = useMemo<TrackId | null>(() => {
+    if (!manifest || publishedTracks.length === 0) return null;
+    if (state.lastVisited) {
+      const mod = manifest.modules.find((m) => m.id === state.lastVisited?.moduleId);
+      if (mod && publishedTracks.some((t) => t.id === mod.trackId)) {
+        return mod.trackId;
+      }
+    }
+    return publishedTracks[0].id;
+  }, [manifest, publishedTracks, state.lastVisited]);
+
+  const [selectedTrackId, setSelectedTrackId] = useState<TrackId | null>(null);
+
+  useEffect(() => {
+    if (!selectedTrackId && initialTrackId) {
+      setSelectedTrackId(initialTrackId);
+    }
+  }, [selectedTrackId, initialTrackId]);
+
+  const activeTrackId = selectedTrackId ?? initialTrackId;
 
   const streak = useMemo(() => computeStreak(state.activity), [state.activity]);
   const openErrors = useMemo(
     () => Object.values(state.errors).filter((e) => !e.resolved).length,
     [state.errors],
   );
-  const completedLessons = useMemo(
-    () => Object.values(state.progress).filter((p) => p.lessonCompleted).length,
-    [state.progress],
-  );
 
-  const featuredModule = useMemo(() => {
-    if (!manifest) return null;
+  const trackStats = (trackId: string) => {
+    if (!manifest) {
+      return { total: 0, published: 0, done: 0, questions: 0, pct: 0, nextMod: null };
+    }
+    const mods = manifest.modules.filter((m) => m.trackId === trackId);
+    const pub = mods.filter((m) => m.status === "published");
+    const done = pub.filter((m) => getModuleStepState(m, state.progress[m.id]).fullDone).length;
+    const questions = pub.reduce((acc, m) => acc + m.stats.questionCount, 0);
+    const pct = pub.length > 0 ? Math.round((done / pub.length) * 100) : 0;
+    const rec = getNextRecommendedModule(manifest, trackId, state.progress);
+    return {
+      total: mods.length,
+      published: pub.length,
+      done,
+      questions,
+      pct,
+      nextMod: rec && !rec.allCompleted ? rec.mod : null,
+    };
+  };
+
+  const featured = useMemo(() => {
+    if (!manifest || !activeTrackId) return null;
+    const track = manifest.tracks.find((t) => t.id === activeTrackId);
+    if (!track) return null;
+
     if (state.lastVisited) {
-      const found = manifest.modules.find(
-        (m) => m.id === state.lastVisited?.moduleId && m.status === "published",
+      const visited = manifest.modules.find(
+        (m) =>
+          m.id === state.lastVisited?.moduleId &&
+          m.trackId === activeTrackId &&
+          m.status === "published",
       );
-      if (found) {
-        const done = getModuleStepState(found, state.progress[found.id]).fullDone;
-        return { mod: found, isResume: true, isCompleted: done };
+      if (visited) {
+        const steps = getModuleStepState(visited, state.progress[visited.id]);
+        return { track, mod: visited, steps, isResume: !steps.fullDone, isCompleted: steps.fullDone };
       }
     }
-    const rec = getNextRecommendedModule(manifest, "paes-m1", state.progress);
-    return rec ? { mod: rec.mod, isResume: false, isCompleted: rec.allCompleted } : null;
-  }, [manifest, state.lastVisited, state.progress]);
+
+    const rec = getNextRecommendedModule(manifest, activeTrackId, state.progress);
+    if (!rec) return null;
+    const steps = getModuleStepState(rec.mod, state.progress[rec.mod.id]);
+    return { track, mod: rec.mod, steps, isResume: false, isCompleted: rec.allCompleted };
+  }, [manifest, activeTrackId, state.lastVisited, state.progress]);
 
   if (manifestLoading) return <HomeSkeleton />;
   if (manifestError || !manifest) {
     return (
-      <div className="card-surface mx-auto max-w-lg p-6 text-center">
+      <div className="card-surface mx-auto max-w-lg p-8 text-center">
         <p className="font-semibold text-[var(--sem-alert)]">No pudimos cargar los cursos</p>
         <p className="mt-1 text-[14px] text-[var(--text-muted)]">{manifestError}</p>
       </div>
@@ -47,289 +101,233 @@ export function HomePage() {
 
   const paesTracks = manifest.tracks.filter((t) => t.category === "paes");
   const mediaTracks = manifest.tracks.filter((t) => t.category === "media");
-
-  const trackStats = (trackId: string) => {
-    const mods = manifest.modules.filter((m) => m.trackId === trackId);
-    const pub = mods.filter((m) => m.status === "published");
-    const done = pub.filter(
-      (m) => getModuleStepState(m, state.progress[m.id]).fullDone,
-    ).length;
-    const questions = pub.reduce((acc, m) => acc + m.stats.questionCount, 0);
-    const rec = getNextRecommendedModule(manifest, trackId, state.progress);
-    return { total: mods.length, published: pub.length, done, questions, nextMod: rec && !rec.allCompleted ? rec.mod : null };
-  };
-
-  const hasActivity = completedLessons > 0 || state.attempts.length > 0 || openErrors > 0;
-  const featMod = featuredModule?.mod;
-  const featTrack = featMod ? manifest.tracks.find((t) => t.id === featMod.trackId) : undefined;
-  const featProg = featMod ? state.progress[featMod.id] : undefined;
-  const featSteps = featMod ? getModuleStepState(featMod, featProg) : null;
+  const activeStats = activeTrackId ? trackStats(activeTrackId) : null;
 
   return (
-    <div className="space-y-10">
-      {/* Split editorial + tarjeta viva "Tu siguiente paso" */}
-      <section className="grid grid-cols-1 gap-6 border-b border-[var(--border-subtle)] pb-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-10">
-        <div className="space-y-4">
-          <div className="space-y-2">
-            <h1 className="font-display text-[clamp(1.9rem,4vw,2.65rem)] font-bold text-[var(--text-primary)]">
-              Estudia Matemática paso a paso
-            </h1>
-            <p className="max-w-[46ch] text-[15.5px] leading-[1.55] text-[var(--text-muted)]">
-              {manifest.summary.publishedModules} módulos y {manifest.summary.totalQuestions} ejercicios con solucionario. Cada clase sigue un orden claro: teoría, ejemplos y práctica.
-            </p>
+    <div>
+      {/* Escenario principal — Sala Silenciosa: una sola decisión por pantalla */}
+      <section className="flex flex-col items-center py-6 text-center sm:py-12 md:py-14">
+        {publishedTracks.length > 0 && (
+          <div
+            role="group"
+            aria-label="Curso activo"
+            className="no-scrollbar mb-8 inline-flex max-w-full gap-1 overflow-x-auto rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1 shadow-[var(--shadow-subtle)] sm:mb-10"
+          >
+            {publishedTracks.map((t) => {
+              const isSelected = t.id === activeTrackId;
+              return (
+                <button
+                  key={t.id}
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() => setSelectedTrackId(t.id)}
+                  className={clsx(
+                    "pressable min-h-[44px] shrink-0 whitespace-nowrap rounded-full px-4 text-[13.5px] font-medium md:min-h-[34px]",
+                    isSelected
+                      ? "bg-[var(--bg-surface-subtle)] font-semibold text-[var(--text-primary)]"
+                      : "text-[var(--text-muted)] hover:text-[var(--text-primary)]",
+                  )}
+                >
+                  {t.name}
+                </button>
+              );
+            })}
           </div>
+        )}
 
-          <div className="flex min-w-0 max-w-full flex-wrap items-center gap-3 pt-1">
-            {featMod && featSteps ? (
-              <Link to={featSteps.nextRoute} className="btn-primary max-w-full">
-                <BookOpen size={16} strokeWidth={1.75} className="shrink-0" />
-                <span className="truncate">
-                  {featuredModule?.isResume ? "Seguir estudiando" : "Empezar PAES M1"}
+        {featured && activeStats && (
+          <div className="flex w-full max-w-2xl flex-col items-center space-y-5">
+            <div className="space-y-3">
+              <p className="text-[13.5px] font-medium text-[var(--text-muted)]">
+                {featured.isCompleted
+                  ? `Completada · ${featured.track.shortLabel} · ${featured.mod.code}`
+                  : featured.isResume
+                    ? `En curso · ${featured.track.shortLabel} · ${featured.mod.code}`
+                    : `Tu clase de hoy · ${featured.track.shortLabel} · ${featured.mod.code}`}
+              </p>
+
+              <h1 className="mx-auto max-w-[18ch] font-display text-[clamp(2rem,4.8vw,3.15rem)] font-bold text-[var(--text-primary)]">
+                {featured.mod.title}
+              </h1>
+
+              <p className="mx-auto max-w-[46ch] text-balance text-[15.5px] leading-[1.6] text-[var(--text-muted)]">
+                {featured.mod.subtitle}
+                {featured.mod.stats.questionCount > 0 && (
+                  <>
+                    {" "}
+                    <span className="text-[var(--text-primary)]">
+                      {featured.mod.hasLesson ? "Teoría y " : ""}
+                      {featured.mod.stats.questionCount}{" "}
+                      {featured.mod.kind === "simulacro" ? "preguntas" : "ejercicios"}.
+                    </span>
+                  </>
+                )}
+              </p>
+            </div>
+
+            <div className="pt-1">
+              <Link
+                to={featured.steps.nextRoute}
+                className="btn-primary min-h-[48px] px-8 text-[15px]"
+              >
+                {featured.isCompleted
+                  ? "Repasar clase"
+                  : featured.isResume
+                    ? "Continuar clase"
+                    : featured.mod.hasLesson
+                      ? "Empezar clase"
+                      : "Iniciar práctica"}
+              </Link>
+            </div>
+
+            {/* Progreso minimalista del curso seleccionado */}
+            <div className="w-full max-w-[280px] space-y-2.5 pt-2">
+              <div className="h-1 w-full overflow-hidden rounded-full bg-[var(--bg-surface-subtle)]">
+                <div
+                  className="h-full rounded-full bg-[var(--text-primary)] transition-[width] duration-300"
+                  style={{ width: `${activeStats.pct}%` }}
+                />
+              </div>
+              <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[13px] text-[var(--text-muted)]">
+                <span className="font-mono-tabular">
+                  {activeStats.done} de {activeStats.published} clases listas
                 </span>
-              </Link>
-            ) : (
-              <Link to="/ruta/paes-m1" className="btn-primary">
-                Empezar PAES M1
-              </Link>
-            )}
-            <a href="#rutas" className="btn-secondary">
-              Ver rutas
-            </a>
-          </div>
+                {streak > 0 && (
+                  <span>
+                    · {streak} {streak === 1 ? "día" : "días"}
+                  </span>
+                )}
+              </div>
+            </div>
 
-          {hasActivity && (
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-1 pt-1 text-[13.5px] text-[var(--text-muted)]">
-              <span>
-                <strong className="font-mono-tabular font-semibold text-[var(--text-primary)]">
-                  {completedLessons}
-                </strong>{" "}
-                {completedLessons === 1 ? "clase" : "clases"}
-              </span>
-              <span>
-                <strong className="font-mono-tabular font-semibold text-[var(--text-primary)]">
-                  {state.attempts.length}
-                </strong>{" "}
-                {state.attempts.length === 1 ? "guía" : "guías"}
-              </span>
-              <span>
-                <strong className="font-mono-tabular font-semibold text-[var(--text-primary)]">
-                  {streak}
-                </strong>{" "}
-                {streak === 1 ? "día" : "días"}
-              </span>
+            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 pt-0.5 text-[13.5px]">
+              <Link
+                to={`/ruta/${featured.track.id}`}
+                className="inline-flex min-h-[44px] items-center font-medium text-[var(--text-muted)] underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--text-primary)] md:min-h-[32px]"
+              >
+                Ver secuencia completa
+              </Link>
               {openErrors > 0 && (
                 <Link
                   to="/repaso"
-                  className="-my-2 inline-flex min-h-[44px] items-center font-medium text-[var(--accent-soft-text)] underline underline-offset-4 md:my-0 md:min-h-0"
+                  className="inline-flex min-h-[44px] items-center font-medium text-[var(--accent-soft-text)] underline underline-offset-4 md:min-h-[32px]"
                 >
                   {openErrors} {openErrors === 1 ? "error para repasar" : "errores para repasar"}
                 </Link>
               )}
             </div>
-          )}
-        </div>
-
-        {/* Tarjeta viva: hilo real de la clase activa */}
-        {featMod && featSteps && (
-          <aside
-            aria-label="Tu siguiente paso"
-            className="card-surface p-5 sm:p-6"
-          >
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-mono-tabular text-[12px] font-semibold text-[var(--text-muted)]">
-                {featTrack?.shortLabel} · {featMod.code}
-              </span>
-              <span className="text-[12.5px] font-medium text-[var(--text-muted)]">
-                {featuredModule?.isCompleted
-                  ? "Completada"
-                  : featuredModule?.isResume
-                    ? "En curso"
-                    : "Primera clase"}
-              </span>
-            </div>
-
-            <h2 className="mt-2 font-display text-[20px] font-bold text-[var(--text-primary)]">
-              {featMod.title}
-            </h2>
-            <p className="mt-1 text-[14px] leading-[1.5] text-[var(--text-muted)]">
-              {featMod.subtitle}
-            </p>
-
-            {/* Hilo de 2 pasos plano dentro de la tarjeta (cero borde anidado) */}
-            <div className="mt-4 divide-y divide-[var(--border-subtle)] border-t border-[var(--border-subtle)]">
-              {featMod.hasLesson && (
-                <Link
-                  to={`/clase/${featMod.id}`}
-                  className="pressable -mx-2 flex min-h-[48px] items-center justify-between gap-3 rounded-[6px] px-2 py-2.5 hover:bg-[var(--bg-surface-subtle)]/70"
-                >
-                  <div className="flex min-w-0 items-center gap-2.5">
-                    <span
-                      className={clsx(
-                        "inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border font-mono-tabular text-[11.5px] font-semibold",
-                        featProg?.lessonCompleted
-                          ? "border-[var(--sem-tip)] bg-[var(--sem-tip)] text-[var(--sem-tip-on)]"
-                          : "border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)]",
-                      )}
-                    >
-                      {featProg?.lessonCompleted ? <Check size={13} strokeWidth={2.2} /> : "1"}
-                    </span>
-                    <span className="truncate text-[14px] font-medium text-[var(--text-primary)]">
-                      Teoría y ejemplos
-                    </span>
-                  </div>
-                  <span className="shrink-0 text-[12.5px] text-[var(--text-muted)]">
-                    {featProg?.lessonCompleted ? "Completada" : "Leer"}
-                  </span>
-                </Link>
-              )}
-
-              {featMod.hasPractice && (
-                <Link
-                  to={`/practica/${featMod.id}`}
-                  className="pressable -mx-2 flex min-h-[48px] items-center justify-between gap-3 rounded-[6px] px-2 py-2.5 hover:bg-[var(--bg-surface-subtle)]/70"
-                >
-                  <div className="flex min-w-0 items-center gap-2.5">
-                    <span
-                      className={clsx(
-                        "inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border font-mono-tabular text-[11.5px] font-semibold",
-                        featProg?.guideCompleted
-                          ? "border-[var(--sem-tip)] bg-[var(--sem-tip)] text-[var(--sem-tip-on)]"
-                          : "border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)]",
-                      )}
-                    >
-                      {featProg?.guideCompleted ? (
-                        <Check size={13} strokeWidth={2.2} />
-                      ) : (
-                        featMod.hasLesson ? "2" : <ClipboardList size={12} strokeWidth={1.75} />
-                      )}
-                    </span>
-                    <span className="truncate text-[14px] font-medium text-[var(--text-primary)]">
-                      {featMod.kind === "simulacro"
-                        ? "Simulacro"
-                        : `${featMod.stats.questionCount} ejercicios`}
-                    </span>
-                  </div>
-                  <span className="shrink-0 font-mono-tabular text-[12.5px] text-[var(--text-muted)]">
-                    {featProg?.bestScorePct != null
-                      ? `${Math.round(featProg.bestScorePct)}%`
-                      : "Practicar"}
-                  </span>
-                </Link>
-              )}
-            </div>
-          </aside>
+          </div>
         )}
       </section>
 
-      {/* PAES */}
-      <section id="rutas" className="scroll-mt-20 space-y-4">
-        <h2 className="font-display text-[20px] font-bold text-[var(--text-primary)]">
-          PAES
-        </h2>
+      {/* Catálogo completo bajo el pliegue */}
+      <div id="rutas" className="mt-12 scroll-mt-24 space-y-10 border-t border-[var(--border-subtle)] pt-10">
+        <section className="space-y-4">
+          <h2 className="font-display text-[20px] font-bold text-[var(--text-primary)]">
+            PAES
+          </h2>
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          {paesTracks.map((track) => {
-            const st = trackStats(track.id);
-            const pct = st.published > 0 ? Math.round((st.done / st.published) * 100) : 0;
-            return (
-              <Link
-                key={track.id}
-                to={`/ruta/${track.id}`}
-                className="card-surface card-interactive flex flex-col justify-between p-5"
-              >
-                <div className="space-y-1.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-2 py-0.5 font-mono-tabular text-[12px] font-semibold text-[var(--text-primary)]">
-                      {track.shortLabel}
-                    </span>
-                    <span className="font-mono-tabular text-[12.5px] text-[var(--text-muted)]">
-                      {st.published} módulos · {st.questions} ejercicios
-                    </span>
-                  </div>
-                  <h3 className="font-display pt-1 text-[20px] font-bold text-[var(--text-primary)]">
-                    {track.fullName}
-                  </h3>
-                  <p className="text-[14px] text-[var(--text-muted)]">
-                    {track.description}
-                  </p>
-                </div>
-
-                <div className="mt-5 space-y-2">
-                  <div className="h-1.5 w-full overflow-hidden rounded-[2px] bg-[var(--bg-surface-subtle)]">
-                    <div
-                      className="h-full bg-[var(--text-primary)] transition-[width] duration-300"
-                      style={{ width: `${pct}%` }}
-                    />
-                  </div>
-                  <div className="flex items-center justify-between gap-2 text-[12.5px] text-[var(--text-muted)]">
-                    <span className="font-mono-tabular shrink-0">
-                      {st.done}/{st.published} listos ({pct}%)
-                    </span>
-                    {st.nextMod && (
-                      <span className="inline-flex min-w-0 items-center gap-0.5 truncate font-medium text-[var(--text-primary)]">
-                        <span className="truncate">{st.nextMod.title}</span>
-                        <ChevronRight size={14} strokeWidth={1.75} className="shrink-0 text-[var(--text-muted)]" />
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            {paesTracks.map((track) => {
+              const st = trackStats(track.id);
+              return (
+                <Link
+                  key={track.id}
+                  to={`/ruta/${track.id}`}
+                  className="card-surface card-interactive flex flex-col justify-between p-6"
+                >
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between gap-2 text-[12.5px] text-[var(--text-muted)]">
+                      <span className="font-mono-tabular font-semibold text-[var(--text-primary)]">
+                        {track.shortLabel}
                       </span>
+                      <span className="font-mono-tabular">
+                        {st.published} módulos · {st.questions} ej.
+                      </span>
+                    </div>
+                    <h3 className="font-display pt-1 text-[21px] font-bold text-[var(--text-primary)]">
+                      {track.fullName}
+                    </h3>
+                    <p className="text-[14px] leading-[1.55] text-[var(--text-muted)]">
+                      {track.description}
+                    </p>
+                  </div>
+
+                  <div className="mt-6 space-y-2.5">
+                    <div className="h-1 w-full overflow-hidden rounded-full bg-[var(--bg-surface-subtle)]">
+                      <div
+                        className="h-full rounded-full bg-[var(--text-primary)] transition-[width] duration-300"
+                        style={{ width: `${st.pct}%` }}
+                      />
+                    </div>
+                    <div className="flex items-center justify-between gap-2 text-[12.5px] text-[var(--text-muted)]">
+                      <span className="shrink-0 font-mono-tabular">
+                        {st.done}/{st.published} listos ({st.pct}%)
+                      </span>
+                      {st.nextMod && (
+                        <span className="inline-flex min-w-0 items-center gap-0.5 truncate font-medium text-[var(--text-primary)]">
+                          <span className="truncate">{st.nextMod.title}</span>
+                          <ChevronRight size={14} strokeWidth={1.75} className="shrink-0 text-[var(--text-muted)]" />
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+
+        <section className="space-y-4">
+          <h2 className="font-display text-[20px] font-bold text-[var(--text-primary)]">
+            Enseñanza Media
+          </h2>
+
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+            {mediaTracks.map((track) => {
+              const st = trackStats(track.id);
+              const hasContent = st.published > 0;
+              return (
+                <Link
+                  key={track.id}
+                  to={`/ruta/${track.id}`}
+                  className="card-surface card-interactive flex flex-col justify-between p-5"
+                >
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between gap-2 text-[12px] text-[var(--text-muted)]">
+                      <span className="font-mono-tabular font-semibold text-[var(--text-primary)]">
+                        {track.shortLabel}
+                      </span>
+                      {!hasContent && (
+                        <span className="inline-flex items-center gap-1">
+                          <Clock size={12} strokeWidth={1.75} />
+                          Próximamente
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="font-display pt-0.5 text-[18px] font-bold text-[var(--text-primary)]">
+                      {track.name}
+                    </h3>
+                    <p className="text-[13.5px] leading-[1.5] text-[var(--text-muted)]">
+                      {track.description}
+                    </p>
+                  </div>
+
+                  <div className="mt-4 border-t border-[var(--border-subtle)] pt-3 text-[12.5px] text-[var(--text-muted)]">
+                    {hasContent ? (
+                      <span className="font-mono-tabular">
+                        {st.published} disponibles · {st.pct}% listo
+                      </span>
+                    ) : (
+                      <span>{st.total} unidades</span>
                     )}
                   </div>
-                </div>
-              </Link>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* Enseñanza Media */}
-      <section className="space-y-4">
-        <h2 className="font-display text-[20px] font-bold text-[var(--text-primary)]">
-          Enseñanza Media
-        </h2>
-
-        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
-          {mediaTracks.map((track) => {
-            const st = trackStats(track.id);
-            const hasContent = st.published > 0;
-            const pct = hasContent ? Math.round((st.done / st.published) * 100) : 0;
-            return (
-              <Link
-                key={track.id}
-                to={`/ruta/${track.id}`}
-                className="card-surface card-interactive flex flex-col justify-between p-4"
-              >
-                <div className="space-y-1.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-2 py-0.5 font-mono-tabular text-[12px] font-semibold text-[var(--text-primary)]">
-                      {track.shortLabel}
-                    </span>
-                    {!hasContent && (
-                      <span className="inline-flex items-center gap-1 text-[12px] text-[var(--text-muted)]">
-                        <Clock size={12} strokeWidth={1.75} />
-                        Próximamente
-                      </span>
-                    )}
-                  </div>
-                  <h3 className="font-display pt-0.5 text-[18px] font-bold text-[var(--text-primary)]">
-                    {track.name}
-                  </h3>
-                  <p className="text-[13.5px] leading-[1.45] text-[var(--text-muted)]">
-                    {track.description}
-                  </p>
-                </div>
-
-                <div className="mt-4 border-t border-[var(--border-subtle)] pt-2.5 text-[12.5px] text-[var(--text-muted)]">
-                  {hasContent ? (
-                    <span className="font-mono-tabular">
-                      {st.published} disponibles · {pct}% listo
-                    </span>
-                  ) : (
-                    <span>{st.total} unidades</span>
-                  )}
-                </div>
-              </Link>
-            );
-          })}
-        </div>
-      </section>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+      </div>
     </div>
   );
 }

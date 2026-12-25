@@ -54,6 +54,7 @@ export function PracticePage() {
 
   const [mode, setMode] = useState<PracticeMode>("intro");
   const [currentIdx, setCurrentIdx] = useState(0);
+  const [navDir, setNavDir] = useState<-1 | 0 | 1>(0);
   const [selected, setSelected] = useState<Record<number, string>>({});
   const [selfEvals, setSelfEvals] = useState<Record<number, SelfEval>>({});
   const [notes, setNotes] = useState<Record<number, string>>({});
@@ -73,9 +74,16 @@ export function PracticePage() {
   const finishSessionRef = useRef<() => void>(() => {});
   const questionCardRef = useRef<HTMLElement | null>(null);
 
-  const goToQuestion = (nextIdx: number) => {
+  const goToQuestion = (nextIdx: number, dir?: -1 | 0 | 1) => {
+    setNavDir(dir ?? (nextIdx > currentIdx ? 1 : nextIdx < currentIdx ? -1 : 0));
     setCurrentIdx(nextIdx);
-    questionCardRef.current?.scrollIntoView({ behavior: getScrollBehavior(), block: "start" });
+    const el = questionCardRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    // Evita desplazar el encabezado/ClassJourneyBar tras la cápsula flotante cuando la tarjeta ya está visible
+    if (rect.top < 88 || rect.top > window.innerHeight * 0.6) {
+      el.scrollIntoView({ behavior: getScrollBehavior(), block: "start" });
+    }
   };
 
   const neighbors = useMemo(
@@ -314,7 +322,7 @@ export function PracticePage() {
       <div className="mx-auto max-w-3xl space-y-8">
         <ClassJourneyBar mod={mod} activeStep="practice" />
 
-        <section className="card-surface p-6 sm:p-7">
+        <section className="card-surface rounded-[20px] p-6 sm:p-8">
           <p className="text-[13.5px] font-medium text-[var(--text-muted)]">
             {lastAttempt.mode === "simulacro" ? "Resultado del simulacro" : "Resumen de la clase"}
           </p>
@@ -351,9 +359,9 @@ export function PracticePage() {
                       {ok}/{tot} ({spct}%)
                     </span>
                   </div>
-                  <div className="h-1.5 w-full overflow-hidden rounded-[2px] bg-[var(--bg-surface-subtle)]">
+                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-surface-subtle)]">
                     <div
-                      className="h-full transition-[width] duration-300"
+                      className="h-full rounded-full transition-[width] duration-300"
                       style={{
                         width: `${spct}%`,
                         backgroundColor:
@@ -467,24 +475,24 @@ export function PracticePage() {
                   {isOpen ? <ChevronUp size={15} strokeWidth={1.75} /> : <ChevronDown size={15} strokeWidth={1.75} />}
                   {isOpen ? "Ocultar desarrollo" : "Ver desarrollo"}
                 </button>
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ opacity: 0, y: -4 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -4, transition: { duration: 0.1 } }}
-                      transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-                      className={clsx(
-                        "mt-3 rounded-[8px] border p-4 text-[14.5px]",
-                        ok
-                          ? "border-[var(--sem-tip-border)] bg-[var(--sem-tip-bg)]"
-                          : "border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)]",
-                      )}
-                    >
-                      <ContentBlocks blocks={q.solutionBlocks} fallbackPdfUrl={pdfSolUrl} />
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ opacity: 0, y: -4 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -4, transition: { duration: 0.1 } }}
+                        transition={{ duration: 0.16, ease: [0.23, 1, 0.32, 1] }}
+                        className={clsx(
+                          "mt-3 rounded-[14px] border p-4 text-[14.5px]",
+                          ok
+                            ? "border-[var(--sem-tip-border)] bg-[var(--sem-tip-bg)]"
+                            : "border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)]",
+                        )}
+                      >
+                        <ContentBlocks blocks={q.solutionBlocks} fallbackPdfUrl={pdfSolUrl} />
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
               </article>
             );
           })}
@@ -506,10 +514,20 @@ export function PracticePage() {
   const isBookmarked = Boolean(state.bookmarks[qBookmarkKey]);
   const isFlagged = Boolean(flagged[activeQ.number]);
 
+  const progressPct = questions.length > 0 ? Math.round(((currentIdx + 1) / questions.length) * 100) : 0;
+
   return (
-    <div className="mx-auto max-w-4xl space-y-5">
+    <div className="mx-auto max-w-[760px] space-y-5">
       {/* Hilo superior de la clase */}
       <ClassJourneyBar mod={mod} activeStep="practice" onBeforeNavigate={interceptJourneyNav} />
+
+      {/* Barra fina de avance de la sesión */}
+      <div className="h-1 w-full overflow-hidden rounded-full bg-[var(--bg-surface-subtle)]">
+        <div
+          className="h-full rounded-full bg-[var(--accent-cta)] transition-[width] duration-200"
+          style={{ width: `${progressPct}%` }}
+        />
+      </div>
 
       {/* Barra de sesión: consulta rápida de teoría, modo, reloj y mapa */}
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -520,15 +538,15 @@ export function PracticePage() {
           {/* Panel rápido de teoría durante la práctica sin perder respuestas */}
           {!isSim && mod.lesson && (
             <Drawer.Root open={theoryOpen} onOpenChange={setTheoryOpen} swipeDirection="down">
-              <Drawer.Trigger className="pressable inline-flex h-11 items-center gap-1.5 rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-[13px] font-medium text-[var(--text-primary)] md:h-9">
+              <Drawer.Trigger className="pressable inline-flex h-11 items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 text-[13px] font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] md:h-9">
                 <BookOpen size={14} strokeWidth={1.75} />
                 <span>Teoría</span>
               </Drawer.Trigger>
               <Drawer.Portal>
-                <Drawer.Backdrop className="fixed inset-0 z-50 bg-[var(--bg-backdrop)] backdrop-blur-xs" />
+                <Drawer.Backdrop className="dialog-backdrop fixed inset-0 z-50 bg-[var(--bg-backdrop)] backdrop-blur-xs" />
                 <Drawer.Viewport className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-4">
-                  <Drawer.Popup className="pb-safe flex max-h-[82dvh] w-full max-w-2xl flex-col rounded-t-[12px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--shadow-elevated)] focus:outline-none sm:rounded-[12px]">
-                    <div className="mx-auto mt-2.5 h-1 w-10 rounded-[2px] bg-[var(--border-strong)] sm:hidden" aria-hidden="true" />
+                  <Drawer.Popup className="drawer-popup pb-safe flex max-h-[82dvh] w-full max-w-2xl flex-col rounded-t-[24px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--shadow-elevated)] focus:outline-none sm:rounded-[20px]">
+                    <div className="mx-auto mt-2.5 h-1 w-10 rounded-full bg-[var(--border-strong)] sm:hidden" aria-hidden="true" />
                     <div className="flex items-center justify-between gap-3 border-b border-[var(--border-subtle)] px-5 py-3.5">
                       <Drawer.Title
                         className="min-w-0 font-display text-[17px] font-bold text-[var(--text-primary)]"
@@ -538,7 +556,7 @@ export function PracticePage() {
                       </Drawer.Title>
                       <Drawer.Close
                         aria-label="Cerrar teoría"
-                        className="pressable inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[6px] text-[var(--text-muted)] md:h-9 md:w-9"
+                        className="pressable inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[var(--text-muted)] hover:bg-[var(--bg-surface-subtle)] md:h-9 md:w-9"
                       >
                         <X size={18} strokeWidth={1.75} />
                       </Drawer.Close>
@@ -570,7 +588,7 @@ export function PracticePage() {
             <button
               type="button"
               onClick={() => startMode(isSim ? "practice" : "simulacro")}
-              className="pressable inline-flex h-11 items-center gap-1.5 rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-[13px] font-medium text-[var(--text-muted)] md:h-9"
+              className="pressable inline-flex h-11 items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 text-[13px] font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)] md:h-9"
             >
               <Timer size={14} strokeWidth={1.75} />
               <span className="sm:hidden">{isSim ? "Práctica" : "Simulacro"}</span>
@@ -578,8 +596,9 @@ export function PracticePage() {
             </button>
           )}
           <span
+            role="timer"
             aria-label={isSim ? `Restan ${formatTimer(timeLeftSec)}` : `Tiempo ${formatTimer(elapsedSec)}`}
-            className="inline-flex h-11 items-center gap-1.5 rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 font-mono-tabular tabular-nums text-[13.5px] font-semibold md:h-9"
+            className="inline-flex h-11 items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 font-mono-tabular tabular-nums text-[13px] font-semibold md:h-9"
             style={{ color: isSim && timeLeftSec < 300 ? "var(--sem-alert)" : "var(--text-primary)" }}
           >
             <Timer size={14} strokeWidth={1.75} />
@@ -589,7 +608,7 @@ export function PracticePage() {
             type="button"
             aria-expanded={gridOpen}
             onClick={() => setGridOpen((v) => !v)}
-            className="pressable inline-flex h-11 items-center rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-[13px] font-medium text-[var(--text-primary)] md:h-9"
+            className="pressable inline-flex h-11 items-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 text-[13px] font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] md:h-9"
           >
             Mapa ({answeredCount}/{questions.length})
           </button>
@@ -602,8 +621,8 @@ export function PracticePage() {
           <motion.div
             initial={{ opacity: 0, y: -4 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+            exit={{ opacity: 0, y: -4, transition: { duration: 0.1 } }}
+            transition={{ duration: 0.16, ease: [0.23, 1, 0.32, 1] }}
             className="card-surface p-4"
           >
             <div className="grid grid-cols-6 gap-2 sm:grid-cols-10">
@@ -616,11 +635,11 @@ export function PracticePage() {
                     key={q.number}
                     type="button"
                     onClick={() => {
-                      goToQuestion(i);
+                      goToQuestion(i, 0);
                       setGridOpen(false);
                     }}
                     className={clsx(
-                      "pressable relative flex h-11 items-center justify-center rounded-[6px] border font-mono-tabular text-[13px] font-semibold md:h-10",
+                      "pressable relative flex h-11 items-center justify-center rounded-[10px] border font-mono-tabular text-[13px] font-semibold md:h-10",
                       active
                         ? "border-[var(--accent-cta)] bg-[var(--accent-soft)] text-[var(--accent-soft-text)]"
                         : done
@@ -631,10 +650,11 @@ export function PracticePage() {
                     {q.number}
                     {flg && (
                       <span
-                        className="absolute right-0.5 top-0.5 h-2 w-2 rounded-[2px] bg-[var(--accent-cta)]"
-                        aria-label="Marcada"
+                        className="absolute right-1 top-1 h-2 w-2 rounded-full bg-[var(--accent-cta)]"
+                        aria-hidden="true"
                       />
                     )}
+                    {flg && <span className="sr-only"> (marcada)</span>}
                   </button>
                 );
               })}
@@ -643,22 +663,29 @@ export function PracticePage() {
         )}
       </AnimatePresence>
 
-      {/* Tarjeta de pregunta */}
-      <article ref={questionCardRef} className="card-surface scroll-mt-20 space-y-5 p-5 sm:p-7">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="space-y-0.5" style={{ minWidth: 0 }}>
-            <div className="flex flex-wrap items-center gap-2">
+      {/* Tarjeta de pregunta con transición direccional no bloqueante */}
+      <article ref={questionCardRef} className="card-surface scroll-mt-28 overflow-hidden rounded-[20px] p-5 sm:p-8">
+        <motion.div
+          key={activeQ.number}
+          initial={navDir === 0 ? false : { opacity: 0, x: navDir * 10 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.16, ease: [0.23, 1, 0.32, 1] }}
+          className="space-y-5"
+        >
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0 flex-1 space-y-0.5">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
               <span className="font-mono-tabular text-[14px] font-semibold text-[var(--text-primary)]">
                 Pregunta {activeQ.number}
               </span>
               {activeQ.questionType === "data_sufficiency" && (
-                <span className="rounded-[4px] border border-[var(--sem-bridge-border)] bg-[var(--sem-bridge-bg)] px-2 py-0.5 text-[12px] font-medium text-[var(--sem-bridge)]">
-                  Suficiencia de Datos
+                <span className="text-[12.5px] font-medium text-[var(--sem-bridge)]">
+                  · Suficiencia de Datos
                 </span>
               )}
               {isOpenEnded && (
-                <span className="rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-2 py-0.5 text-[12px] font-medium text-[var(--text-muted)]">
-                  Desarrollo
+                <span className="text-[12.5px] font-medium text-[var(--text-muted)]">
+                  · Desarrollo
                 </span>
               )}
             </div>
@@ -668,17 +695,17 @@ export function PracticePage() {
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <button
               type="button"
               onClick={() => setFlagged((p) => ({ ...p, [activeQ.number]: !p[activeQ.number] }))}
               aria-pressed={isFlagged}
               aria-label={isFlagged ? "Quitar marca" : "Marcar para revisar"}
               className={clsx(
-                "pressable inline-flex h-11 w-11 items-center justify-center rounded-[6px] border md:h-9 md:w-9",
+                "pressable inline-flex h-11 w-11 items-center justify-center rounded-full border md:h-9 md:w-9",
                 isFlagged
                   ? "border-[var(--accent-cta)] bg-[var(--accent-soft)] text-[var(--accent-soft-text)]"
-                  : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-muted)]",
+                  : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-muted)] hover:text-[var(--text-primary)]",
               )}
             >
               <Flag size={15} strokeWidth={1.75} fill={isFlagged ? "currentColor" : "none"} />
@@ -697,10 +724,10 @@ export function PracticePage() {
               }}
               aria-label={isBookmarked ? "Quitar de guardados" : "Guardar pregunta"}
               className={clsx(
-                "pressable inline-flex h-11 w-11 items-center justify-center rounded-[6px] border md:h-9 md:w-9",
+                "pressable inline-flex h-11 w-11 items-center justify-center rounded-full border md:h-9 md:w-9",
                 isBookmarked
                   ? "border-[var(--accent-cta)] bg-[var(--accent-soft)] text-[var(--accent-soft-text)]"
-                  : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-muted)]",
+                  : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-muted)] hover:text-[var(--text-primary)]",
               )}
             >
               <Bookmark size={15} strokeWidth={1.75} fill={isBookmarked ? "currentColor" : "none"} />
@@ -742,7 +769,7 @@ export function PracticePage() {
                       [activeQ.number]: opt.key,
                     }))
                   }
-                  className="pressable flex min-h-[50px] w-full items-center gap-3 rounded-[8px] border px-4 py-2.5 text-left"
+                  className="pressable flex min-h-[54px] w-full items-center gap-3.5 rounded-[14px] border px-4 py-3 text-left"
                   style={{
                     borderColor,
                     backgroundColor: bgColor,
@@ -750,7 +777,7 @@ export function PracticePage() {
                   }}
                 >
                   <span
-                    className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[4px] border font-mono-tabular text-[13px] font-semibold"
+                    className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border font-mono-tabular text-[13px] font-semibold"
                     style={{
                       borderColor: showFeedback && isKey ? "var(--sem-tip)" : isPicked ? "var(--accent-cta)" : "var(--border-strong)",
                       color: showFeedback && isKey ? "var(--sem-tip)" : isPicked ? "var(--accent-soft-text)" : "var(--text-primary)",
@@ -777,7 +804,7 @@ export function PracticePage() {
                 value={notes[activeQ.number] || ""}
                 onChange={(e) => setNotes((p) => ({ ...p, [activeQ.number]: e.target.value }))}
                 placeholder="Anota tus pasos antes de ver la pauta..."
-                className="w-full rounded-[8px] border border-[var(--border-control)] bg-[var(--bg-canvas)] p-3 text-[16px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none"
+                className="w-full rounded-[12px] border border-[var(--border-control)] bg-[var(--bg-canvas)] p-3.5 text-[16px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-cta)]/35"
               />
             </div>
 
@@ -799,7 +826,7 @@ export function PracticePage() {
                         type="button"
                         aria-pressed={active}
                         onClick={() => setSelfEvals((p) => ({ ...p, [activeQ.number]: ev.id }))}
-                        className="pressable h-11 rounded-[6px] border px-4 text-[14px] font-medium md:h-10"
+                        className="pressable h-11 rounded-full border px-4 text-[14px] font-medium md:h-10"
                         style={{
                           borderColor: active ? ev.color : "var(--border-subtle)",
                           backgroundColor: active ? ev.bg : "var(--bg-surface)",
@@ -820,7 +847,7 @@ export function PracticePage() {
           <div
             role="status"
             aria-live="polite"
-            className="rounded-[8px] border px-4 py-3 text-[14.5px] font-medium"
+            className="rounded-[12px] border px-4 py-3 text-[14.5px] font-medium"
             style={{
               borderColor: isCorrectNow ? "var(--sem-tip-border)" : "var(--sem-alert-border)",
               backgroundColor: isCorrectNow ? "var(--sem-tip-bg)" : "var(--sem-alert-bg)",
@@ -849,10 +876,10 @@ export function PracticePage() {
                 <motion.div
                   initial={{ opacity: 0, y: -4 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -4, transition: { duration: 0.1 } }}
-                  transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+                  exit={{ opacity: 0, y: -4, transition: { duration: 0.11 } }}
+                  transition={{ duration: 0.16, ease: [0.23, 1, 0.32, 1] }}
                   className={clsx(
-                    "mt-3 rounded-[8px] border p-4 text-[15px]",
+                    "mt-3 rounded-[14px] border p-4 text-[15px]",
                     isCorrectNow || selfEvals[activeQ.number] === "mastered"
                       ? "border-[var(--sem-tip-border)] bg-[var(--sem-tip-bg)]"
                       : "border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)]",
@@ -869,13 +896,14 @@ export function PracticePage() {
             </AnimatePresence>
           </div>
         )}
+        </motion.div>
       </article>
 
-      {/* Navegación inferior */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+      {/* Navegación inferior minimalista */}
+      <div className="flex items-center justify-between gap-3 pt-1">
         <button
           type="button"
-          onClick={() => goToQuestion(Math.max(0, currentIdx - 1))}
+          onClick={() => goToQuestion(Math.max(0, currentIdx - 1), -1)}
           disabled={currentIdx === 0}
           className="btn-secondary disabled:opacity-40"
         >
@@ -883,10 +911,14 @@ export function PracticePage() {
           Anterior
         </button>
 
+        <span className="hidden font-mono-tabular text-[13px] text-[var(--text-muted)] sm:inline">
+          {currentIdx + 1} / {questions.length}
+        </span>
+
         {currentIdx < questions.length - 1 ? (
           <button
             type="button"
-            onClick={() => goToQuestion(Math.min(questions.length - 1, currentIdx + 1))}
+            onClick={() => goToQuestion(Math.min(questions.length - 1, currentIdx + 1), 1)}
             className="btn-primary"
           >
             Siguiente

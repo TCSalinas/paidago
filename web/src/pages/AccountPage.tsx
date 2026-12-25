@@ -126,9 +126,9 @@ export function AccountPage() {
       {user ? (
         <section className="card-surface space-y-4 p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <p className="text-[16px] font-semibold text-[var(--text-primary)]">{user.displayName}</p>
-              <p className="text-[14px] text-[var(--text-muted)]">{user.email}</p>
+            <div className="min-w-0">
+              <p className="truncate text-[16px] font-semibold text-[var(--text-primary)]">{user.displayName}</p>
+              <p className="break-all text-[14px] text-[var(--text-muted)]">{user.email}</p>
             </div>
             <span className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--sem-tip)]">
               <Cloud size={15} strokeWidth={1.75} />
@@ -177,12 +177,13 @@ export function AccountPage() {
           <div className="flex gap-2 border-b border-[var(--border-subtle)] pb-3">
             <button
               type="button"
+              aria-pressed={authMode === "register"}
               onClick={() => {
                 setAuthMode("register");
                 setFormError(null);
               }}
               className={clsx(
-                "pressable h-11 rounded-[6px] px-4 text-[14px] font-semibold md:h-10",
+                "pressable h-11 rounded-full px-4 text-[14px] font-semibold md:h-9",
                 authMode === "register"
                   ? "bg-[var(--bg-surface-subtle)] text-[var(--text-primary)]"
                   : "text-[var(--text-muted)]",
@@ -192,12 +193,13 @@ export function AccountPage() {
             </button>
             <button
               type="button"
+              aria-pressed={authMode === "login"}
               onClick={() => {
                 setAuthMode("login");
                 setFormError(null);
               }}
               className={clsx(
-                "pressable h-11 rounded-[6px] px-4 text-[14px] font-semibold md:h-10",
+                "pressable h-11 rounded-full px-4 text-[14px] font-semibold md:h-9",
                 authMode === "login"
                   ? "bg-[var(--bg-surface-subtle)] text-[var(--text-primary)]"
                   : "text-[var(--text-muted)]",
@@ -220,7 +222,7 @@ export function AccountPage() {
                   value={displayName}
                   onChange={(e) => setDisplayName(e.target.value)}
                   autoComplete="name"
-                  className="h-11 w-full rounded-[8px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3 text-[16px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none"
+                  className="h-11 w-full rounded-[12px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3.5 text-[16px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-cta)]/35"
                 />
               </div>
             )}
@@ -237,7 +239,7 @@ export function AccountPage() {
                 onChange={(e) => setEmail(e.target.value)}
                 autoComplete="email"
                 autoCapitalize="none"
-                className="h-11 w-full rounded-[8px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3 text-[16px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none"
+                className="h-11 w-full rounded-[12px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3.5 text-[16px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-cta)]/35"
               />
             </div>
 
@@ -253,14 +255,14 @@ export function AccountPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 autoComplete={authMode === "register" ? "new-password" : "current-password"}
-                className="h-11 w-full rounded-[8px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3 text-[16px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none"
+                className="h-11 w-full rounded-[12px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3.5 text-[16px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-cta)]/35"
               />
             </div>
 
             {formError && (
               <p
                 role="alert"
-                className="rounded-[6px] border border-[var(--sem-alert-border)] bg-[var(--sem-alert-bg)] px-3 py-2 text-[14px] text-[var(--sem-alert)]"
+                className="rounded-[12px] border border-[var(--sem-alert-border)] bg-[var(--sem-alert-bg)] px-3.5 py-2.5 text-[14px] text-[var(--sem-alert)]"
               >
                 {formError}
               </p>

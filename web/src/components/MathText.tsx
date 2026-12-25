@@ -1,5 +1,7 @@
 import katex from "katex";
-import { useMemo } from "react";
+import { ChevronDown } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import { useMemo, useState } from "react";
 import { KATEX_MACROS } from "../lib/katexMacros";
 import type { ContentBlock, InlineNode } from "../types/content";
 import { CalloutBox } from "./CalloutBox";
@@ -75,7 +77,7 @@ export function InlineNodes({ nodes }: { nodes: InlineNode[] }) {
             return (
               <code
                 key={idx}
-                className="rounded-[4px] bg-[var(--bg-surface-subtle)] px-1.5 py-0.5 font-mono-tabular text-[0.9em]"
+                className="rounded-[6px] bg-[var(--bg-surface-subtle)] px-1.5 py-0.5 font-mono-tabular text-[0.9em]"
               >
                 {node.value}
               </code>
@@ -84,7 +86,7 @@ export function InlineNodes({ nodes }: { nodes: InlineNode[] }) {
             return (
               <span
                 key={idx}
-                className="inline-block rounded-[4px] border border-[var(--border-subtle)] px-1.5 py-0.5 text-[12px] font-medium text-[var(--text-muted)]"
+                className="inline-block rounded-full border border-[var(--border-subtle)] px-2 py-0.5 text-[12px] font-medium text-[var(--text-muted)]"
               >
                 {node.value}
               </span>
@@ -94,6 +96,59 @@ export function InlineNodes({ nodes }: { nodes: InlineNode[] }) {
         }
       })}
     </>
+  );
+}
+
+function ExampleDisclosure({
+  title,
+  blocks,
+  fallbackPdfUrl,
+}: {
+  title: string;
+  blocks: ContentBlock[];
+  fallbackPdfUrl?: string | null;
+}) {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div
+      className="my-6 rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5"
+      style={{ minWidth: 0, overflowWrap: "anywhere" }}
+    >
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="min-w-0 flex-1 text-[14.5px] font-semibold text-[var(--text-primary)]">
+          Ejemplo guiado · {title}
+        </p>
+
+        <button
+          type="button"
+          aria-expanded={open}
+          onClick={() => setOpen((v) => !v)}
+          className="pressable inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 text-[13.5px] font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] md:min-h-[36px]"
+        >
+          <span>{open ? "Ocultar ejemplo" : "Ver ejemplo"}</span>
+          <ChevronDown
+            size={15}
+            strokeWidth={1.75}
+            className={`shrink-0 text-[var(--text-muted)] transition-transform duration-150 ${open ? "rotate-180" : ""}`}
+          />
+        </button>
+      </div>
+
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, y: -4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4, transition: { duration: 0.1 } }}
+            transition={{ duration: 0.16, ease: [0.23, 1, 0.32, 1] }}
+            className="mt-4 space-y-3 border-t border-[var(--border-subtle)] pt-4 text-[15px]"
+          >
+            <ContentBlocks blocks={blocks} fallbackPdfUrl={fallbackPdfUrl} />
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
   );
 }
 
@@ -123,7 +178,7 @@ export function ContentBlocks({
             return (
               <h3
                 key={idx}
-                className="pt-5 font-display text-[18.5px] font-bold text-[var(--text-primary)]"
+                className="pt-5 font-display text-[19px] font-bold text-[var(--text-primary)]"
                 style={{ overflowWrap: "anywhere" }}
               >
                 {block.title}
@@ -143,18 +198,12 @@ export function ContentBlocks({
             );
           case "example":
             return (
-              <div
+              <ExampleDisclosure
                 key={idx}
-                className="my-5 rounded-[10px] bg-[var(--bg-surface-subtle)]/70 px-4 py-4 sm:px-5"
-                style={{ minWidth: 0, overflowWrap: "anywhere" }}
-              >
-                <p className="mb-2.5 text-[13.5px] font-semibold text-[var(--text-primary)]">
-                  Ejemplo resuelto — {block.title}
-                </p>
-                <div className="space-y-3 text-[15px]">
-                  <ContentBlocks blocks={block.blocks} fallbackPdfUrl={fallbackPdfUrl} />
-                </div>
-              </div>
+                title={block.title}
+                blocks={block.blocks}
+                fallbackPdfUrl={fallbackPdfUrl}
+              />
             );
           case "list": {
             const ListTag = block.ordered ? "ol" : "ul";
@@ -180,7 +229,7 @@ export function ContentBlocks({
           }
           case "table":
             return (
-              <div key={idx} className="table-scroll my-4">
+              <div key={idx} className="table-scroll my-5">
                 <table className="w-full min-w-[280px] border-collapse text-left text-[14px]">
                   {block.headers.length > 0 && (
                     <thead>
@@ -189,7 +238,7 @@ export function ContentBlocks({
                           <th
                             key={hi}
                             colSpan={h.colspan}
-                            className="px-3 py-2.5 font-semibold text-[var(--text-primary)]"
+                            className="px-3.5 py-2.5 font-semibold text-[var(--text-primary)]"
                             style={{
                               textAlign:
                                 block.align[hi] === "c"
@@ -215,7 +264,7 @@ export function ContentBlocks({
                           <td
                             key={ci}
                             colSpan={cell.colspan}
-                            className="px-3 py-2 text-[var(--text-primary)]"
+                            className="px-3.5 py-2.5 text-[var(--text-primary)]"
                             style={{
                               textAlign:
                                 block.align[ci] === "c"

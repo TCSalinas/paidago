@@ -46,9 +46,9 @@ export function SearchModal({ open, onClose }: { open: boolean; onClose: () => v
       }}
     >
       <Dialog.Portal>
-        <Dialog.Backdrop className="fixed inset-0 z-50 bg-[var(--bg-backdrop)] backdrop-blur-xs" />
+        <Dialog.Backdrop className="dialog-backdrop fixed inset-0 z-50 bg-[var(--bg-backdrop)] backdrop-blur-xs" />
         <Dialog.Viewport className="fixed inset-0 z-50 flex items-start justify-center px-4 pt-[10dvh]">
-          <Dialog.Popup className="panel-enter w-full max-w-xl overflow-hidden rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--shadow-elevated)] focus:outline-none">
+          <Dialog.Popup className="dialog-popup w-full max-w-xl overflow-hidden rounded-[20px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--shadow-elevated)] focus:outline-none">
             <Dialog.Title className="sr-only">Buscar tema, OA o módulo</Dialog.Title>
             <Command
               label="Buscar tema, OA o módulo"
@@ -60,7 +60,7 @@ export function SearchModal({ open, onClose }: { open: boolean; onClose: () => v
               }}
               className="flex max-h-[74dvh] flex-col"
             >
-              <div className="flex items-center gap-3 border-b border-[var(--border-subtle)] px-4 transition-colors focus-within:border-[var(--accent-cta)]">
+              <div className="flex items-center gap-3 border-b border-[var(--border-subtle)] px-4 transition-colors focus-within:border-[var(--accent-cta)] focus-within:ring-2 focus-within:ring-inset focus-within:ring-[var(--accent-cta)]/30">
                 <Search size={18} strokeWidth={1.75} className="shrink-0 text-[var(--text-muted)]" />
                 <Command.Input
                   autoFocus
@@ -69,7 +69,7 @@ export function SearchModal({ open, onClose }: { open: boolean; onClose: () => v
                 />
                 <Dialog.Close
                   aria-label="Cerrar buscador"
-                  className="pressable inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[6px] text-[var(--text-muted)] hover:bg-[var(--bg-surface-subtle)] hover:text-[var(--text-primary)] md:h-9 md:w-9"
+                  className="pressable inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[var(--text-muted)] hover:bg-[var(--bg-surface-subtle)] hover:text-[var(--text-primary)] md:h-9 md:w-9"
                 >
                   <X size={18} strokeWidth={1.75} />
                 </Dialog.Close>
@@ -95,9 +95,9 @@ export function SearchModal({ open, onClose }: { open: boolean; onClose: () => v
                           ...(mod.sectionTitles || []),
                         ].join(" ")}
                         onSelect={() => handleSelect(mod.id, mod.trackId, mod.status, mod.hasLesson)}
-                        className="flex cursor-pointer items-center gap-3 rounded-[8px] px-3 py-2.5 text-left"
+                        className="flex cursor-pointer items-center gap-3 rounded-[12px] px-3 py-2.5 text-left"
                       >
-                        <span className="shrink-0 rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-1.5 py-0.5 font-mono-tabular text-[11px] font-semibold text-[var(--text-primary)]">
+                        <span className="shrink-0 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-2.5 py-0.5 font-mono-tabular text-[11px] font-semibold text-[var(--text-primary)]">
                           {trackLabel(mod.trackId)}
                         </span>
                         <div className="min-w-0 flex-1">
@@ -140,9 +140,9 @@ export function SearchModal({ open, onClose }: { open: boolean; onClose: () => v
                           ...(mod.sectionTitles || []),
                         ].join(" ")}
                         onSelect={() => handleSelect(mod.id, mod.trackId, mod.status, mod.hasLesson)}
-                        className="flex cursor-pointer items-center gap-3 rounded-[8px] px-3 py-2.5 text-left"
+                        className="flex cursor-pointer items-center gap-3 rounded-[12px] px-3 py-2.5 text-left"
                       >
-                        <span className="shrink-0 rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-1.5 py-0.5 font-mono-tabular text-[11px] font-semibold text-[var(--text-primary)]">
+                        <span className="shrink-0 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-2.5 py-0.5 font-mono-tabular text-[11px] font-semibold text-[var(--text-primary)]">
                           {trackLabel(mod.trackId)}
                         </span>
                         <div className="min-w-0 flex-1">

@@ -33,46 +33,60 @@ export function AppShell({ children }: { children: ReactNode }) {
     { to: "/cuenta", label: "Cuenta", icon: User },
   ];
 
+  const isNavActive = (item: (typeof navItems)[number]) =>
+    item.matchPrefix
+      ? location.pathname.startsWith(item.matchPrefix)
+      : item.end
+        ? location.pathname === "/"
+        : location.pathname === item.to;
+
   return (
     <div className="flex min-h-[100dvh] flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)]">
-      <header className="chrome-bar pt-safe sticky top-0 z-30 border-b border-[var(--border-subtle)]">
-        <div className="mx-auto flex h-[56px] max-w-[1160px] items-center justify-between gap-3 px-4 sm:px-6">
-          <Link to="/" className="flex shrink-0 items-center gap-2">
+      {/* Degradado suave bajo el chrome flotante (sin línea dura) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-x-0 top-0 z-20 h-20 bg-gradient-to-b from-[var(--bg-canvas)] via-[var(--bg-canvas)]/88 to-transparent"
+      />
+
+      {/* Desktop: cápsula flotante translúcida centrada */}
+      <header className="pointer-events-none sticky top-3 z-30 hidden justify-center px-4 md:flex">
+        <div className="glass-capsule pointer-events-auto inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5">
+          <Link
+            to="/"
+            className="pressable inline-flex h-9 shrink-0 items-center gap-2 rounded-full pl-1 pr-2.5"
+          >
             <span
-              className="inline-flex h-7 w-7 items-center justify-center rounded-[6px] bg-[var(--text-primary)] font-display text-[16px] font-extrabold text-[var(--bg-canvas)]"
+              className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[var(--text-primary)] font-display text-[15px] font-extrabold text-[var(--bg-canvas)]"
               aria-hidden="true"
             >
               P
             </span>
-            <span className="font-display text-[18px] font-bold tracking-tight text-[var(--text-primary)]">
+            <span className="font-display text-[16px] font-bold tracking-tight text-[var(--text-primary)]">
               Paidago
             </span>
           </Link>
 
-          <nav aria-label="Navegación principal" className="hidden items-center gap-1 md:flex">
+          <span className="mx-1 h-4 w-px bg-[var(--border-subtle)]" aria-hidden="true" />
+
+          <nav aria-label="Navegación principal" className="flex items-center gap-0.5">
             {navItems.map((item) => {
-              const isActive = item.matchPrefix
-                ? location.pathname.startsWith(item.matchPrefix)
-                : item.end
-                  ? location.pathname === "/"
-                  : location.pathname === item.to;
+              const active = isNavActive(item);
               return (
                 <Link
                   key={item.to}
                   to={item.to}
-                  aria-current={isActive ? "page" : undefined}
+                  aria-current={active ? "page" : undefined}
                   className={clsx(
-                    "pressable relative inline-flex h-9 items-center gap-2 rounded-[6px] px-3 text-[14px] font-medium",
-                    isActive
-                      ? "bg-[var(--bg-surface-subtle)] text-[var(--text-primary)]"
-                      : "text-[var(--text-muted)]",
+                    "pressable inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-[13.5px] font-medium whitespace-nowrap",
+                    active
+                      ? "bg-[var(--text-primary)] text-[var(--bg-canvas)]"
+                      : "text-[var(--text-muted)] hover:bg-[var(--bg-surface-subtle)]/80 hover:text-[var(--text-primary)]",
                   )}
                 >
-                  <item.icon size={15} strokeWidth={1.75} />
                   <span>{item.label}</span>
                   {typeof item.badge === "number" && item.badge > 0 && (
-                    <span className="ml-0.5 rounded-[4px] bg-[var(--accent-cta)] px-1.5 py-0.5 font-mono-tabular text-[11px] font-semibold text-[var(--accent-cta-text)]">
-                      {item.badge}
+                    <span className="rounded-full bg-[var(--accent-cta)] px-1.5 py-0.5 font-mono-tabular text-[11px] font-semibold leading-none text-[var(--accent-cta-text)]">
+                      {item.badge > 99 ? "99+" : item.badge}
                     </span>
                   )}
                 </Link>
@@ -80,21 +94,23 @@ export function AppShell({ children }: { children: ReactNode }) {
             })}
           </nav>
 
-          <div className="flex items-center gap-1.5">
+          <span className="mx-1 h-4 w-px bg-[var(--border-subtle)]" aria-hidden="true" />
+
+          <div className="flex items-center gap-1">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Buscar tema"
-              className="pressable inline-flex h-11 items-center gap-2 rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-[13.5px] text-[var(--text-muted)] md:h-9"
+              className="pressable inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-[13.5px] font-medium text-[var(--text-muted)] hover:bg-[var(--bg-surface-subtle)]/80 hover:text-[var(--text-primary)]"
             >
               <Search size={15} strokeWidth={1.75} />
-              <span className="hidden sm:inline">Buscar</span>
+              <span>Buscar</span>
             </button>
             <button
               type="button"
               onClick={toggleTheme}
               aria-label={theme === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
-              className="pressable inline-flex h-11 w-11 items-center justify-center rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] md:h-9 md:w-9"
+              className="pressable inline-flex h-9 w-9 items-center justify-center rounded-full text-[var(--text-primary)] hover:bg-[var(--bg-surface-subtle)]/80"
             >
               {theme === "dark" ? (
                 <Sun size={16} strokeWidth={1.75} />
@@ -106,24 +122,72 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
       </header>
 
+      {/* Móvil: cabecera minimalista con marca y botones circulares translúcidos */}
+      <header className="pt-safe sticky top-0 z-30 flex items-center justify-between gap-3 px-4 py-2.5 md:hidden">
+        <Link
+          to="/"
+          className="glass-capsule pressable inline-flex h-11 shrink-0 items-center gap-2 rounded-full pl-2 pr-4"
+        >
+          <span
+            className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[var(--text-primary)] font-display text-[15px] font-extrabold text-[var(--bg-canvas)]"
+            aria-hidden="true"
+          >
+            P
+          </span>
+          <span className="font-display text-[16px] font-bold tracking-tight text-[var(--text-primary)]">
+            Paidago
+          </span>
+        </Link>
+
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setSearchOpen(true)}
+            aria-label="Buscar tema"
+            className="glass-capsule pressable inline-flex h-11 w-11 items-center justify-center rounded-full text-[var(--text-primary)]"
+          >
+            <Search size={17} strokeWidth={1.75} />
+          </button>
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={theme === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
+            className="glass-capsule pressable inline-flex h-11 w-11 items-center justify-center rounded-full text-[var(--text-primary)]"
+          >
+            {theme === "dark" ? (
+              <Sun size={17} strokeWidth={1.75} />
+            ) : (
+              <Moon size={17} strokeWidth={1.75} />
+            )}
+          </button>
+        </div>
+      </header>
+
       <main
         id="main-content"
-        className="mx-auto w-full max-w-[1160px] flex-1 px-4 pb-[calc(6.5rem+env(safe-area-inset-bottom,0px))] pt-5 sm:px-6 md:pb-12 md:pt-7"
+        className="mx-auto w-full max-w-[1040px] flex-1 px-4 pb-[calc(6.75rem+env(safe-area-inset-bottom,0px))] pt-4 sm:px-6 md:pb-16 md:pt-8"
       >
         {children}
       </main>
 
-      <footer className="hidden border-t border-[var(--border-subtle)] py-5 md:block">
-        <div className="mx-auto flex max-w-[1160px] items-center justify-between px-6 text-[13px] text-[var(--text-muted)]">
+      <footer className="hidden py-8 md:block">
+        <div className="mx-auto flex max-w-[1040px] items-center justify-center px-6 text-[13px] text-[var(--text-muted)]">
           <p>Paidago · Matemática Media y PAES Chile</p>
         </div>
       </footer>
 
+      {/* Scrim suave bajo el dock flotante móvil para sostener contraste al hacer scroll */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-x-0 bottom-0 z-20 h-24 bg-gradient-to-t from-[var(--bg-canvas)] via-[var(--bg-canvas)]/85 to-transparent md:hidden"
+      />
+
+      {/* Móvil: dock flotante translúcido */}
       <nav
         aria-label="Navegación móvil"
-        className="chrome-bar pb-safe fixed bottom-0 left-0 right-0 z-30 border-t border-[var(--border-subtle)] md:hidden"
+        className="glass-capsule fixed inset-x-3 bottom-[max(10px,env(safe-area-inset-bottom,0px))] z-30 rounded-[24px] px-1.5 py-1 md:hidden"
       >
-        <div className="grid grid-cols-5 px-1 pt-1.5">
+        <div className="grid grid-cols-5 gap-0.5">
           {navItems.map((item) => {
             const Icon = item.icon;
             const customActive = item.matchPrefix
@@ -137,15 +201,17 @@ export function AppShell({ children }: { children: ReactNode }) {
                 className={({ isActive }) => {
                   const active = customActive ?? isActive;
                   return clsx(
-                    "pressable relative flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-[8px] px-1 text-[11px] font-medium",
-                    active ? "text-[var(--accent-soft-text)]" : "text-[var(--text-muted)]",
+                    "pressable relative flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-[18px] px-1 text-[11px]",
+                    active
+                      ? "bg-[var(--bg-surface-subtle)]/90 font-semibold text-[var(--text-primary)]"
+                      : "font-medium text-[var(--text-muted)]",
                   );
                 }}
               >
                 <span className="relative">
                   <Icon size={20} strokeWidth={1.75} />
                   {typeof item.badge === "number" && item.badge > 0 && (
-                    <span className="absolute -right-2 -top-1 rounded-[4px] bg-[var(--accent-cta)] px-1 font-mono-tabular text-[9px] font-semibold leading-[14px] text-[var(--accent-cta-text)]">
+                    <span className="absolute -right-2.5 -top-1 rounded-full bg-[var(--accent-cta)] px-1.5 font-mono-tabular text-[10px] font-semibold leading-[15px] text-[var(--accent-cta-text)]">
                       {item.badge > 99 ? "99+" : item.badge}
                     </span>
                   )}

@@ -18,11 +18,11 @@ function AppToaster() {
     <Toaster
       theme={theme}
       position="bottom-center"
-      mobileOffset={{ bottom: "calc(76px + env(safe-area-inset-bottom, 0px))", left: 16, right: 16 }}
+      mobileOffset={{ bottom: "calc(86px + env(safe-area-inset-bottom, 0px))", left: 16, right: 16 }}
       offset={{ bottom: 24, left: 24, right: 24 }}
       toastOptions={{
         style: {
-          borderRadius: "8px",
+          borderRadius: "14px",
           fontSize: "14px",
         },
       }}

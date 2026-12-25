@@ -110,15 +110,18 @@ export function DashboardPage() {
                 return (
                   <div key={t.id} className="space-y-1">
                     <div className="flex items-center justify-between text-[14px]">
-                      <Link to={`/ruta/${t.id}`} className="font-medium text-[var(--text-primary)] hover:underline">
+                      <Link
+                        to={`/ruta/${t.id}`}
+                        className="inline-flex min-h-[44px] items-center font-medium text-[var(--text-primary)] hover:underline md:min-h-0"
+                      >
                         {t.name}
                       </Link>
                       <span className="font-mono-tabular text-[13px] text-[var(--text-muted)]">
                         {done}/{pub.length} ({pct}%)
                       </span>
                     </div>
-                    <div className="h-1.5 w-full overflow-hidden rounded-[2px] bg-[var(--bg-surface-subtle)]">
-                      <div className="h-full bg-[var(--text-primary)] transition-[width] duration-300" style={{ width: `${pct}%` }} />
+                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-surface-subtle)]">
+                      <div className="h-full rounded-full bg-[var(--text-primary)] transition-[width] duration-300" style={{ width: `${pct}%` }} />
                     </div>
                   </div>
                 );
@@ -145,8 +148,8 @@ export function DashboardPage() {
                       {done}/{pub.length} ({pct}%)
                     </span>
                   </div>
-                  <div className="h-1.5 w-full overflow-hidden rounded-[2px] bg-[var(--bg-surface-subtle)]">
-                    <div className="h-full bg-[var(--text-primary)] transition-[width] duration-300" style={{ width: `${pct}%` }} />
+                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-surface-subtle)]">
+                    <div className="h-full rounded-full bg-[var(--text-primary)] transition-[width] duration-300" style={{ width: `${pct}%` }} />
                   </div>
                 </div>
               );
@@ -180,9 +183,9 @@ export function DashboardPage() {
                       {ok}/{tot} ({pct}%)
                     </span>
                   </div>
-                  <div className="h-1.5 w-full overflow-hidden rounded-[2px] bg-[var(--bg-surface-subtle)]">
+                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-surface-subtle)]">
                     <div
-                      className="h-full transition-[width] duration-300"
+                      className="h-full rounded-full transition-[width] duration-300"
                       style={{
                         width: `${pct}%`,
                         backgroundColor: pct >= 70 ? "var(--sem-tip)" : pct >= 45 ? "var(--sem-bridge)" : "var(--sem-alert)",
@@ -212,7 +215,7 @@ export function DashboardPage() {
                     <div className="min-w-0">
                       <Link
                         to={`/practica/${att.moduleId}`}
-                        className="block truncate text-[14.5px] font-medium text-[var(--text-primary)] hover:underline"
+                        className="flex min-h-[44px] items-center truncate text-[14.5px] font-medium text-[var(--text-primary)] hover:underline md:min-h-0"
                       >
                         {meta?.title || att.moduleId}
                       </Link>
@@ -246,7 +249,7 @@ export function DashboardPage() {
                 <li key={bm.itemKey} className="flex items-center justify-between gap-3 py-2.5">
                   <Link
                     to={bm.itemType === "lesson" ? `/clase/${bm.moduleId}` : `/practica/${bm.moduleId}`}
-                    className="truncate text-[14.5px] font-medium text-[var(--text-primary)] hover:underline"
+                    className="inline-flex min-h-[44px] min-w-0 items-center truncate text-[14.5px] font-medium text-[var(--text-primary)] hover:underline md:min-h-0"
                   >
                     {bm.label}
                   </Link>

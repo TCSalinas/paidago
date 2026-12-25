@@ -26,7 +26,7 @@ export function FigureSvg({
 
   if (fallback || !src) {
     return (
-      <figure className="my-5 rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-5 text-center">
+      <figure className="my-6 rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-5 text-center">
         <p className="text-[14px] text-[var(--text-muted)]">
           {caption || "Figura disponible en el PDF original."}
         </p>
@@ -53,16 +53,16 @@ export function FigureSvg({
     <Dialog.Root open={open} onOpenChange={setOpen}>
       <figure className="my-5 flex flex-col items-center">
         <div
-          className="w-full overflow-hidden rounded-[10px] border border-[var(--fig-border)] bg-[var(--fig-bg)]"
+          className="w-full overflow-hidden rounded-[16px] border border-[var(--fig-border)] bg-[var(--fig-bg)]"
           style={{ maxWidth: `${maxWidthPx}px` }}
         >
-          <div className="flex items-center justify-between border-b border-[var(--fig-border)] bg-[var(--fig-control-bg)] px-3 py-1">
-            <span className="text-[11.5px] font-medium text-[var(--fig-ink-muted)]">
+          <div className="flex items-center justify-between border-b border-[var(--fig-border)] bg-[var(--fig-control-bg)] px-4 py-1.5">
+            <span className="text-[12px] font-medium text-[var(--fig-ink-muted)]">
               Diagrama
             </span>
             <Dialog.Trigger
               aria-label="Ampliar figura"
-              className="pressable inline-flex h-11 items-center gap-1.5 rounded-[4px] px-2 text-[12px] font-medium text-[var(--fig-ink)] md:h-8"
+              className="pressable inline-flex h-11 items-center gap-1.5 rounded-full px-3 text-[12px] font-medium text-[var(--fig-ink)] hover:bg-[var(--fig-hover-bg)] md:h-8"
             >
               <Maximize2 size={13} strokeWidth={1.75} />
               Ampliar
@@ -90,15 +90,15 @@ export function FigureSvg({
       </figure>
 
       <Dialog.Portal>
-        <Dialog.Backdrop className="fixed inset-0 z-50 bg-[var(--bg-backdrop)] backdrop-blur-xs" />
+        <Dialog.Backdrop className="dialog-backdrop fixed inset-0 z-50 bg-[var(--bg-backdrop)] backdrop-blur-xs" />
         <Dialog.Viewport className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          <Dialog.Popup className="panel-enter sheet-scroll relative max-h-[90dvh] w-full max-w-4xl overflow-auto rounded-[10px] border border-[var(--fig-border)] bg-[var(--fig-bg)] p-4 shadow-[var(--shadow-elevated)] focus:outline-none sm:p-6">
+          <Dialog.Popup className="dialog-popup sheet-scroll relative max-h-[90dvh] w-full max-w-4xl overflow-auto rounded-[20px] border border-[var(--fig-border)] bg-[var(--fig-bg)] p-4 shadow-[var(--shadow-elevated)] focus:outline-none sm:p-6">
             <Dialog.Title className="sr-only">
               {caption || "Vista ampliada del diagrama"}
             </Dialog.Title>
             <Dialog.Close
               aria-label="Cerrar vista ampliada"
-              className="pressable absolute right-3 top-3 inline-flex h-11 w-11 items-center justify-center rounded-[8px] border border-[var(--fig-control-border)] bg-[var(--fig-control-bg)] text-[var(--fig-ink)]"
+              className="pressable absolute right-3 top-3 inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--fig-control-border)] bg-[var(--fig-control-bg)] text-[var(--fig-ink)]"
             >
               <X size={18} strokeWidth={1.75} />
             </Dialog.Close>

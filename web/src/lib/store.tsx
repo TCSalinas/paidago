@@ -116,7 +116,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setTheme((prev) => {
       const next: Theme = prev === "dark" ? "light" : "dark";
       document.documentElement.dataset.theme = next;
-      const metaColor = next === "dark" ? "#0B0F17" : "#FAFAFA";
+      const metaColor = next === "dark" ? "#090A0D" : "#F4F5F7";
       document.querySelectorAll('meta[name="theme-color"]').forEach((m) => {
         m.setAttribute("content", metaColor);
       });

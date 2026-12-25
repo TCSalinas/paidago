@@ -1,131 +1,158 @@
 @import "tailwindcss";
 
 :root {
-  /* Cuaderno Nítido Moderno — 60 / 30 / 10 (Modo claro por defecto) */
-  --bg-canvas: #fafafa;
-  --bg-surface: #ffffff;
-  --bg-surface-subtle: #f1f5f9;
-  --bg-chrome: rgba(250, 250, 250, 0.88);
+  /* =========================================================================
+     Capa 1 · Primitivos — Sala Silenciosa (60 / 30 / 10)
+     ========================================================================= */
+  --p-porcelain-50: #f4f5f7;
+  --p-white: #ffffff;
+  --p-mist-100: #e9ecef;
+  --p-obsidian-950: #0b0d12;
+  --p-slate-600: #525866;
+  --p-slate-200: #dfe3ea;
+  --p-slate-300: #c4cbd6;
+  --p-slate-500: #6b7280;
+  --p-cobalt-600: #0052ff;
+  --p-cobalt-700: #0040cc;
+  --p-cobalt-800: #003cc2;
+  --p-cobalt-50: #e8f0ff;
 
-  --text-primary: #0f172a;
-  --text-muted: #475569;
-  --border-subtle: #e2e8f0;
-  --border-strong: #cbd5e1;
-  --border-control: #64748b;
+  /* =========================================================================
+     Capa 2 · Tokens Semánticos (Modo Claro por defecto)
+     ========================================================================= */
+  --bg-canvas: var(--p-porcelain-50);
+  --bg-surface: var(--p-white);
+  --bg-surface-subtle: var(--p-mist-100);
+  --bg-capsule: rgba(255, 255, 255, 0.88);
+  --capsule-highlight: rgba(255, 255, 255, 0.72);
+  --bg-chrome: rgba(244, 245, 247, 0.88);
 
-  --accent-cta: #1d4ed8;
-  --accent-cta-hover: #1e40af;
+  --text-primary: var(--p-obsidian-950);
+  --text-muted: var(--p-slate-600);
+  --border-subtle: var(--p-slate-200);
+  --border-strong: var(--p-slate-300);
+  --border-control: var(--p-slate-500);
+
+  --accent-cta: var(--p-cobalt-600);
+  --accent-cta-hover: var(--p-cobalt-700);
   --accent-cta-text: #ffffff;
-  --accent-soft: #eff6ff;
-  --accent-soft-text: #1e40af;
+  --accent-soft: var(--p-cobalt-50);
+  --accent-soft-text: var(--p-cobalt-800);
 
   /* Overlays y controles de figuras */
-  --bg-backdrop: rgba(15, 23, 42, 0.48);
-  --fig-control-bg: rgba(255, 255, 255, 0.94);
-  --fig-control-border: #cbd5e1;
-  --fig-ink: #0f172a;
-  --fig-ink-muted: #334155;
+  --bg-backdrop: rgba(11, 13, 18, 0.42);
+  --fig-control-bg: rgba(255, 255, 255, 0.92);
+  --fig-control-border: #c4cbd6;
+  --fig-ink: #0b0d12;
+  --fig-ink-muted: #4b5563;
+  --fig-hover-bg: rgba(11, 13, 18, 0.06);
 
-  /* Semántica pedagógica discreta (borde completo 1px, tintado suave) */
-  --sem-definition: #0f172a;
-  --sem-definition-bg: rgba(15, 23, 42, 0.03);
-  --sem-definition-border: #cbd5e1;
+  /* Semántica pedagógica discreta (borde completo 1px, tintes suaves WCAG AA+) */
+  --sem-definition: #0b0d12;
+  --sem-definition-bg: rgba(11, 13, 18, 0.025);
+  --sem-definition-border: #d4dae3;
 
-  --sem-tip: #166534;
+  --sem-tip: #116932;
   --sem-tip-on: #ffffff;
-  --sem-tip-bg: rgba(22, 101, 52, 0.06);
-  --sem-tip-border: rgba(22, 101, 52, 0.28);
+  --sem-tip-bg: rgba(17, 105, 50, 0.06);
+  --sem-tip-border: rgba(17, 105, 50, 0.28);
 
   --sem-alert: #b91c1c;
   --sem-alert-cta: #b91c1c;
   --sem-alert-cta-hover: #991b1b;
   --sem-alert-cta-text: #ffffff;
   --sem-alert-bg: rgba(185, 28, 28, 0.05);
-  --sem-alert-border: rgba(185, 28, 28, 0.28);
+  --sem-alert-border: rgba(185, 28, 28, 0.26);
 
-  --sem-bridge: #1e3a8a;
-  --sem-bridge-bg: rgba(30, 58, 138, 0.05);
-  --sem-bridge-border: rgba(30, 58, 138, 0.24);
+  --sem-bridge: #003cc2;
+  --sem-bridge-bg: rgba(0, 82, 255, 0.05);
+  --sem-bridge-border: rgba(0, 82, 255, 0.22);
 
-  --sem-neutral: #334155;
-  --sem-neutral-bg: rgba(51, 65, 85, 0.04);
-  --sem-neutral-border: #cbd5e1;
+  --sem-neutral: #374151;
+  --sem-neutral-bg: rgba(55, 65, 81, 0.035);
+  --sem-neutral-border: #d4dae3;
 
   /* Figuras vectoriales */
   --fig-bg: #ffffff;
-  --fig-border: #e2e8f0;
+  --fig-border: #dfe3ea;
 
-  /* Radios diferenciados */
-  --radius-card: 10px;
-  --radius-control: 8px;
-  --radius-button: 6px;
-  --radius-tag: 4px;
+  /* =========================================================================
+     Capa 3 · Radios, Tipografía, Motion y Elevación (Componentes)
+     ========================================================================= */
+  --radius-card: 16px;
+  --radius-control: 12px;
+  --radius-button: 9999px;
+  --radius-tag: 8px;
 
-  /* Tipografía */
   --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
-  /* Motion */
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --shadow-subtle: 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-elevated: 0 16px 40px -12px rgba(15, 23, 42, 0.16);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --shadow-subtle: 0 1px 2px rgba(11, 13, 18, 0.035);
+  --shadow-capsule: 0 8px 28px -8px rgba(11, 13, 18, 0.12), 0 1px 2px rgba(11, 13, 18, 0.04);
+  --shadow-elevated: 0 24px 56px -16px rgba(11, 13, 18, 0.2);
 }
 
 :root[data-theme="dark"] {
-  --bg-canvas: #0b0f17;
-  --bg-surface: #111827;
-  --bg-surface-subtle: #1e293b;
-  --bg-chrome: rgba(11, 15, 23, 0.88);
+  --bg-canvas: #090a0d;
+  --bg-surface: #12141a;
+  --bg-surface-subtle: #1b1e28;
+  --bg-capsule: rgba(18, 20, 26, 0.88);
+  --capsule-highlight: rgba(255, 255, 255, 0.08);
+  --bg-chrome: rgba(9, 10, 13, 0.88);
 
-  --text-primary: #f8fafc;
-  --text-muted: #94a3b8;
-  --border-subtle: #1e293b;
-  --border-strong: #334155;
-  --border-control: #64748b;
+  --text-primary: #f5f7fa;
+  --text-muted: #969ead;
+  --border-subtle: #252a36;
+  --border-strong: #373e50;
+  --border-control: #636e87;
 
-  --accent-cta: #3b82f6;
-  --accent-cta-hover: #60a5fa;
-  --accent-cta-text: #0b0f17;
-  --accent-soft: #172554;
+  --accent-cta: #5b9bff;
+  --accent-cta-hover: #82b3ff;
+  --accent-cta-text: #090a0d;
+  --accent-soft: #13223d;
   --accent-soft-text: #93c5fd;
 
-  --bg-backdrop: rgba(0, 0, 0, 0.68);
-  --fig-control-bg: rgba(255, 255, 255, 0.94);
-  --fig-control-border: #cbd5e1;
-  --fig-ink: #0f172a;
-  --fig-ink-muted: #334155;
+  --bg-backdrop: rgba(0, 0, 0, 0.66);
+  --fig-control-bg: rgba(255, 255, 255, 0.92);
+  --fig-control-border: #c4cbd6;
+  --fig-ink: #0b0d12;
+  --fig-ink-muted: #4b5563;
 
   --sem-definition: #93c5fd;
   --sem-definition-bg: rgba(147, 197, 253, 0.06);
   --sem-definition-border: rgba(147, 197, 253, 0.25);
 
   --sem-tip: #4ade80;
-  --sem-tip-on: #0b0f17;
+  --sem-tip-on: #090a0d;
   --sem-tip-bg: rgba(74, 222, 128, 0.07);
   --sem-tip-border: rgba(74, 222, 128, 0.28);
 
   --sem-alert: #f87171;
   --sem-alert-cta: #f87171;
   --sem-alert-cta-hover: #fca5a5;
-  --sem-alert-cta-text: #0b0f17;
+  --sem-alert-cta-text: #090a0d;
   --sem-alert-bg: rgba(248, 113, 113, 0.08);
   --sem-alert-border: rgba(248, 113, 113, 0.3);
 
-  --sem-bridge: #60a5fa;
-  --sem-bridge-bg: rgba(96, 165, 250, 0.08);
-  --sem-bridge-border: rgba(96, 165, 250, 0.3);
+  --sem-bridge: #7eb2ff;
+  --sem-bridge-bg: rgba(126, 178, 255, 0.08);
+  --sem-bridge-border: rgba(126, 178, 255, 0.3);
 
-  --sem-neutral: #94a3b8;
-  --sem-neutral-bg: rgba(148, 163, 184, 0.07);
-  --sem-neutral-border: #334155;
+  --sem-neutral: #969ead;
+  --sem-neutral-bg: rgba(150, 158, 173, 0.07);
+  --sem-neutral-border: #2f3545;
 
-  /* Papel nítido en dark mode para preservar diagramas y ejes */
-  --fig-bg: #f8fafc;
-  --fig-border: #334155;
+  /* Papel nítido en dark mode para preservar diagramas y ejes SVG */
+  --fig-bg: #f4f6fa;
+  --fig-border: #252a36;
 
-  --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --shadow-elevated: 0 20px 48px -12px rgba(0, 0, 0, 0.6);
+  --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-capsule: 0 12px 32px -8px rgba(0, 0, 0, 0.65);
+  --shadow-elevated: 0 28px 64px -16px rgba(0, 0, 0, 0.75);
 }
 
 /* Browser surfaces con paleta del producto */
@@ -151,7 +178,7 @@ body {
   background-color: var(--bg-canvas);
   color: var(--text-primary);
   font-size: 16px;
-  line-height: 1.6;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -163,7 +190,7 @@ body {
   z-index: 100;
   background: var(--text-primary);
   color: var(--bg-canvas);
-  padding: 10px 16px;
+  padding: 10px 18px;
   border-radius: var(--radius-button);
   font-size: 14px;
   font-weight: 600;
@@ -185,6 +212,7 @@ button, a, [role="button"] {
 button, [role="button"] {
   user-select: none;
   -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 
 :focus-visible {
@@ -198,19 +226,28 @@ button, [role="button"] {
     transition: transform 110ms var(--ease-out), background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), color 150ms var(--ease-out);
   }
   .pressable:active {
-    transform: scale(0.98);
+    transform: scale(0.97);
   }
 
   .font-display {
     font-family: var(--font-display);
-    letter-spacing: -0.025em;
-    line-height: 1.15;
+    letter-spacing: -0.028em;
+    line-height: 1.1;
     text-wrap: balance;
+    font-optical-sizing: auto;
   }
 
   .font-mono-tabular {
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
+  }
+
+  .glass-capsule {
+    background-color: var(--bg-capsule);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid var(--border-subtle);
+    box-shadow: inset 0 1px 0 var(--capsule-highlight), var(--shadow-capsule);
   }
 
   .btn-primary {
@@ -219,7 +256,7 @@ button, [role="button"] {
     justify-content: center;
     gap: 8px;
     min-height: 44px;
-    padding: 0 20px;
+    padding: 0 22px;
     border-radius: var(--radius-button);
     background-color: var(--accent-cta);
     color: var(--accent-cta-text);
@@ -230,7 +267,7 @@ button, [role="button"] {
     transition: transform 110ms var(--ease-out), background-color 150ms var(--ease-out);
   }
   .btn-primary:active {
-    transform: scale(0.98);
+    transform: scale(0.97);
   }
   .btn-primary:disabled {
     opacity: 0.55;
@@ -243,7 +280,7 @@ button, [role="button"] {
     justify-content: center;
     gap: 8px;
     min-height: 44px;
-    padding: 0 16px;
+    padding: 0 18px;
     border-radius: var(--radius-button);
     background-color: var(--bg-surface);
     color: var(--text-primary);
@@ -254,7 +291,7 @@ button, [role="button"] {
     transition: transform 110ms var(--ease-out), background-color 150ms var(--ease-out), border-color 150ms var(--ease-out);
   }
   .btn-secondary:active {
-    transform: scale(0.98);
+    transform: scale(0.97);
   }
 
   .btn-destructive {
@@ -263,7 +300,7 @@ button, [role="button"] {
     justify-content: center;
     gap: 8px;
     min-height: 44px;
-    padding: 0 18px;
+    padding: 0 20px;
     border-radius: var(--radius-button);
     background-color: var(--sem-alert-cta);
     color: var(--sem-alert-cta-text);
@@ -274,7 +311,7 @@ button, [role="button"] {
     transition: transform 110ms var(--ease-out), background-color 150ms var(--ease-out);
   }
   .btn-destructive:active {
-    transform: scale(0.98);
+    transform: scale(0.97);
   }
 
   .card-surface {
@@ -297,6 +334,52 @@ button, [role="button"] {
     bottom: -30px;
     width: 1.5px;
     background-color: var(--border-strong);
+  }
+
+  /* Transiciones 100% interrumpibles para Base UI (Dialog, AlertDialog, Drawer) */
+  .dialog-backdrop {
+    opacity: 1;
+    transition: opacity 200ms var(--ease-out);
+  }
+  .dialog-backdrop[data-starting-style] {
+    opacity: 0;
+  }
+  .dialog-backdrop[data-ending-style] {
+    opacity: 0;
+    pointer-events: none;
+    transition-duration: 130ms;
+  }
+
+  .dialog-popup {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    transition: opacity 200ms var(--ease-out), transform 220ms var(--ease-out);
+  }
+  .dialog-popup[data-starting-style] {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+  .dialog-popup[data-ending-style] {
+    opacity: 0;
+    transform: scale(0.97) translateY(4px);
+    pointer-events: none;
+    transition-duration: 140ms;
+  }
+
+  .drawer-popup {
+    opacity: 1;
+    transform: translateY(0);
+    transition: transform 280ms var(--ease-drawer), opacity 200ms var(--ease-out);
+  }
+  .drawer-popup[data-starting-style] {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  .drawer-popup[data-ending-style] {
+    opacity: 0;
+    transform: translateY(24px);
+    pointer-events: none;
+    transition-duration: 170ms;
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -323,6 +406,7 @@ button, [role="button"] {
   max-width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
+  overscroll-behavior-x: contain;
   -webkit-overflow-scrolling: touch;
   padding: 8px 4px;
   margin: 12px 0;
@@ -358,6 +442,7 @@ button, [role="button"] {
   width: 100%;
   max-width: 100%;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
   -webkit-overflow-scrolling: touch;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-control);
@@ -427,34 +512,43 @@ button, [role="button"] {
   padding-top: env(safe-area-inset-top, 0px);
 }
 
-/* Reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-/* Chrome translúcido */
-.chrome-bar {
-  background-color: var(--bg-chrome);
-  backdrop-filter: blur(16px) saturate(140%);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-}
 @media (prefers-reduced-transparency: reduce) {
-  .chrome-bar {
-    background-color: var(--bg-canvas);
+  .glass-capsule {
+    background-color: var(--bg-surface);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
 }
 
-@keyframes fade-in-fast {
-  from { opacity: 0; transform: translateY(4px); }
-  to { opacity: 1; transform: translateY(0); }
+@media (prefers-contrast: more) {
+  .glass-capsule {
+    background-color: var(--bg-surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border: 1.5px solid var(--border-strong);
+  }
 }
-.panel-enter {
-  animation: fade-in-fast 160ms var(--ease-out);
+
+/* Reduced motion: mantiene cross-fade corto en modales/drawers y elimina movimiento vestibular */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .dialog-popup,
+  .drawer-popup,
+  .dialog-backdrop {
+    transform: none !important;
+    transition: opacity 150ms ease !important;
+  }
+  .dialog-popup[data-starting-style],
+  .dialog-popup[data-ending-style],
+  .drawer-popup[data-starting-style],
+  .drawer-popup[data-ending-style] {
+    transform: none !important;
+  }
 }

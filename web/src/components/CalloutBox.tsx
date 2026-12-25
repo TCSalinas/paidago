@@ -94,7 +94,7 @@ export function CalloutBox({
 
   return (
     <aside
-      className="my-5 rounded-[10px] border px-4 py-3.5 sm:px-5"
+      className="my-6 rounded-[16px] border px-5 py-4"
       style={{
         borderColor: meta.border,
         backgroundColor: meta.bg,
