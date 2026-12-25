@@ -1240,7 +1240,7 @@ function BlockEditorCard({
           aria-label="Texto del subtítulo"
           value={block.title}
           onChange={(e) => onChange({ type: "subheading", title: e.target.value })}
-          className="h-10 w-full rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3 font-display text-[15.5px] font-bold text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none"
+          className="h-11 w-full rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3 font-display text-[15.5px] font-bold text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none md:h-10"
         />
       )}
 
@@ -1276,7 +1276,7 @@ function BlockEditorCard({
               aria-label="Título del recuadro"
               value={block.title}
               onChange={(e) => onChange({ ...block, title: e.target.value })}
-              className="h-10 w-full rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3 text-[14px] font-medium text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none"
+              className="h-11 w-full rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3 text-[14px] font-medium text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none md:h-10"
             />
           </div>
           <textarea
@@ -1298,7 +1298,7 @@ function BlockEditorCard({
             value={block.title}
             onChange={(e) => onChange({ ...block, title: e.target.value })}
             placeholder="Título del ejemplo (Pensar primero)"
-            className="h-10 w-full rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3 text-[14px] font-medium text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none"
+            className="h-11 w-full rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3 text-[14px] font-medium text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none md:h-10"
           />
           <textarea
             rows={5}
@@ -1314,7 +1314,7 @@ function BlockEditorCard({
 
       {block.type === "list" && (
         <div className="space-y-2">
-          <label className="inline-flex items-center gap-2 text-[13px] text-[var(--text-muted)]">
+          <label className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 text-[13px] text-[var(--text-muted)] md:min-h-0">
             <input
               type="checkbox"
               checked={block.ordered}
@@ -1367,7 +1367,7 @@ function BlockEditorCard({
               onChange({ ...block, caption: e.target.value || undefined })
             }
             placeholder="Pie de figura (opcional)"
-            className="h-10 w-full rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3 text-[14px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none"
+            className="h-11 w-full rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3 text-[14px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none md:h-10"
           />
         </div>
       )}

@@ -648,7 +648,7 @@ export function AdminExercisesPage() {
       {tab === "bank" ? (
         <>
           {/* Filtros */}
-          <section className="card-surface grid grid-cols-1 gap-2.5 p-4 sm:grid-cols-2 lg:grid-cols-6">
+          <section className="card-surface grid grid-cols-1 gap-2.5 p-4 sm:grid-cols-2 lg:grid-cols-4">
             <div className="relative sm:col-span-2 lg:col-span-2">
               <Search
                 size={15}
@@ -676,7 +676,7 @@ export function AdminExercisesPage() {
                 setTrack(e.target.value);
                 resetFilterOffset();
               }}
-              className="h-11 rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] pl-2.5 pr-8 text-[13.5px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none md:h-10"
+              className="h-11 w-full rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] pl-3 pr-9 text-[13.5px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none md:h-10"
             >
               <option value="">Todos los cursos</option>
               {COURSE_TRACK_OPTIONS.map((opt) => (
@@ -693,7 +693,7 @@ export function AdminExercisesPage() {
                 setModuleIdFilter(e.target.value);
                 resetFilterOffset();
               }}
-              className="h-11 rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] pl-2.5 pr-8 text-[13.5px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none md:h-10"
+              className="h-11 w-full rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] pl-3 pr-9 text-[13.5px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none md:h-10"
             >
               <option value="">Todos los módulos</option>
               {moduleOptions.map((m) => (
@@ -710,7 +710,7 @@ export function AdminExercisesPage() {
                 setAxis(e.target.value);
                 resetFilterOffset();
               }}
-              className="h-11 rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] pl-2.5 pr-8 text-[13.5px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none md:h-10"
+              className="h-11 w-full rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] pl-3 pr-9 text-[13.5px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none md:h-10"
             >
               <option value="">Todos los ejes</option>
               {AXIS_OPTIONS.map((opt) => (
@@ -729,7 +729,7 @@ export function AdminExercisesPage() {
               }}
               placeholder="OA (ej. MA1M OA 04)"
               aria-label="Filtrar por OA"
-              className="h-11 rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3 font-mono-tabular text-[13.5px] text-[var(--text-primary)] placeholder:font-sans placeholder:text-[var(--text-muted)] focus:border-[var(--accent-cta)] focus:outline-none md:h-10"
+              className="h-11 w-full rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3 font-mono-tabular text-[13.5px] text-[var(--text-primary)] placeholder:font-sans placeholder:text-[var(--text-muted)] focus:border-[var(--accent-cta)] focus:outline-none md:h-10"
             />
 
             <select
@@ -739,7 +739,7 @@ export function AdminExercisesPage() {
                 setSkill(e.target.value);
                 resetFilterOffset();
               }}
-              className="h-11 rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] pl-2.5 pr-8 text-[13.5px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none md:h-10 lg:col-span-2"
+              className="h-11 w-full rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] pl-3 pr-9 text-[13.5px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none md:h-10 lg:col-span-2"
             >
               <option value="">Todas las habilidades</option>
               {SKILL_OPTIONS.map((sk) => (
@@ -756,7 +756,7 @@ export function AdminExercisesPage() {
                 setQType(e.target.value);
                 resetFilterOffset();
               }}
-              className="h-11 rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] pl-2.5 pr-8 text-[13.5px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none md:h-10"
+              className="h-11 w-full rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] pl-3 pr-9 text-[13.5px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none md:h-10"
             >
               <option value="">Todos los tipos</option>
               <option value="multiple_choice">Alternativas</option>
@@ -772,7 +772,7 @@ export function AdminExercisesPage() {
                 setDifficulty(e.target.value);
                 resetFilterOffset();
               }}
-              className="h-11 rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] pl-2.5 pr-8 text-[13.5px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none md:h-10"
+              className="h-11 w-full rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] pl-3 pr-9 text-[13.5px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none md:h-10"
             >
               <option value="">Toda dificultad</option>
               <option value="basica">Básica</option>
@@ -787,7 +787,7 @@ export function AdminExercisesPage() {
                 setStatusFilter(e.target.value);
                 resetFilterOffset();
               }}
-              className="h-11 rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] pl-2.5 pr-8 text-[13.5px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none md:h-10"
+              className="h-11 w-full rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] pl-3 pr-9 text-[13.5px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none md:h-10"
             >
               <option value="">Todos los estados</option>
               <option value="published">Publicado</option>
@@ -802,7 +802,7 @@ export function AdminExercisesPage() {
                 setOriginFilter(e.target.value);
                 resetFilterOffset();
               }}
-              className="h-11 rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] pl-2.5 pr-8 text-[13.5px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none md:h-10"
+              className="h-11 w-full rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] pl-3 pr-9 text-[13.5px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none md:h-10"
             >
               <option value="">Todos los orígenes</option>
               <option value="seed">Base</option>
@@ -1435,7 +1435,7 @@ export function AdminExercisesPage() {
                                   setForm((f) => ({ ...f, optionsText: next }));
                                 }}
                                 placeholder={`Opción ${opt.key}`}
-                                className="h-10 min-w-0 flex-1 rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3 text-[14px] text-[var(--text-primary)]"
+                                className="h-11 min-w-0 flex-1 rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3 text-[14px] text-[var(--text-primary)] md:h-10"
                               />
                             </div>
                           ))}
@@ -1453,7 +1453,7 @@ export function AdminExercisesPage() {
                         onChange={(e) =>
                           setForm((f) => ({ ...f, correctAnswer: e.target.value }))
                         }
-                        className="h-10 rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3 font-mono-tabular text-[14px] text-[var(--text-primary)]"
+                        className="h-11 w-full rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] pl-3 pr-9 font-mono-tabular text-[14px] text-[var(--text-primary)] md:h-10"
                       >
                         <option value="A">A — (1) por sí sola</option>
                         <option value="B">B — (2) por sí sola</option>
@@ -1489,7 +1489,7 @@ export function AdminExercisesPage() {
                           setForm((f) => ({ ...f, oaCodesText: e.target.value }))
                         }
                         placeholder="MA1M OA 04"
-                        className="h-10 w-full rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3 font-mono-tabular text-[13.5px] text-[var(--text-primary)]"
+                        className="h-11 w-full rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3 font-mono-tabular text-[13.5px] text-[var(--text-primary)] md:h-10"
                       />
                     </div>
                     <div>
@@ -1502,12 +1502,12 @@ export function AdminExercisesPage() {
                           setForm((f) => ({ ...f, tagsText: e.target.value }))
                         }
                         placeholder="logaritmos, cambio de base"
-                        className="h-10 w-full rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3 text-[13.5px] text-[var(--text-primary)]"
+                        className="h-11 w-full rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3 text-[13.5px] text-[var(--text-primary)] md:h-10"
                       />
                     </div>
                   </div>
 
-                  <label className="inline-flex items-center gap-2 text-[13.5px] text-[var(--text-primary)]">
+                  <label className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 text-[13.5px] text-[var(--text-primary)] md:min-h-0">
                     <input
                       type="checkbox"
                       checked={form.verifiedByPython}
@@ -1599,7 +1599,7 @@ export function AdminExercisesPage() {
                         onChange={(e) =>
                           setGenCount(Math.min(5, Math.max(1, Number(e.target.value) || 1)))
                         }
-                        className="h-10 w-full rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3 font-mono-tabular text-[14px] text-[var(--text-primary)]"
+                        className="h-11 w-full rounded-[10px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3 font-mono-tabular text-[14px] text-[var(--text-primary)] md:h-10"
                       />
                     </div>
                     <div>
