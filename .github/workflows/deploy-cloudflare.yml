@@ -1,0 +1,123 @@
+name: Deploy Paidago to Cloudflare Workers
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+    inputs:
+      seed_exercises:
+        description: "Ejecutar también seed idempotente de ejercicios en D1 remoto"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: "cloudflare-workers-${{ github.ref }}"
+  cancel-in-progress: false
+
+jobs:
+  build-test-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify repo hygiene
+        run: npm run hygiene:check
+
+      - name: Build & validate LaTeX content (KaTeX strict)
+        run: npm run content:build
+
+      - name: Generate deterministic D1 exercise seed SQL
+        run: python3 scripts/generate_d1_seed.py
+
+      - name: Build web app for Cloudflare Workers Static Assets (same-origin)
+        env:
+          VITE_BASE_PATH: "/"
+          VITE_API_URL: ""
+        run: npm --workspace=web run build
+
+      - name: Typecheck web and api workspaces
+        run: |
+          npm run typecheck:web
+          npm run typecheck:api
+
+      - name: Run web, api and Python CLI tests
+        run: |
+          npm run test:web
+          npm run test:api
+          python3 -m unittest scripts/test_exercise_bank_cli.py
+
+      - name: Check Cloudflare secrets readiness
+        env:
+          CF_TOKEN_PRESENT: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+          CF_ACCOUNT_PRESENT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+        run: |
+          if [[ "${CF_TOKEN_PRESENT}" == "true" && "${CF_ACCOUNT_PRESENT}" == "true" ]]; then
+            echo "CF_READY=true" >> "${GITHUB_ENV}"
+          else
+            echo "CF_READY=false" >> "${GITHUB_ENV}"
+            echo "::notice::Omitiendo deploy remoto a Cloudflare: configura CLOUDFLARE_API_TOKEN y CLOUDFLARE_ACCOUNT_ID (cuenta tomas9276@gmail.com) en GitHub Actions Secrets para activar el despliegue automático."
+          fi
+
+      - name: Verify Cloudflare account guardrail and D1 binding
+        if: env.CF_READY == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          WHOAMI_OUT="$(npx --workspace=api wrangler whoami 2>&1 || true)"
+          if echo "${WHOAMI_OUT}" | grep -Fqi "arvinea.organic@gmail.com"; then
+            echo "::error::Token asociado a arvinea.organic@gmail.com (cuenta prohibida). Usa exclusivamente un API Token de tomas9276@gmail.com."
+            exit 1
+          fi
+          python3 - <<'PY'
+          import json, re, sys
+          from pathlib import Path
+          raw = Path("api/wrangler.jsonc").read_text(encoding="utf-8")
+          pattern = re.compile(r'("(?:\\.|[^"\\])*")|//[^\n]*|/\*.*?\*/', re.DOTALL)
+          cleaned = re.sub(r",(\s*[}\]])", r"\1", pattern.sub(lambda m: m.group(1) or "", raw))
+          cfg = json.loads(cleaned)
+          db_id = (cfg.get("d1_databases") or [{}])[0].get("database_id", "")
+          if not db_id or db_id == "00000000-0000-0000-0000-000000000000":
+              print("::error::Actualiza database_id en api/wrangler.jsonc antes del despliegue automático.", file=sys.stderr)
+              sys.exit(1)
+          PY
+
+      - name: Apply remote D1 migrations
+        if: env.CF_READY == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --workspace=api wrangler d1 migrations apply paidago-db --remote
+
+      - name: Seed remote D1 exercises (optional manual trigger)
+        if: env.CF_READY == 'true' && github.event.inputs.seed_exercises == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --workspace=api wrangler d1 execute paidago-db --remote --file=seed/seed_exercises.sql
+
+      - name: Deploy Cloudflare Worker + Static Assets
+        if: env.CF_READY == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --workspace=api wrangler deploy
