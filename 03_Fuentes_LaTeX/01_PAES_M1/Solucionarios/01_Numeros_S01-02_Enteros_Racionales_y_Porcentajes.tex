@@ -13,10 +13,10 @@
 \begin{tabular}{cccccccccc}
 \toprule
 \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{10} \\
-\color{demreblue}\textbf{B} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{A} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{A} & \color{demreblue}\textbf{C} \\
+\color{demreblue}\textbf{B} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{D} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{A} & \color{demreblue}\textbf{B} \\
 \midrule
 \textbf{11} & \textbf{12} & \textbf{13} & \textbf{14} & \textbf{15} & \textbf{16} & \textbf{17} & \textbf{18} & \textbf{19} & \textbf{20} \\
-\color{demreblue}\textbf{D} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{D} & \color{demreblue}\textbf{C} \\
+\color{demreblue}\textbf{D} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{A} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{B} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{C} & \color{demreblue}\textbf{C} \\
 \midrule
 \textbf{21} & \textbf{22} & -- & -- & -- & -- & -- & -- & -- & -- \\
 \color{demreblue}\textbf{B} & \color{demreblue}\textbf{C} & -- & -- & -- & -- & -- & -- & -- & -- \\
@@ -67,40 +67,43 @@ En los negativos, el número de mayor valor absoluto queda más a la izquierda:
 Por lo tanto, $P = -\frac{4}{5}$, $Q = -0{,}\overline{7}$ y $R = -\frac{3}{4}$.
 \end{solucion}
 
-\begin{solucion}{4}{A}
-\metadatosol{Resolver Problemas}{Oficial DEMRE (PAES Invierno 2027)}
-Calculamos el puntaje de cada jugador usando Diamante ($+5$), Estrella ($+10$) y Calavera ($-1$):
+\begin{solucion}{4}{C}
+\metadatosol{Resolver Problemas}{Original isomórfico Paidago (MA1M OA 01)}
+Calculamos el puntaje de cada equipo con Oro ($+8$), Plata ($+4$) y Penalización ($-3$):
 \begin{align*}
-    \text{Claudio:} &\quad 5(5) + 10(10) - 1 = 25 + 100 - 1 = \mathbf{124} \\
-    \text{María:} &\quad 3(5) + 10(10) - 0 = 15 + 100 = 115 \\
-    \text{Angélica:} &\quad 5(5) + 5(10) - 2 = 25 + 50 - 2 = 73 \\
-    \text{Roberto:} &\quad 8(5) + 5(10) - 1 = 40 + 50 - 1 = 89
+    \text{Cóndor:} &\quad 6(8) + 9(4) - 4(3) = 48 + 36 - 12 = 72 \\
+    \text{Quillay:} &\quad 8(8) + 4(4) - 2(3) = 64 + 16 - 6 = 74 \\
+    \text{Araucaria:} &\quad 7(8) + 7(4) - 3(3) = 56 + 28 - 9 = \mathbf{75} \\
+    \text{Copihue:} &\quad 9(8) + 2(4) - 3(3) = 72 + 8 - 9 = 71.
 \end{align*}
-El mayor puntaje lo obtuvo \textbf{Claudio}.
+El mayor puntaje lo logró \textbf{Araucaria}. Si sumas las penalizaciones en vez de restarlas gana falsamente Cóndor ($96$), y si ignoras las Platas gana falsamente Copihue ($63$).
 \end{solucion}
 
-\begin{solucion}{5}{C}
-\metadatosol{Resolver Problemas}{Oficial DEMRE (PAES Invierno 2027)}
+\begin{solucion}{5}{B}
+\metadatosol{Resolver Problemas}{Original isomórfico Paidago (MA1M OA 01)}
 \begin{align*}
-    \text{Cajas faltantes:} &\quad 45 - 38 = 7\text{ cajas} \\
-    \text{Manzanas faltantes:} &\quad 7 \cdot 24 = 7 \cdot (20 + 4) = 140 + 28 = \mathbf{168\text{ manzanas}}.
+    \text{Bandejas faltantes:} &\quad 52 - 43 = 9\text{ bandejas} \\
+    \text{Huevos faltantes:} &\quad 9 \cdot 30 = \mathbf{270\text{ huevos}}.
 \end{align*}
+\textbf{Análisis de distractores:} A) $240$ resta mal ($8$ bandejas); C) $300$ cuenta $10$ bandejas como si incluyera ambos extremos; D) $570$ calcula $19 \cdot 30$ por olvidar la reserva al restar $52 - 43$.
 \end{solucion}
 
-\begin{solucion}{6}{B}
-\metadatosol{Resolver Problemas}{Oficial DEMRE (PAES Invierno 2027)}
+\begin{solucion}{6}{C}
+\metadatosol{Resolver Problemas}{Original isomórfico Paidago (MA1M OA 01)}
 \begin{align*}
-    \text{Dulces por repartir:} &\quad 90 - 18 = 72 \\
-    \text{Para cada uno de los } 8 \text{ amigos:} &\quad \frac{72}{8} = \mathbf{9\text{ dulces}}.
+    \text{Stickers por repartir:} &\quad 180 - 12 = 168 \\
+    \text{Para cada uno de los } 6 \text{ compañeros:} &\quad \frac{168}{6} = \mathbf{28\text{ stickers}}.
 \end{align*}
+\textbf{Análisis de distractores:} A) $18$ divide primero y resta después ($180 \div 6 - 12$); B) $24$ divide por $7$ incluyendo a Camila en el reparto; D) $30$ olvida descontar los $12$ stickers del diario mural ($180 \div 6$).
 \end{solucion}
 
-\begin{solucion}{7}{C}
-\metadatosol{Representar}{Oficial DEMRE (PAES Invierno 2027)}
-Expresamos cada número mixto como parte entera más parte fraccionaria y restamos la botella menor a la mayor:
+\begin{solucion}{7}{D}
+\metadatosol{Representar}{Original isomórfico Paidago (MA1M OA 01)}
+Escribimos cada número mixto como suma de su parte entera y su fracción, y restamos la jarra menor a la mayor:
 \[
-2\frac{1}{8} - 1\frac{1}{4} = \left(2 + \frac{1}{8}\right) - \left(1 + \frac{1}{4}\right) = \mathbf{(2 - 1) + \left(\frac{1}{8} - \frac{1}{4}\right)}.
+3\frac{1}{6} - 1\frac{1}{2} = \left(3 + \frac{1}{6}\right) - \left(1 + \frac{1}{2}\right) = \mathbf{(3 - 1) + \left(\frac{1}{6} - \frac{1}{2}\right)}.
 \]
+Así el resultado exacto es $2 - \frac{1}{3} = \frac{5}{3}\text{ L}$. En A) se invierte el orden de las fracciones ($2\frac{1}{3}$); en B) el signo menos afecta erróneamente a $\frac{1}{6}$ ($1\frac{1}{3}$); en C) se suman los enteros en vez de restarlos ($3\frac{1}{3}$).
 \end{solucion}
 
 \begin{solucion}{8}{B}
@@ -122,24 +125,26 @@ El error se comete en el \textbf{Paso 1}. Al transformar $1{,}2\overline{6}$, de
 \textit{Trampa DEMRE:} restar solo la parte entera convierte un semiperiódico en un periódico puro falso.
 \end{solucion}
 
-\begin{solucion}{10}{C}
-\metadatosol{Resolver Problemas}{Oficial DEMRE (PAES Invierno 2027)}
-La receta usa $200\text{ g}$ de azúcar por $500\text{ g}$ de frutilla. Con $100\text{ g}$ extra, el total de frutilla sube a $600\text{ g}$:
+\begin{solucion}{10}{B}
+\metadatosol{Resolver Problemas}{Original isomórfico Paidago (MA1M OA 01)}
+La razón zapallo : harina es $\frac{160}{400} = \frac{2}{5}$. Con $150\text{ g}$ extra, el total de harina sube a $400 + 150 = 550\text{ g}$:
 \[
-\frac{x}{600} = \frac{200}{500} = \frac{2}{5} \implies x = \frac{2 \cdot 600}{5} = 2 \cdot 120 = \mathbf{240\text{ g}}.
+\frac{x}{550} = \frac{2}{5} \implies x = \frac{2 \cdot 550}{5} = 2 \cdot 110 = \mathbf{220\text{ g}}.
 \]
+\textbf{Análisis de distractores:} A) $60\text{ g}$ entrega solo el zapallo adicional ($\frac{2}{5}\cdot 150$); C) $240\text{ g}$ supone erróneamente un alza del $50\,\%$ ($160 \cdot 1{,}5$); D) $310\text{ g}$ aplica una suma directa ($160 + 150$) en vez de mantener la proporción.
 \end{solucion}
 
 \seccionMuno{Parte II: Porcentajes y Variaciones (Preguntas 11 a 20)}
 
 \begin{solucion}{11}{D}
-\metadatosol{Resolver Problemas}{Oficial DEMRE (PAES Invierno 2027)}
-Descomponemos el $15\,\%$ en bloques sobre $480$:
+\metadatosol{Resolver Problemas}{Original isomórfico Paidago (MA1M OA 01)}
+Descomponemos el $35\,\%$ en bloques mentales sobre $320$:
 \begin{align*}
-    10\,\% \text{ de } 480 &= 48 \\
-    5\,\% \text{ de } 480 &= 24 && \text{(mitad del } 10\,\%\text{)} \\
-    15\,\% \text{ de } 480 &= 48 + 24 = \mathbf{72}.
+    10\,\% \text{ de } 320 &= 32 \implies 30\,\% = 3 \cdot 32 = 96 \\
+    5\,\% \text{ de } 320 &= 16 && \text{(mitad del } 10\,\%\text{)} \\
+    35\,\% \text{ de } 320 &= 96 + 16 = \mathbf{112}.
 \end{align*}
+\textbf{Análisis de distractores:} A) $11{,}2$ corre la coma un lugar de más (divide por $1.000$); B) $96$ olvida sumar el $5\,\%$; C) $104$ calcula erróneamente $5\,\% = 8$ (cuarta parte del $10\,\%$).
 \end{solucion}
 
 \begin{solucion}{12}{B}
@@ -152,30 +157,33 @@ Aplicamos $A\,\%$ de $B = B\,\%$ de $A$ en cada término:
 \end{align*}
 \end{solucion}
 
-\begin{solucion}{13}{C}
-\metadatosol{Resolver Problemas}{Oficial DEMRE (PAES Invierno 2027)}
+\begin{solucion}{13}{B}
+\metadatosol{Resolver Problemas}{Original isomórfico Paidago (MA1M OA 01)}
 \begin{align*}
-    \text{Aumento por minuto:} &\quad 12\,\% \text{ de } \$25 = 25\,\% \text{ de } \$12 = \frac{12}{4} = \$3 \\
-    \text{Nueva tarifa por minuto:} &\quad 25 + 3 = \$28 \\
-    \text{Total por } 10\text{ minutos:} &\quad 28 \cdot 10 = \mathbf{\$280}.
+    \text{Aumento por hoja:} &\quad 15\,\% \text{ de } \$40 = 40\,\% \text{ de } \$15 = 0{,}4 \cdot 15 = \$6 \\
+    \text{Nueva tarifa por hoja:} &\quad 40 + 6 = \$46 \\
+    \text{Total por } 20\text{ hojas:} &\quad 46 \cdot 20 = \mathbf{\$920}.
 \end{align*}
+\textbf{Análisis de distractores:} A) $\$1.100$ suma $\$15$ fijos por hoja ($(40+15)\cdot 20$); C) $\$815$ suma $15$ una sola vez al total ($800 + 15$); D) $\$120$ corresponde solo al aumento total ($6 \cdot 20$).
 \end{solucion}
 
-\begin{solucion}{14}{C}
-\metadatosol{Representar}{Oficial DEMRE (PAES Invierno 2027)}
-Expresando cada porcentaje como decimal ($25\,\% = 0{,}25$ y $12\,\% = 0{,}12$):
+\begin{solucion}{14}{A}
+\metadatosol{Representar}{Original isomórfico Paidago (MA1M OA 01)}
+Escribimos cada porcentaje como decimal ($35\,\% = 0{,}35$ y $18\,\% = 0{,}18$) y aplicamos el segundo sobre el resultado del primero:
 \begin{align*}
-    \text{Corredores extranjeros:} &\quad 0{,}25 \cdot 31.000 \\
-    \text{Extranjeros en } 10\text{k:} &\quad 0{,}12 \cdot (0{,}25 \cdot 31.000) = \mathbf{0{,}25 \cdot 0{,}12 \cdot 31.000}.
+    \text{Estudiantes asistentes:} &\quad 0{,}35 \cdot 24.000 \\
+    \text{Estudiantes con preventa:} &\quad 0{,}18 \cdot (0{,}35 \cdot 24.000) = \mathbf{0{,}35 \cdot 0{,}18 \cdot 24.000}.
 \end{align*}
+En B) se suman los porcentajes (como si ambos aplicaran al total); en C) se omite dividir por $100$; en D) se confunde $18\,\%$ con $1{,}8$ ($180\,\%$).
 \end{solucion}
 
 \begin{solucion}{15}{C}
-\metadatosol{Resolver Problemas}{Oficial DEMRE (PAES Invierno 2027)}
-Comparamos los $16$ clientes captados con el máximo diario de $20$ amplificando a denominador $100$:
+\metadatosol{Resolver Problemas}{Original isomórfico Paidago (MA1M OA 01)}
+Comparamos las $18$ cajas reunidas con la meta máxima diaria de $25$ cajas amplificando a denominador $100$:
 \[
-\frac{16}{20} = \frac{16 \cdot 5}{20 \cdot 5} = \frac{80}{100} = \mathbf{80\,\%}.
+\frac{18}{25} = \frac{18 \cdot 4}{25 \cdot 4} = \frac{72}{100} = \mathbf{72\,\%}.
 \]
+\textbf{Análisis de distractores:} A) $18\,\%$ confunde cantidad de cajas con porcentaje; B) $28\,\%$ entrega el porcentaje que faltó ($7/25$); D) $75\,\%$ aproxima erróneamente $18/25$ como $18/24 = 3/4$.
 \end{solucion}
 
 \begin{solucion}{16}{B}
@@ -206,12 +214,13 @@ V_0 \cdot \frac{5}{4} = 45.000 \implies V_0 = 45.000 \cdot \frac{4}{5} = 9.000 \
 \textit{Trampa DEMRE:} restar el $25\,\%$ de $\$45.000$ da $\$33.750$ (A), olvidando que el $25\,\%$ se aplicó sobre $V_0$.
 \end{solucion}
 
-\begin{solucion}{19}{D}
-\metadatosol{Resolver Problemas}{Oficial DEMRE (PAES Invierno 2027)}
-Reemplazamos $C_i = 100.000$, $i = 20$ y $n = 5$ en la fórmula de interés simple:
+\begin{solucion}{19}{C}
+\metadatosol{Resolver Problemas}{Original isomórfico Paidago (MA1M OA 01)}
+Reemplazamos $C_i = 150.000$, $i = 8$ y $n = 5$ en la fórmula de interés simple:
 \[
-C_f = 100.000 \left(1 + \frac{20 \cdot 5}{100}\right) = 100.000\left(1 + \frac{100}{100}\right) = 100.000 \cdot 2 = \mathbf{\$200.000}.
+C_f = 150.000 \left(1 + \frac{8 \cdot 5}{100}\right) = 150.000\left(1 + \frac{40}{100}\right) = 150.000 \cdot 1{,}4 = \mathbf{\$210.000}.
 \]
+\textbf{Análisis de distractores:} A) $\$60.000$ entrega solo el interés ganado sin sumar el capital inicial; B) $\$162.000$ calcula solo un mes ($n = 1$); D) $\$810.000$ multiplica erróneamente por $5$ el monto del primer mes ($162.000 \cdot 5$).
 \end{solucion}
 
 \begin{solucion}{20}{C}
