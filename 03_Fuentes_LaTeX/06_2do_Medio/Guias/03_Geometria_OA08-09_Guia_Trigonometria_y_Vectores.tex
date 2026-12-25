@@ -1,0 +1,165 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{estilo_2do_medio}
+
+\setencabezado{Matemática 2° Medio \textbar\ Unidad 3}{Guía 03: Razones Trigonométricas y Vectores}
+
+\begin{document}
+
+\portada{GUÍA DE PRÁCTICA 2° MEDIO \textbar\ UNIDAD 3}{Razones Trigonométricas y Vectores en el Plano}{14 ejercicios originales (4 de desarrollo escrito y 10 de selección múltiple) \textbar\ MA2M OA 08 y OA 09}
+
+\begin{instrucciones}
+Resuelve sin calculadora dejando raíces exactas (salvo cuando se indique aproximar $\sqrt{3} \approx 1{,}73$). En la \textbf{Parte I (Desarrollo)} señala explícitamente qué cateto es opuesto, adyacente e hipotenusa respecto del ángulo elegido. En la \textbf{Parte II (Selección Múltiple)} elige una única alternativa (A, B, C o D). Todos los ítems son originales (cláusula legal DEMRE). \textbf{Nota:} MA2M OA 09 aparece como OA Complementario 2026 en textos escolares; MA2M OA 08 está plenamente activo en PAES M2.
+\end{instrucciones}
+
+\seccion{Parte I: Preguntas de Desarrollo Escrito}
+
+\pregunta{1}{MA2M OA 08 \textbar\ Representar \textbar\ Razones en triángulo rectángulo}
+Considera un triángulo rectángulo $ABC$, recto en $C$, con catetos $AC = 6\text{ cm}$ y $BC = 8\text{ cm}$. Sea $\alpha = \angle BAC$.
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Calcula la longitud de la hipotenusa $AB$.
+    \item Determina las fracciones irreductibles de $\sen\alpha$, $\cos\alpha$ y $\tan\alpha$.
+    \item Verifica numéricamente la identidad pitagórica $\sen^2\alpha + \cos^2\alpha = 1$.
+\end{enumerate}
+
+\pregunta{2}{MA2M OA 08 \textbar\ Resolver problemas \textbar\ Ángulo de elevación}
+Una persona parada en suelo horizontal a $18\text{ m}$ de la base de un árbol observa la punta de la copa con un ángulo de elevación de $30^\circ$ (despreciando la estatura del observador).
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+    \draw[thick, darkgray] (0,0) -- (4.8,0);
+    \draw[thick, verdeinst] (4.2,0) -- (4.2,2.42);
+    \draw[thin, verdeinst] (4.0,0) -- (4.0,0.2) -- (4.2,0.2);
+    \draw[very thick, alerta] (0,0) -- (4.2,2.42);
+    \draw[thick, azulinst] (0.9,0) arc (0:30:0.9);
+    \node[right=3pt, above=1pt, font=\scriptsize\bfseries, azulinst] at (0.92,0.12) {$30^\circ$};
+    \node[below=4pt, font=\footnotesize, darkgray] at (2.1,0) {$18\text{ m}$};
+    \node[right=4pt, font=\footnotesize\bfseries, verdeinst] at (4.2,1.21) {$h$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Identifica qué cateto representa la altura $h$, cuál los $18\text{ m}$ y qué razón trigonométrica conviene usar.
+    \item Calcula la altura exacta del árbol en metros (racionalizando si corresponde) y su aproximación usando $\sqrt{3} \approx 1{,}73$.
+\end{enumerate}
+
+\pregunta{3}{MA2M OA 09 \textbar\ Representar \textbar\ Operatoria y módulo de vectores}
+Dados los vectores $\vec{u} = (3, 4)$ y $\vec{v} = (-1, 2)$ en el plano cartesiano:
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Calcula los módulos $|\vec{u}|$ y $|\vec{v}|$.
+    \item Determina las componentes y el módulo del vector $\vec{w} = 2\vec{u} - \vec{v}$.
+    \item Comprueba numéricamente que $|\vec{u} + \vec{v}| < |\vec{u}| + |\vec{v}|$ y explica qué significa geométricamente.
+\end{enumerate}
+
+\pregunta{4}{MA2M OA 09 \textbar\ Modelar \textbar\ Descomposición y proyección vectorial}
+Un dron despega manteniendo una velocidad constante de magnitud $|\vec{v}| = 20\text{ m/s}$ en una trayectoria que forma un ángulo de $60^\circ$ sobre la horizontal.
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+    \draw[->, thick, darkgray] (-0.3,0) -- (3.8,0) node[right=2pt, font=\footnotesize] {$x$ (m/s)};
+    \draw[->, thick, darkgray] (0,-0.3) -- (0,3.2) node[above=2pt, font=\footnotesize] {$y$ (m/s)};
+    \draw[dashed, azulinst] (1.6,2.77) -- (1.6,0);
+    \draw[dashed, verdeinst] (1.6,2.77) -- (0,2.77);
+    \draw[ultra thick, alerta, ->] (0,0) -- (1.6,2.77) node[midway, above left=2pt, font=\footnotesize\bfseries, alerta] {$20$ m/s};
+    \draw[thick, naranjainst] (0.7,0) arc (0:60:0.7);
+    \node[above right=1pt, font=\scriptsize\bfseries, naranjainst] at (0.62,0.18) {$60^\circ$};
+    \node[below=3pt, font=\scriptsize, azulinst] at (1.6,0) {$v_x$};
+    \node[left=3pt, font=\scriptsize, verdeinst] at (0,2.77) {$v_y$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Calcula las componentes exactas $v_x$ y $v_y$.
+    \item Indica la proyección escalar de $\vec{v}$ sobre el eje horizontal e interprétala en contexto.
+    \item Verifica que $\sqrt{v_x^2 + v_y^2} = 20\text{ m/s}$.
+\end{enumerate}
+
+\newpage
+\seccion{Parte II: Preguntas de Selección Múltiple}
+
+\pregunta{5}{MA2M OA 08 \textbar\ Representar \textbar\ Coseno de un ángulo agudo}
+En un triángulo rectángulo cuyos catetos miden $5\text{ cm}$ y $12\text{ cm}$ (e hipotenusa $13\text{ cm}$), sea $\beta$ el ángulo agudo \textbf{opuesto} al cateto de $5\text{ cm}$. ¿Cuál es el valor de $\cos\beta$?
+\begin{opcionescols}[4]
+    \item $\dfrac{5}{13}$
+    \item $\dfrac{12}{13}$
+    \item $\dfrac{5}{12}$
+    \item $\dfrac{13}{12}$
+\end{opcionescols}
+
+\pregunta{6}{MA2M OA 08 \textbar\ Resolver problemas \textbar\ Ángulos notables}
+¿Cuál es el valor exacto de la expresión $\sen 30^\circ + \cos 60^\circ - \tan 45^\circ$?
+\begin{opcionescols}[4]
+    \item $0$
+    \item $1$
+    \item $\sqrt{3} - 1$
+    \item $\dfrac{1}{2}$
+\end{opcionescols}
+
+\pregunta{7}{MA2M OA 08 \textbar\ Resolver problemas \textbar\ Altura con escalera apoyada}
+Una escalera de $10\text{ m}$ de largo se apoya sobre una pared vertical formando un ángulo de $60^\circ$ con el suelo horizontal. ¿A qué altura de la pared se apoya el extremo superior de la escalera?
+\begin{opcionescols}[4]
+    \item $5\text{ m}$
+    \item $10\sqrt{3}\text{ m}$
+    \item $5\sqrt{3}\text{ m}$
+    \item $5\sqrt{2}\text{ m}$
+\end{opcionescols}
+
+\pregunta{8}{MA2M OA 08 \textbar\ Argumentar \textbar\ Identidad a partir del seno}
+Si $\alpha$ es un ángulo agudo tal que $\sen\alpha = \dfrac{3}{5}$, ¿cuál es el valor exacto de $\tan\alpha$?
+\begin{opcionescols}[4]
+    \item $\dfrac{4}{5}$
+    \item $\dfrac{4}{3}$
+    \item $\dfrac{3}{5}$
+    \item $\dfrac{3}{4}$
+\end{opcionescols}
+
+\pregunta{9}{MA2M OA 08 \textbar\ Resolver problemas \textbar\ Ángulo de depresión}
+Desde la azotea de un faro de $20\text{ m}$ de altura se observa una boya en el mar con un ángulo de \textbf{depresión} de $45^\circ$. Suponiendo que el nivel del mar es horizontal y la observación se hace desde el borde superior del faro, ¿a qué distancia horizontal de la base se encuentra la boya?
+\begin{opcionescols}[4]
+    \item $20\sqrt{2}\text{ m}$
+    \item $20\text{ m}$
+    \item $10\sqrt{2}\text{ m}$
+    \item $10\text{ m}$
+\end{opcionescols}
+
+\pregunta{10}{MA2M OA 09 \textbar\ Representar \textbar\ Componentes de un vector}
+Un vector $\vec{v}$ tiene módulo $12$ y forma un ángulo de $30^\circ$ sobre el eje horizontal positivo. ¿Cuáles son sus componentes $(v_x, v_y)$?
+\begin{opcionescols}[4]
+    \item $(6,\; 6\sqrt{3})$
+    \item $(6\sqrt{2},\; 6\sqrt{2})$
+    \item $(6\sqrt{3},\; 6)$
+    \item $(12\sqrt{3},\; 12)$
+\end{opcionescols}
+
+\pregunta{11}{MA2M OA 09 \textbar\ Resolver problemas \textbar\ Módulo de la suma vectorial}
+Si $\vec{a} = (4, -3)$ y $\vec{b} = (-2, 5)$, ¿cuál es el módulo $|\vec{a} + \vec{b}|$?
+\begin{opcionescols}[4]
+    \item $2\sqrt{2}$
+    \item $4$
+    \item $5 + \sqrt{29}$
+    \item $10$
+\end{opcionescols}
+
+\pregunta{12}{MA2M OA 09 \textbar\ Resolver problemas \textbar\ Proyección sobre un riel}
+Una cuerda tira de un carro con una fuerza de magnitud $10\text{ N}$ formando un ángulo de $60^\circ$ sobre un riel horizontal. ¿Cuál es la magnitud de la proyección ortogonal de esa fuerza sobre el riel?
+\begin{opcionescols}[4]
+    \item $5\sqrt{3}\text{ N}$
+    \item $5\sqrt{2}\text{ N}$
+    \item $20\text{ N}$
+    \item $5\text{ N}$
+\end{opcionescols}
+
+\pregunta{13}{MA2M OA 09 \textbar\ Representar \textbar\ Desplazamiento neto y dirección}
+Una excursionista camina $6\text{ km}$ hacia el Este y luego $8\text{ km}$ hacia el Norte. ¿Cuál es la magnitud de su vector desplazamiento neto y el valor de $\tan\theta$, donde $\theta$ es el ángulo respecto del Este?
+\begin{opciones}
+    \item $14\text{ km}$ y $\tan\theta = \dfrac{4}{3}$.
+    \item $10\text{ km}$ y $\tan\theta = \dfrac{3}{4}$.
+    \item $10\text{ km}$ y $\tan\theta = \dfrac{4}{3}$.
+    \item $14\text{ km}$ y $\tan\theta = \dfrac{3}{4}$.
+\end{opciones}
+
+\pregunta{14}{MA2M OA 09 \textbar\ Argumentar \textbar\ Vector con componente vertical nula}
+Sea $\vec{u} = (u_x, u_y)$ un vector no nulo en el plano tal que $u_y = 0$. ¿Cuál de las siguientes afirmaciones es \textbf{siempre verdadera}?
+\begin{opciones}
+    \item Su ángulo respecto del eje $+x$ es obligatoriamente $0^\circ$ y $u_x > 0$.
+    \item Su proyección horizontal tiene igual magnitud que $|\vec{u}|$ (dirección horizontal, sentido $+x$ o $-x$).
+    \item Su módulo vale $0$ porque una de sus componentes es nula.
+    \item El vector es perpendicular al eje horizontal.
+\end{opciones}
+
+\end{document}

@@ -1,0 +1,179 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{estilo_2do_medio}
+
+\setencabezado{Matemática 2° Medio \textbar\ Unidad 2}{Solucionario 02: Cuadrática, Inversa e Interés Compuesto}
+
+\begin{document}
+
+\portada{SOLUCIONARIO 2° MEDIO \textbar\ UNIDAD 2}{Función y Ecuación Cuadrática, Inversa e Interés Compuesto}{Claves 1:1, desarrollo paso a paso y análisis del error frecuente en cada distractor (Preguntas 1 a 14)}
+
+\begin{center}
+\textbf{\color{azulinst}TABLA RESUMEN DE CLAVES}\\[4pt]
+\small
+\begin{tabular}{cccccccccc}
+\toprule
+\multicolumn{10}{c}{\textbf{Parte II: Selección Múltiple (Preguntas 5 a 14)}} \\
+\midrule
+\textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{10} & \textbf{11} & \textbf{12} & \textbf{13} & \textbf{14} \\
+\color{azulinst}\textbf{B} & \color{azulinst}\textbf{A} & \color{azulinst}\textbf{B} & \color{azulinst}\textbf{C} & \color{azulinst}\textbf{D} & \color{azulinst}\textbf{A} & \color{azulinst}\textbf{D} & \color{azulinst}\textbf{B} & \color{azulinst}\textbf{C} & \color{azulinst}\textbf{A} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\seccion{Parte I: Desarrollo Escrito Paso a Paso (Ejercicios 1 a 4)}
+
+\begin{solucion}{1}{a) $2\text{ m}$; \; b) $t = 2\text{ s}$ y $22\text{ m}$; \; c) $t = 4\text{ s}$}
+\metadatosol{Modelar}{MA2M OA 03}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Evaluamos en $t = 0$: $h(0) = -5(0)^2 + 20(0) + 2 = \mathbf{2\text{ m}}$. Es la altura inicial de la plataforma desde donde se lanza la pelota.
+    \item Como $a = -5 < 0$, el vértice entrega el máximo:
+    \[
+        t_v = -\frac{b}{2a} = -\frac{20}{2(-5)} = \frac{-20}{-10} = \mathbf{2\text{ s}}.
+    \]
+    Evaluamos en $t = 2$: $h(2) = -5(4) + 20(2) + 2 = -20 + 40 + 2 = \mathbf{22\text{ m}}$.
+    \item Igualamos $h(t) = 2$: $-5t^2 + 20t + 2 = 2 \implies -5t^2 + 20t = 0 \implies -5t(t - 4) = 0$. Sus soluciones son $t = 0$ (lanzamiento) y $\mathbf{t = 4\text{ s}}$ (regreso a los $2\text{ m}$, simétrico respecto de $t_v = 2$).
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{2}{Ancho $= 5\text{ m}$; Largo $= 12\text{ m}$; Perímetro $= 34\text{ m}$}
+\metadatosol{Resolver problemas}{MA2M OA 04}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Si el ancho es $x$, el largo es $x + 7$. Como área $=$ ancho $\times$ largo:
+    \[
+        x(x + 7) = 60 \implies \mathbf{x^2 + 7x - 60 = 0}.
+    \]
+    \item Buscamos dos números que multiplicados den $-60$ y sumados den $+7$: son $+12$ y $-5$.
+    \[
+        (x + 12)(x - 5) = 0 \implies x_1 = -12 \quad \text{o} \quad x_2 = 5.
+    \]
+    \textbf{Descarte:} una medida física de longitud no puede ser negativa, así que descartamos $x = -12$ y nos quedamos con $x = 5\text{ m}$.
+    \item Ancho $= \mathbf{5\text{ m}}$, largo $= 5 + 7 = \mathbf{12\text{ m}}$ (comprobación: $5 \cdot 12 = 60\text{ m}^2$). Perímetro: $2(5 + 12) = \mathbf{34\text{ m}}$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{3}{a) $f^{-1}(x) = \frac{x+6}{2}$; \; b) $g^{-1}(x) = \sqrt{x-3}$, dom $[3,+\infty)$}
+\metadatosol{Representar}{MA2M OA 05}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Despejamos $x$ desde $y = 2x - 6$: $y + 6 = 2x \implies x = \dfrac{y + 6}{2}$. Cambiando variables: $\mathbf{f^{-1}(x) = \dfrac{x + 6}{2}}$.\\
+    Comprobación: $f\bigl(f^{-1}(x)\bigr) = 2\left(\dfrac{x + 6}{2}\right) - 6 = (x + 6) - 6 = x$. $\checkmark$
+    \item Desde $y = x^2 + 3$ con $x \ge 0$: $y - 3 = x^2 \implies x = +\sqrt{y - 3}$ (tomamos raíz positiva porque $x \ge 0$). Así, $\mathbf{g^{-1}(x) = \sqrt{x - 3}}$, cuyo dominio es el recorrido de $g$: $\mathbf{[3, +\infty)}$.
+    \item Sin restringir el dominio, $g$ no es inyectiva (por ejemplo, $g(-2) = g(2) = 7$), de modo que el valor $7$ tendría dos preimágenes posibles y la relación inversa dejaría de ser una función.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{4}{a) $\$220.000, \$242.000, \$266.200$; \; b) Diferencia $\$6.200$; \; c) Lo mismo}
+\metadatosol{Modelar}{MA2M OA 06}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Con $i = 0{,}10$, la regla recursiva es $\mathbf{C_{n+1} = 1{,}1 \cdot C_n}$:
+    \[
+        C_1 = 200.000 \cdot 1{,}1 = \mathbf{\$220.000}, \quad C_2 = 220.000 \cdot 1{,}1 = \mathbf{\$242.000}, \quad C_3 = 242.000 \cdot 1{,}1 = \mathbf{\$266.200}.
+    \]
+    \item Con interés simple al $10\,\%$ anual, gana $\$20.000$ fijos cada año: $200.000 + 3(20.000) = \$260.000$. La diferencia a favor del interés compuesto es $266.200 - 260.000 = \mathbf{\$6.200}$ (son los intereses ganados sobre intereses previos).
+    \item \textbf{Tarda exactamente lo mismo.} Al plantear $2C_0 = C_0(1{,}1)^n$, el capital inicial $C_0 > 0$ se simplifica en ambos lados y queda $2 = (1{,}1)^n$, ecuación que solo depende de la tasa y no de cuánto depositó cada persona.
+\end{enumerate}
+\end{solucion}
+
+\seccion{Parte II: Desarrollo y Diagnóstico de Distractores (Preguntas 5 a 14)}
+
+\begin{solucion}{5}{B}
+\metadatosol{Representar}{MA2M OA 03}
+Aquí $a = 1$, $b = -6$ y $c = 5$. Calculamos primero el eje de simetría y luego evaluamos en la función:
+\[
+    x_v = -\frac{-6}{2(1)} = 3, \qquad f(3) = 3^2 - 6(3) + 5 = 9 - 18 + 5 = -4.
+\]
+El vértice es $\mathbf{(3, -4)}$.\\
+\textbf{Errores frecuentes en distractores:} A $(-3, 32)$ omite el signo menos de la fórmula ($x_v = b/(2a)$); C $(3, 4)$ falla el signo del valor $f(3)$; D $(6, 5)$ olvida dividir por $2$ en el denominador.
+\end{solucion}
+
+\begin{solucion}{6}{A}
+\metadatosol{Modelar}{MA2M OA 03}
+Con $a = -2$, $b = 32$ y $c = -80$, el precio que maximiza la ganancia es:
+\[
+    p_v = -\frac{32}{2(-2)} = \frac{-32}{-4} = \mathbf{8\text{ mil pesos}}.
+\]
+Evaluamos la ganancia en $p = 8$:
+\[
+    G(8) = -2(8)^2 + 32(8) - 80 = -128 + 256 - 80 = \mathbf{48\text{ mil pesos}}.
+\]
+\textbf{Errores frecuentes en distractores:} B olvida dividir por $2$ en $-b/(2a)$; C suma $+80$ en vez de restar $-80$; D divide por $4a$ en lugar de $2a$.
+\end{solucion}
+
+\begin{solucion}{7}{B}
+\metadatosol{Resolver problemas}{MA2M OA 04}
+Factorizamos (o aplicamos fórmula general):
+\[
+    2x^2 - 5x - 3 = (2x + 1)(x - 3) = 0 \implies x_1 = -\frac{1}{2}, \quad x_2 = 3.
+\]
+(Comprobación con $\Delta$: $\Delta = (-5)^2 - 4(2)(-3) = 25 + 24 = 49$, luego $x = \frac{5 \pm 7}{4} \in \left\{3, -\frac{1}{2}\right\}$.)\\
+\textbf{Errores frecuentes en distractores:} A invierte los signos al despejar los factores; C olvida dividir el factor $(2x+1)$ por $2$; D divide también el $3$ por $2$.
+\end{solucion}
+
+\begin{solucion}{8}{C}
+\metadatosol{Argumentar}{MA2M OA 04}
+Para que exista una única solución real, el discriminante debe valer $0$:
+\[
+    \Delta = k^2 - 4(1)(9) = k^2 - 36 = 0 \implies k = 6 \quad \text{o} \quad k = -6.
+\]
+Comprobamos el signo de la raíz doble: si $k = 6$, $(x + 3)^2 = 0 \implies x = -3$ (negativa); si $k = -6$, $(x - 3)^2 = 0 \implies x = +3$ (positiva). Por tanto, $\mathbf{k = -6}$.\\
+\textbf{Errores frecuentes en distractores:} A ($k=6$) entrega raíz negativa; B ($k=9$) confunde $k$ con $c$; D ($k=-36$) omite extraer la raíz cuadrada.
+\end{solucion}
+
+\begin{solucion}{9}{D}
+\metadatosol{Resolver problemas}{MA2M OA 04}
+Factorizamos $x^2 - 8x + 12 = (x - 2)(x - 6) = 0$, así que $x_1 = 2$ y $x_2 = 6$. Luego:
+\[
+    x_1^2 + x_2^2 = 2^2 + 6^2 = 4 + 36 = \mathbf{40}.
+\]
+(También por identidades: $x_1^2 + x_2^2 = (x_1 + x_2)^2 - 2x_1 x_2 = 8^2 - 2(12) = 64 - 24 = 40$.)\\
+\textbf{Errores frecuentes en distractores:} A ($64$) omite el término central del cuadrado de binomio ($(x_1+x_2)^2 = x_1^2 + x_2^2$); B ($52$) resta $x_1 x_2$ una sola vez; C ($16$) calcula $(x_2 - x_1)^2$.
+\end{solucion}
+
+\begin{solucion}{10}{A}
+\metadatosol{Representar}{MA2M OA 05}
+Escribimos $y = \dfrac{3x + 5}{2}$ y despejamos $x$ paso a paso:
+\[
+    2y = 3x + 5 \implies 2y - 5 = 3x \implies x = \frac{2y - 5}{3}.
+\]
+Intercambiando variables obtenemos $\mathbf{f^{-1}(x) = \dfrac{2x - 5}{3}}$.\\
+\textbf{Errores frecuentes en distractores:} B no cambia el signo al pasar $+5$ al otro lado; C confunde función inversa con recíproco $1/f(x)$; D solo cambia el signo de $+5$ sin invertir las operaciones de multiplicar por $3$ y dividir por $2$.
+\end{solucion}
+
+\begin{solucion}{11}{D}
+\metadatosol{Argumentar}{MA2M OA 05}
+Como el dominio restringido es $x \ge 2$, entonces $(x - 2) \ge 0$ y el mínimo valor de $h$ es $h(2) = 1$, luego el recorrido de $h$ es $[1, +\infty)$. Despejamos $x$:
+\[
+    y = (x - 2)^2 + 1 \implies y - 1 = (x - 2)^2 \implies x - 2 = +\sqrt{y - 1} \implies x = \sqrt{y - 1} + 2.
+\]
+El dominio de $h^{-1}$ es el recorrido de $h$, es decir, $\mathbf{[1, +\infty)}$.\\
+\textbf{Errores frecuentes en distractores:} A invierte el signo dentro de la raíz; B resta $2$ en vez de sumar $2$ al despejar; C confunde el dominio de $h$ ($[2,\infty)$) con el dominio de $h^{-1}$ ($[1,\infty)$).
+\end{solucion}
+
+\begin{solucion}{12}{B}
+\metadatosol{Resolver problemas}{MA2M OA 06}
+Aplicamos interés compuesto con $C_0 = 100.000$, $i = 0{,}10$ y $n = 2$:
+\[
+    C_2 = 100.000 \cdot (1 + 0{,}10)^2 = 100.000 \cdot 1{,}21 = \mathbf{\$121.000}.
+\]
+\textbf{Errores frecuentes en distractores:} A ($\$120.000$) calcula interés simple; C ($\$110.000$) aplica solo un año; D ($\$133.100$) capitaliza tres años en lugar de dos.
+\end{solucion}
+
+\begin{solucion}{13}{C}
+\metadatosol{Modelar}{MA2M OA 06}
+Aumentar un $20\,\%$ significa conservar el $100\,\%$ y sumar $20\,\%$, es decir, multiplicar por $1 + 0{,}20 = 1{,}2$ cada año. Tras $n$ años:
+\[
+    \mathbf{P_n = 500 \cdot (1{,}2)^n}.
+\]
+\textbf{Errores frecuentes en distractores:} A usa la tasa $0{,}2$ en lugar del factor de crecimiento $1{,}2$ (haría decrecer los arbustos); B modela interés simple lineal; D confunde $20\,\%$ con $2\,\%$ ($0{,}02$).
+\end{solucion}
+
+\begin{solucion}{14}{A}
+\metadatosol{Argumentar}{MA2M OA 06}
+Para duplicar cualquier capital $C_0 > 0$ al $8\,\%$ compuesto anual, resolvemos:
+\[
+    2C_0 = C_0 \cdot (1{,}08)^t \implies 2 = (1{,}08)^t.
+\]
+El capital inicial $C_0$ se cancela algebraicamente, por lo que \textbf{ambos tardan exactamente el mismo tiempo}. (Conexión directa con Suficiencia de Datos en PAES M2.)\\
+\textbf{Errores frecuentes en distractores:} B asume proporcionalidad directa en el tiempo según el capital; C compara pesos ganados en el año $1$ en vez de tasa porcentual; D no percibe que $C_0$ se simplifica.
+\end{solucion}
+
+\end{document}

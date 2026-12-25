@@ -1,0 +1,169 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{estilo_2do_medio}
+
+\setencabezado{Matemática 2° Medio \textbar\ Unidad 3}{Solucionario 03: Razones Trigonométricas y Vectores}
+
+\begin{document}
+
+\portada{SOLUCIONARIO 2° MEDIO \textbar\ UNIDAD 3}{Razones Trigonométricas y Vectores en el Plano}{Claves 1:1, desarrollo paso a paso y análisis del error frecuente en cada distractor (Preguntas 1 a 14)}
+
+\begin{center}
+\textbf{\color{azulinst}TABLA RESUMEN DE CLAVES}\\[4pt]
+\small
+\begin{tabular}{cccccccccc}
+\toprule
+\multicolumn{10}{c}{\textbf{Parte II: Selección Múltiple (Preguntas 5 a 14)}} \\
+\midrule
+\textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{10} & \textbf{11} & \textbf{12} & \textbf{13} & \textbf{14} \\
+\color{azulinst}\textbf{B} & \color{azulinst}\textbf{A} & \color{azulinst}\textbf{C} & \color{azulinst}\textbf{D} & \color{azulinst}\textbf{B} & \color{azulinst}\textbf{C} & \color{azulinst}\textbf{A} & \color{azulinst}\textbf{D} & \color{azulinst}\textbf{C} & \color{azulinst}\textbf{B} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\seccion{Parte I: Desarrollo Escrito Paso a Paso (Ejercicios 1 a 4)}
+
+\begin{solucion}{1}{a) $10\text{ cm}$; \; b) $\frac{4}{5}, \frac{3}{5}, \frac{4}{3}$; \; c) $\frac{16}{25}+\frac{9}{25}=1$}
+\metadatosol{Representar}{MA2M OA 08}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Por teorema de Pitágoras: $AB = \sqrt{6^2 + 8^2} = \sqrt{36 + 64} = \sqrt{100} = \mathbf{10\text{ cm}}$.
+    \item Para $\alpha = \angle BAC$: el cateto opuesto es $BC = 8\text{ cm}$, el adyacente es $AC = 6\text{ cm}$ y la hipotenusa es $AB = 10\text{ cm}$.
+    \[
+        \sen\alpha = \frac{8}{10} = \mathbf{\frac{4}{5}}, \qquad
+        \cos\alpha = \frac{6}{10} = \mathbf{\frac{3}{5}}, \qquad
+        \tan\alpha = \frac{8}{6} = \mathbf{\frac{4}{3}}.
+    \]
+    \item Verificamos la identidad pitagórica:
+    \[
+        \sen^2\alpha + \cos^2\alpha = \left(\frac{4}{5}\right)^2 + \left(\frac{3}{5}\right)^2 = \frac{16}{25} + \frac{9}{25} = \frac{25}{25} = \mathbf{1}. \quad \checkmark
+    \]
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{2}{a) Tangente; \; b) $6\sqrt{3}\text{ m} \approx 10{,}38\text{ m}$}
+\metadatosol{Resolver problemas}{MA2M OA 08}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Respecto del ángulo de $30^\circ$, la altura $h$ es el \textbf{cateto opuesto} ($CO$) y la distancia horizontal $18\text{ m}$ es el \textbf{cateto adyacente} ($CA$). Como no tenemos la hipotenusa, conviene usar la \textbf{tangente} ($\tan 30^\circ = CO/CA$).
+    \item Planteamos y despejamos $h$:
+    \[
+        \tan 30^\circ = \frac{h}{18} \implies \frac{\sqrt{3}}{3} = \frac{h}{18} \implies h = \frac{18\sqrt{3}}{3} = \mathbf{6\sqrt{3}\text{ m}}.
+    \]
+    Aproximando con $\sqrt{3} \approx 1{,}73$: $h \approx 6 \cdot 1{,}73 = \mathbf{10{,}38\text{ m}}$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{3}{a) $5$ y $\sqrt{5}$; \; b) $(7, 6)$ y $\sqrt{85}$; \; c) $\sqrt{40} < 5 + \sqrt{5}$}
+\metadatosol{Representar}{MA2M OA 09}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item $|\vec{u}| = \sqrt{3^2 + 4^2} = \sqrt{25} = \mathbf{5}$ \quad y \quad $|\vec{v}| = \sqrt{(-1)^2 + 2^2} = \sqrt{1 + 4} = \mathbf{\sqrt{5}}$.
+    \item Multiplicamos primero por $2$ y luego restamos componente a componente:
+    \[
+        \vec{w} = 2(3, 4) - (-1, 2) = (6, 8) - (-1, 2) = \mathbf{(7, 6)}.
+    \]
+    Su módulo es $|\vec{w}| = \sqrt{7^2 + 6^2} = \sqrt{49 + 36} = \mathbf{\sqrt{85}}$.
+    \item $\vec{u} + \vec{v} = (3 - 1,\; 4 + 2) = (2, 6)$, cuyo módulo es $\sqrt{4 + 36} = \sqrt{40} \approx 6{,}32$. En cambio, $|\vec{u}| + |\vec{v}| = 5 + \sqrt{5} \approx 7{,}24$. Como $\sqrt{40} < 5 + \sqrt{5}$, se cumple la desigualdad triangular: el camino recto ($\vec{u}+\vec{v}$) es más corto que dar el rodeo siguiendo las dos flechas por separado.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{4}{a) $v_x = 10\text{ m/s}$, $v_y = 10\sqrt{3}\text{ m/s}$; \; b) $10\text{ m/s}$; \; c) $20\text{ m/s}$}
+\metadatosol{Modelar}{MA2M OA 09}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Usando ángulos notables ($\cos 60^\circ = \frac{1}{2}$ y $\sen 60^\circ = \frac{\sqrt{3}}{2}$):
+    \[
+        v_x = 20 \cdot \frac{1}{2} = \mathbf{10\text{ m/s}}, \qquad v_y = 20 \cdot \frac{\sqrt{3}}{2} = \mathbf{10\sqrt{3}\text{ m/s}}.
+    \]
+    \item La proyección escalar sobre el eje horizontal es $v_x = \mathbf{10\text{ m/s}}$. Significa que por cada segundo que vuela el dron, su sombra sobre el suelo avanza $10\text{ m}$ en dirección horizontal.
+    \item Comprobación pitagórica: $\sqrt{10^2 + (10\sqrt{3})^2} = \sqrt{100 + 100\cdot 3} = \sqrt{400} = \mathbf{20\text{ m/s}}$. $\checkmark$
+\end{enumerate}
+\end{solucion}
+
+\seccion{Parte II: Desarrollo y Diagnóstico de Distractores (Preguntas 5 a 14)}
+
+\begin{solucion}{5}{B}
+\metadatosol{Representar}{MA2M OA 08}
+Como $\beta$ es opuesto al cateto de $5\text{ cm}$, el cateto \textbf{adyacente} mide $12\text{ cm}$ y la hipotenusa $13\text{ cm}$:
+\[
+    \cos\beta = \frac{CA}{H} = \mathbf{\frac{12}{13}}.
+\]
+\textbf{Errores frecuentes en distractores:} A ($\frac{5}{13}$) calcula $\sen\beta$; C ($\frac{5}{12}$) calcula $\tan\beta$; D ($\frac{13}{12}$) invierte la fracción ($H/CA$).
+\end{solucion}
+
+\begin{solucion}{6}{A}
+\metadatosol{Resolver problemas}{MA2M OA 08}
+Sustituimos los valores notables exactos:
+\[
+    \sen 30^\circ + \cos 60^\circ - \tan 45^\circ = \frac{1}{2} + \frac{1}{2} - 1 = 1 - 1 = \mathbf{0}.
+\]
+\textbf{Errores frecuentes en distractores:} B ($1$) ignora $\tan 45^\circ = 1$; C ($\sqrt{3}-1$) usa $\frac{\sqrt{3}}{2}$ en lugar de $\frac{1}{2}$; D ($\frac{1}{2}$) omite uno de los términos de valor $\frac{1}{2}$.
+\end{solucion}
+
+\begin{solucion}{7}{C}
+\metadatosol{Resolver problemas}{MA2M OA 08}
+La escalera ($10\text{ m}$) es la \textbf{hipotenusa} y la altura en la pared ($h$) es el \textbf{cateto opuesto} al ángulo de $60^\circ$:
+\[
+    \sen 60^\circ = \frac{h}{10} \implies h = 10 \cdot \frac{\sqrt{3}}{2} = \mathbf{5\sqrt{3}\text{ m}}.
+\]
+\textbf{Errores frecuentes en distractores:} A ($5\text{ m}$) usa $\cos 60^\circ$ (distancia horizontal desde la base); B ($10\sqrt{3}\text{ m}$) usa $\tan 60^\circ$; D ($5\sqrt{2}\text{ m}$) confunde $60^\circ$ con $45^\circ$.
+\end{solucion}
+
+\begin{solucion}{8}{D}
+\metadatosol{Argumentar}{MA2M OA 08}
+Si $\sen\alpha = \dfrac{3}{5}$, podemos representar $CO = 3k$ y $H = 5k$ (con $k > 0$). Por Pitágoras, el cateto adyacente es $CA = \sqrt{25k^2 - 9k^2} = 4k$. Luego:
+\[
+    \tan\alpha = \frac{CO}{CA} = \frac{3k}{4k} = \mathbf{\frac{3}{4}}.
+\]
+\textbf{Errores frecuentes en distractores:} A ($\frac{4}{5}$) entrega $\cos\alpha$; B ($\frac{4}{3}$) invierte la tangente ($CA/CO$); C ($\frac{3}{5}$) confunde seno con tangente.
+\end{solucion}
+
+\begin{solucion}{9}{B}
+\metadatosol{Resolver problemas}{MA2M OA 08}
+El ángulo de depresión de $45^\circ$ (entre la horizontal de la azotea y la visual) es alterno interno con el ángulo de elevación desde la boya, que también mide $45^\circ$. Así:
+\[
+    \tan 45^\circ = \frac{20}{d} \implies 1 = \frac{20}{d} \implies \mathbf{d = 20\text{ m}}.
+\]
+\textbf{Errores frecuentes en distractores:} A ($20\sqrt{2}$) entrega la distancia diagonal (hipotenusa); C ($10\sqrt{2}$) divide por $\sqrt{2}$ en vez de usar $\tan 45^\circ = 1$; D ($10$) asume erróneamente que $45^\circ$ reduce la distancia a la mitad.
+\end{solucion}
+
+\begin{solucion}{10}{C}
+\metadatosol{Representar}{MA2M OA 09}
+Aplicamos las fórmulas de descomposición con $|\vec{v}| = 12$ y $\theta = 30^\circ$:
+\[
+    v_x = 12\cos 30^\circ = 12\cdot\frac{\sqrt{3}}{2} = \mathbf{6\sqrt{3}}, \qquad
+    v_y = 12\sen 30^\circ = 12\cdot\frac{1}{2} = \mathbf{6}.
+\]
+\textbf{Errores frecuentes en distractores:} A intercambia seno y coseno; B usa las razones de $45^\circ$; D olvida el denominador $2$ en ambos valores notables.
+\end{solucion}
+
+\begin{solucion}{11}{A}
+\metadatosol{Resolver problemas}{MA2M OA 09}
+Primero sumamos las componentes: $\vec{a} + \vec{b} = (4 + (-2),\; -3 + 5) = (2, 2)$. Recién ahora calculamos el módulo:
+\[
+    |\vec{a} + \vec{b}| = \sqrt{2^2 + 2^2} = \sqrt{8} = \mathbf{2\sqrt{2}}.
+\]
+\textbf{Errores frecuentes en distractores:} B ($4$) suma $|2|+|2|$ en vez de aplicar Pitágoras; C ($5+\sqrt{29}$) suma los módulos por separado; D ($10$) calcula el módulo de la resta $\vec{a} - \vec{b} = (6, -8)$.
+\end{solucion}
+
+\begin{solucion}{12}{D}
+\metadatosol{Resolver problemas}{MA2M OA 09}
+La proyección ortogonal de $\vec{F}$ sobre el riel horizontal corresponde a la componente adyacente:
+\[
+    F_x = |\vec{F}|\cos 60^\circ = 10 \cdot \frac{1}{2} = \mathbf{5\text{ N}}.
+\]
+\textbf{Errores frecuentes en distractores:} A ($5\sqrt{3}$) proyecta sobre la vertical (seno); B ($5\sqrt{2}$) usa $45^\circ$; C ($20$) divide por $\frac{1}{2}$ en vez de multiplicar.
+\end{solucion}
+
+\begin{solucion}{13}{C}
+\metadatosol{Representar}{MA2M OA 09}
+El vector desplazamiento es $\vec{d} = (6, 8)$ (en km). Su módulo es $|\vec{d}| = \sqrt{6^2 + 8^2} = \sqrt{100} = \mathbf{10\text{ km}}$, y la tangente del ángulo respecto del eje Este ($x$) es:
+\[
+    \tan\theta = \frac{d_y}{d_x} = \frac{8}{6} = \mathbf{\frac{4}{3}}.
+\]
+\textbf{Errores frecuentes en distractores:} A y D confunden distancia total recorrida ($6+8=14$) con módulo del desplazamiento; B y D invierten $\tan\theta$ como $d_x/d_y$.
+\end{solucion}
+
+\begin{solucion}{14}{B}
+\metadatosol{Argumentar}{MA2M OA 09}
+Si $u_y = 0$ y $\vec{u} \neq (0,0)$, entonces $u_x \neq 0$ y $|\vec{u}| = \sqrt{u_x^2 + 0^2} = |u_x|$. El vector descansa sobre la recta horizontal, pudiendo apuntar hacia $+x$ ($\theta = 0^\circ$) o hacia $-x$ ($\theta = 180^\circ$). Por tanto, \textbf{B} es siempre verdadera.\\
+\textbf{Errores frecuentes en distractores:} A ignora el sentido negativo ($u_x < 0$, $\theta = 180^\circ$); C supone que tener una componente nula anula el módulo; D confunde $u_y = 0$ (horizontal) con $u_x = 0$ (vertical).
+\end{solucion}
+
+\end{document}

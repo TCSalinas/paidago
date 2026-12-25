@@ -1,0 +1,161 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{estilo_2do_medio}
+
+\setencabezado{Matemática 2° Medio \textbar\ Unidad 2}{Guía 02: Cuadrática, Inversa e Interés Compuesto}
+
+\begin{document}
+
+\portada{GUÍA DE PRÁCTICA 2° MEDIO \textbar\ UNIDAD 2}{Función y Ecuación Cuadrática, Inversa e Interés Compuesto}{14 ejercicios originales (4 de desarrollo escrito y 10 de selección múltiple) \textbar\ MA2M OA 03, OA 04, OA 05 y OA 06}
+
+\begin{instrucciones}
+Resuelve sin calculadora. En la \textbf{Parte I (Desarrollo)} justifica cada paso algebraico y descarta soluciones sin sentido físico o geométrico cuando corresponda. En la \textbf{Parte II (Selección Múltiple)} marca una única alternativa correcta (A, B, C o D). Todos los ítems son originales (cláusula legal DEMRE). \textbf{Nota:} MA2M OA 04 y OA 06 aparecen como OA Complementarios 2026 en textos escolares, pero siguen plenamente activos en PAES.
+\end{instrucciones}
+
+\seccion{Parte I: Preguntas de Desarrollo Escrito}
+
+\pregunta{1}{MA2M OA 03 \textbar\ Modelar \textbar\ Trayectoria parabólica}
+Desde una plataforma a $2\text{ m}$ de altura se lanza una pelota verticalmente hacia arriba. Su altura (en metros) tras $t$ segundos está dada por $h(t) = -5t^2 + 20t + 2$.
+\begin{center}
+\begin{tikzpicture}
+    \begin{axis}[
+        width=8.2cm, height=4.4cm,
+        axis lines=left,
+        xmin=0, xmax=4.5,
+        ymin=0, ymax=26,
+        xtick={0,1,2,3,4},
+        ytick={2,10,22},
+        grid=both,
+        xlabel={Tiempo $t$ (s)},
+        ylabel={Altura $h(t)$ (m)}
+    ]
+        \addplot[domain=0:4.09, very thick, azulinst] {-5*x^2 + 20*x + 2};
+        \fill[alerta] (axis cs:2,22) circle (2.6pt);
+        \fill[verdeinst] (axis cs:0,2) circle (2.4pt);
+        \node[above=3pt, font=\scriptsize\bfseries, alerta] at (axis cs:2,22) {Máximo};
+    \end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Verifica e interpreta el valor de $h(0)$.
+    \item Calcula el tiempo en que alcanza la altura máxima y cuál es esa altura máxima.
+    \item Determina en qué otro instante vuelve a pasar exactamente a $2\text{ m}$ de altura.
+\end{enumerate}
+
+\pregunta{2}{MA2M OA 04 \textbar\ Resolver problemas \textbar\ Ecuación cuadrática en geometría}
+Se construirá una terraza rectangular de $60\text{ m}^2$ de superficie. Si el largo debe medir exactamente $7\text{ m}$ más que el ancho:
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Plantea la ecuación cuadrática llamando $x$ al ancho (en metros).
+    \item Resuélvela factorizando y explica claramente por qué se descarta una de las soluciones.
+    \item Indica las dimensiones finales y el perímetro de la terraza.
+\end{enumerate}
+
+\pregunta{3}{MA2M OA 05 \textbar\ Representar \textbar\ Función inversa lineal y cuadrática}
+Considera las funciones $f(x) = 2x - 6$ (definida de $\R$ en $\R$) y $g(x) = x^2 + 3$ (definida con dominio $[0, +\infty)$ y recorrido $[3, +\infty)$).
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Encuentra la fórmula de $f^{-1}(x)$ y comprueba algebraicamente que $f\bigl(f^{-1}(x)\bigr) = x$.
+    \item Encuentra la fórmula de $g^{-1}(x)$ e indica su dominio.
+    \item Explica en una o dos frases por qué hubo que restringir el dominio de $g$ a $x \ge 0$ para que existiera $g^{-1}$.
+\end{enumerate}
+
+\pregunta{4}{MA2M OA 06 \textbar\ Modelar \textbar\ Interés compuesto recursivo vs simple}
+Sofía ahorra $C_0 = \$200.000$ en un depósito que rinde $10\,\%$ de interés compuesto anual.
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Escribe la relación recursiva para pasar de $C_n$ a $C_{n+1}$ y calcula el capital al final del año $1$, año $2$ y año $3$.
+    \item Compara con lo que habría acumulado con interés \textbf{simple} al $10\,\%$ anual en $3$ años e indica la diferencia exacta en pesos.
+    \item Si su hermano deposita $\$1.000.000$ a la misma tasa compuesta del $10\,\%$ anual, ¿tarda más, menos o lo mismo que Sofía en duplicar su dinero? Justifica algebraicamente.
+\end{enumerate}
+
+\newpage
+\seccion{Parte II: Preguntas de Selección Múltiple}
+
+\pregunta{5}{MA2M OA 03 \textbar\ Representar \textbar\ Vértice de la parábola}
+¿Cuáles son las coordenadas del vértice de la función cuadrática $f(x) = x^2 - 6x + 5$?
+\begin{opcionescols}[4]
+    \item $(-3, 32)$
+    \item $(3, -4)$
+    \item $(3, 4)$
+    \item $(6, 5)$
+\end{opcionescols}
+
+\pregunta{6}{MA2M OA 03 \textbar\ Modelar \textbar\ Ganancia máxima}
+La ganancia diaria $G(p)$ (en miles de pesos) de un taller de polerones según el precio de venta $p$ (en miles de pesos) se modela por $G(p) = -2p^2 + 32p - 80$. ¿Qué precio maximiza la ganancia y cuál es dicha ganancia máxima?
+\begin{opciones}
+    \item Precio $p = 8$ mil pesos y ganancia máxima de $48$ mil pesos.
+    \item Precio $p = 16$ mil pesos y ganancia máxima de $-80$ mil pesos.
+    \item Precio $p = 8$ mil pesos y ganancia máxima de $208$ mil pesos.
+    \item Precio $p = 4$ mil pesos y ganancia máxima de $16$ mil pesos.
+\end{opciones}
+
+\pregunta{7}{MA2M OA 04 \textbar\ Resolver problemas \textbar\ Factorización cuadrática}
+¿Cuál es el conjunto de soluciones reales de la ecuación $2x^2 - 5x - 3 = 0$?
+\begin{opcionescols}[4]
+    \item $\left\{\dfrac{1}{2},\; -3\right\}$
+    \item $\left\{-\dfrac{1}{2},\; 3\right\}$
+    \item $\{-1,\; 3\}$
+    \item $\left\{-\dfrac{1}{2},\; \dfrac{3}{2}\right\}$
+\end{opcionescols}
+
+\pregunta{8}{MA2M OA 04 \textbar\ Argumentar \textbar\ Discriminante y signo de la raíz}
+¿Para qué valor real de $k$ la ecuación $x^2 + kx + 9 = 0$ tiene una \textbf{única solución real positiva}?
+\begin{opcionescols}[4]
+    \item $k = 6$
+    \item $k = 9$
+    \item $k = -6$
+    \item $k = -36$
+\end{opcionescols}
+
+\pregunta{9}{MA2M OA 04 \textbar\ Resolver problemas \textbar\ Suma de cuadrados de raíces}
+Si $x_1$ y $x_2$ son las dos soluciones de $x^2 - 8x + 12 = 0$, ¿cuál es el valor de $x_1^2 + x_2^2$?
+\begin{opcionescols}[4]
+    \item $64$
+    \item $52$
+    \item $16$
+    \item $40$
+\end{opcionescols}
+
+\pregunta{10}{MA2M OA 05 \textbar\ Representar \textbar\ Inversa de una función afín}
+Sea $f(x) = \dfrac{3x + 5}{2}$ con dominio y recorrido $\R$. ¿Cuál es su función inversa $f^{-1}(x)$?
+\begin{opcionescols}[4]
+    \item $\dfrac{2x - 5}{3}$
+    \item $\dfrac{2x + 5}{3}$
+    \item $\dfrac{2}{3x + 5}$
+    \item $\dfrac{3x - 5}{2}$
+\end{opcionescols}
+
+\pregunta{11}{MA2M OA 05 \textbar\ Argumentar \textbar\ Inversa cuadrática con dominio restringido}
+Si $h(x) = (x - 2)^2 + 1$ se restringe al dominio $[2, +\infty)$, ¿cuál es su función inversa $h^{-1}(x)$ junto con su dominio?
+\begin{opciones}
+    \item $h^{-1}(x) = \sqrt{x + 1} + 2$, con dominio $[-1, +\infty)$.
+    \item $h^{-1}(x) = \sqrt{x - 1} - 2$, con dominio $[1, +\infty)$.
+    \item $h^{-1}(x) = \sqrt{x - 1} + 2$, con dominio $[2, +\infty)$.
+    \item $h^{-1}(x) = \sqrt{x - 1} + 2$, con dominio $[1, +\infty)$.
+\end{opciones}
+
+\pregunta{12}{MA2M OA 06 \textbar\ Resolver problemas \textbar\ Capitalización compuesta}
+Se depositan $\$100.000$ en un fondo que entrega un $10\,\%$ de interés compuesto anual. ¿Cuál es el monto total acumulado al finalizar el segundo año?
+\begin{opcionescols}[4]
+    \item $\$120.000$
+    \item $\$121.000$
+    \item $\$110.000$
+    \item $\$133.100$
+\end{opcionescols}
+
+\pregunta{13}{MA2M OA 06 \textbar\ Modelar \textbar\ Crecimiento porcentual constante}
+Un vivero inicia con $P_0 = 500$ arbustos y su cantidad aumenta un $20\,\%$ cada año respecto del año anterior. ¿Qué fórmula entrega la cantidad $P_n$ tras $n$ años?
+\begin{opcionescols}[2]
+    \item $P_n = 500 \cdot (0{,}2)^n$
+    \item $P_n = 500 + 100n$
+    \item $P_n = 500 \cdot (1{,}2)^n$
+    \item $P_n = 500 \cdot (1{,}02)^n$
+\end{opcionescols}
+
+\pregunta{14}{MA2M OA 06 \textbar\ Argumentar \textbar\ Independencia del capital inicial}
+Camila deposita $\$50.000$ y Renato deposita $\$300.000$ en fondos distintos que pagan exactamente la misma tasa de interés compuesto anual del $8\,\%$. Respecto del tiempo necesario para \textbf{duplicar} cada capital, ¿cuál afirmación es verdadera?
+\begin{opciones}
+    \item Ambos tardan exactamente el mismo tiempo en duplicar su dinero.
+    \item Renato tarda $6$ veces más porque depositó $6$ veces más dinero.
+    \item Camila tarda más porque gana menos pesos de interés el primer año.
+    \item No se puede comparar sin conocer la duración exacta de la inversión.
+\end{opciones}
+
+\end{document}

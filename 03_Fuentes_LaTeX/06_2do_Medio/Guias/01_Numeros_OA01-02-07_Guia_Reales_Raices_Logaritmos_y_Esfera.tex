@@ -1,0 +1,164 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{estilo_2do_medio}
+
+\setencabezado{Matemática 2° Medio \textbar\ Unidad 1}{Guía 01: Reales, Raíces, Logaritmos y Esfera}
+
+\begin{document}
+
+\portada{GUÍA DE PRÁCTICA 2° MEDIO \textbar\ UNIDAD 1}{Números Reales, Raíces Enésimas, Logaritmos y Esfera}{14 ejercicios originales (4 de desarrollo escrito y 10 de selección múltiple) \textbar\ MA2M OA 01, OA 02 y OA 07}
+
+\begin{instrucciones}
+Resuelve sin calculadora. En la \textbf{Parte I (Desarrollo)} muestra cada paso y explica el «por qué» de tu decisión antes de entregar la respuesta final. En la \textbf{Parte II (Selección Múltiple)} elige la única alternativa correcta de entre A, B, C o D. Todos los ítems son originales y siguen la estructura evaluativa de 2° Medio y PAES M1/M2 (cláusula legal DEMRE). \textbf{Nota:} MA2M OA 07 figura como OA Complementario 2026 en textos escolares, pero está activo en PAES M2 desde Admisión 2027.
+\end{instrucciones}
+
+\seccion{Parte I: Preguntas de Desarrollo Escrito}
+
+\pregunta{1}{MA2M OA 01 \textbar\ Argumentar \textbar\ Conjuntos numéricos y estimación}
+Clasifica cada uno de los siguientes números en el conjunto mínimo correspondiente ($\N$, $\Z$, $\Q \setminus \Z$ o $\I$):
+\[
+    \text{a) } \sqrt{36} \qquad \text{b) } \sqrt{18} \qquad \text{c) } 0{,}\overline{45} \qquad \text{d) } \frac{\pi}{2} \qquad \text{e) } \sqrt[3]{-27}
+\]
+Luego estima $\sqrt{42}$ entre dos números enteros consecutivos y también con un decimal (justificando con los cuadrados correspondientes).
+
+\pregunta{2}{MA2M OA 01 \textbar\ Resolver problemas \textbar\ Raíces en contexto y racionalización}
+En un colegio quieren cercar y sembrar pasto en un jardín rectangular cuyo ancho mide $\sqrt{12}\text{ m}$ y cuyo largo mide $\sqrt{75}\text{ m}$.
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+    \draw[thick, verdeinst, fill=verdeinst!8] (0,0) rectangle (4.6,1.9);
+    \node[below=4pt, font=\small\bfseries, azulinst] at (2.3,0) {largo $= \sqrt{75}\text{ m}$};
+    \node[left=4pt, font=\small\bfseries, azulinst] at (0,0.95) {ancho $= \sqrt{12}\text{ m}$};
+    \node[font=\footnotesize, verdeinst] at (2.3,0.95) {Jardín escolar};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Descompón ambas medidas en raíces irreductibles y calcula el \textbf{perímetro exacto} de la cerca.
+    \item Calcula el \textbf{área exacta} que se sembrará con pasto.
+    \item Racionaliza la expresión $\dfrac{12}{\sqrt{3}}$ e interpreta cuántos metros de malla equivalen al triple de ese valor.
+\end{enumerate}
+
+\pregunta{3}{MA2M OA 02 \textbar\ Modelar \textbar\ Logaritmos y escala de pH sin calculadora}
+En química, el pH de una solución se define por $\text{pH} = -\log([H^+])$, donde $[H^+]$ es la concentración de iones hidrógeno en $\text{mol/L}$ (y $\log$ es logaritmo en base $10$).
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Calcula el pH del agua pura ($[H^+] = 10^{-7}\text{ mol/L}$) y del jugo de limón ($[H^+] = 10^{-2}\text{ mol/L}$).
+    \item Sabiendo que $\log(2{,}5) \approx 0{,}40$, estima el pH de una solución tampón con $[H^+] = 2{,}5 \times 10^{-5}\text{ mol/L}$.
+    \item Usando $\log(2) \approx 0{,}30$, estima el pH de una bebida con $[H^+] = 4{,}0 \times 10^{-6}\text{ mol/L}$.
+\end{enumerate}
+
+\pregunta{4}{MA2M OA 07 \textbar\ Resolver problemas \textbar\ Esfera, semiesfera y escala}
+En un taller se fabrican dos piezas decorativas: una \textbf{boya esférica} de radio $R = 30\text{ cm}$ y un \textbf{pisapapeles semiesférico sólido} (cerrado con base plana) de radio $r = 6\text{ cm}$.
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+    \shade[ball color=azulluz!55] (-2.4,0.2) circle (1.05);
+    \draw[thick, azulinst] (-2.4,0.2) circle (1.05);
+    \draw[thick, white] (-3.45,0.2) arc (180:360:1.05 and 0.28);
+    \draw[->, very thick, alerta] (-2.4,0.2) -- (-1.35,0.2) node[midway, above=2pt, font=\scriptsize\bfseries, alerta] {$R=30$};
+    \node[below=4pt, font=\footnotesize, darkgray] at (-2.4,-0.88) {Boya esférica};
+
+    \shade[ball color=naranjainst!45] (2.2,-0.15) circle (0.95);
+    \fill[white] (1.1,-1.18) rectangle (3.3,-0.15);
+    \draw[thick, naranjainst] (1.25,-0.15) arc (180:0:0.95);
+    \draw[thick, naranjainst, fill=naranjainst!18] (2.2,-0.15) ellipse (0.95 and 0.28);
+    \draw[->, very thick, alerta] (2.2,-0.15) -- (3.15,-0.15) node[midway, above=2pt, font=\scriptsize\bfseries, alerta] {$r=6$};
+    \node[below=4pt, font=\footnotesize, darkgray] at (2.2,-0.88) {Semiesfera sólida};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Calcula el área superficial y el volumen de la boya esférica (deja $\pi$ expresado).
+    \item Calcula el \textbf{área total} (casquete curvo más base plana) del pisapapeles semiesférico.
+    \item Si se construye una segunda boya con el doble del radio ($60\text{ cm}$), explica sin recalcular todo por qué factor aumentan su área y su volumen.
+\end{enumerate}
+
+\newpage
+\seccion{Parte II: Preguntas de Selección Múltiple}
+
+\pregunta{5}{MA2M OA 01 \textbar\ Resolver problemas \textbar\ Descomposición y suma de raíces}
+¿Cuál es el resultado de simplificar $\sqrt{28} + \sqrt{63} - \sqrt{7}$?
+\begin{opcionescols}[4]
+    \item $\sqrt{84}$
+    \item $4\sqrt{7}$
+    \item $5\sqrt{7}$
+    \item $6\sqrt{7}$
+\end{opcionescols}
+
+\pregunta{6}{MA2M OA 01 \textbar\ Resolver problemas \textbar\ Perímetro con radicales}
+Una huerta rectangular tiene lados de medida $\sqrt{20}\text{ m}$ y $\sqrt{45}\text{ m}$. ¿Cuál es su perímetro exacto?
+\begin{opcionescols}[4]
+    \item $5\sqrt{5}\text{ m}$
+    \item $2\sqrt{65}\text{ m}$
+    \item $10\sqrt{5}\text{ m}$
+    \item $30\text{ m}$
+\end{opcionescols}
+
+\pregunta{7}{MA2M OA 01 \textbar\ Representar \textbar\ Raíces enésimas y exponente racional}
+Si $a > 0$ y $b > 0$, ¿a qué expresión equivale $\sqrt[3]{a^4 \cdot b^6}$?
+\begin{opcionescols}[4]
+    \item $a^{3/4} \cdot b^2$
+    \item $a^{4/3} \cdot b^2$
+    \item $a^{4/3} \cdot b^3$
+    \item $a^{12} \cdot b^{18}$
+\end{opcionescols}
+
+\pregunta{8}{MA2M OA 01 \textbar\ Resolver problemas \textbar\ Racionalización simple}
+Al racionalizar la fracción $\dfrac{10}{\sqrt{5}}$, se obtiene:
+\begin{opcionescols}[4]
+    \item $2\sqrt{5}$
+    \item $5\sqrt{2}$
+    \item $10\sqrt{5}$
+    \item $\dfrac{2\sqrt{5}}{5}$
+\end{opcionescols}
+
+\pregunta{9}{MA2M OA 02 \textbar\ Representar \textbar\ Evaluación de logaritmos}
+¿Cuál es el valor numérico exacto de $\log_2(32) - \log_3\!\left(\dfrac{1}{9}\right) + \log(100)$?
+\begin{opcionescols}[4]
+    \item $5$
+    \item $7$
+    \item $1$
+    \item $9$
+\end{opcionescols}
+
+\pregunta{10}{MA2M OA 02 \textbar\ Resolver problemas \textbar\ Propiedades de logaritmos}
+Si $\log(M) = 1{,}8$ y $\log(N) = 0{,}6$, ¿cuál es el valor de $\log\!\left(\dfrac{M^2}{N}\right)$?
+\begin{opcionescols}[4]
+    \item $3{,}0$
+    \item $6{,}0$
+    \item $2{,}4$
+    \item $1{,}2$
+\end{opcionescols}
+
+\pregunta{11}{MA2M OA 02 \textbar\ Modelar \textbar\ pH y notación científica sin calculadora}
+Una bebida isotónica tiene una concentración de iones hidrógeno $[H^+] = 2{,}7 \times 10^{-4}\text{ mol/L}$. Si sabes que $\log(27) \approx 1{,}43$, ¿cuál es el valor aproximado de $\text{pH} = -\log([H^+])$?
+\begin{opcionescols}[4]
+    \item $2{,}57$
+    \item $1{,}57$
+    \item $3{,}57$
+    \item $5{,}43$
+\end{opcionescols}
+
+\pregunta{12}{MA2M OA 07 \textbar\ Resolver problemas \textbar\ Volumen de la esfera}
+Una pelota de cerámica tiene un diámetro de $12\text{ cm}$. ¿Cuál es su volumen exacto?
+\begin{opcionescols}[4]
+    \item $144\pi\text{ cm}^3$
+    \item $288\pi\text{ cm}^3$
+    \item $2.304\pi\text{ cm}^3$
+    \item $48\pi\text{ cm}^3$
+\end{opcionescols}
+
+\pregunta{13}{MA2M OA 07 \textbar\ Argumentar \textbar\ Escalamiento en la esfera}
+Si el radio de una esfera se reduce exactamente a la mitad, ¿cómo cambian su área superficial y su volumen respecto de la esfera original?
+\begin{opciones}
+    \item Su área se reduce a $\dfrac{1}{2}$ y su volumen a $\dfrac{1}{4}$.
+    \item Su área se reduce a $\dfrac{1}{4}$ y su volumen a $\dfrac{1}{6}$.
+    \item Ambos se reducen a $\dfrac{1}{2}$.
+    \item Su área se reduce a $\dfrac{1}{4}$ y su volumen a $\dfrac{1}{8}$.
+\end{opciones}
+
+\pregunta{14}{MA2M OA 07 \textbar\ Resolver problemas \textbar\ Esfera inscrita en cilindro}
+Un estuche cilíndrico cerrado de radio $5\text{ cm}$ y altura $10\text{ cm}$ guarda una esfera que toca exactamente sus paredes laterales, su base y su tapa. ¿Cuál es el volumen de aire que queda libre dentro del estuche?
+\begin{opcionescols}[4]
+    \item $150\pi\text{ cm}^3$
+    \item $\dfrac{500}{3}\pi\text{ cm}^3$
+    \item $\dfrac{250}{3}\pi\text{ cm}^3$
+    \item $125\pi\text{ cm}^3$
+\end{opcionescols}
+
+\end{document}

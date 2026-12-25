@@ -1,0 +1,192 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{estilo_2do_medio}
+
+\setencabezado{Matemática 2° Medio \textbar\ Unidad 1}{Solucionario 01: Reales, Raíces, Logaritmos y Esfera}
+
+\begin{document}
+
+\portada{SOLUCIONARIO 2° MEDIO \textbar\ UNIDAD 1}{Números Reales, Raíces Enésimas, Logaritmos y Esfera}{Claves 1:1, desarrollo paso a paso y análisis del error frecuente en cada distractor (Preguntas 1 a 14)}
+
+\begin{center}
+\textbf{\color{azulinst}TABLA RESUMEN DE CLAVES}\\[4pt]
+\small
+\begin{tabular}{cccccccccc}
+\toprule
+\multicolumn{10}{c}{\textbf{Parte II: Selección Múltiple (Preguntas 5 a 14)}} \\
+\midrule
+\textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{10} & \textbf{11} & \textbf{12} & \textbf{13} & \textbf{14} \\
+\color{azulinst}\textbf{B} & \color{azulinst}\textbf{C} & \color{azulinst}\textbf{B} & \color{azulinst}\textbf{A} & \color{azulinst}\textbf{D} & \color{azulinst}\textbf{A} & \color{azulinst}\textbf{C} & \color{azulinst}\textbf{B} & \color{azulinst}\textbf{D} & \color{azulinst}\textbf{C} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\seccion{Parte I: Desarrollo Escrito Paso a Paso (Ejercicios 1 a 4)}
+
+\begin{solucion}{1}{Clasificación numérica y $6{,}4 < \sqrt{42} < 6{,}5$}
+\metadatosol{Argumentar}{MA2M OA 01}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item $\sqrt{36} = 6 \in \mathbf{\N}$ (y por inclusión también está en $\Z, \Q$ y $\R$).
+    \item $\sqrt{18} = 3\sqrt{2} \in \mathbf{\I}$, porque $18$ no es cuadrado perfecto y $\sqrt{2}$ es decimal infinito no periódico.
+    \item $0{,}\overline{45} = \dfrac{45}{99} = \dfrac{5}{11} \in \mathbf{\Q \setminus \Z}$ (fracción irreductible no entera).
+    \item $\dfrac{\pi}{2} \in \mathbf{\I}$, porque dividir un número irracional ($\pi$) por $2$ mantiene su expansión infinita no periódica.
+    \item $\sqrt[3]{-27} = -3 \in \mathbf{\Z}$ (ya que $(-3)^3 = -27$; también está en $\Q$ y $\R$).
+\end{enumerate}
+\textbf{Estimación de $\sqrt{42}$:} Como $6^2 = 36$ y $7^2 = 49$, tenemos $36 < 42 < 49 \implies \mathbf{6 < \sqrt{42} < 7}$. Como $42$ está casi a mitad de camino entre $36$ y $49$, probamos $6{,}4^2 = 40{,}96$ y $6{,}5^2 = 42{,}25$. Por lo tanto, $\mathbf{6{,}4 < \sqrt{42} < 6{,}5}$ (más cerca de $6{,}5$).
+\end{solucion}
+
+\begin{solucion}{2}{Perímetro $= 14\sqrt{3}\text{ m}$; Área $= 30\text{ m}^2$; $12\sqrt{3}\text{ m}$}
+\metadatosol{Resolver problemas}{MA2M OA 01}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item \textbf{¿Por qué descomponemos primero?} Para sumar raíces semejantes sin caer en $\sqrt{12}+\sqrt{75} \neq \sqrt{87}$:
+    \[
+        \sqrt{12} = \sqrt{4 \cdot 3} = 2\sqrt{3}\text{ m}, \qquad \sqrt{75} = \sqrt{25 \cdot 3} = 5\sqrt{3}\text{ m}.
+    \]
+    El rectángulo tiene $2$ anchos y $2$ largos, así que su perímetro es:
+    \[
+        P = 2\left(2\sqrt{3} + 5\sqrt{3}\right) = 2\left(7\sqrt{3}\right) = \mathbf{14\sqrt{3}\text{ m}}.
+    \]
+    \item El área es largo por ancho:
+    \[
+        A = \sqrt{12} \cdot \sqrt{75} = 2\sqrt{3} \cdot 5\sqrt{3} = 10 \cdot 3 = \mathbf{30\text{ m}^2}.
+    \]
+    \item Multiplicamos por $\dfrac{\sqrt{3}}{\sqrt{3}}$ para quitar la raíz del denominador:
+    \[
+        \frac{12}{\sqrt{3}} \cdot \frac{\sqrt{3}}{\sqrt{3}} = \frac{12\sqrt{3}}{3} = \mathbf{4\sqrt{3}}.
+    \]
+    El triple de ese valor equivale a $3 \cdot 4\sqrt{3} = \mathbf{12\sqrt{3}\text{ m}}$ de malla.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{3}{a) pH $7$ y $2$; \; b) $\text{pH} \approx 4{,}60$; \; c) $\text{pH} \approx 5{,}40$}
+\metadatosol{Modelar}{MA2M OA 02}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Agua pura: $\text{pH} = -\log(10^{-7}) = -(-7) = \mathbf{7}$. Jugo de limón: $\text{pH} = -\log(10^{-2}) = -(-2) = \mathbf{2}$.
+    \item Aplicamos $\log(x\cdot y) = \log x + \log y$:
+    \[
+        \log(2{,}5 \times 10^{-5}) = \log(2{,}5) + \log(10^{-5}) \approx 0{,}40 - 5 = -4{,}60.
+    \]
+    Luego $\text{pH} = -(-4{,}60) = \mathbf{4{,}60}$.
+    \item Como $4{,}0 = 2^2$, usamos $\log(4) = \log(2^2) = 2\log(2) \approx 2(0{,}30) = 0{,}60$:
+    \[
+        \text{pH} = -\left(\log(4{,}0) + \log(10^{-6})\right) \approx -(0{,}60 - 6) = -(-5{,}40) = \mathbf{5{,}40}.
+    \]
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{4}{a) $3.600\pi\text{ cm}^2$ y $36.000\pi\text{ cm}^3$; \; b) $108\pi\text{ cm}^2$; \; c) $\times 4$ y $\times 8$}
+\metadatosol{Resolver problemas}{MA2M OA 07}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Con $R = 30\text{ cm}$:
+    \[
+        A = 4\pi (30)^2 = 4\pi (900) = \mathbf{3.600\pi\text{ cm}^2}, \qquad
+        V = \frac{4}{3}\pi (30)^3 = \frac{4}{3}\pi (27.000) = \mathbf{36.000\pi\text{ cm}^3}.
+    \]
+    \item Como la semiesfera es \textbf{sólida y cerrada}, su área total suma la mitad de la cáscara esférica más la tapa circular plana:
+    \[
+        A_{\text{total}} = 2\pi r^2 + \pi r^2 = 3\pi r^2 = 3\pi (6)^2 = 3\pi (36) = \mathbf{108\pi\text{ cm}^2}.
+    \]
+    \item Si el radio se multiplica por $k = 2$: en el área aparece $r^2$, así que $(2r)^2 = 4r^2$ y el área se multiplica por $\mathbf{4}$ ($2^2$). En el volumen aparece $r^3$, así que $(2r)^3 = 8r^3$ y el volumen se multiplica por $\mathbf{8}$ ($2^3$).
+\end{enumerate}
+\end{solucion}
+
+\seccion{Parte II: Desarrollo y Diagnóstico de Distractores (Preguntas 5 a 14)}
+
+\begin{solucion}{5}{B}
+\metadatosol{Resolver problemas}{MA2M OA 01}
+Descomponemos cada raíz buscando cuadrados perfectos: $\sqrt{28} = \sqrt{4\cdot 7} = 2\sqrt{7}$ y $\sqrt{63} = \sqrt{9\cdot 7} = 3\sqrt{7}$. Luego:
+\[
+    2\sqrt{7} + 3\sqrt{7} - 1\sqrt{7} = (2 + 3 - 1)\sqrt{7} = \mathbf{4\sqrt{7}}.
+\]
+\textbf{Errores frecuentes en distractores:} A ($\sqrt{84}$) suma y resta radicandos ($28+63-7$); C ($5\sqrt{7}$) olvida restar $-\sqrt{7}$; D ($6\sqrt{7}$) suma los coeficientes en vez de restar el último ($2+3+1$).
+\end{solucion}
+
+\begin{solucion}{6}{C}
+\metadatosol{Resolver problemas}{MA2M OA 01}
+Primero simplificamos los lados: $\sqrt{20} = 2\sqrt{5}\text{ m}$ y $\sqrt{45} = 3\sqrt{5}\text{ m}$. El perímetro del rectángulo duplica la suma de ancho y largo:
+\[
+    P = 2\left(2\sqrt{5} + 3\sqrt{5}\right) = 2\left(5\sqrt{5}\right) = \mathbf{10\sqrt{5}\text{ m}}.
+\]
+\textbf{Errores frecuentes en distractores:} A ($5\sqrt{5}$) olvida multiplicar por $2$ (calcula solo semiperímetro); B ($2\sqrt{65}$) suma radicandos directamente; D ($30$) calcula el área ($\sqrt{20}\cdot\sqrt{45} = \sqrt{900} = 30$) en vez del perímetro.
+\end{solucion}
+
+\begin{solucion}{7}{B}
+\metadatosol{Representar}{MA2M OA 01}
+Separamos la raíz cúbica de un producto y aplicamos $\sqrt[n]{x^m} = x^{m/n}$:
+\[
+    \sqrt[3]{a^4 \cdot b^6} = \sqrt[3]{a^4} \cdot \sqrt[3]{b^6} = a^{4/3} \cdot b^{6/3} = \mathbf{a^{4/3} \cdot b^2}.
+\]
+\textbf{Errores frecuentes en distractores:} A invierte exponente e índice en $a$; C divide el exponente $6$ por $2$ como si fuera raíz cuadrada; D multiplica los exponentes por el índice en lugar de dividir.
+\end{solucion}
+
+\begin{solucion}{8}{A}
+\metadatosol{Resolver problemas}{MA2M OA 01}
+Multiplicamos numerador y denominador por $\sqrt{5}$:
+\[
+    \frac{10}{\sqrt{5}} \cdot \frac{\sqrt{5}}{\sqrt{5}} = \frac{10\sqrt{5}}{5} = \mathbf{2\sqrt{5}}.
+\]
+\textbf{Errores frecuentes en distractores:} B ($5\sqrt{2}$) intercambia factor y radicando; C ($10\sqrt{5}$) olvida el denominador $5$ tras elevar $(\sqrt{5})^2$; D ($\frac{2\sqrt{5}}{5}$) divide por $5$ dos veces.
+\end{solucion}
+
+\begin{solucion}{9}{D}
+\metadatosol{Representar}{MA2M OA 02}
+Calculamos cada término recordando que $\log$ sin base indica base $10$:
+\[
+    \log_2(32) = 5 \;(2^5=32), \qquad \log_3\!\left(\frac{1}{9}\right) = -2 \;(3^{-2}=\tfrac{1}{9}), \qquad \log(100) = 2 \;(10^2=100).
+\]
+Reemplazamos cuidando el doble signo negativo: $5 - (-2) + 2 = 5 + 2 + 2 = \mathbf{9}$.\\
+\textbf{Errores frecuentes en distractores:} A ($5$) no invierte el signo al restar $-2$; B ($7$) olvida sumar $\log(100)=2$; C ($1$) comete error de signo en ambos últimos términos ($5 - 2 - 2$).
+\end{solucion}
+
+\begin{solucion}{10}{A}
+\metadatosol{Resolver problemas}{MA2M OA 02}
+Aplicamos primero la propiedad del cociente y luego la de la potencia:
+\[
+    \log\!\left(\frac{M^2}{N}\right) = \log(M^2) - \log(N) = 2\log(M) - \log(N) = 2(1{,}8) - 0{,}6 = 3{,}6 - 0{,}6 = \mathbf{3{,}0}.
+\]
+\textbf{Errores frecuentes en distractores:} B ($6{,}0$) confunde $\log(M^2/N)$ con $\frac{2\log M}{\log N}$; C ($2{,}4$) saca el factor $2$ fuera de toda la resta; D ($1{,}2$) olvida multiplicar $\log(M)$ por el exponente $2$.
+\end{solucion}
+
+\begin{solucion}{11}{C}
+\metadatosol{Modelar}{MA2M OA 02}
+\textbf{Paso clave:} Para usar $\log(27) \approx 1{,}43$, reescribimos $2{,}7$ como $27 \times 10^{-1}$. Entonces:
+\[
+    2{,}7 \times 10^{-4} = 27 \times 10^{-1} \times 10^{-4} = 27 \times 10^{-5}.
+\]
+Aplicamos logaritmo decimal: $\log(27 \times 10^{-5}) = \log(27) + (-5) \approx 1{,}43 - 5 = -3{,}57$. Finalmente:
+\[
+    \text{pH} = -\log([H^+]) \approx -(-3{,}57) = \mathbf{3{,}57}.
+\]
+\textbf{Errores frecuentes en distractores:} A ($2{,}57$) transforma $2{,}7$ en $27$ sin ajustar el exponente $-4$ (deja $4 - 1{,}43$); B ($1{,}57$) ajusta el exponente al revés ($10^{-3}$); D ($5{,}43$) suma $1{,}43$ al $4$ en vez de restarlo.
+\end{solucion}
+
+\begin{solucion}{12}{B}
+\metadatosol{Resolver problemas}{MA2M OA 07}
+Como el \textbf{diámetro} es $12\text{ cm}$, el radio es $r = \frac{12}{2} = 6\text{ cm}$. Entonces:
+\[
+    V = \frac{4}{3}\pi r^3 = \frac{4}{3}\pi (6)^3 = \frac{4}{3}\pi (216) = 4\pi (72) = \mathbf{288\pi\text{ cm}^3}.
+\]
+\textbf{Errores frecuentes en distractores:} A ($144\pi$) calcula el área superficial $4\pi r^2$; C ($2.304\pi$) usa el diámetro $12$ como si fuera el radio; D ($48\pi$) eleva el radio al cuadrado ($36$) en lugar del cubo ($216$).
+\end{solucion}
+
+\begin{solucion}{13}{D}
+\metadatosol{Argumentar}{MA2M OA 07}
+El factor de escala es $k = \frac{1}{2}$. Como el área depende de $r^2$, el nuevo área es $\left(\frac{1}{2}\right)^2 = \mathbf{\frac{1}{4}}$ de la original. Como el volumen depende de $r^3$, el nuevo volumen es $\left(\frac{1}{2}\right)^3 = \mathbf{\frac{1}{8}}$ del original.\\
+\textbf{Errores frecuentes en distractores:} A confunde potencias con lineal/cuadrático; B multiplica los exponentes en vez de potenciar ($2\cdot 2$ y $2\cdot 3$); C supone erróneamente que ambas magnitudes escalan de manera lineal.
+\end{solucion}
+
+\begin{solucion}{14}{C}
+\metadatosol{Resolver problemas}{MA2M OA 07}
+Como la esfera calza exactamente, su radio coincide con el del cilindro ($r = 5\text{ cm}$) y su diámetro coincide con la altura ($h = 2r = 10\text{ cm}$). Calculamos ambos volúmenes:
+\[
+    V_{\text{cil}} = \pi (5)^2 (10) = 250\pi\text{ cm}^3, \qquad
+    V_{\text{esf}} = \frac{4}{3}\pi (5)^3 = \frac{500}{3}\pi\text{ cm}^3.
+\]
+El espacio libre es la diferencia:
+\[
+    V_{\text{libre}} = 250\pi - \frac{500}{3}\pi = \frac{750 - 500}{3}\pi = \mathbf{\frac{250}{3}\pi\text{ cm}^3}.
+\]
+(Atajo Arquímedes: la esfera ocupa $\frac{2}{3}$ del cilindro, así que queda libre $\frac{1}{3}$ de $250\pi$.)\\
+\textbf{Errores frecuentes en distractores:} A ($150\pi$) resta el área de la esfera ($100\pi$) al volumen del cilindro; B ($\frac{500}{3}\pi$) entrega el volumen de la esfera y no el libre; D ($125\pi$) supone que la esfera ocupa la mitad del cilindro.
+\end{solucion}
+
+\end{document}

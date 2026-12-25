@@ -1,0 +1,163 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{estilo_2do_medio}
+
+\setencabezado{Matemática 2° Medio \textbar\ Unidad 4}{Guía 04: Variables Aleatorias, Combinatoria y Decisiones}
+
+\begin{document}
+
+\portada{GUÍA DE PRÁCTICA 2° MEDIO \textbar\ UNIDAD 4}{Variables Aleatorias, Combinatoria y Probabilidad en Sociedad}{14 ejercicios originales (4 de desarrollo escrito y 10 de selección múltiple) \textbar\ MA2M OA 10, OA 11 y OA 12}
+
+\begin{instrucciones}
+Resuelve sin calculadora. En la \textbf{Parte I (Desarrollo)} justifica paso a paso por qué importa o no importa el orden, y argumenta con claridad al analizar titulares estadísticos. En la \textbf{Parte II (Selección Múltiple)} marca una única alternativa correcta (A, B, C o D). Todos los ítems son originales (cláusula legal DEMRE). \textbf{Nota:} MA2M OA 10 y OA 12 aparecen como OA Complementarios 2026 en textos escolares; MA2M OA 11 está plenamente activo en PAES M2.
+\end{instrucciones}
+
+\seccion{Parte I: Preguntas de Desarrollo Escrito}
+
+\pregunta{1}{MA2M OA 10 \textbar\ Representar \textbar\ Variable aleatoria con dos monedas}
+Se lanzan simultáneamente dos monedas equilibradas y se define la variable aleatoria $X$ como el número de \textbf{caras} obtenidas.
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Escribe el espacio muestral completo y los valores posibles de $X$.
+    \item Construye una tabla con $x$, $p(x) = P(X = x)$ y la probabilidad acumulada $F(x) = P(X \le x)$. Verifica que $\sum p(x) = 1$.
+    \item Calcula la esperanza $E(X)$ e interprétala en lenguaje cotidiano.
+\end{enumerate}
+
+\pregunta{2}{MA2M OA 10 \textbar\ Modelar \textbar\ Valor esperado en una feria escolar}
+En un juego de feria pagas $\$1.000$ por girar una ruleta dividida en $10$ sectores iguales: $1$ sector paga un premio de $\$5.000$, $2$ sectores pagan $\$2.000$ y los $7$ restantes pagan $\$0$. Sea $G$ la \textbf{ganancia neta} del jugador (premio obtenido menos $\$1.000$ pagados).
+\begin{center}
+\begin{tikzpicture}
+    \begin{axis}[
+        ybar,
+        width=7.8cm, height=4.0cm,
+        axis lines=left,
+        xmin=-2, xmax=5,
+        ymin=0, ymax=0.85,
+        xtick={-1,1,4},
+        ytick={0,0.2,0.5,0.7},
+        enlarge x limits=0.18,
+        grid=both,
+        xlabel={Ganancia neta $G$ (miles de pesos)},
+        ylabel={$P(G = g)$}
+    ]
+        \addplot[fill=naranjainst!45, draw=azulinst] coordinates {(-1,0.7) (1,0.2) (4,0.1)};
+        \node[above=2pt, font=\scriptsize, azulinst] at (axis cs:-1,0.7) {0,7};
+        \node[above=2pt, font=\scriptsize, azulinst] at (axis cs:1,0.2) {0,2};
+        \node[above=2pt, font=\scriptsize, azulinst] at (axis cs:4,0.1) {0,1};
+    \end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Escribe los tres valores posibles de $G$ y sus respectivas probabilidades.
+    \item Calcula la esperanza $E(G)$.
+    \item Si el juego se repite $200$ veces, ¿conviene organizarlo para el curso? ¿Qué le dirías a un estudiante que espera «hacerse rico» jugándolo muchas veces?
+\end{enumerate}
+
+\pregunta{3}{MA2M OA 11 \textbar\ Resolver problemas \textbar\ Cargos distintos vs comité}
+Para la directiva del centro de estudiantes se postulan $6$ personas ($4$ mujeres y $2$ hombres).
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item ¿De cuántas formas distintas se pueden asignar los cargos de \textbf{presidente, vicepresidente y secretario} (una persona por cargo)? Explica si importa el orden.
+    \item ¿De cuántas formas distintas se puede elegir un \textbf{comité de $3$ representantes} sin distinción de cargos? Explica por qué el número es menor que en a).
+    \item Si el comité de $3$ personas se elige al azar, calcula la probabilidad exacta de que quede integrado por $2$ mujeres y $1$ hombre.
+\end{enumerate}
+
+\pregunta{4}{MA2M OA 12 \textbar\ Argumentar \textbar\ Lectura crítica de un titular}
+Un diario publica: \textit{«¡Alerta! Nuevo aditivo duplica (+100\,\%) el riesgo de malestar digestivo leve»}. Al leer el estudio original descubres que, sin el aditivo, lo presenta $1$ de cada $1.000$ personas ($0{,}1\,\%$); con el aditivo, lo presentan $2$ de cada $1.000$ personas ($0{,}2\,\%$).
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Verifica matemáticamente de dónde salió el «$+100\,\%$» del titular.
+    \item Calcula el aumento \textbf{absoluto} en puntos porcentuales y en cantidad de personas por cada $1.000$.
+    \item Explica por qué el titular puede inducir a una decisión equivocada y reescríbelo de manera rigurosa y honesta.
+\end{enumerate}
+
+\newpage
+\seccion{Parte II: Preguntas de Selección Múltiple}
+
+\pregunta{5}{MA2M OA 10 \textbar\ Representar \textbar\ Función de probabilidad y acumulada}
+Una variable aleatoria discreta $X$ toma solo los valores $1, 2, 3$ y $4$, con $P(X=1) = 0{,}20$, $P(X=2) = k$, $P(X=3) = 0{,}35$ y $P(X=4) = 0{,}15$. ¿Cuáles son los valores de $k$ y de $P(X \le 2)$?
+\begin{opcionescols}[2]
+    \item $k = 0{,}30$ y $P(X \le 2) = 0{,}30$
+    \item $k = 0{,}30$ y $P(X \le 2) = 0{,}50$
+    \item $k = 0{,}35$ y $P(X \le 2) = 0{,}55$
+    \item $k = 0{,}30$ y $P(X \le 2) = 0{,}20$
+\end{opcionescols}
+
+\pregunta{6}{MA2M OA 10 \textbar\ Resolver problemas \textbar\ Esperanza matemática}
+Sea $Y$ una variable aleatoria con valores $0$, $2$ y $5$, y probabilidades respectivas $0{,}5$, $0{,}3$ y $0{,}2$. ¿Cuál es el valor de su esperanza $E(Y)$?
+\begin{opcionescols}[4]
+    \item $1{,}6$
+    \item $\dfrac{7}{3}$
+    \item $2{,}1$
+    \item $1{,}0$
+\end{opcionescols}
+
+\pregunta{7}{MA2M OA 11 \textbar\ Resolver problemas \textbar\ Permutación en fila}
+¿De cuántas maneras distintas pueden sentarse $5$ amigos en una fila de $5$ butacas numeradas en el cine?
+\begin{opcionescols}[4]
+    \item $25$
+    \item $60$
+    \item $120$
+    \item $15$
+\end{opcionescols}
+
+\pregunta{8}{MA2M OA 11 \textbar\ Resolver problemas \textbar\ Combinación sin orden}
+De un grupo de $8$ estudiantes se debe escoger una pareja ($2$ personas) sin distinción de roles para exponer un tema. ¿Cuántas parejas distintas se pueden formar?
+\begin{opcionescols}[4]
+    \item $56$
+    \item $16$
+    \item $64$
+    \item $28$
+\end{opcionescols}
+
+\pregunta{9}{MA2M OA 11 \textbar\ Resolver problemas \textbar\ Clave sin repetición}
+Un candado de bicicleta tiene $3$ ruedas numéricas (dígitos del $0$ al $9$). Si \textbf{no se permite repetir dígitos}, ¿cuántas claves distintas se pueden configurar?
+\begin{opcionescols}[4]
+    \item $1.000$
+    \item $720$
+    \item $120$
+    \item $27$
+\end{opcionescols}
+
+\pregunta{10}{MA2M OA 11 \textbar\ Modelar \textbar\ Probabilidad sin reposición}
+En una caja opaca hay $5$ bolitas azules y $3$ bolitas rojas. Si se extraen $2$ bolitas al azar y \textbf{sin reposición}, ¿cuál es la probabilidad de que ambas sean rojas?
+\begin{opcionescols}[4]
+    \item $\dfrac{9}{64}$
+    \item $\dfrac{3}{8}$
+    \item $\dfrac{3}{28}$
+    \item $\dfrac{6}{28}$
+\end{opcionescols}
+
+\pregunta{11}{MA2M OA 11 \textbar\ Argumentar \textbar\ Permutaciones con y sin repetición}
+¿Cuántas palabras distintas (con o sin sentido) pueden formarse usando todas las letras de \textbf{SOL} y cuántas usando todas las letras de \textbf{OSO}?
+\begin{opcionescols}[2]
+    \item $6$ con SOL y $3$ con OSO.
+    \item $6$ con SOL y $6$ con OSO.
+    \item $3$ con SOL y $2$ con OSO.
+    \item $6$ con SOL y $1$ con OSO.
+\end{opcionescols}
+
+\pregunta{12}{MA2M OA 12 \textbar\ Argumentar \textbar\ Falacia del apostador}
+Un estudiante lanza una moneda equilibrada $5$ veces seguidas y en todas sale cara. Antes del sexto lanzamiento afirma: «Ahora es mucho más probable que salga sello porque ya toca compensar». ¿Qué evaluación es correcta?
+\begin{opciones}
+    \item Tiene razón; tras $5$ caras la probabilidad de sello supera el $80\,\%$.
+    \item Tiene razón; en el sexto lanzamiento la probabilidad de sello es $\dfrac{5}{6}$.
+    \item Se equivoca; como las caras vienen en racha, ahora es más probable que siga saliendo cara.
+    \item Se equivoca; los lanzamientos son independientes y la probabilidad de sello sigue siendo $\dfrac{1}{2}$.
+\end{opciones}
+
+\pregunta{13}{MA2M OA 12 \textbar\ Modelar \textbar\ Tasa base en prueba médica}
+En un grupo de $1.000$ personas, $10$ tienen una condición poco frecuente ($1\,\%$) y $990$ no la tienen. Una prueba rápida detecta correctamente a las $10$ personas con la condición, pero entrega un falso positivo en el $10\,\%$ de las sanas ($99$ personas). Si una persona elegida al azar sale \textbf{positiva}, ¿cuál es aproximadamente la probabilidad real de que tenga la condición?
+\begin{opciones}
+    \item $90\,\%$.
+    \item $100\,\%$.
+    \item Aproximadamente $9{,}2\,\%$ ($10$ de $109$).
+    \item $1\,\%$.
+\end{opciones}
+
+\pregunta{14}{MA2M OA 12 \textbar\ Argumentar \textbar\ Riesgo relativo vs absoluto en publicidad}
+Un aviso promocional afirma: «Con nuestra aplicación, el porcentaje de usuarios que logra su meta semanal se duplica: ¡sube un $100\,\%$!». Si antes lo lograba el $2\,\%$ y ahora el $4\,\%$, ¿qué información clave omite el aviso para evaluar el impacto real?
+\begin{opciones}
+    \item La tasa base y el cambio absoluto (sube de $2\,\%$ a $4\,\%$, es decir, $+2$ puntos porcentuales).
+    \item El promedio de edad de los usuarios que no instalaron la aplicación.
+    \item Ninguna; un aumento del $100\,\%$ significa siempre que ahora lo logra todo el curso ($100\,\%$).
+    \item Que al sumar ambas tasas ($2\,\% + 4\,\%$) se obtiene el total real del $6\,\%$.
+\end{opciones}
+
+\end{document}

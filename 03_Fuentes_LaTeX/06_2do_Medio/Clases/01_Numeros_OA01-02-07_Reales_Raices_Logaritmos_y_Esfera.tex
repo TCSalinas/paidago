@@ -1,0 +1,265 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{estilo_2do_medio}
+
+\setencabezado{Matemática 2° Medio \textbar\ Eje Números y Geometría}{Unidad 1: Reales, Raíces, Logaritmos y Esfera}
+
+\begin{document}
+
+\portada{Matemática 2° Medio -- Unidad 1 \textbar\ MA2M OA 01, OA 02 y OA 07}{Números Reales, Raíces Enésimas, Logaritmos y Esfera}{De la intuición visual a la fórmula: cómo operar sin calculadora y conectar con PAES M1 y M2}
+
+\begin{panorama}[Objetivos de Aprendizaje y Estatus Curricular 2026–2028]
+\begin{itemize}
+    \item \textbf{MA2M OA 01 (Números reales y raíces):} Realizar cálculos y estimaciones con números reales ($\R$), descomponer y aplicar propiedades de raíces cuadradas y enésimas, y racionalizar denominadores simples.
+    \item \textbf{MA2M OA 02 (Potencias, raíces y logaritmos):} Comprender la relación entre potencias de exponente racional, raíces enésimas y logaritmos; aplicar propiedades de logaritmos para resolver problemas reales (como pH, Richter o notación científica sin calculadora).
+    \item \textbf{MA2M OA 07 (Esfera):} Calcular el área de la superficie y el volumen de la esfera (y semiesfera), aplicando el razonamiento geométrico y el efecto de escalar el radio.
+\end{itemize}
+\textbf{Nota normativa MINEDUC y PAES:} En el documento oficial de \textit{OA Complementarios 2026} (\texttt{curriculumnacional.cl}), \textbf{MA2M OA 07} aparece clasificado como OA Complementario en los textos escolares; sin embargo, \textbf{está plenamente activo en PAES} y constituye una \textbf{novedad explícita de PAES M2 Regular Admisión 2027} (rendida entre noviembre y diciembre de 2026: M1 con 65 preguntas y M2 con 55 preguntas, ambas de 2h20m). Por su parte, la \textbf{Reforma Admisión 2028} (anunciada el 21 de diciembre de 2026 para aplicarse desde 2027) reduce M1 a 55 preguntas y M2 a 40 preguntas manteniendo 2h20m e incorpora aporte obligatorio de M1 al puntaje de M2 al rendir ambas en la misma aplicación (\texttt{demre.cl}). En ambos escenarios, las raíces enésimas fortalecen M1 y M2, mientras que logaritmos y esfera son núcleo directo de M2.
+\end{panorama}
+
+\seccion{1. Cuando las fracciones no bastan: Números Reales y Raíces (MA2M OA 01)}
+
+Imagina que cortas un cuadrado de cartulina de lado $1\text{ m}$ por su diagonal. Si mides esa diagonal con una regla, verás aproximadamente $1{,}41\text{ m}$, luego $1{,}414\text{ m}$... pero aunque tuvieras una lupa infinita, nunca encontrarías un patrón que se repita ni una fracción exacta $\frac{a}{b}$ que dé ese largo. Por teorema de Pitágoras, esa diagonal mide $\sqrt{2}$. Así nacen los \textbf{números irracionales} ($\I$): decimales infinitos \textbf{no periódicos} que completan los «huecos» que las fracciones dejaban en la recta numérica.
+
+\begin{definicion}{Los Números Reales ($\R = \Q \cup \I$)}
+Al unir los números racionales ($\Q$, todo lo que puede escribirse como fracción) con los irracionales ($\I$, como $\sqrt{2}$, $\sqrt{5}$, $\pi$ o $0{,}1010010001\dots$) obtenemos la recta numérica completa sin agujeros:
+\[
+    \R = \Q \cup \I, \qquad \text{con } \Q \cap \I = \emptyset.
+\]
+Todo número real tiene una ubicación exacta en la recta numérica.
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+    \draw[thick, azulinst, fill=azulinst!5, rounded corners=6pt] (-4.0,-1.55) rectangle (4.6,1.75);
+    \node[font=\small\bfseries, azulinst] at (0.3,1.42) {$\R$ (Números Reales)};
+
+    \draw[thick, verdeinst, fill=verdeinst!8, rounded corners=5pt] (-3.7,-1.25) rectangle (1.1,1.08);
+    \node[font=\small\bfseries, verdeinst] at (-1.3,0.78) {$\Q$ (Racionales)};
+    \node[font=\footnotesize, darkgray] at (-2.4,0.22) {$\frac{3}{4},\; -1{,}25,\; 0{,}5$};
+
+    \draw[thick, azulluz, fill=azulluz!10, rounded corners=4pt] (-3.3,-0.95) rectangle (-0.4,-0.08);
+    \node[font=\footnotesize\bfseries, azulluz] at (-1.85,-0.32) {$\Z$: $-3, 0, 5$};
+    \draw[thick, naranjainst, fill=naranjainst!10, rounded corners=3pt] (-1.5,-0.88) rectangle (-0.52,-0.5);
+    \node[font=\scriptsize\bfseries, naranjainst] at (-1.01,-0.69) {$\N$};
+
+    \draw[thick, alerta, fill=alerta!6, rounded corners=5pt] (1.4,-1.25) rectangle (4.3,1.08);
+    \node[font=\small\bfseries, alerta] at (2.85,0.78) {Irracionales};
+    \node[font=\footnotesize, darkgray] at (2.85,0.18) {$\sqrt{2},\; \sqrt{5},\; \pi$};
+    \node[font=\scriptsize, darkgray] at (2.85,-0.42) {Infinitos no periódicos};
+\end{tikzpicture}
+\end{center}
+
+\textbf{¿Cómo estimar una raíz sin calculadora?} Encájala entre dos cuadrados perfectos vecinos. Por ejemplo, para $\sqrt{50}$: sabemos que $7^2 = 49$ y $8^2 = 64$. Como $49 < 50 < 64$, entonces $7 < \sqrt{50} < 8$. Además, $50$ está muchísimo más cerca de $49$ que de $64$, así que $\sqrt{50} \approx 7{,}07$ (comprobación: $7{,}1^2 = 50{,}41$, ¡se pasa un poquito!).
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+    \draw[<->, thick, darkgray] (-0.5,0) -- (6.5,0);
+    \foreach \x/\lbl in {0/0, 2/1, 4/2, 6/3} {
+        \draw[thick, darkgray] (\x,-0.12) -- (\x,0.12);
+        \node[below=5pt, font=\small] at (\x,0) {$\lbl$};
+    }
+    \draw[thick, azulinst, fill=azulinst!8] (0,0) rectangle (2,2);
+    \draw[very thick, alerta] (0,0) -- (2,2) node[midway, above left=2pt, font=\footnotesize\bfseries, alerta] {$\sqrt{2}$};
+    \draw[dashed, alerta, thick] (2.828,0) arc (0:45:2.828);
+    \filldraw[alerta] (2.828,0) circle (2.4pt);
+    \node[below=5pt, font=\footnotesize\bfseries, alerta] at (2.828,0) {$\sqrt{2} \approx 1{,}41$};
+    \node[font=\scriptsize, darkgray] at (1.0,1.0) {$1 \times 1$};
+\end{tikzpicture}
+\end{center}
+
+\begin{definicion}{Raíz Enésima y Propiedades Esenciales ($n \in \N$, $n \ge 2$)}
+Decimos que $\sqrt[n]{a} = b$ cuando $b^n = a$ (con $b \ge 0$ si $n$ es par). Las propiedades que te salvan en la prueba funcionan para \textbf{multiplicación y división}, no para sumas:
+\begin{itemize}
+    \item \textbf{Producto:} $\sqrt[n]{a} \cdot \sqrt[n]{b} = \sqrt[n]{a \cdot b}$ \quad (por ejemplo, $\sqrt{18} = \sqrt{9 \cdot 2} = \sqrt{9}\cdot\sqrt{2} = 3\sqrt{2}$).
+    \item \textbf{Cociente:} $\dfrac{\sqrt[n]{a}}{\sqrt[n]{b}} = \sqrt[n]{\dfrac{a}{b}}$ (con $b \neq 0$).
+    \item \textbf{Descomposición (sacar factores):} $\sqrt[n]{k^n \cdot m} = k\sqrt[n]{m}$ (para $k > 0$).
+    \item \textbf{Raíz de una raíz:} $\sqrt[m]{\sqrt[n]{a}} = \sqrt[m \cdot n]{a}$.
+    \item \textbf{Conexión con exponente fraccionario:} $\sqrt[n]{a^m} = a^{\frac{m}{n}}$ (con $a > 0$). El exponente va arriba y el índice va abajo.
+    \item \textbf{Racionalización simple:} multiplicar arriba y abajo por $\sqrt{b}$ para quitar la raíz del denominador: $\dfrac{c}{\sqrt{b}} = \dfrac{c\sqrt{b}}{b}$.
+\end{itemize}
+\end{definicion}
+
+\begin{ojoerror}[No sumes radicandos ni olvides duplicar lados]
+\begin{itemize}
+    \item \textbf{Trampa clásica:} $\sqrt{28} + \sqrt{63}$ \textbf{NO} es $\sqrt{91}$. ¿Por qué? Piensa en $2\sqrt{7} + 3\sqrt{7}$: es igual que sumar $2$ lápices más $3$ lápices = $5\sqrt{7}$ (y $\sqrt{91} \approx 9{,}5$, mientras que $5\sqrt{7} \approx 13{,}2$). \textbf{Primero descompón, luego agrupa raíces semejantes.}
+    \item \textbf{En geometría:} si te piden el \textbf{perímetro} de un rectángulo de lados $\sqrt{12}$ y $\sqrt{27}$, recuerda que tiene $4$ lados ($2$ anchos y $2$ largos), así que debes multiplicar la suma por $2$.
+\end{itemize}
+\end{ojoerror}
+
+\begin{ejemplo}{Simplificar una suma de raíces paso a paso}
+\textbf{Pensar primero:} Antes de sumar $\sqrt{48} + \sqrt{75} - \sqrt{12}$, busca qué cuadrado perfecto ($4, 9, 16, 25\dots$) divide a cada número.
+\begin{itemize}
+    \item \textbf{¿Por qué descomponemos?} Porque así aparecen raíces con el mismo radicando y podemos sumarlas como términos semejantes.
+    \item $48 = 16 \cdot 3 \implies \sqrt{48} = 4\sqrt{3}$.
+    \item $75 = 25 \cdot 3 \implies \sqrt{75} = 5\sqrt{3}$.
+    \item $12 = 4 \cdot 3 \implies \sqrt{12} = 2\sqrt{3}$.
+    \item \textbf{Agrupamos:} $4\sqrt{3} + 5\sqrt{3} - 2\sqrt{3} = (4 + 5 - 2)\sqrt{3} = \mathbf{7\sqrt{3}}$.
+\end{itemize}
+\end{ejemplo}
+
+\seccion{2. Potencia, Raíz y Logaritmo: tres miradas a la misma historia (MA2M OA 02)}
+
+Cuando escribes $2^3 = 8$, hay tres piezas: la \textbf{base} ($2$), el \textbf{exponente} ($3$) y el \textbf{resultado} ($8$). Según qué pieza quieras esconder, cambias la pregunta:
+\begin{itemize}
+    \item Si escondes el resultado: $2^3 = \;?$ $\longrightarrow$ \textbf{Potencia}.
+    \item Si escondes la base: $?^3 = 8$ $\longrightarrow$ \textbf{Raíz} ($\sqrt[3]{8} = 2$).
+    \item Si escondes el exponente: $2^? = 8$ $\longrightarrow$ \textbf{Logaritmo} ($\log_2 8 = 3$).
+\end{itemize}
+Grábatelo así: \textbf{un logaritmo siempre responde «¿a qué exponente tengo que elevar la base para llegar al argumento?»}.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+    \draw[thick, azulinst, fill=azulinst!8, rounded corners=4pt] (-1.9,1.72) rectangle (1.9,2.48);
+    \node[font=\small\bfseries, azulinst] at (0,2.1) {Potencia: $2^3 = 8$};
+
+    \draw[thick, verdeinst, fill=verdeinst!8, rounded corners=4pt] (-5.1,-0.38) rectangle (-1.3,0.38);
+    \node[font=\small\bfseries, verdeinst] at (-3.2,0.0) {Raíz cúbica de $8 = 2$};
+
+    \draw[thick, naranjainst, fill=naranjainst!8, rounded corners=4pt] (1.3,-0.38) rectangle (5.1,0.38);
+    \node[font=\small\bfseries, naranjainst] at (3.2,0.0) {Logaritmo: $\log_2 8 = 3$};
+
+    \draw[<->, thick, darkgray] (-0.9,1.7) -- (-2.6,0.42) node[midway, left=4pt, font=\scriptsize, darkgray] {Busca base};
+    \draw[<->, thick, darkgray] (0.9,1.7) -- (2.6,0.42) node[midway, right=4pt, font=\scriptsize, darkgray] {Busca exponente};
+    \draw[<->, thick, azulluz, dashed] (-1.25,0.0) -- (1.25,0.0) node[midway, above=3pt, font=\scriptsize, azulluz] {Exponente $1/3$};
+\end{tikzpicture}
+\end{center}
+
+\begin{definicion}{Definición y Propiedades de los Logaritmos ($b > 0$, $b \neq 1$, $a > 0$)}
+\[
+    \log_b a = c \iff b^c = a.
+\]
+Cuando la base no está escrita, es \textbf{base $10$} (logaritmo decimal): $\log 100 = \log_{10} 100 = 2$.
+\begin{itemize}
+    \item \textbf{Identidades inmediatas:} $\log_b 1 = 0$, \quad $\log_b b = 1$, \quad $\log_b(b^k) = k$.
+    \item \textbf{Producto a suma:} $\log_b(x \cdot y) = \log_b x + \log_b y$.
+    \item \textbf{Cociente a resta:} $\log_b\!\left(\dfrac{x}{y}\right) = \log_b x - \log_b y$.
+    \item \textbf{Exponente afuera:} $\log_b(x^k) = k \cdot \log_b x$.
+    \item \textbf{Cambio de base:} $\log_b a = \dfrac{\log_c a}{\log_c b}$.
+\end{itemize}
+\end{definicion}
+
+\textbf{¿Por qué inventamos escalas logarítmicas como el pH o la escala Richter?} Porque en la vida real algunas cantidades varían por factores gigantescos: el jugo de limón tiene $100.000$ veces más iones hidrógeno que el agua pura. Con logaritmo decimal, cada salto de $1$ unidad en el pH representa un factor de $10$ en acidez ($\text{pH} = -\log[H^+]$).
+
+\begin{center}
+\begin{tikzpicture}
+    \begin{axis}[
+        width=9.2cm, height=4.4cm,
+        axis lines=middle,
+        xmin=-1.2, xmax=6.5,
+        ymin=-2.2, ymax=3.2,
+        xtick={1,2,4,6},
+        ytick={-1,0,1,2},
+        grid=both,
+        xlabel={$x$},
+        ylabel={$y$},
+        title={Crecimiento lento del logaritmo: $y = \log_2(x)$}
+    ]
+        \addplot[domain=0.22:6.4, very thick, naranjainst] {log2(x)};
+        \addlegendentry{$y = \log_2(x)$}
+        \fill[azulinst] (axis cs:1,0) circle (2.5pt);
+        \fill[azulinst] (axis cs:2,1) circle (2.5pt);
+        \fill[azulinst] (axis cs:4,2) circle (2.5pt);
+        \node[above=5pt, font=\scriptsize, azulinst] at (axis cs:1,0) {(1, 0)};
+        \node[above=5pt, font=\scriptsize, azulinst] at (axis cs:2,1) {(2, 1)};
+        \node[above=5pt, font=\scriptsize, azulinst] at (axis cs:4,2) {(4, 2)};
+    \end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{demretip}[Trampa PAES M2: pH y notación científica sin calculadora]
+En problemas de pH o sonido sin calculadora te darán un dato como $\log 27 \approx 1{,}43$ y una concentración $[H^+] = 2{,}7 \times 10^{-7}\text{ mol/L}$.
+\begin{itemize}
+    \item \textbf{Error clásico:} escribir $\log(2{,}7 \times 10^{-7}) = \log 27 - 7$. ¡Falso! Si multiplicas $2{,}7$ por $10$ para obtener $27$, debes dividir $10^{-7}$ por $10$ para no cambiar el número:
+    \[
+        2{,}7 \times 10^{-7} = 27 \times 10^{-8}.
+    \]
+    \item \textbf{Luego aplicas la propiedad del producto:} $\log(27 \times 10^{-8}) = \log 27 + \log(10^{-8}) \approx 1{,}43 - 8 = -6{,}57$. Por lo tanto, $\text{pH} = -(-6{,}57) = \mathbf{6{,}57}$.
+    \item \textbf{Además:} nunca confundas $\log(A/B)$ con $\frac{\log A}{\log B}$, ni olvides que $\log$ sin subíndice significa base $10$.
+\end{itemize}
+\end{demretip}
+
+\begin{ejemplo}{Logaritmos en acción sin calculadora}
+\textbf{Pensar primero:} En $\log_5(125) + \log_2\!\left(\frac{1}{8}\right) - \log(0{,}01)$, convierte cada argumento en una potencia de su misma base.
+\begin{itemize}
+    \item $125 = 5^3 \implies \log_5(125) = 3$.
+    \item $\frac{1}{8} = 2^{-3} \implies \log_2\!\left(\frac{1}{8}\right) = -3$.
+    \item $0{,}01 = \frac{1}{100} = 10^{-2} \implies \log(0{,}01) = -2$.
+    \item \textbf{Sumamos con cuidado en los signos:} $3 + (-3) - (-2) = 0 + 2 = \mathbf{2}$.
+\end{itemize}
+\end{ejemplo}
+
+\begin{puenteMdos}{Cómo aparece OA 01 y OA 02 en PAES}
+Las raíces enésimas y su simplificación aparecen tanto en \textbf{PAES M1} como en \textbf{PAES M2}. Los logaritmos (en especial escalas como pH, decibeles o despejar exponentes en interés compuesto) son contenido propio de \textbf{PAES M2}. En el nuevo formato \textbf{Admisión 2028} (40 preguntas en M2, anunciada el 21 de diciembre de 2026), recuerda que dominar M1 aporta directamente al puntaje M2 cuando rindes ambas en la misma aplicación.
+\end{puenteMdos}
+
+\seccion{3. Geometría 3D en movimiento: La Esfera (MA2M OA 07)}
+
+Piensa en pelar una naranja perfecta de radio $r$: si extiendes su cáscara plana sobre una mesa, lograrás llenar exactamente \textbf{cuatro círculos máximos} (cuatro «rodajas» del mismo radio $r$ que la naranja). Por eso el área superficial de una esfera es $4\pi r^2$.
+
+¿Y el volumen? Hace más de 2.200 años, Arquímedes descubrió algo increíble: si guardas una esfera de radio $r$ dentro de un cilindro justo de radio $r$ y altura $h = 2r$, el volumen de la esfera ocupa exactamente $\mathbf{\dfrac{2}{3}}$ del volumen del cilindro:
+\[
+    V_{\text{esfera}} = \frac{2}{3} \cdot V_{\text{cilindro}} = \frac{2}{3} \cdot (\pi r^2 \cdot 2r) = \frac{4}{3}\pi r^3.
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+    % Cilindro circunscrito
+    \draw[thick, azulinst, dashed] (-1.6,1.6) -- (-1.6,-1.6);
+    \draw[thick, azulinst, dashed] (1.6,1.6) -- (1.6,-1.6);
+    \draw[thick, azulinst, fill=azulinst!4] (0,1.6) ellipse (1.6 and 0.42);
+    \draw[thick, azulinst] (-1.6,-1.6) arc (180:360:1.6 and 0.42);
+    \draw[thick, azulinst, dashed] (-1.6,-1.6) arc (180:0:1.6 and 0.42);
+
+    % Esfera sombreada
+    \shade[ball color=azulluz!55] (0,0) circle (1.6);
+    \draw[thick, azulinst] (0,0) circle (1.6);
+    \draw[thick, white] (-1.6,0) arc (180:360:1.6 and 0.42);
+    \draw[thick, white, dashed] (-1.6,0) arc (180:0:1.6 and 0.42);
+
+    % Radio y altura
+    \filldraw[alerta] (0,0) circle (2pt);
+    \draw[very thick, alerta, ->] (0,0) -- (1.58,0) node[midway, above=2pt, font=\footnotesize\bfseries, alerta] {$r$};
+    \draw[<->, thick, verdeinst] (2.15,-1.6) -- (2.15,1.6) node[midway, right=4pt, font=\footnotesize\bfseries, verdeinst] {$h = 2r$};
+
+    \node[font=\footnotesize, darkgray] at (0,-2.45) {Arquímedes: V(esfera) = 2/3 del cilindro};
+\end{tikzpicture}
+\end{center}
+
+\begin{definicion}{Fórmulas de la Esfera y la Semiesfera (radio $r$)}
+\begin{itemize}
+    \item \textbf{Área de la superficie esférica:} $A = 4\pi r^2$.
+    \item \textbf{Volumen de la esfera:} $V = \dfrac{4}{3}\pi r^3$.
+    \item \textbf{Volumen de una semiesfera (mitad):} $V_{\text{semi}} = \dfrac{2}{3}\pi r^3$.
+    \item \textbf{Área total de una semiesfera sólida (cerrada):} cáscara curva + tapa plana circular:
+    \[
+        A_{\text{total, semi}} = \frac{4\pi r^2}{2} + \pi r^2 = 2\pi r^2 + \pi r^2 = \mathbf{3\pi r^2}.
+    \]
+    \item \textbf{Efecto de escala:} si el radio se multiplica por $k$, el área se multiplica por $k^2$ y el volumen por $k^3$.
+\end{itemize}
+\end{definicion}
+
+\begin{ojoerror}[Diámetro vs radio y la tapa de la semiesfera]
+\begin{itemize}
+    \item \textbf{Lee bien si dan diámetro o radio:} si el balón mide $12\text{ cm}$ de diámetro, entonces $r = 6\text{ cm}$ (¡nunca reemplaces $12$ en $r$!).
+    \item \textbf{En una semiesfera maciza (como medio queso o un pisa-papeles):} el área superficial total \textbf{incluye el círculo plano de corte}, así que es $3\pi r^2$, no solo $2\pi r^2$. Si es un cuenco abierto sin tapa, ahí sí es solo $2\pi r^2$ (la cáscara).
+\end{itemize}
+\end{ojoerror}
+
+\begin{atajo}[Deja $\pi$ expresado hasta el final]
+En casi todas las preguntas PAES M2, las alternativas dejan $\pi$ escrito (por ejemplo, $288\pi\text{ cm}^3$). No reemplaces $\pi \approx 3{,}14$ a menos que el enunciado te lo pida explícitamente: ahorras tiempo y evitas errores de redondeo.
+\end{atajo}
+
+\begin{ejemplo}{Pintar y llenar un tanque esférico}
+\textbf{Pensar primero:} Una esfera metálica tiene diámetro $6\text{ m}$. Primero identifica $r = \frac{6}{2} = 3\text{ m}$ antes de elegir la fórmula.
+\begin{itemize}
+    \item \textbf{Área por pintar:} $A = 4\pi (3)^2 = 4\pi \cdot 9 = \mathbf{36\pi\text{ m}^2}$.
+    \item \textbf{Capacidad interior:} $V = \dfrac{4}{3}\pi (3)^3 = \dfrac{4}{3}\pi \cdot 27 = 4\pi \cdot 9 = \mathbf{36\pi\text{ m}^3}$. (Ojo: solo coincide el número $36$ porque $r = 3$, pero sus unidades son distintas: $\text{m}^2$ vs $\text{m}^3$.)
+    \item \textbf{Si duplicamos el radio a $6\text{ m}$:} el área se multiplica por $2^2 = 4$ ($144\pi\text{ m}^2$) y el volumen se multiplica por $2^3 = 8$ ($288\pi\text{ m}^3$).
+\end{itemize}
+\end{ejemplo}
+
+\begin{puenteMdos}{Esfera: Novedad de PAES M2 Admisión 2027}
+En la \textbf{PAES Regular Admisión 2027} (rendida nov–dic 2026), el \textbf{área y el volumen de la esfera} se incorporaron explícitamente al temario de M2 (sumándose a Cilindros y Semejanza que entraron en M1). Las preguntas suelen combinar esfera con cilindros, cubos o cambios de escala ($r \mapsto kr$).
+\end{puenteMdos}
+
+\end{document}

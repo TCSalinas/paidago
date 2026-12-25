@@ -1,0 +1,181 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{estilo_2do_medio}
+
+\setencabezado{Matemática 2° Medio \textbar\ Eje Geometría}{Unidad 3: Razones Trigonométricas y Vectores}
+
+\begin{document}
+
+\portada{Matemática 2° Medio -- Unidad 3 \textbar\ MA2M OA 08 y OA 09}{Razones Trigonométricas en el Triángulo Rectángulo y Vectores}{Por qué los ángulos fijan las proporciones, ángulos notables sin memorizar a ciegas y proyección vectorial}
+
+\begin{panorama}[Objetivos de Aprendizaje y Estatus Curricular 2026–2028]
+\begin{itemize}
+    \item \textbf{MA2M OA 08 (Razones trigonométricas):} Comprender seno, coseno y tangente en triángulos rectángulos mediante semejanza, usar ángulos notables ($30^\circ, 45^\circ, 60^\circ$) y resolver problemas con ángulos de elevación y depresión.
+    \item \textbf{MA2M OA 09 (Vectores y trigonometría):} Aplicar razones trigonométricas para componer, descomponer y proyectar vectores en el plano cartesiano (por ejemplo, desplazamientos, fuerzas en rampas y velocidades).
+\end{itemize}
+\textbf{Nota normativa MINEDUC y PAES:} En el documento oficial de \textit{OA Complementarios 2026} (\texttt{curriculumnacional.cl}), \textbf{MA2M OA 09} figura como OA Complementario en los textos escolares; por su parte, \textbf{MA2M OA 08} (razones trigonométricas en triángulo rectángulo) se evalúa activamente en \textbf{PAES M2} (tanto en Admisión 2027 como en la Reforma Admisión 2028 anunciada el 21 de diciembre de 2026, \texttt{demre.cl}), y los vectores potencian directamente Geometría en el plano y Física escolar.
+\end{panorama}
+
+\seccion{1. El secreto de la semejanza: ¿Qué es una razón trigonométrica? (MA2M OA 08)}
+
+Dibuja dos triángulos rectángulos distintos que tengan un mismo ángulo agudo de $30^\circ$: uno pequeño en tu cuaderno y otro gigante proyectado en la muralla. Aunque el grande tenga el doble de tamaño, son \textbf{semejantes} (por criterio AA: ambos tienen $90^\circ$ y $30^\circ$). Por eso, la fracción
+\[
+    \frac{\text{cateto opuesto a } 30^\circ}{\text{hipotenusa}} = \frac{1}{2} = \frac{2}{4} = \frac{50}{100} = 0{,}5
+\]
+\textbf{siempre da exactamente el mismo número}, sin importar qué tan grande sea el triángulo. A esa constante se le llama \textbf{seno de $30^\circ$}.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+    % Triángulo grande (base 3.46, altura 2.0)
+    \draw[thick, azulinst, fill=azulinst!5] (0,0) -- (3.46,0) -- (3.46,2.0) -- cycle;
+    % Triángulo pequeño semejante (base 1.73, altura 1.0)
+    \draw[thick, verdeinst, fill=verdeinst!10] (0,0) -- (1.73,0) -- (1.73,1.0) -- cycle;
+    % Ángulos rectos
+    \draw[thin, verdeinst] (1.53,0) -- (1.53,0.2) -- (1.73,0.2);
+    \draw[thin, azulinst] (3.26,0) -- (3.26,0.2) -- (3.46,0.2);
+    % Arco de ángulo 30
+    \draw[thick, alerta] (0.7,0) arc (0:30:0.7);
+    \node[right=4pt, above=1pt, font=\scriptsize\bfseries, alerta] at (0.72,0.12) {$30^\circ$};
+    % Etiquetas
+    \node[right=3pt, font=\scriptsize\bfseries, verdeinst] at (1.73,0.5) {$1$};
+    \node[above left=1pt, font=\scriptsize\bfseries, verdeinst] at (0.95,0.55) {$2$};
+    \node[right=4pt, font=\footnotesize\bfseries, azulinst] at (3.46,1.0) {$2$};
+    \node[above left=2pt, font=\footnotesize\bfseries, azulinst] at (2.5,1.5) {$4$};
+    \node[font=\footnotesize, darkgray] at (1.8,-0.52) {$\frac{1}{2} = \frac{2}{4} = \sen 30^\circ$};
+\end{tikzpicture}
+\end{center}
+
+\begin{definicion}{Seno, Coseno y Tangente (SOH–CAH–TOA)}
+Fija primero un ángulo agudo $\alpha$ (nunca el ángulo recto de $90^\circ$). El \textbf{cateto opuesto} ($CO$) es el que está al frente de $\alpha$, el \textbf{cateto adyacente} ($CA$) es el que forma $\alpha$ junto a la hipotenusa ($H$), que es siempre el lado más largo frente a $90^\circ$:
+\[
+    \sen\alpha = \frac{CO}{H} \quad (\textbf{SOH}), \qquad
+    \cos\alpha = \frac{CA}{H} \quad (\textbf{CAH}), \qquad
+    \tan\alpha = \frac{CO}{CA} \quad (\textbf{TOA}).
+\]
+Además, para todo ángulo agudo $\alpha$ se cumplen dos identidades fundamentales:
+\[
+    \tan\alpha = \frac{\sen\alpha}{\cos\alpha} \qquad \text{y} \qquad \sen^2\alpha + \cos^2\alpha = 1 \quad (\text{Pitágoras dividido por } H^2).
+\]
+\end{definicion}
+
+\begin{ojoerror}[El «opuesto» depende de dónde estés parado]
+No existe un «cateto opuesto universal». En un triángulo rectángulo $ABC$ (recto en $C$), el cateto $BC$ es el \textbf{opuesto} para el ángulo $\alpha$ (en $A$), pero es el \textbf{adyacente} para el ángulo $\beta$ (en $B$). Antes de escribir la fórmula, señala con tu dedo el ángulo de referencia.
+\end{ojoerror}
+
+\seccion{2. Ángulos notables ($30^\circ, 45^\circ, 60^\circ$) sin memorizar a ciegas}
+
+Si olvidas la tabla en medio de la prueba, \textbf{la reconstruyes en $10$ segundos} usando solo dos dibujos:
+\begin{itemize}
+    \item \textbf{Para $30^\circ$ y $60^\circ$:} parte por la mitad un triángulo equilátero de lado $2$. Quedan base $1$, hipotenusa $2$ y, por Pitágoras, altura $\sqrt{2^2 - 1^2} = \sqrt{3}$.
+    \item \textbf{Para $45^\circ$:} parte por su diagonal un cuadrado de lado $1$. Quedan dos catetos $1$ y diagonal $\sqrt{1^2 + 1^2} = \sqrt{2}$.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+    % Triángulo 30-60-90
+    \draw[thick, azulinst, fill=azulinst!6] (-3.5,0) -- (-1.9,0) -- (-3.5,2.77) -- cycle;
+    \draw[thin, azulinst] (-3.5,0.22) -- (-3.28,0.22) -- (-3.28,0);
+    \node[below=3pt, font=\footnotesize\bfseries, azulinst] at (-2.7,0) {$1$};
+    \node[left=3pt, font=\footnotesize\bfseries, azulinst] at (-3.5,1.38) {$\sqrt{3}$};
+    \node[above right=2pt, font=\footnotesize\bfseries, azulinst] at (-2.65,1.45) {$2$};
+    \node[below right=1pt, font=\scriptsize, alerta] at (-3.42,2.1) {$30^\circ$};
+    \node[above left=1pt, font=\scriptsize, alerta] at (-2.05,0.05) {$60^\circ$};
+
+    % Triángulo 45-45-90
+    \draw[thick, verdeinst, fill=verdeinst!7] (1.3,0) -- (3.1,0) -- (1.3,1.8) -- cycle;
+    \draw[thin, verdeinst] (1.3,0.22) -- (1.52,0.22) -- (1.52,0);
+    \node[below=3pt, font=\footnotesize\bfseries, verdeinst] at (2.2,0) {$1$};
+    \node[left=3pt, font=\footnotesize\bfseries, verdeinst] at (1.3,0.9) {$1$};
+    \node[above right=2pt, font=\footnotesize\bfseries, verdeinst] at (2.25,0.95) {$\sqrt{2}$};
+    \node[below right=1pt, font=\scriptsize, alerta] at (1.36,1.32) {$45^\circ$};
+    \node[above left=1pt, font=\scriptsize, alerta] at (2.92,0.05) {$45^\circ$};
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\small
+\begin{tabular}{cccc}
+\toprule
+\textbf{Razón} & $\mathbf{30^\circ}$ & $\mathbf{45^\circ}$ & $\mathbf{60^\circ}$ \\
+\midrule
+$\sen\alpha$ & $\dfrac{1}{2}$ & $\dfrac{\sqrt{2}}{2}$ & $\dfrac{\sqrt{3}}{2}$ \\
+$\cos\alpha$ & $\dfrac{\sqrt{3}}{2}$ & $\dfrac{\sqrt{2}}{2}$ & $\dfrac{1}{2}$ \\
+$\tan\alpha$ & $\dfrac{\sqrt{3}}{3}$ & $1$ & $\sqrt{3}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Ángulo de elevación y ángulo de depresión:} ambos se miden \textbf{siempre respecto de la línea horizontal} (el horizonte). Si tú miras hacia arriba un avión, formas un ángulo de elevación; si el piloto te mira hacia abajo, forma un ángulo de depresión. Como ambas líneas horizontales son paralelas, \textbf{ambos ángulos son alternos internos y miden exactamente lo mismo}.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+    % Suelo y edificio
+    \draw[thick, darkgray] (-0.5,0) -- (5.2,0);
+    \draw[thick, azulinst, fill=azulinst!10] (3.9,0) rectangle (4.6,2.3);
+    % Horizontal superior (referencia depresión)
+    \draw[dashed, darkgray] (1.6,2.3) -- (3.9,2.3);
+    % Línea visual
+    \draw[very thick, alerta] (0.4,0) -- (3.9,2.3);
+    % Arcos
+    \draw[thick, verdeinst] (1.2,0) arc (0:33:0.8);
+    \node[right=3pt, above=1pt, font=\scriptsize\bfseries, verdeinst] at (1.22,0.08) {Elevación $\alpha$};
+    \draw[thick, naranjainst] (3.1,2.3) arc (180:213:0.8);
+    \node[left=4pt, below=2pt, font=\scriptsize\bfseries, naranjainst] at (3.08,2.24) {Depresión $\alpha$};
+    \node[below=3pt, font=\scriptsize, darkgray] at (0.4,0) {Observador};
+    \node[above=3pt, font=\scriptsize, azulinst] at (4.25,2.3) {Azotea};
+\end{tikzpicture}
+\end{center}
+
+\begin{ejemplo}{Calcular la altura sin subir al techo}
+Un topógrafo se ubica a $12\text{ m}$ de la base de una antena y mide un ángulo de elevación de $60^\circ$ hacia la punta (desde el nivel del suelo).
+\begin{itemize}
+    \item \textbf{Pensar primero:} Tenemos el ángulo ($60^\circ$) y el cateto \textbf{adyacente} ($12\text{ m}$). Queremos la altura, que es el cateto \textbf{opuesto} ($h$). ¿Qué razón junta $CO$ y $CA$? ¡La \textbf{tangente}!
+    \item \textbf{Planteamiento:} $\tan 60^\circ = \dfrac{h}{12} \implies \sqrt{3} = \dfrac{h}{12} \implies h = \mathbf{12\sqrt{3}\text{ m}} \approx 20{,}78\text{ m}$.
+\end{itemize}
+\end{ejemplo}
+
+\seccion{3. Vectores en el plano: Magnitud, dirección y proyección (MA2M OA 09)}
+
+Decir «caminé $5\text{ km}$» deja la duda: ¿hacia dónde? Un \textbf{vector} $\vec{v} = (v_x, v_y)$ es una flecha que guarda tres datos a la vez: \textbf{magnitud} (largo o rapidez), \textbf{dirección} (la inclinación de la recta) y \textbf{sentido} (hacia qué lado apunta la punta de flecha).
+
+\begin{definicion}{Componentes, Módulo y Proyección Ortogonal}
+Si un vector $\vec{v}$ tiene módulo $|\vec{v}|$ y forma un ángulo $\theta$ medido en sentido antihorario desde el eje $+x$:
+\begin{itemize}
+    \item \textbf{Descomposición (pasar de flecha a coordenadas):}
+    \[
+        v_x = |\vec{v}|\cos\theta \quad (\text{proyección sobre el eje } x), \qquad
+        v_y = |\vec{v}|\sen\theta \quad (\text{proyección sobre el eje } y).
+    \]
+    \item \textbf{Módulo o largo (Pitágoras):} $|\vec{v}| = \sqrt{v_x^2 + v_y^2}$.
+    \item \textbf{Suma, resta y escalar:} $(a_x, a_y) \pm (b_x, b_y) = (a_x \pm b_x,\; a_y \pm b_y)$ y $k(a_x, a_y) = (ka_x, ka_y)$.
+\end{itemize}
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+    \draw[->, thick, darkgray] (-0.4,0) -- (4.8,0) node[right=2pt, font=\footnotesize] {$x$};
+    \draw[->, thick, darkgray] (0,-0.4) -- (0,3.2) node[above=2pt, font=\footnotesize] {$y$};
+    % Proyecciones
+    \draw[dashed, azulinst, thick] (3.46,2.0) -- (3.46,0);
+    \draw[dashed, verdeinst, thick] (3.46,2.0) -- (0,2.0);
+    % Componentes como vectores
+    \draw[very thick, azulinst, ->] (0,0) -- (3.46,0) node[midway, below=4pt, font=\footnotesize\bfseries, azulinst] {$v_x = v\cos\theta$};
+    \draw[very thick, verdeinst, ->] (0,0) -- (0,2.0) node[midway, left=4pt, font=\footnotesize\bfseries, verdeinst] {$v_y = v\sen\theta$};
+    % Vector v
+    \draw[ultra thick, alerta, ->] (0,0) -- (3.46,2.0) node[midway, above left=3pt, font=\small\bfseries, alerta] {$\mathbf{v}$};
+    % Ángulo
+    \draw[thick, naranjainst] (0.95,0) arc (0:30:0.95);
+    \node[right=2pt, above=1pt, font=\scriptsize\bfseries, naranjainst] at (0.96,0.14) {$\theta$};
+    \filldraw[alerta] (3.46,2.0) circle (2.2pt);
+    \node[above right=2pt, font=\scriptsize, darkgray] at (3.46,2.0) {$(v_x, v_y)$};
+\end{tikzpicture}
+\end{center}
+
+\begin{demretip}[No sumes módulos como si fueran números normales]
+Si caminas $6\text{ km}$ al Este y luego $8\text{ km}$ al Norte, la \textbf{distancia recorrida} es $6 + 8 = 14\text{ km}$, pero la magnitud de tu \textbf{desplazamiento neto} es $|\vec{d}| = \sqrt{6^2 + 8^2} = \sqrt{100} = \mathbf{10\text{ km}}$. Para hallar el módulo de $\vec{a} + \vec{b}$, \textbf{primero suma componente a componente} y recién al final aplica Pitágoras.
+\end{demretip}
+
+\begin{puenteMdos}{Trigonometría en PAES M2}
+En \textbf{PAES M2} las preguntas combinan razones trigonométricas con ángulos notables ($30^\circ, 45^\circ, 60^\circ$), problemas de alturas/sombras, ángulos de elevación/depresión y la identidad pitagórica. Si en 2° Medio dominas SOH–CAH–TOA y los dos triángulos notables, ya tienes asegurada la base para funciones trigonométricas ($\sen x, \cos x$) en 4° Medio.
+\end{puenteMdos}
+
+\end{document}

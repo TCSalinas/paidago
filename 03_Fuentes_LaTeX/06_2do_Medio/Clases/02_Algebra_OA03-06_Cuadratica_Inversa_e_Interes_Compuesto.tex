@@ -1,0 +1,221 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{estilo_2do_medio}
+
+\setencabezado{Matemática 2° Medio \textbar\ Eje Álgebra y Funciones}{Unidad 2: Cuadrática, Inversa e Interés Compuesto}
+
+\begin{document}
+
+\portada{Matemática 2° Medio -- Unidad 2 \textbar\ MA2M OA 03, OA 04, OA 05 y OA 06}{Función y Ecuación Cuadrática, Función Inversa e Interés Compuesto}{Modelamiento real, intuición gráfica y el truco algebraico que conecta con PAES M1 y M2}
+
+\begin{panorama}[Objetivos de Aprendizaje y Estatus Curricular 2026–2028]
+\begin{itemize}
+    \item \textbf{MA2M OA 03 (Función cuadrática):} Comprender $f(x) = ax^2 + bx + c$ ($a \neq 0$), sus parámetros, concavidad, vértice, eje de simetría, ceros y aplicaciones (trayectorias, máximos/mínimos, oferta y demanda).
+    \item \textbf{MA2M OA 04 (Ecuación cuadrática):} Resolver ecuaciones $ax^2 + bx + c = 0$ mediante factorización, completación de cuadrado y fórmula general, interpretando el discriminante $\Delta = b^2 - 4ac$ y la pertinencia de cada solución.
+    \item \textbf{MA2M OA 05 (Función inversa):} Comprender la función inversa $f^{-1}$ como «deshacer» la regla original, su simetría respecto de $y = x$, y calcular inversas de funciones lineales y cuadráticas (restringiendo el dominio).
+    \item \textbf{MA2M OA 06 (Cambio porcentual e interés compuesto):} Modelar el cambio porcentual constante de forma recursiva ($C_{n+1} = C_n(1+i)$) y cerrada ($C_n = C_0(1+i)^n$), contrastándolo con el interés simple.
+\end{itemize}
+\textbf{Nota normativa MINEDUC y PAES:} En el documento oficial de \textit{OA Complementarios 2026} (\texttt{curriculumnacional.cl}), \textbf{MA2M OA 04} y \textbf{MA2M OA 06} aparecen marcados como OA Complementarios en los textos escolares; sin embargo, \textbf{ambos están plenamente activos en PAES}: función y ecuación cuadrática se evalúan en \textbf{M1 y M2}, e interés compuesto es eje de matemática financiera en \textbf{M2} (tanto en Admisión 2027 como en la Reforma Admisión 2028 anunciada el 21 de diciembre de 2026, \texttt{demre.cl}).
+\end{panorama}
+
+\seccion{1. La curva que sube y baja: Función Cuadrática (MA2M OA 03)}
+
+Cuando pateas una pelota de fútbol en un tiro libre, no viaja en línea recta: sube rápido, frena en su punto más alto y luego baja dibujando el mismo arco al revés. Esa curva simétrica es una \textbf{parábola}, la gráfica de una \textbf{función cuadrática}. También describe cómo cambian las ganancias de una tienda cuando subes demasiado el precio: al principio ganas más, pero pasado cierto punto pierdes clientes y la ganancia cae.
+
+\begin{definicion}{Anatomía de $f(x) = ax^2 + bx + c$ ($a \neq 0$)}
+\begin{itemize}
+    \item \textbf{Concavidad ($a$):} Si $a > 0$, la parábola abre hacia \textbf{arriba} (tiene un \textbf{mínimo}). Si $a < 0$, abre hacia \textbf{abajo} (tiene un \textbf{máximo}).
+    \item \textbf{Corte con el eje $y$ ($c$):} Al evaluar $x = 0$, obtenemos $f(0) = c$, es decir, el punto $(0, c)$.
+    \item \textbf{Eje de simetría:} Recta vertical que parte la parábola en dos mitades idénticas: $x_v = -\dfrac{b}{2a}$.
+    \item \textbf{Vértice:} El punto extremo (máximo o mínimo) siempre vive sobre el eje de simetría: $V = \bigl(x_v,\, f(x_v)\bigr)$.
+    \item \textbf{Forma canónica:} $f(x) = a(x - h)^2 + k$ deja a la vista el vértice $V = (h, k)$ al instante.
+    \item \textbf{Ceros (cortes con el eje $x$):} Valores de $x$ donde $f(x) = 0$. Se encuentran resolviendo $ax^2 + bx + c = 0$.
+\end{itemize}
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}
+    \begin{axis}[
+        width=9.2cm, height=5.0cm,
+        axis lines=middle,
+        xmin=-2.0, xmax=6.0,
+        ymin=-2.0, ymax=10.5,
+        xtick={-1,1,2,3,5},
+        ytick={2,5,9},
+        grid=both,
+        xlabel={$x$},
+        ylabel={$f(x)$},
+        title={Parábola $f(x) = -x^2 + 4x + 5$ ($a=-1 < 0$: máximo)}
+    ]
+        \addplot[domain=-1.4:5.4, very thick, azulinst] {-x^2 + 4*x + 5};
+        \fill[alerta] (axis cs:2,9) circle (2.8pt);
+        \fill[verdeinst] (axis cs:-1,0) circle (2.5pt);
+        \fill[verdeinst] (axis cs:5,0) circle (2.5pt);
+        \fill[naranjainst] (axis cs:0,5) circle (2.5pt);
+        \node[above=4pt, font=\scriptsize\bfseries, alerta] at (axis cs:2,9) {Vértice (2, 9)};
+        \node[below left=2pt, font=\scriptsize, verdeinst] at (axis cs:-1,0) {(-1, 0)};
+        \node[below right=2pt, font=\scriptsize, verdeinst] at (axis cs:5,0) {(5, 0)};
+        \node[above left=2pt, font=\scriptsize, naranjainst] at (axis cs:0,5) {(0, 5)};
+    \end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{ojoerror}[El signo del vértice y olvidar dividir por $2$]
+Al calcular $x_v = -\dfrac{b}{2a}$:
+\begin{itemize}
+    \item Si $f(x) = x^2 - 6x + 5$, entonces $b = -6$, así que $-b = +6$ y $x_v = \dfrac{6}{2(1)} = 3$ (no $-3$).
+    \item Un error típico es olvidar el $2$ del denominador y escribir $x_v = -b/a = 6$.
+    \item Luego, para la coordenada $y_v$, recuerda reemplazar $x_v = 3$ en la función original: $f(3) = 3^2 - 6(3) + 5 = -4$.
+\end{itemize}
+\end{ojoerror}
+
+\begin{ejemplo}{¿Cuándo alcanza la pelota su altura máxima?}
+Un proyectil de agua se lanza con altura $h(t) = -5t^2 + 20t$ ($t$ en segundos, $h$ en metros).
+\begin{itemize}
+    \item \textbf{Pensar primero:} Como $a = -5 < 0$, la parábola abre hacia abajo, así que su vértice será la altura máxima.
+    \item \textbf{¿Por qué buscamos $t_v$?} Porque es el instante exacto en que la subida se transforma en bajada:
+    \[
+        t_v = -\frac{20}{2(-5)} = \frac{-20}{-10} = \mathbf{2\text{ s}}.
+    \]
+    \item \textbf{Altura máxima:} $h(2) = -5(2)^2 + 20(2) = -20 + 40 = \mathbf{20\text{ m}}$.
+    \item \textbf{Por simetría:} si partió del suelo en $t = 0$ y llegó arriba en $t = 2$, ¡vuelve a tocar el suelo en $t = 4\text{ s}$!
+\end{itemize}
+\end{ejemplo}
+
+\seccion{2. Ecuación Cuadrática y Discriminante (MA2M OA 04)}
+
+Resolver $ax^2 + bx + c = 0$ equivale a preguntar: \textbf{¿en qué puntos la parábola corta al eje horizontal ($y = 0$)?} Tienes tres caminos, y elegir el más rápido ahorra minutos valiosos en la prueba:
+\begin{procedimiento}[Tres métodos en orden de velocidad]
+\begin{enumerate}
+    \item \textbf{Factorización (siempre pruébala primero):} busca dos números que sumados den $b$ y multiplicados den $c$ (cuando $a = 1$), o usa cuadrado de binomio / diferencia de cuadrados. Recuerda: si $A \cdot B = 0$, entonces $A = 0$ o $B = 0$.
+    \item \textbf{Completación de cuadrado:} ideal para pasar de forma general a canónica $a(x-h)^2 + k$.
+    \item \textbf{Fórmula general (funciona siempre):}
+    \[
+        x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}, \qquad \text{donde } \Delta = b^2 - 4ac \text{ es el discriminante.}
+    \]
+\end{enumerate}
+\end{procedimiento}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.88]
+    % Caso 1: Delta > 0
+    \draw[->, darkgray] (-4.9,0) -- (-2.1,0);
+    \draw[thick, azulinst] (-4.4,1.35) -- (-3.9,-0.25) -- (-3.5,-0.6) -- (-3.1,-0.25) -- (-2.6,1.35);
+    \filldraw[alerta] (-3.82,0) circle (2.2pt);
+    \filldraw[alerta] (-3.18,0) circle (2.2pt);
+    \node[font=\footnotesize\bfseries, azulinst] at (-3.5,-1.15) {$\Delta > 0$: 2 cortes reales};
+
+    % Caso 2: Delta = 0
+    \draw[->, darkgray] (-1.4,0) -- (1.4,0);
+    \draw[thick, verdeinst] (-0.9,1.5) -- (-0.45,0.45) -- (0,0) -- (0.45,0.45) -- (0.9,1.5);
+    \filldraw[alerta] (0,0) circle (2.2pt);
+    \node[font=\footnotesize\bfseries, verdeinst] at (0,-1.15) {$\Delta = 0$: 1 corte (raíz doble)};
+
+    % Caso 3: Delta < 0
+    \draw[->, darkgray] (2.1,0) -- (4.9,0);
+    \draw[thick, naranjainst] (2.6,1.85) -- (3.05,0.9) -- (3.5,0.5) -- (3.95,0.9) -- (4.4,1.85);
+    \node[font=\footnotesize\bfseries, naranjainst] at (3.5,-1.15) {$\Delta < 0$: 0 cortes reales};
+\end{tikzpicture}
+\end{center}
+
+\begin{demretip}[Trampa de producto notable en ecuaciones cuadráticas]
+Al desarrollar $(x - 3)^2 = 16$, \textbf{no omitas el término central}: $(x - 3)^2 = x^2 - 6x + 9$, no $x^2 - 9$ ni $x^2 + 9$. Mejor aún: despeja directo sacando raíz con $\pm$: $x - 3 = \pm 4 \implies x = 7$ o $x = -1$. Y si el problema pide una longitud o un tiempo, \textbf{descarta las soluciones negativas} que no tengan sentido en el contexto.
+\end{demretip}
+
+\seccion{3. Deshacer una regla: Función Inversa (MA2M OA 05)}
+
+Imagina que la función $f$ es una máquina que toma un número, lo multiplica por $2$ y luego le suma $5$: $f(x) = 2x + 5$. Su \textbf{función inversa} $f^{-1}$ es la máquina que rebobina la película exactamente al revés: primero resta $5$ y después divide por $2$:
+\[
+    f^{-1}(x) = \frac{x - 5}{2}.
+\]
+Si metes $x = 3$ en $f$, sale $11$. Si metes $11$ en $f^{-1}$, ¡regresa el $3$!
+
+\begin{definicion}{Propiedad de Simetría y Condición para que Exista $f^{-1}$}
+\begin{itemize}
+    \item \textbf{Deshacer:} $f\bigl(f^{-1}(x)\bigr) = x$ y $f^{-1}\bigl(f(x)\bigr) = x$.
+    \item \textbf{Reflejo espejo:} El gráfico de $f^{-1}$ es el reflejo exacto del gráfico de $f$ respecto de la recta diagonal $y = x$ (si $(a, b)$ está en $f$, entonces $(b, a)$ está en $f^{-1}$).
+    \item \textbf{Ojo con la cuadrática:} $f(x) = x^2$ completa no tiene inversa porque dos entradas distintas ($-3$ y $3$) entregan la misma salida ($9$): ¡la máquina no sabría si devolver $3$ o $-3$! Por eso \textbf{restringimos el dominio} a $x \ge 0$ (una sola rama) para obtener $f^{-1}(x) = \sqrt{x}$, con dominio $[0, +\infty)$.
+\end{itemize}
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}
+    \begin{axis}[
+        width=6.8cm, height=5.8cm,
+        axis lines=middle,
+        xmin=-0.5, xmax=4.5,
+        ymin=-0.5, ymax=4.5,
+        xtick={1,2,3,4},
+        ytick={1,2,3,4},
+        grid=both,
+        xlabel={$x$},
+        ylabel={$y$},
+        title={Simetría de $f$ y $f^{-1}$ respecto de $y = x$}
+    ]
+        \addplot[domain=0:2.1, very thick, azulinst] {x^2};
+        \addlegendentry{$f(x)=x^2$ ($x \ge 0$)}
+        \addplot[domain=0:4.4, very thick, verdeinst] {sqrt(x)};
+        \addlegendentry{$f^{-1}(x)=\sqrt{x}$}
+        \addplot[domain=0:4.2, dashed, darkgray] {x};
+        \addlegendentry{$y = x$}
+        \fill[alerta] (axis cs:2,4) circle (2.5pt);
+        \fill[alerta] (axis cs:4,2) circle (2.5pt);
+        \node[left=4pt, font=\scriptsize, alerta] at (axis cs:2,4) {(2, 4)};
+        \node[below=4pt, font=\scriptsize, alerta] at (axis cs:4,2) {(4, 2)};
+    \end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{ojoerror}[$f^{-1}(x)$ NO significa $\dfrac{1}{f(x)}$]
+El exponente $-1$ en notación de funciones indica \textbf{función inversa} (deshacer la operación), jamás potencia $-1$ o fracción recíproca. Para $f(x) = 3x + 5$, su inversa es $f^{-1}(x) = \dfrac{x - 5}{3}$, \textbf{no} $\dfrac{1}{3x + 5}$.
+\end{ojoerror}
+
+\seccion{4. Interés sobre interés: Cambio Porcentual e Interés Compuesto (MA2M OA 06)}
+
+Compara dos cuentas de ahorro que parten con $\$100$ y pagan $20\,\%$ por período:
+\begin{itemize}
+    \item \textbf{Interés simple (recta):} siempre ganas $\$20$ sobre el capital inicial ($100, 120, 140, 160, 180, 200$).
+    \item \textbf{Interés compuesto (curva exponencial):} cada período ganas $20\,\%$ sobre el \textbf{nuevo total acumulado} ($100,\; 120,\; 144,\; 172{,}8,\; 207{,}4,\; 248{,}8$). Ganas \textbf{interés sobre interés}.
+\end{itemize}
+
+\begin{definicion}{Forma Recursiva y Fórmula Cerrada del Interés Compuesto}
+Si una cantidad inicial $C_0$ cambia a una tasa constante $i$ por período (en decimal; ej. $8\,\% \to i = 0{,}08$):
+\begin{itemize}
+    \item \textbf{Regla recursiva (paso a paso):} $C_{n+1} = C_n \cdot (1 + i)$.
+    \item \textbf{Fórmula cerrada (salto directo a $n$ períodos):} $C_n = C_0 \cdot (1 + i)^n$.
+    \item Para un \textbf{decrecimiento} porcentual (depreciación), se resta la tasa: $C_n = C_0 \cdot (1 - i)^n$.
+\end{itemize}
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}
+    \begin{axis}[
+        width=9.0cm, height=4.7cm,
+        axis lines=left,
+        xmin=0, xmax=5.2,
+        ymin=80, ymax=270,
+        xtick={0,1,2,3,4,5},
+        ytick={100,140,180,220,260},
+        grid=both,
+        xlabel={Períodos ($n$)},
+        ylabel={Capital acumulado},
+        title={Capital inicial $C_0 = 100$ al $20\%$ por período}
+    ]
+        \addplot[very thick, naranjainst] coordinates {(0,100) (1,120) (2,144) (3,172.8) (4,207.36) (5,248.83)};
+        \addlegendentry{Compuesto: $100\cdot(1{,}2)^n$}
+        \addplot[very thick, darkgray, dashed] coordinates {(0,100) (1,120) (2,140) (3,160) (4,180) (5,200)};
+        \addlegendentry{Simple: $100 + 20n$}
+        \fill[naranjainst] (axis cs:5,248.83) circle (2.6pt);
+        \fill[darkgray] (axis cs:5,200) circle (2.6pt);
+    \end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{puenteMdos}{El capital inicial $C_0$ se cancela en tiempos de duplicación}
+En preguntas de \textbf{Suficiencia de Datos} de PAES M2 (como las vistas en Admisión 2027), suelen preguntarte: «¿Cuántos años demora un depósito en duplicarse?». Al plantear $2C_0 = C_0(1 + i)^n$, divides ambos lados por $C_0$ y te queda:
+\[
+    2 = (1 + i)^n.
+\]
+\textbf{¡El monto inicial desaparece!} Da lo mismo si depositas $\$50.000$ o $\$5.000.000$: con la misma tasa anual $i$, ambos tardan exactamente el mismo tiempo en duplicarse. (No caigas en la trampa de marcar «Ambas juntas» solo por ver dos letras $C_0$ e $i$ en el problema.)
+\end{puenteMdos}
+
+\end{document}

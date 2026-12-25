@@ -1,0 +1,151 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{estilo_2do_medio}
+
+\setencabezado{Matemática 2° Medio \textbar\ Eje Probabilidad y Estadística}{Unidad 4: Variables Aleatorias, Combinatoria y Decisiones}
+
+\begin{document}
+
+\portada{Matemática 2° Medio -- Unidad 4 \textbar\ MA2M OA 10, OA 11 y OA 12}{Variables Aleatorias Finitas, Combinatoria y Lectura Crítica de la Probabilidad}{De la esperanza matemática en juegos reales a contar sin errores y desarmar titulares engañosos}
+
+\begin{panorama}[Objetivos de Aprendizaje y Estatus Curricular 2026–2028]
+\begin{itemize}
+    \item \textbf{MA2M OA 10 (Variables aleatorias finitas):} Modelar resultados del azar mediante una variable aleatoria discreta $X$, construir su función de probabilidad $p(x)$ y acumulada $F(x)$, graficarla y calcular la esperanza $E(X)$.
+    \item \textbf{MA2M OA 11 (Permutaciones y combinatoria):} Distinguir cuándo importa el orden (permutaciones/variaciones) y cuándo no (combinaciones), y aplicar conteo para calcular probabilidades clásicas.
+    \item \textbf{MA2M OA 12 (Probabilidad en medios y decisiones):} Evaluar críticamente información probabilística en titulares, tests médicos y decisiones cotidianas (riesgo relativo vs absoluto, tasa base y falacia del apostador).
+\end{itemize}
+\textbf{Nota normativa MINEDUC y PAES:} En el documento oficial de \textit{OA Complementarios 2026} (\texttt{curriculumnacional.cl}), \textbf{MA2M OA 10} y \textbf{MA2M OA 12} figuran como OA Complementarios en los textos escolares; por su parte, \textbf{MA2M OA 11} (permutaciones y combinatoria) se evalúa activamente en \textbf{PAES M2} (tanto en Admisión 2027 como en la Reforma Admisión 2028 anunciada el 21 de diciembre de 2026, \texttt{demre.cl}).
+\end{panorama}
+
+\seccion{1. Ponerle número al azar: Variables Aleatorias Finitas (MA2M OA 10)}
+
+Imagina que lanzas tres monedas al aire y apuestas con tus amigos: ganas un punto por cada sello que aparezca. En lugar de escribir listas largas como $(C, S, C)$ o $(S, S, C)$, resumimos el resultado en un número $X = \text{cantidad de sellos}$. Esa regla que asigna un número real a cada resultado de un experimento aleatorio es una \textbf{variable aleatoria discreta} $X$.
+
+\begin{definicion}{Función de Probabilidad, Acumulada y Esperanza}
+Para una variable aleatoria finita $X$ que toma los valores $x_1, x_2, \dots, x_k$:
+\begin{itemize}
+    \item \textbf{Función de probabilidad:} $p(x_i) = P(X = x_i)$, cumpliendo siempre $0 \le p(x_i) \le 1$ y $\displaystyle\sum_{i=1}^{k} p(x_i) = 1$.
+    \item \textbf{Probabilidad acumulada:} $F(x) = P(X \le x)$, suma de las probabilidades hasta el valor $x$ inclusive.
+    \item \textbf{Esperanza matemática (valor esperado):} $E(X) = \displaystyle\sum_{i=1}^{k} x_i \cdot p(x_i)$. Representa el promedio que esperarías obtener si repitieras el experimento muchísimas veces (aunque $E(X)$ no tenga que ser uno de los valores posibles de $X$).
+\end{itemize}
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}
+    \begin{axis}[
+        ybar,
+        width=8.6cm, height=4.4cm,
+        axis lines=left,
+        xmin=0, xmax=3.8,
+        ymin=0, ymax=0.48,
+        xtick={0,1,2,3},
+        ytick={0,0.1,0.2,0.3,0.4},
+        enlarge x limits=0.22,
+        grid=both,
+        xlabel={Cantidad de sellos ($X$)},
+        ylabel={$P(X = x)$},
+        title={Distribución al lanzar $3$ monedas equilibradas}
+    ]
+        \addplot[fill=azulluz!45, draw=azulinst] coordinates {(0,0.125) (1,0.375) (2,0.375) (3,0.125)};
+        \node[above=2pt, font=\scriptsize, azulinst] at (axis cs:0,0.125) {1/8};
+        \node[above=2pt, font=\scriptsize, azulinst] at (axis cs:1,0.375) {3/8};
+        \node[above=2pt, font=\scriptsize, azulinst] at (axis cs:2,0.375) {3/8};
+        \node[above=2pt, font=\scriptsize, azulinst] at (axis cs:3,0.125) {1/8};
+    \end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{ojoerror}[La esperanza NO es un promedio simple]
+Si una rifa paga $\$0$ con probabilidad $0{,}9$ y $\$10.000$ con probabilidad $0{,}1$, el premio esperado \textbf{no} es $\frac{0 + 10.000}{2} = \$5.000$. Debes \textbf{ponderar cada valor por su probabilidad}: $E(X) = 0(0{,}9) + 10.000(0{,}1) = \mathbf{\$1.000}$.
+\end{ojoerror}
+
+\seccion{2. Contar sin volverse loco: Permutaciones y Combinaciones (MA2M OA 11)}
+
+Antes de memorizar fórmulas con factoriales ($n! = n(n-1)\cdots 2\cdot 1$, con $0! = 1$), hazte \textbf{una sola pregunta mágica}: \textit{«Si intercambio el orden de dos elementos que elegí, ¿cambia el resultado?»}
+\begin{itemize}
+    \item \textbf{SÍ cambia el resultado} (un podio oro-plata-bronce, una clave numérica, cargos distintos) $\longrightarrow$ \textbf{IMPORTA EL ORDEN} (Permutación / Variación).
+    \item \textbf{NO cambia el resultado} (una comisión de 3 amigos, una pizza de 2 ingredientes, una mano de cartas) $\longrightarrow$ \textbf{NO IMPORTA EL ORDEN} (Combinación).
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+    \draw[thick, azulinst, fill=azulinst!8, rounded corners=4pt] (-2.9,2.12) rectangle (2.9,2.88);
+    \node[font=\small\bfseries, azulinst] at (0,2.5) {¿Importa el orden de elección?};
+
+    \draw[thick, verdeinst, ->] (-1.3,2.1) -- (-3.2,1.32) node[midway, left=5pt, font=\scriptsize\bfseries, verdeinst] {SÍ};
+    \draw[thick, naranjainst, ->] (1.3,2.1) -- (3.2,1.32) node[midway, right=5pt, font=\scriptsize\bfseries, naranjainst] {NO};
+
+    \draw[thick, verdeinst, fill=verdeinst!8, rounded corners=4pt] (-5.7,0.15) rectangle (-0.7,1.25);
+    \node[font=\footnotesize\bfseries, verdeinst] at (-3.2,0.92) {Permutación / Variación};
+    \node[font=\scriptsize, verdeinst] at (-3.2,0.46) {Sin rep.: $V = n! / (n-r)!$};
+
+    \draw[thick, naranjainst, fill=naranjainst!8, rounded corners=4pt] (0.7,0.15) rectangle (5.7,1.25);
+    \node[font=\footnotesize\bfseries, naranjainst] at (3.2,0.92) {Combinación};
+    \node[font=\scriptsize, naranjainst] at (3.2,0.46) {$C = n! / (r!\,(n-r)!)$};
+
+    \node[font=\scriptsize, darkgray] at (-3.2,-0.22) {Si usas todos: $P = n!$};
+    \node[font=\scriptsize, darkgray] at (-3.2,-0.62) {Letras repetidas: $n! / (a!\,b!\,c!)$};
+    \node[font=\scriptsize, darkgray] at (3.2,-0.22) {Divide por $r!$ para no};
+    \node[font=\scriptsize, darkgray] at (3.2,-0.62) {contar grupos repetidos};
+\end{tikzpicture}
+\end{center}
+
+\begin{ejemplo}{¿Por qué dividimos por $r!$ en las combinaciones?}
+Queremos elegir $2$ estudiantes entre $4$ (Ana, Beto, Cami y Dani) para limpiar la pizarra.
+\begin{itemize}
+    \item \textbf{Pensar primero:} ¿Es lo mismo elegir «Ana y Beto» que «Beto y Ana»? ¡Sí, es la misma pareja!
+    \item \textbf{Con orden:} habría $4 \cdot 3 = 12$ pares ordenados.
+    \item \textbf{Sin orden:} cada pareja quedó contada $2! = 2$ veces, así que dividimos por $2$:
+    \[
+        \binom{4}{2} = \frac{4 \cdot 3}{2 \cdot 1} = \mathbf{6\text{ parejas distintas}}.
+    \]
+\end{itemize}
+\end{ejemplo}
+
+\begin{puenteMdos}{Conteo aplicado a probabilidad en PAES M2}
+En \textbf{PAES M2}, las preguntas de combinatoria rara vez piden solo el número de casos: suelen pedir la \textbf{probabilidad} usando Laplace: $P(E) = \dfrac{\text{casos favorables}}{\text{casos totales}}$. Una regla de oro: calcula numerador y denominador con el \textbf{mismo criterio} (ambos con orden o ambos sin orden) para no mezclar conteos.
+\end{puenteMdos}
+
+\seccion{3. No te dejes engañar por un titular: Probabilidad Crítica (MA2M OA 12)}
+
+En noticias, redes sociales y publicidad aparecen porcentajes que suenan dramáticos pero esconden la historia completa. Tres trampas se repiten todos los días:
+
+\begin{definicion}{Las 3 Trampas Clásicas en Medios y Decisiones}
+\begin{enumerate}
+    \item \textbf{Riesgo relativo vs riesgo absoluto:} Un titular dice «¡Este hábito duplica (+100\%) el riesgo!». Pero si el riesgo original era $1$ en $1.000$ ($0{,}1\,\%$) y subió a $2$ en $1.000$ ($0{,}2\,\%$), el aumento \textbf{absoluto} es apenas $0{,}1$ puntos porcentuales. \textbf{Pregunta siempre: «¿respecto de qué base?».}
+    \item \textbf{Confusión de tasa base en tests médicos ($P(A \mid B) \neq P(B \mid A)$):} Saber que «el $90\,\%$ de los enfermos da positivo» no significa que «el $90\,\%$ de los positivos esté enfermo». Si la enfermedad es rara, los \textbf{falsos positivos} entre muchísimas personas sanas pueden superar a los casos reales.
+    \item \textbf{Falacia del apostador:} Que una moneda equilibrada haya dado $5$ caras seguidas \textbf{no} aumenta la probabilidad de sello en el próximo lanzamiento: la moneda no tiene memoria, sigue siendo $\frac{1}{2}$.
+\end{enumerate}
+\end{definicion}
+
+\textbf{Truco infalible sin fórmulas áridas (frecuencias naturales):} Imagina $1.000$ personas y llena un esquema simple antes de responder sobre un test médico. Por ejemplo, si $1\,\%$ tiene la condición ($10$ personas) y un test detecta al $100\,\%$ de ellas, pero falla con $10\,\%$ de falsos positivos en sanas:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+    \draw[thick, azulinst, fill=azulinst!8, rounded corners=4pt] (-2.4,2.22) rectangle (2.4,2.92);
+    \node[font=\small\bfseries, azulinst] at (0,2.57) {1.000 personas en total};
+
+    \draw[thick, alerta, ->] (-1.0,2.2) -- (-3.0,1.46);
+    \draw[thick, verdeinst, ->] (1.0,2.2) -- (3.0,1.46);
+
+    \draw[thick, alerta, fill=alerta!8, rounded corners=4pt] (-5.3,0.32) rectangle (-0.7,1.4);
+    \node[font=\footnotesize\bfseries, alerta] at (-3.0,1.08) {Con condición: 10 (1\%)};
+    \node[font=\scriptsize, alerta] at (-3.0,0.62) {Test positivo: 10};
+
+    \draw[thick, verdeinst, fill=verdeinst!8, rounded corners=4pt] (0.7,0.32) rectangle (5.3,1.4);
+    \node[font=\footnotesize\bfseries, verdeinst] at (3.0,1.08) {Sanas: 990 (99\%)};
+    \node[font=\scriptsize, verdeinst] at (3.0,0.62) {Falsos positivos: 99};
+
+    \draw[thick, naranjainst, ->] (-2.5,0.3) -- (-1.0,-0.25);
+    \draw[thick, naranjainst, ->] (2.5,0.3) -- (1.0,-0.25);
+
+    \draw[thick, naranjainst, fill=naranjainst!10, rounded corners=4pt] (-3.7,-1.38) rectangle (3.7,-0.28);
+    \node[font=\footnotesize\bfseries, naranjainst] at (0,-0.62) {Total positivos: 10 + 99 = 109};
+    \node[font=\scriptsize\bfseries, naranjainst] at (0,-1.08) {Realmente con condición: 10/109 $\approx$ 9,2\%};
+\end{tikzpicture}
+\end{center}
+
+\begin{demretip}[El ojo puesto en los «puntos porcentuales»]
+Si una tasa sube de $2\,\%$ a $4\,\%$, subió \textbf{un $100\,\%$ relativo} (se duplicó), pero solo \textbf{$2$ puntos porcentuales}. Nunca leas «sube un $100\,\%$» como si ahora fuera $100\,\%$ del total.
+\end{demretip}
+
+\end{document}

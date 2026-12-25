@@ -1,0 +1,187 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{estilo_2do_medio}
+
+\setencabezado{Matemática 2° Medio \textbar\ Unidad 4}{Solucionario 04: Variables Aleatorias, Combinatoria y Decisiones}
+
+\begin{document}
+
+\portada{SOLUCIONARIO 2° MEDIO \textbar\ UNIDAD 4}{Variables Aleatorias, Combinatoria y Probabilidad en Sociedad}{Claves 1:1, desarrollo paso a paso y análisis del error frecuente en cada distractor (Preguntas 1 a 14)}
+
+\begin{center}
+\textbf{\color{azulinst}TABLA RESUMEN DE CLAVES}\\[4pt]
+\small
+\begin{tabular}{cccccccccc}
+\toprule
+\multicolumn{10}{c}{\textbf{Parte II: Selección Múltiple (Preguntas 5 a 14)}} \\
+\midrule
+\textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{10} & \textbf{11} & \textbf{12} & \textbf{13} & \textbf{14} \\
+\color{azulinst}\textbf{B} & \color{azulinst}\textbf{A} & \color{azulinst}\textbf{C} & \color{azulinst}\textbf{D} & \color{azulinst}\textbf{B} & \color{azulinst}\textbf{C} & \color{azulinst}\textbf{A} & \color{azulinst}\textbf{D} & \color{azulinst}\textbf{C} & \color{azulinst}\textbf{A} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\seccion{Parte I: Desarrollo Escrito Paso a Paso (Ejercicios 1 a 4)}
+
+\begin{solucion}{1}{a) $\{0,1,2\}$; \; b) $\frac{1}{4}, \frac{1}{2}, \frac{1}{4}$; \; c) $E(X) = 1$}
+\metadatosol{Representar}{MA2M OA 10}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Espacio muestral: $\Omega = \{(S,S),\; (S,C),\; (C,S),\; (C,C)\}$ ($4$ casos equiprobables). Los valores posibles de $X$ (cantidad de caras) son $\mathbf{\{0, 1, 2\}}$.
+    \item Construimos la distribución de probabilidad y la acumulada:
+    \begin{center}
+    \small
+    \begin{tabular}{ccc}
+    \toprule
+    $x$ & $p(x) = P(X = x)$ & $F(x) = P(X \le x)$ \\
+    \midrule
+    $0$ & $1/4 = 0{,}25$ & $1/4 = 0{,}25$ \\
+    $1$ & $2/4 = 0{,}50$ & $3/4 = 0{,}75$ \\
+    $2$ & $1/4 = 0{,}25$ & $4/4 = 1{,}00$ \\
+    \bottomrule
+    \end{tabular}
+    \end{center}
+    Suma de probabilidades: $\frac{1}{4} + \frac{2}{4} + \frac{1}{4} = \frac{4}{4} = 1$. $\checkmark$
+    \item $E(X) = 0\cdot\frac{1}{4} + 1\cdot\frac{1}{2} + 2\cdot\frac{1}{4} = 0 + \frac{1}{2} + \frac{1}{2} = \mathbf{1}$. Si repites el lanzamiento muchísimas veces, el promedio de caras por intento se acercará a $1$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{2}{a) $\{\$4.000, \$1.000, -\$1.000\}$; \; b) $E(G) = -\$100$; \; c) Conviene al curso}
+\metadatosol{Modelar}{MA2M OA 10}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item Descontando el costo de $\$1.000$:
+    \begin{itemize}
+        \item Premio $\$5.000 \to G = +\$4.000$ con probabilidad $1/10 = 0{,}1$.
+        \item Premio $\$2.000 \to G = +\$1.000$ con probabilidad $2/10 = 0{,}2$.
+        \item Premio $\$0 \to G = -\$1.000$ con probabilidad $7/10 = 0{,}7$.
+    \end{itemize}
+    \item Esperanza matemática de la ganancia neta del jugador:
+    \[
+        E(G) = 4.000(0{,}1) + 1.000(0{,}2) + (-1.000)(0{,}7) = 400 + 200 - 700 = \mathbf{-\$100}.
+    \]
+    \item Sí le conviene al curso organizarlo: en promedio recauda $\$100$ netos por jugada (en $200$ jugadas esperaría una ganancia cercana a $200 \cdot 100 = \$20.000$). Al jugador conviene advertirle que, aunque pueda ganar en una jugada puntual, a largo plazo pierde en promedio $\$100$ cada vez que gira la ruleta.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{3}{a) $120$; \; b) $20$; \; c) $\frac{3}{5} = 60\,\%$}
+\metadatosol{Resolver problemas}{MA2M OA 11}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item \textbf{Sí importa el orden}, porque no es lo mismo que Ana sea presidenta y Beto secretario a que sea al revés:
+    \[
+        V_6^3 = \frac{6!}{(6 - 3)!} = 6 \cdot 5 \cdot 4 = \mathbf{120\text{ formas}}.
+    \]
+    \item \textbf{No importa el orden}, pues los $3$ cumplen el mismo rol. Cada grupo de $3$ se puede ordenar de $3! = 6$ maneras distintas, por eso dividimos por $6$:
+    \[
+        C_6^3 = \binom{6}{3} = \frac{120}{6} = \mathbf{20\text{ comités}}.
+    \]
+    \item Casos favorables ($2$ mujeres entre $4$ y $1$ hombre entre $2$):
+    \[
+        \binom{4}{2} \cdot \binom{2}{1} = 6 \cdot 2 = 12.
+    \]
+    Probabilidad: $P = \dfrac{12}{20} = \mathbf{\dfrac{3}{5} = 0{,}6 = 60\,\%}$.
+\end{enumerate}
+\end{solucion}
+
+\begin{solucion}{4}{a) $\frac{0{,}2-0{,}1}{0{,}1} = 100\,\%$; \; b) $+0{,}1$ pp ($+1$ por $1.000$); \; c) Riesgo relativo}
+\metadatosol{Argumentar}{MA2M OA 12}
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.6em]
+    \item El cambio relativo respecto de la tasa base es:
+    \[
+        \frac{0{,}2\,\% - 0{,}1\,\%}{0{,}1\,\%} = \frac{0{,}1}{0{,}1} = 1 = \mathbf{+100\,\%}.
+    \]
+    Es decir, $2$ de cada $1.000$ es el doble de $1$ de cada $1.000$.
+    \item El aumento \textbf{absoluto} es $0{,}2\,\% - 0{,}1\,\% = \mathbf{0{,}1\text{ puntos porcentuales}}$, equivalente a solo $\mathbf{1\text{ persona adicional por cada } 1.000}$.
+    \item Sin mostrar la base, alguien podría creer que casi todos sufrirán el malestar. Un titular riguroso sería: \textit{«Estudio observa que el riesgo de malestar digestivo leve pasa de $1$ a $2$ personas por cada $1.000$ ($0{,}1\,\%$ a $0{,}2\,\%$, aumento absoluto de $0{,}1$ puntos porcentuales)»}.
+\end{enumerate}
+\end{solucion}
+
+\seccion{Parte II: Desarrollo y Diagnóstico de Distractores (Preguntas 5 a 14)}
+
+\begin{solucion}{5}{B}
+\metadatosol{Representar}{MA2M OA 10}
+Como las probabilidades deben sumar $1$:
+\[
+    k = 1 - (0{,}20 + 0{,}35 + 0{,}15) = 1 - 0{,}70 = \mathbf{0{,}30}.
+\]
+Luego la probabilidad acumulada hasta $2$ inclusive es:
+\[
+    P(X \le 2) = P(X = 1) + P(X = 2) = 0{,}20 + 0{,}30 = \mathbf{0{,}50}.
+\]
+\textbf{Errores frecuentes en distractores:} A confunde $P(X\le 2)$ con el valor puntual $P(X=2)=0{,}30$; C comete un error al sumar decimales ($0{,}65$ en vez de $0{,}70$); D calcula $P(X < 2) = 0{,}20$ omitiendo $X=2$.
+\end{solucion}
+
+\begin{solucion}{6}{A}
+\metadatosol{Resolver problemas}{MA2M OA 10}
+Multiplicamos cada valor de $Y$ por su probabilidad y sumamos:
+\[
+    E(Y) = 0(0{,}5) + 2(0{,}3) + 5(0{,}2) = 0 + 0{,}6 + 1{,}0 = \mathbf{1{,}6}.
+\]
+\textbf{Errores frecuentes en distractores:} B ($\frac{7}{3}$) promedia $\{0,2,5\}$ ignorando sus probabilidades; C ($2{,}1$) trata $0\cdot 0{,}5$ como $0{,}5$; D ($1{,}0$) omite el término $2\cdot 0{,}3 = 0{,}6$.
+\end{solucion}
+
+\begin{solucion}{7}{C}
+\metadatosol{Resolver problemas}{MA2M OA 11}
+Importa el orden y se usan los $5$ amigos en $5$ asientos distintos:
+\[
+    P_5 = 5! = 5 \cdot 4 \cdot 3 \cdot 2 \cdot 1 = \mathbf{120}.
+\]
+\textbf{Errores frecuentes en distractores:} A ($25$) calcula $5^2$; B ($60$) se detiene en $5\cdot 4\cdot 3$ (o divide por $2$); D ($15$) suma $5+4+3+2+1$ en vez de multiplicar.
+\end{solucion}
+
+\begin{solucion}{8}{D}
+\metadatosol{Resolver problemas}{MA2M OA 11}
+Como no hay roles distintos, \textbf{no importa el orden}:
+\[
+    \binom{8}{2} = \frac{8 \cdot 7}{2 \cdot 1} = \frac{56}{2} = \mathbf{28}.
+\]
+\textbf{Errores frecuentes en distractores:} A ($56$) no divide por $2!$ (trata el orden como relevante); B ($16$) multiplica $8\cdot 2$; C ($64$) calcula $8^2$ permitiendo repetir a la misma persona.
+\end{solucion}
+
+\begin{solucion}{9}{B}
+\metadatosol{Resolver problemas}{MA2M OA 11}
+En una clave el orden \textbf{sí importa} y no se repiten dígitos: hay $10$ opciones para la primera rueda, $9$ para la segunda y $8$ para la tercera:
+\[
+    V_{10}^3 = 10 \cdot 9 \cdot 8 = \mathbf{720}.
+\]
+\textbf{Errores frecuentes en distractores:} A ($1.000$) permite repetición ($10^3$); C ($120$) usa combinación $\binom{10}{3}$ ignorando el orden de los dígitos; D ($27$) suma $10+9+8$ en vez de multiplicar.
+\end{solucion}
+
+\begin{solucion}{10}{C}
+\metadatosol{Modelar}{MA2M OA 11}
+Sin reposición, la probabilidad secuencial es:
+\[
+    P(R_1 \cap R_2) = \frac{3}{8} \cdot \frac{2}{7} = \frac{6}{56} = \mathbf{\frac{3}{28}}.
+\]
+(Por combinatoria: $\dfrac{\binom{3}{2}}{\binom{8}{2}} = \dfrac{3}{28}$.)\\
+\textbf{Errores frecuentes en distractores:} A ($\frac{9}{64}$) supone reposición ($\frac{3}{8}\cdot\frac{3}{8}$); B ($\frac{3}{8}$) considera solo la primera extracción; D ($\frac{6}{28}$) mezcla conteo con orden arriba ($3\cdot 2$) y sin orden abajo ($\binom{8}{2}$).
+\end{solucion}
+
+\begin{solucion}{11}{A}
+\metadatosol{Argumentar}{MA2M OA 11}
+\textbf{SOL} tiene $3$ letras distintas, luego produce $P_3 = 3! = \mathbf{6}$ ordenamientos. \textbf{OSO} tiene $3$ letras donde la O se repite $2$ veces, luego produce $\dfrac{3!}{2!} = \mathbf{3}$ palabras distintas (OSO, OOS y SOO).\\
+\textbf{Errores frecuentes en distractores:} B no divide por $2!$ en OSO; C confunde $n!$ con $n$; D divide erróneamente por $3!$ en OSO.
+\end{solucion}
+
+\begin{solucion}{12}{D}
+\metadatosol{Argumentar}{MA2M OA 12}
+La moneda equilibrada no tiene memoria: el resultado de los $5$ lanzamientos anteriores no afecta el sexto. Los eventos son independientes, por lo que $P(\text{sello}) = \mathbf{\dfrac{1}{2}}$.\\
+\textbf{Errores frecuentes en distractores:} A y B reflejan la falacia del apostador (creer que el azar «se compensa» a corto plazo); C refleja el error opuesto (esperar que la racha continúe).
+\end{solucion}
+
+\begin{solucion}{13}{C}
+\metadatosol{Modelar}{MA2M OA 12}
+Usamos frecuencias naturales sobre $1.000$ personas:
+\begin{itemize}
+    \item Personas con la condición y resultado positivo: $10$.
+    \item Personas sanas con falso positivo: $10\,\%$ de $990 = 99$.
+    \item Total de resultados positivos: $10 + 99 = 109$.
+\end{itemize}
+Por tanto, $P(\text{condición} \mid +) = \dfrac{10}{109} \approx \mathbf{9{,}2\,\%}$.\\
+\textbf{Errores frecuentes en distractores:} A ($90\,\%$) confunde $1 - P(+\mid \text{sana})$ con la probabilidad pedida; B ($100\,\%$) confunde sensibilidad $P(+\mid\text{condición})$ con $P(\text{condición}\mid +)$; D ($1\,\%$) ignora la información entregada por el test positivo.
+\end{solucion}
+
+\begin{solucion}{14}{A}
+\metadatosol{Argumentar}{MA2M OA 12}
+Decir «sube un $100\,\%$» refiere a un cambio \textbf{relativo} (duplicar una tasa de $2\,\%$ a $4\,\%$). Para juzgar el impacto real falta transparentar la \textbf{tasa base} ($2\,\%$) y el \textbf{cambio absoluto} ($+2$ puntos porcentuales).\\
+\textbf{Errores frecuentes en distractores:} B solicita un dato irrelevante; C confunde aumento relativo de $+100\,\%$ con alcanzar $100\,\%$ absoluto; D suma erróneamente el porcentaje inicial y el final.
+\end{solucion}
+
+\end{document}
