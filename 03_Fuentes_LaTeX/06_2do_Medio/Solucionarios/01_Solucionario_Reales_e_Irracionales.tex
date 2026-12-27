@@ -1,0 +1,115 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../estilo_2do_medio}
+
+\setencabezado{Matemática 2° Medio \textbar\ Números}{Solucionario 01: Números Reales e Irracionales}
+
+\begin{document}
+
+\portada{Solucionario \textbar\ Clase 01}{Números Reales e Irracionales}{Claves rápidas, desarrollo paso a paso y análisis de distractores para las preguntas 1 a 10}
+
+\begin{center}
+\textbf{\color{azulinst}CLAVES RÁPIDAS}\\[4pt]
+\small
+\begin{tabular}{cccccccccc}
+\toprule
+\textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{10} \\
+\midrule
+\color{azulinst}\textbf{C} & \color{azulinst}\textbf{B} & \color{azulinst}\textbf{A} & \color{azulinst}\textbf{D} & \color{azulinst}\textbf{B} & \color{azulinst}\textbf{C} & \color{azulinst}\textbf{A} & \color{azulinst}\textbf{D} & \color{azulinst}\textbf{D} & \color{azulinst}\textbf{A} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\seccion{Desarrollo y Análisis de Distractores}
+
+\begin{solucion}{1}{C}
+\metadatosol{Representar}{Clasificación de números reales}
+Evaluamos cada número: $\sqrt{169} = 13 \in \mathbb{N} \subset \mathbb{Q}$; $2{,}\overline{7} = \dfrac{25}{9} \in \mathbb{Q}$; $\dfrac{-21}{7} = -3 \in \mathbb{Z} \subset \mathbb{Q}$. En cambio, $\sqrt{32} = \sqrt{16 \cdot 2} = 4\sqrt{2}$, que es un número irracional porque $32$ no es un cuadrado perfecto.
+
+\textbf{Distractores:} A confunde cualquier raíz cuadrada con un irracional sin notar que $13^2 = 169$; B confunde un decimal infinito periódico (que sí es racional) con un decimal no periódico; D confunde números negativos o fraccionarios con irracionales.
+\end{solucion}
+
+\begin{solucion}{2}{B}
+\metadatosol{Representar}{Acotación de raíces cuadradas}
+Buscamos los cuadrados perfectos consecutivos que encierran a $74$: como $8^2 = 64$ y $9^2 = 81$, se cumple $64 < 74 < 81$, por lo que $8 < \sqrt{74} < 9$.
+
+\textbf{Distractores:} A subestima tomando $7^2 = 49$ y $8^2 = 64$ (ambos menores que $74$); C sobreestima tomando $9^2 = 81$ y $10^2 = 100$; D divide el radicando por $2$ ($74/2 = 37$) en lugar de extraer raíz cuadrada.
+\end{solucion}
+
+\begin{solucion}{3}{A}
+\metadatosol{Representar}{Orden en los números reales}
+Como los tres números son positivos, los elevamos al cuadrado (o ingresamos los factores dentro de la raíz) para compararlos con exactitud:
+\[
+    2\sqrt{11} = \sqrt{4 \cdot 11} = \sqrt{44}, \qquad 3\sqrt{5} = \sqrt{9 \cdot 5} = \sqrt{45}, \qquad 7 = \sqrt{49}.
+\]
+Como $44 < 45 < 49$, se cumple $2\sqrt{11} < 3\sqrt{5} < 7$.
+
+\textbf{Distractores:} B compara solo los radicandos ($5 < 11$) ignorando los coeficientes externos; C compara los números sin elevar $7$ al cuadrado; D sobreestima $3\sqrt{5}$ suponiendo que $3\sqrt{5} > 7$.
+\end{solucion}
+
+\begin{solucion}{4}{D}
+\metadatosol{Modelar}{Teorema de Pitágoras y números irracionales}
+La diagonal $d$ forma la hipotenusa de un triángulo rectángulo de catetos $3\text{ m}$ y $2\text{ m}$:
+\[
+    d = \sqrt{3^2 + 2^2} = \sqrt{9 + 4} = \sqrt{13}\text{ m}.
+\]
+
+\textbf{Distractores:} A suma los catetos dentro de la raíz sin elevarlos al cuadrado ($\sqrt{3+2}$); B duplica los catetos en vez de elevarlos al cuadrado ($\sqrt{2\cdot 3 + 2\cdot 2}$); C suma directamente los lados ($3 + 2 = 5$), confundiendo la diagonal con el semiperímetro.
+\end{solucion}
+
+\begin{solucion}{5}{B}
+\metadatosol{Resolver problemas}{Estimación decimal de raíces cuadradas}
+El lado del terreno cuadrado mide $\sqrt{58}\text{ m}$. Como $7^2 = 49 < 58 < 64 = 8^2$, probamos cuadrados de números con un decimal:
+\[
+    7{,}6^2 = 57{,}76 \qquad \text{y} \qquad 7{,}7^2 = 59{,}29.
+\]
+Como $57{,}76 < 58 < 59{,}29$, el lado mide entre $7{,}6\text{ m}$ y $7{,}7\text{ m}$.
+
+\textbf{Distractores:} A corresponde a $7{,}5^2 = 56{,}25$ y $7{,}6^2 = 57{,}76$ (ambos menores que $58$); C y D sobreestiman la raíz por no verificar $7{,}6^2 = 57{,}76$ y $7{,}7^2 = 59{,}29$.
+\end{solucion}
+
+\begin{solucion}{6}{C}
+\metadatosol{Resolver problemas}{Perímetro con radicales}
+Primero descomponemos cada lado en radicales semejantes: $\sqrt{18} = \sqrt{9\cdot 2} = 3\sqrt{2}\text{ m}$ y $\sqrt{50} = \sqrt{25\cdot 2} = 5\sqrt{2}\text{ m}$. El perímetro de un rectángulo es el doble de la suma de sus lados adyacentes:
+\[
+    P = 2\left(3\sqrt{2} + 5\sqrt{2}\right) = 2\left(8\sqrt{2}\right) = 16\sqrt{2}\text{ m}.
+\]
+
+\textbf{Distractores:} A calcula solo el semiperímetro ($3\sqrt{2} + 5\sqrt{2}$); B suma los radicandos directamente ($18 + 50 = 68$); D calcula el área del rectángulo ($\sqrt{18}\cdot\sqrt{50} = \sqrt{900} = 30$) en vez del perímetro.
+\end{solucion}
+
+\begin{solucion}{7}{A}
+\metadatosol{Resolver problemas}{Racionalización simple}
+Amplificamos numerador y denominador por $\sqrt{5}$ para eliminar la raíz del denominador:
+\[
+    \frac{15}{\sqrt{5}} \cdot \frac{\sqrt{5}}{\sqrt{5}} = \frac{15\sqrt{5}}{5} = 3\sqrt{5}.
+\]
+
+\textbf{Distractores:} B intercambia el factor externo y el radicando; C olvida dividir $15$ por $5$ al racionalizar; D divide por $5$ pero deja indebidamente otro $5$ en el denominador.
+\end{solucion}
+
+\begin{solucion}{8}{D}
+\metadatosol{Argumentar}{Clausura en los números reales}
+Si $2x - 3$ fuera un número racional $q$, entonces $x = \dfrac{q + 3}{2}$ también sería racional (por ser cociente y suma de racionales), contradiciendo que $x \in \mathbb{I}$. Por lo tanto, $2x - 3$ es siempre irracional.
+
+\textbf{Distractores:} A admite contraejemplo ($x = \sqrt{3} \implies x^2 = 3 \in \mathbb{Q}$); B admite contraejemplo ($x = -\sqrt{2} \implies x + \sqrt{2} = 0 \in \mathbb{Q}$); C admite contraejemplo ($x = \sqrt{5} \implies x\sqrt{5} = 5 \in \mathbb{Q}$).
+\end{solucion}
+
+\begin{solucion}{9}{D}
+\metadatosol{Argumentar}{Análisis de errores con radicales}
+Los pasos 1, 2 y 3 son completamente válidos ($\sqrt{27} = 3\sqrt{3}$, $\sqrt{12} = 2\sqrt{3}$ y $3\sqrt{3} + 2\sqrt{3} = 5\sqrt{3}$). El primer error ocurre en el Paso 4: al restar $5\sqrt{3} - \sqrt{3}$, el estudiante canceló $\sqrt{3}$ y dejó $5$, olvidando que $-\sqrt{3} = -1\sqrt{3}$, por lo que el resultado correcto es $(5 - 1)\sqrt{3} = 4\sqrt{3}$.
+
+\textbf{Distractores:} A, B y C señalan pasos algebraicamente correctos, sin detectar la cancelación indebida del factor $\sqrt{3}$ en el paso final.
+\end{solucion}
+
+\begin{solucion}{10}{A}
+\metadatosol{Argumentar}{Racionalización de binomio con radical}
+Racionalizamos $q$ multiplicando numerador y denominador por el conjugado $\sqrt{5} - 2$:
+\[
+    q = \frac{1}{\sqrt{5} + 2} \cdot \frac{\sqrt{5} - 2}{\sqrt{5} - 2} = \frac{\sqrt{5} - 2}{(\sqrt{5})^2 - 2^2} = \frac{\sqrt{5} - 2}{5 - 4} = \sqrt{5} - 2 = p.
+\]
+Como $\sqrt{5} \in \mathbb{I}$ y $2 \in \mathbb{Q}$, la diferencia $\sqrt{5} - 2$ es irracional; luego $p = q$ y ambos son irracionales.
+
+\textbf{Distractores:} B afirma erróneamente que $\sqrt{5} - 2$ es racional; C compara de forma intuitiva sin calcular el valor exacto de $q$ (de hecho $\sqrt{5} - 2 \approx 0{,}236$ y $1/4{,}236 \approx 0{,}236$); D supone que la suma cancela la raíz, pero $p + q = 2\sqrt{5} - 4 \in \mathbb{I}$.
+\end{solucion}
+
+\end{document}

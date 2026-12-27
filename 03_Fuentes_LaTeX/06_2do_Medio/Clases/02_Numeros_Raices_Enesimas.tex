@@ -1,0 +1,123 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../estilo_2do_medio}
+
+\setencabezado{Matemática 2° Medio \textbar\ Números}{Clase 02: Raíces Enésimas y Potencias de Exponente Racional}
+
+\begin{document}
+
+\portada{Matemática 2° Medio \textbar\ Clase 02}{Raíces Enésimas y Potencias de Exponente Racional}{Cómo extender la raíz cuadrada a cualquier índice, operar con exponentes fraccionarios y cuidar las restricciones de dominio}
+
+Cuando conoces el área de un cuadrado y quieres encontrar su lado, preguntas «¿qué número no negativo elevado al cuadrado da esta área?» y usas la raíz cuadrada. Si ahora conoces el volumen de un cubo —por ejemplo, un estanque cúbico de $64\text{ m}^3$— la pregunta cambia: «¿qué número elevado al cubo da $64$?». La respuesta es $4$, porque $4^3 = 64$, y se escribe $\sqrt[3]{64} = 4$. Generalizar esta operación a cualquier índice entero $n \ge 2$ y conectarla con las potencias de exponente fraccionario te permitirá simplificar expresiones que parecen muy distintas usando un solo lenguaje.
+
+\seccion{1. Definición de raíz enésima y restricciones de dominio}
+
+La raíz enésima es la operación inversa de elevar a la potencia $n$-ésima, pero hay una diferencia fundamental según si el índice $n$ es \textbf{par} o \textbf{impar}: cualquier número real elevado a un exponente par resulta mayor o igual que cero, mientras que una potencia de exponente impar conserva el signo de la base.
+
+\begin{definicion}{Raíz Enésima en $\mathbb{R}$ ($n \in \mathbb{N},\; n \ge 2$)}
+Sea $n \in \mathbb{N}$ con $n \ge 2$ y $a \in \mathbb{R}$. Se define la \textbf{raíz enésima} de $a$, denotada $\sqrt[n]{a}$, en dos casos:
+\begin{itemize}
+    \item \textbf{Si $n$ es par:} exige $a \ge 0$, y $\sqrt[n]{a} = b$ es el \textbf{único} número real $b \ge 0$ tal que $b^n = a$. Si $a < 0$, entonces $\sqrt[n]{a}$ \textbf{no existe en $\mathbb{R}$}.
+    \item \textbf{Si $n$ es impar:} está definida para \textbf{todo} $a \in \mathbb{R}$, y $\sqrt[n]{a} = b$ es el único número real $b$ tal que $b^n = a$ (conservando el signo de $a$).
+\end{itemize}
+En particular, para todo $x \in \mathbb{R}$:
+\[
+    \sqrt[n]{x^n} = \begin{cases} |x| & \text{si } n \text{ es par,} \\ x & \text{si } n \text{ es impar.} \end{cases}
+\]
+\end{definicion}
+
+Observa por qué aparece el valor absoluto cuando $n$ es par: si $x = -5$, entonces $(-5)^2 = 25$, y la raíz cuadrada principal de $25$ es $5 = |-5|$, nunca $-5$. En cambio, con índice impar, $(-2)^3 = -8$ y $\sqrt[3]{-8} = -2$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+    \draw[thick, azulinst, fill=azulinst!6, rounded corners=5pt] (-4.4,-0.85) rectangle (-0.3,1.15);
+    \node[font=\small\bfseries, azulinst] at (-2.35,0.8) {Índice par ($n = 2, 4, \dots$)};
+    \node[font=\footnotesize, darkgray] at (-2.35,0.22) {Requiere $a \ge 0$ y entrega $b \ge 0$};
+    \node[font=\footnotesize, verdeinst] at (-2.35,-0.38) {$\sqrt[4]{81} = 3$, \; $\sqrt[4]{-16} \notin \mathbb{R}$};
+
+    \draw[thick, naranjainst, fill=naranjainst!6, rounded corners=5pt] (0.3,-0.85) rectangle (4.4,1.15);
+    \node[font=\small\bfseries, naranjainst] at (2.35,0.8) {Índice impar ($n = 3, 5, \dots$)};
+    \node[font=\footnotesize, darkgray] at (2.35,0.22) {Admite todo $a \in \mathbb{R}$};
+    \node[font=\footnotesize, verdeinst] at (2.35,-0.38) {$\sqrt[3]{-64} = -4$, \; $\sqrt[5]{32} = 2$};
+\end{tikzpicture}
+\end{center}
+
+\seccion{2. Potencias de exponente racional y propiedades operatorias}
+
+¿Por qué podemos escribir $\sqrt[n]{a}$ como una potencia? Si queremos que la regla de potencia de una potencia $(a^r)^n = a^{r\cdot n}$ siga funcionando, necesitamos un exponente $r$ tal que $(a^r)^n = a^1$, lo que obliga a elegir $r = \dfrac{1}{n}$. Así nace el puente entre raíces y potencias.
+
+\begin{definicion}{Potencia de Exponente Racional y Propiedades de Raíces Enésimas}
+Sea $a > 0$, $m \in \mathbb{Z}$ y $n \in \mathbb{N}$ con $n \ge 2$. Se define:
+\[
+    a^{\frac{m}{n}} = \sqrt[n]{a^m} = \left(\sqrt[n]{a}\right)^m.
+\]
+El numerador $m$ corresponde al exponente y el denominador $n$ al índice de la raíz. Para todo $a, b > 0$ y $m, n \in \mathbb{N}$ con $m, n \ge 2$, se cumplen las siguientes propiedades:
+\begin{itemize}
+    \item \textbf{Producto de igual índice:} $\sqrt[n]{a} \cdot \sqrt[n]{b} = \sqrt[n]{a \cdot b}$.
+    \item \textbf{Cociente de igual índice:} $\dfrac{\sqrt[n]{a}}{\sqrt[n]{b}} = \sqrt[n]{\dfrac{a}{b}}$.
+    \item \textbf{Raíz de una raíz:} $\sqrt[m]{\sqrt[n]{a}} = \sqrt[m \cdot n]{a}$.
+    \item \textbf{Amplificación o simplificación de índice:} $\sqrt[n]{a^p} = \sqrt[n \cdot k]{a^{p \cdot k}}$ para todo $k \in \mathbb{N}$ ($k \ge 1$).
+    \item \textbf{Racionalización de raíz enésima:} para $0 < k < n$,
+    \[
+        \frac{c}{\sqrt[n]{a^k}} = \frac{c \cdot \sqrt[n]{a^{n-k}}}{\sqrt[n]{a^k} \cdot \sqrt[n]{a^{n-k}}} = \frac{c\sqrt[n]{a^{n-k}}}{a}.
+    \]
+\end{itemize}
+\end{definicion}
+
+La propiedad de amplificación de índice explica cómo multiplicar o comparar raíces con índices distintos: al llevarlas al mínimo común múltiplo de sus índices (o pasarlas a exponentes fraccionarios con denominador común), todas quedan expresadas en la misma escala y se pueden operar directamente.
+
+\begin{ojoerror}[Dos confusiones frecuentes con índices y exponentes]
+\begin{itemize}
+    \item \textbf{Invertir numerador y denominador:} $a^{\frac{3}{5}}$ es $\sqrt[5]{a^3}$, \textbf{no} $\sqrt[3]{a^5}$. Recuerda: el denominador de la fracción siempre es el índice del radical.
+    \item \textbf{Sumar índices en raíz de raíz:} $\sqrt{\sqrt[3]{64}} = \sqrt[2 \cdot 3]{64} = \sqrt[6]{64} = 2$, \textbf{no} $\sqrt[5]{64}$. Como $(64^{1/3})^{1/2} = 64^{1/6}$, los índices se \textbf{multiplican}.
+\end{itemize}
+\end{ojoerror}
+
+\seccion{3. Ejemplos guiados}
+
+\begin{ejemplo}{Evaluación directa y extracción de factores con índice cúbico}
+\textbf{Enunciado:} Calcula el valor exacto de $A = \sqrt[3]{-27} + \sqrt[4]{16} - \sqrt[3]{125}$ y simplifica $\sqrt[3]{54}$.
+
+\textbf{Desarrollo:} Evaluamos cada raíz cuidando los signos:
+\[
+    \sqrt[3]{-27} = -3 \quad (\text{pues } (-3)^3 = -27), \qquad \sqrt[4]{16} = 2 \quad (\text{pues } 2^4 = 16), \qquad \sqrt[3]{125} = 5.
+\]
+Por lo tanto, $A = -3 + 2 - 5 = \mathbf{-6}$.
+
+Para simplificar $\sqrt[3]{54}$, buscamos el mayor cubo perfecto que divida a $54$: como $54 = 27 \cdot 2 = 3^3 \cdot 2$, tenemos:
+\[
+    \sqrt[3]{54} = \sqrt[3]{3^3 \cdot 2} = \mathbf{3\sqrt[3]{2}}.
+\]
+\end{ejemplo}
+
+\begin{ejemplo}{Operar raíces con distinto índice y racionalizar}
+\textbf{Enunciado:} Para $x > 0$, simplifica la expresión $B = \sqrt{x} \cdot \sqrt[3]{x^2}$ en una sola raíz y racionaliza $\dfrac{10}{\sqrt[3]{5}}$.
+
+\textbf{Desarrollo:} Pasamos $B$ a potencias de exponente racional y sumamos los exponentes buscando denominador común ($6$):
+\[
+    B = x^{\frac{1}{2}} \cdot x^{\frac{2}{3}} = x^{\frac{3}{6} + \frac{4}{6}} = x^{\frac{7}{6}} = \sqrt[6]{x^7} = \mathbf{x\sqrt[6]{x}}.
+\]
+Para racionalizar $\dfrac{10}{\sqrt[3]{5}}$, necesitamos completar el exponente de $5$ hasta $3$ en el denominador; como tenemos $5^1$, amplificamos por $\sqrt[3]{5^2} = \sqrt[3]{25}$:
+\[
+    \frac{10}{\sqrt[3]{5}} \cdot \frac{\sqrt[3]{5^2}}{\sqrt[3]{5^2}} = \frac{10\sqrt[3]{25}}{\sqrt[3]{5^3}} = \frac{10\sqrt[3]{25}}{5} = \mathbf{2\sqrt[3]{25}}.
+\]
+\end{ejemplo}
+
+\begin{ejemplo}{Modelamiento de volumen y comparación sin calculadora}
+\textbf{Enunciado:} Un laboratorio diseña dos recipientes cúbicos: el primero tiene volumen $V_1 = 8\text{ L}$ y el segundo tiene el triple de volumen, $V_2 = 24\text{ L}$ ($1\text{ L} = 1\text{ dm}^3$). ¿Cuál es la arista exacta del segundo cubo y es mayor o menor que $\sqrt{9}\text{ dm}$?
+
+\textbf{Desarrollo:} La arista de un cubo de volumen $V$ es $a = \sqrt[3]{V}$. Para el segundo recipiente:
+\[
+    a_2 = \sqrt[3]{24} = \sqrt[3]{8 \cdot 3} = \mathbf{2\sqrt[3]{3}\text{ dm}}.
+\]
+Para comparar $a_2 = \sqrt[3]{24}$ con $\sqrt{9} = 3$, elevamos ambos números positivos al cubo:
+\[
+    (\sqrt[3]{24})^3 = 24 \qquad \text{y} \qquad 3^3 = 27.
+\]
+Como $24 < 27$, se concluye que $\mathbf{2\sqrt[3]{3} < 3}$, es decir, la arista del segundo cubo mide menos de $3\text{ dm}$.
+\end{ejemplo}
+
+\seccion{Síntesis}
+
+Las raíces enésimas generalizan la raíz cuadrada respetando la paridad del índice: con índice par el radicando debe ser no negativo y el resultado también lo es, mientras que con índice impar se conserva el signo para todo número real. La equivalencia $a^{m/n} = \sqrt[n]{a^m}$ (con $a > 0$) permite aplicar todas las leyes de potencias para multiplicar, dividir, simplificar y comparar radicales de distintos índices sin perder exactitud.
+
+\end{document}

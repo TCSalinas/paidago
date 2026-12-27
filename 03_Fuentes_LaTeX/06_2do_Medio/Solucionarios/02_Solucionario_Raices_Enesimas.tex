@@ -1,0 +1,120 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../estilo_2do_medio}
+
+\setencabezado{Matemática 2° Medio \textbar\ Números}{Solucionario 02: Raíces Enésimas y Potencias de Exponente Racional}
+
+\begin{document}
+
+\portada{Solucionario \textbar\ Clase 02}{Raíces Enésimas y Potencias de Exponente Racional}{Claves rápidas, desarrollo paso a paso y análisis de distractores para las preguntas 1 a 10}
+
+\begin{center}
+\textbf{\color{azulinst}CLAVES RÁPIDAS}\\[4pt]
+\small
+\begin{tabular}{cccccccccc}
+\toprule
+\textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{10} \\
+\midrule
+\color{azulinst}\textbf{B} & \color{azulinst}\textbf{D} & \color{azulinst}\textbf{C} & \color{azulinst}\textbf{A} & \color{azulinst}\textbf{D} & \color{azulinst}\textbf{A} & \color{azulinst}\textbf{C} & \color{azulinst}\textbf{B} & \color{azulinst}\textbf{C} & \color{azulinst}\textbf{D} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\seccion{Desarrollo y Análisis de Distractores}
+
+\begin{solucion}{1}{B}
+\metadatosol{Representar}{Evaluación de raíces enésimas}
+Como $(-4)^3 = -64$ y $3^4 = 81$ (con $3 \ge 0$), tenemos $\sqrt[3]{-64} = -4$ y $\sqrt[4]{81} = 3$. Al sumar ambos valores:
+\[
+    -4 + 3 = -1.
+\]
+
+\textbf{Distractores:} A resta ambos términos ($-4 - 3 = -7$); C cambia los signos ($4 - 3 = 1$); D ignora el signo negativo en la raíz cúbica ($4 + 3 = 7$).
+\end{solucion}
+
+\begin{solucion}{2}{D}
+\metadatosol{Representar}{Equivalencia entre potencia fraccionaria y raíz}
+Por definición, para $x > 0$, $x^{\frac{m}{n}} = \sqrt[n]{x^m}$. Aquí $m = 3$ (exponente) y $n = 5$ (índice), por lo que $x^{\frac{3}{5}} = \sqrt[5]{x^3}$.
+
+\textbf{Distractores:} A invierte índice y exponente; B confunde el denominador del exponente con un divisor de la potencia; C multiplica por el numerador $3$ en lugar de usarlo como exponente de $x$.
+\end{solucion}
+
+\begin{solucion}{3}{C}
+\metadatosol{Representar}{Dominio de raíces enésimas en $\mathbb{R}$}
+Una raíz de índice par requiere un radicando mayor o igual que cero, porque ningún número real elevado a la cuarta potencia puede ser negativo. Por lo tanto, $\sqrt[4]{-16} \notin \mathbb{R}$. En cambio, $\sqrt[3]{-8} = -2$, $\sqrt[5]{-1} = -1$ y $-\sqrt[4]{16} = -2$ son todos números reales.
+
+\textbf{Distractores:} A y B confunden raíces de índice impar (que sí admiten radicando negativo) con raíces de índice par; D confunde el signo negativo fuera de la raíz con un radicando negativo.
+\end{solucion}
+
+\begin{solucion}{4}{A}
+\metadatosol{Resolver problemas}{Multiplicación y división de raíces de igual índice}
+Como todas las raíces tienen índice $3$, las agrupamos bajo un mismo radical:
+\[
+    \frac{\sqrt[3]{54} \cdot \sqrt[3]{16}}{\sqrt[3]{4}} = \sqrt[3]{\frac{54 \cdot 16}{4}} = \sqrt[3]{54 \cdot 4} = \sqrt[3]{216} = 6.
+\]
+
+\textbf{Distractores:} B simplifica solo $\sqrt[3]{54} = 3\sqrt[3]{2}$ olvidando los otros factores; C duplica el resultado por dividir $16/4$ de forma errónea; D calcula $6^2$ en vez de $\sqrt[3]{216}$.
+\end{solucion}
+
+\begin{solucion}{5}{D}
+\metadatosol{Modelar}{Volumen de un cubo y descomposición de raíces cúbicas}
+El volumen de un cubo de arista $a$ es $V = a^3$, de modo que $a = \sqrt[3]{V}$. Para $V = 250\text{ m}^3$:
+\[
+    a = \sqrt[3]{250} = \sqrt[3]{125 \cdot 2} = \sqrt[3]{5^3 \cdot 2} = 5\sqrt[3]{2}\text{ m}.
+\]
+
+\textbf{Distractores:} A duplica la arista original ($5\text{ m} \to 10\text{ m}$), lo que multiplicaría el volumen por $2^3 = 8$; B usa raíz cuadrada en lugar de raíz cúbica; C extrae $25$ de $\sqrt[3]{125}$ en vez de $5$.
+\end{solucion}
+
+\begin{solucion}{6}{A}
+\metadatosol{Resolver problemas}{Raíz de una raíz y potencias racionales}
+Primero aplicamos raíz de una raíz multiplicando los índices ($2 \cdot 3 = 6$):
+\[
+    \sqrt{\sqrt[3]{a^{12}}} = \sqrt[6]{a^{12}} = a^{\frac{12}{6}} = a^2.
+\]
+Luego multiplicamos potencias de igual base sumando los exponentes:
+\[
+    a^2 \cdot a^{\frac{1}{2}} = a^{2 + \frac{1}{2}} = a^{\frac{5}{2}}.
+\]
+
+\textbf{Distractores:} B suma los índices ($2 + 3 = 5$) obteniendo $a^{12/5}$ y opera mal los exponentes; C multiplica $2 \cdot \frac{3}{2}$ o suma erróneamente; D escribe $a^{1/6}$ en vez de $a^{1/2}$ al final.
+\end{solucion}
+
+\begin{solucion}{7}{C}
+\metadatosol{Resolver problemas}{Racionalización de raíz enésima}
+Para eliminar $\sqrt[3]{3}$ del denominador necesitamos completar el cubo ($3^3$), por lo que amplificamos por $\sqrt[3]{3^2} = \sqrt[3]{9}$:
+\[
+    \frac{6}{\sqrt[3]{3}} \cdot \frac{\sqrt[3]{3^2}}{\sqrt[3]{3^2}} = \frac{6\sqrt[3]{9}}{\sqrt[3]{3^3}} = \frac{6\sqrt[3]{9}}{3} = 2\sqrt[3]{9}.
+\]
+
+\textbf{Distractores:} A amplifica solo por $\sqrt[3]{3}$ (lo cual deja $\sqrt[3]{9}$ en el denominador, no $3$); B olvida simplificar $6/3$; D trata la raíz cúbica como si fuera raíz cuadrada.
+\end{solucion}
+
+\begin{solucion}{8}{B}
+\metadatosol{Argumentar}{Definición de raíz principal de índice par}
+Al evaluar de adentro hacia afuera, $(-5)^2 = 25$. Por definición, el símbolo $\sqrt{\phantom{x}}$ denota la raíz cuadrada principal (no negativa), de modo que $\sqrt{25} = 5 = |-5|$.
+
+\textbf{Distractores:} A aplica erróneamente $\sqrt{x^2} = x$ sin considerar que $x < 0$; C ignora que el cuadrado hace positivo al radicando antes de extraer la raíz; D confunde las dos soluciones de la ecuación $x^2 = 25$ con el valor único de la función $\sqrt{25}$.
+\end{solucion}
+
+\begin{solucion}{9}{C}
+\metadatosol{Argumentar}{Análisis de errores en suma de exponentes racionales}
+Los pasos 1 y 2 son correctos ($4^{1/3} = 2^{2/3}$). El primer error ocurre en el Paso 3, donde el estudiante sumó numeradores y denominadores por separado ($\frac{1+2}{2+3} = \frac{3}{5}$) en lugar de usar denominador común:
+\[
+    \frac{1}{2} + \frac{2}{3} = \frac{3 + 4}{6} = \frac{7}{6} \implies 2^{\frac{7}{6}} = \sqrt[6]{2^7} = 2\sqrt[6]{2}.
+\]
+
+\textbf{Distractores:} A y B señalan conversiones válidas; D indica el paso final que solo arrastra el error cometido en el Paso 3.
+\end{solucion}
+
+\begin{solucion}{10}{D}
+\metadatosol{Argumentar}{Comparación de raíces de distinto índice}
+Como los tres números son positivos, elevamos todos a la sexta potencia (mínimo común múltiplo de los índices $2$, $3$ y $6$) para compararlos sin perder el orden:
+\[
+    p^6 = \left(\sqrt{3}\right)^6 = 3^3 = 27, \qquad q^6 = \left(\sqrt[3]{5}\right)^6 = 5^2 = 25, \qquad r^6 = \left(\sqrt[6]{20}\right)^6 = 20.
+\]
+Como $20 < 25 < 27$, se deduce que $r < q < p$.
+
+\textbf{Distractores:} A ordena directamente por los radicandos ($3 < 5 < 20$) ignorando los índices; B y C resultan de errores al calcular las potencias $3^3$ y $5^2$ o de invertir el orden de $q$ y $r$.
+\end{solucion}
+
+\end{document}

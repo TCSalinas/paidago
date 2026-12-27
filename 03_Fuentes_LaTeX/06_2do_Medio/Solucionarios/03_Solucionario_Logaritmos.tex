@@ -1,0 +1,122 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../estilo_2do_medio}
+
+\setencabezado{Matemática 2° Medio \textbar\ Números}{Solucionario 03: Logaritmos y sus Propiedades}
+
+\begin{document}
+
+\portada{Solucionario \textbar\ Clase 03}{Logaritmos y sus Propiedades}{Claves rápidas, desarrollo paso a paso y análisis de distractores para las preguntas 1 a 10}
+
+\begin{center}
+\textbf{\color{azulinst}CLAVES RÁPIDAS}\\[4pt]
+\small
+\begin{tabular}{cccccccccc}
+\toprule
+\textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{10} \\
+\midrule
+\color{azulinst}\textbf{B} & \color{azulinst}\textbf{D} & \color{azulinst}\textbf{A} & \color{azulinst}\textbf{B} & \color{azulinst}\textbf{A} & \color{azulinst}\textbf{C} & \color{azulinst}\textbf{D} & \color{azulinst}\textbf{C} & \color{azulinst}\textbf{D} & \color{azulinst}\textbf{A} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\seccion{Desarrollo y Análisis de Distractores}
+
+\begin{solucion}{1}{B}
+\metadatosol{Representar}{Evaluación de logaritmos}
+Como $3^4 = 81$, se tiene $\log_3(81) = 4$. Además, $\dfrac{1}{8} = 2^{-3}$, por lo que $\log_2\!\left(\dfrac{1}{8}\right) = -3$. Al restar:
+\[
+    4 - (-3) = 4 + 3 = 7.
+\]
+
+\textbf{Distractores:} A omite el signo negativo del segundo logaritmo ($4 - 3 = 1$); C multiplica los valores en vez de restar; D invierte el signo del resultado final.
+\end{solucion}
+
+\begin{solucion}{2}{D}
+\metadatosol{Representar}{Restricciones de la base de un logaritmo}
+La base $x$ de un logaritmo en $\mathbb{R}$ debe cumplir estrictamente $x > 0$ y $x \neq 1$. El único valor que satisface ambas condiciones es $x = \dfrac{1}{3}$ (en cuyo caso $\log_{1/3}(9) = -2$, pues $(1/3)^{-2} = 9$).
+
+\textbf{Distractores:} A elige una base negativa; B elige base cero; C elige base $1$, donde $1^c = 9$ no tiene solución.
+\end{solucion}
+
+\begin{solucion}{3}{A}
+\metadatosol{Representar}{Definición de logaritmo}
+Por definición, $\log_a(b) = c \iff a^c = b$. Con $c = -2$, la equivalencia exacta es $a^{-2} = b$.
+
+\textbf{Distractores:} B intercambia la base y el argumento; C coloca el exponente como base; D confunde exponente negativo con cambio de signo en el resultado.
+\end{solucion}
+
+\begin{solucion}{4}{B}
+\metadatosol{Resolver problemas}{Propiedades combinadas de logaritmos}
+Aplicamos logaritmo de un cociente, producto y potencia (recordando que $\log(10) = 1$):
+\[
+    \log\!\left(\frac{A^2}{10 \cdot B}\right) = \log(A^2) - \big(\log(10) + \log(B)\big) = 2\log(A) - 1 - \log(B).
+\]
+Sustituyendo $\log(A) = 1{,}4$ y $\log(B) = 0{,}5$:
+\[
+    2(1{,}4) - 1 - 0{,}5 = 2{,}8 - 1{,}5 = 1{,}3.
+\]
+
+\textbf{Distractores:} A omite restar $\log(10) = 1$ (o distribuye mal el signo negativo haciendo $2{,}8 - 1 + 0{,}5 = 2{,}3$); C olvida multiplicar $\log(A)$ por $2$ ($1{,}4 - 1 - 0{,}5 = -0{,}1$); D suma todos los términos ($2{,}8 + 1 + 0{,}5 = 4{,}3$).
+\end{solucion}
+
+\begin{solucion}{5}{A}
+\metadatosol{Modelar}{Aplicación de logaritmos en escala de pH}
+Aplicamos $\log(x \cdot y) = \log(x) + \log(y)$:
+\[
+    \log(2 \times 10^{-4}) = \log(2) + \log(10^{-4}) \approx 0{,}30 + (-4) = -3{,}70.
+\]
+Luego, el pH es el opuesto de ese valor:
+\[
+    \text{pH} = -(-3{,}70) = 3{,}70.
+\]
+
+\textbf{Distractores:} B suma $4 + 0{,}30$ por error de signo al aplicar el menos externo; C olvida el signo negativo de la definición de pH; D multiplica $0{,}30 \times 4$ en lugar de sumar los logaritmos.
+\end{solucion}
+
+\begin{solucion}{6}{C}
+\metadatosol{Modelar}{Comparación en escala logarítmica}
+Restamos ambas magnitudes y aplicamos la propiedad del cociente:
+\[
+    M_2 - M_1 = \log\!\left(\frac{A_2}{A_0}\right) - \log\!\left(\frac{A_1}{A_0}\right) = \log\!\left(\frac{A_2}{A_1}\right).
+\]
+Como $6{,}5 - 4{,}5 = 2$, se tiene $\log\!\left(\dfrac{A_2}{A_1}\right) = 2 \iff \dfrac{A_2}{A_1} = 10^2 = 100$.
+
+\textbf{Distractores:} A interpreta la escala como lineal (solo toma la diferencia $2$); B multiplica $2 \times 10$ en lugar de calcular $10^2$; D calcula $10^3 = 1.000$ por error en la diferencia de magnitudes.
+\end{solucion}
+
+\begin{solucion}{7}{D}
+\metadatosol{Resolver problemas}{Cambio de base y propiedad de potencia}
+Cambiamos $\log_4(125)$ a base $2$ y expresamos $125 = 5^3$ y $4 = 2^2$:
+\[
+    \log_4(125) = \frac{\log_2(5^3)}{\log_2(2^2)} = \frac{3\log_2(5)}{2} \approx \frac{3(2{,}32)}{2} = \frac{6{,}96}{2} = 3{,}48.
+\]
+
+\textbf{Distractores:} A invierte la fracción de exponentes ($\frac{2}{3} \cdot 2{,}32 \approx 1{,}55$); B divide por $2$ olvidando el exponente $3$ de $125 = 5^3$; C multiplica por $3$ olvidando dividir por $\log_2(4) = 2$.
+\end{solucion}
+
+\begin{solucion}{8}{C}
+\metadatosol{Argumentar}{Identidades válidas de logaritmos}
+Por la propiedad del logaritmo de una potencia, para todo $x > 0$ se cumple $\log(x^2) = 2\log(x)$.
+
+\textbf{Distractores:} A es falsa (contraejemplo: $x = y = 1 \implies \log(2) \neq 0$); B confunde $\log(x/y)$ con $\log(x)/\log(y)$ (contraejemplo: $x = 100, y = 10 \implies 2/1 = 2 \neq 2 - 1 = 1$); D confunde $(\log x)^2$ con $\log(x^2)$ (contraejemplo: $x = 10 \implies 1^2 = 1 \neq 2$).
+\end{solucion}
+
+\begin{solucion}{9}{D}
+\metadatosol{Argumentar}{Restricción de dominio en ecuaciones logarítmicas}
+Los pasos 1, 2 y 3 son algebraicamente correctos. El primer error ocurre en el Paso 4, donde el estudiante acepta $x = -3$ sin comprobar las restricciones de la ecuación original: para que $\log_2(x - 1)$ y $\log_2(x + 1)$ existan en $\mathbb{R}$, debe cumplirse $x - 1 > 0$ y $x + 1 > 0$, es decir, $x > 1$. Por tanto, $x = -3$ se descarta y la única solución es $\{3\}$.
+
+\textbf{Distractores:} A, B y C señalan pasos válidos de transformación algebraica antes de la verificación obligatoria del dominio.
+\end{solucion}
+
+\begin{solucion}{10}{A}
+\metadatosol{Argumentar}{Signo de logaritmos y cambio de base}
+Como $2 > 1$ y $0 < \dfrac{1}{5} < 1$, el exponente necesario para reducir $2$ a $\dfrac{1}{5}$ es negativo: $a = \log_2\!\left(\dfrac{1}{5}\right) < 0$. Por cambio de base a base $2$:
+\[
+    b = \log_{\frac{1}{2}}\!\left(\frac{1}{5}\right) = \frac{\log_2(1/5)}{\log_2(1/2)} = \frac{a}{-1} = -a.
+\]
+Como $a < 0$, resulta $b = -a > 0$, y al sumarlos se obtiene $a + b = a + (-a) = 0$.
+
+\textbf{Distractores:} B supone que ambos son negativos solo porque el argumento es menor que $1$, ignorando que en $b$ la base también está entre $0$ y $1$; C invierte los signos de $a$ y $b$; D supone que ambos son positivos y recíprocos.
+\end{solucion}
+
+\end{document}

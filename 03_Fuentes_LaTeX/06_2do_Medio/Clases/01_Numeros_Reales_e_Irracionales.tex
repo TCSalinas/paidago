@@ -1,0 +1,166 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../estilo_2do_medio}
+
+\setencabezado{Matemática 2° Medio \textbar\ Números}{Clase 01: Números Reales e Irracionales}
+
+\begin{document}
+
+\portada{Matemática 2° Medio \textbar\ Clase 01}{Números Reales e Irracionales}{De las fracciones a la recta numérica completa: existencia, aproximación y operatoria exacta}
+
+Si tomas una hoja cuadrada de lado $1\text{ m}$ y la cortas por su diagonal, puedes medir esa diagonal con una cinta métrica: marcará cerca de $1{,}41\text{ m}$, luego $1{,}414\text{ m}$, y con un instrumento más preciso verás $1{,}4142135\dots$ Sin embargo, por mucho que afines la medición, las cifras decimales nunca terminan ni forman un bloque que se repita. Por el teorema de Pitágoras, esa longitud exacta es $\sqrt{2}$, un número que no puede escribirse como fracción de dos enteros. Comprender por qué existen estos números, cómo ubicarlos en la recta y cómo operar con ellos sin perder exactitud es la puerta de entrada al conjunto de los números reales.
+
+\seccion{1. De los racionales a los números reales}
+
+Hasta ahora trabajaste principalmente con los números naturales ($\mathbb{N}$), los enteros ($\mathbb{Z}$) y los racionales ($\mathbb{Q}$), es decir, todos aquellos que pueden expresarse como un cociente $\dfrac{p}{q}$ con $p, q \in \mathbb{Z}$ y $q \neq 0$. En su forma decimal, todo número racional es o bien un decimal finito (como $\frac{3}{4} = 0{,}75$) o bien un decimal infinito periódico o semiperiódico (como $\frac{5}{11} = 0{,}\overline{45}$).
+
+Aun así, los racionales no alcanzan para llenar la recta numérica. Existen longitudes geométricas exactas —como la diagonal $\sqrt{2}$ de un cuadrado unitario o el perímetro $\pi$ de una circunferencia de diámetro $1$— cuya expansión decimal es infinita y \textbf{no periódica}.
+
+\begin{definicion}{Números Irracionales ($\mathbb{I}$) y Números Reales ($\mathbb{R}$)}
+Un número es \textbf{irracional} si no puede escribirse como $\dfrac{p}{q}$ con $p, q \in \mathbb{Z}$ y $q \neq 0$; equivalentemente, su representación decimal es infinita y no periódica. El conjunto de los números irracionales se denota por $\mathbb{I}$.
+
+El conjunto de los \textbf{números reales} ($\mathbb{R}$) se define como la unión disjunta de los racionales y los irracionales:
+\[
+    \mathbb{R} = \mathbb{Q} \cup \mathbb{I}, \qquad \text{con } \mathbb{Q} \cap \mathbb{I} = \emptyset.
+\]
+Además, se cumple la cadena de inclusiones $\mathbb{N} \subset \mathbb{Z} \subset \mathbb{Q} \subset \mathbb{R}$, y cada número real corresponde a un único punto de la recta numérica.
+\end{definicion}
+
+¿Por qué $\sqrt{2}$ no puede ser una fracción? Si suponemos que $\sqrt{2} = \dfrac{p}{q}$ en forma irreductible ($p, q \in \mathbb{Z}$, $q \neq 0$, sin factores comunes), al elevar al cuadrado resulta $p^2 = 2q^2$. Esto obliga a que $p^2$ sea par y, por tanto, $p$ también debe ser par ($p = 2k$). Al sustituir, $(2k)^2 = 2q^2 \implies 4k^2 = 2q^2 \implies q^2 = 2k^2$, de modo que $q$ también sería par. Eso contradice que la fracción fuera irreductible. El mismo razonamiento demuestra que $\sqrt{n}$ es irracional siempre que $n \in \mathbb{N}$ no sea un cuadrado perfecto.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+    \draw[thick, azulinst, fill=azulinst!5, rounded corners=6pt] (-4.0,-1.55) rectangle (4.6,1.75);
+    \node[font=\small\bfseries, azulinst] at (0.3,1.42) {$\mathbb{R}$ (Números Reales)};
+
+    \draw[thick, verdeinst, fill=verdeinst!8, rounded corners=5pt] (-3.7,-1.25) rectangle (1.1,1.08);
+    \node[font=\small\bfseries, verdeinst] at (-1.3,0.78) {$\mathbb{Q}$ (Racionales)};
+    \node[font=\footnotesize, darkgray] at (-2.4,0.22) {$\frac{3}{4},\; -1{,}25,\; 0{,}\overline{6}$};
+
+    \draw[thick, azulluz, fill=azulluz!10, rounded corners=4pt] (-3.3,-0.95) rectangle (-0.4,-0.08);
+    \node[font=\footnotesize\bfseries, azulluz] at (-1.85,-0.32) {$\mathbb{Z}$: $-3, 0, 5$};
+    \draw[thick, naranjainst, fill=naranjainst!10, rounded corners=3pt] (-1.5,-0.88) rectangle (-0.52,-0.5);
+    \node[font=\scriptsize\bfseries, naranjainst] at (-1.01,-0.69) {$\mathbb{N}$};
+
+    \draw[thick, alerta, fill=alerta!6, rounded corners=5pt] (1.4,-1.25) rectangle (4.3,1.08);
+    \node[font=\small\bfseries, alerta] at (2.85,0.78) {$\mathbb{I}$ (Irracionales)};
+    \node[font=\footnotesize, darkgray] at (2.85,0.18) {$\sqrt{2},\; \sqrt{5},\; \pi$};
+    \node[font=\scriptsize, darkgray] at (2.85,-0.42) {Infinitos no periódicos};
+\end{tikzpicture}
+\end{center}
+
+\seccion{2. Ubicación en la recta, orden y aproximación sin calculadora}
+
+Aunque no podamos escribir todas las cifras decimales de un irracional, sí podemos ubicarlo con exactitud geométrica y acotarlo tan cerca como queramos. Para $\sqrt{2}$, basta construir un cuadrado de lado $1$ sobre el intervalo $[0,1]$ y trasladar su diagonal con un compás hasta cortar la recta numérica.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+    \draw[<->, thick, darkgray] (-0.5,0) -- (6.5,0);
+    \foreach \x/\lbl in {0/0, 2/1, 4/2, 6/3} {
+        \draw[thick, darkgray] (\x,-0.12) -- (\x,0.12);
+        \node[below=5pt, font=\small] at (\x,0) {$\lbl$};
+    }
+    \draw[thick, azulinst, fill=azulinst!8] (0,0) rectangle (2,2);
+    \draw[very thick, alerta] (0,0) -- (2,2) node[midway, above left=2pt, font=\footnotesize\bfseries, alerta] {$\sqrt{2}$};
+    \draw[dashed, alerta, thick] (2.828,0) arc (0:45:2.828);
+    \filldraw[alerta] (2.828,0) circle (2.4pt);
+    \node[below=5pt, font=\footnotesize\bfseries, alerta] at (2.828,0) {$\sqrt{2} \approx 1{,}41$};
+    \node[font=\scriptsize, darkgray] at (1.0,1.0) {$1 \times 1$};
+\end{tikzpicture}
+\end{center}
+
+Para comparar o acotar raíces cuadradas sin calculadora nos apoyamos en una propiedad de orden muy directa: como la función $f(x) = x^2$ es estrictamente creciente para números no negativos, el orden entre dos reales positivos se conserva exactamente igual al elevar ambos al cuadrado.
+
+\begin{definicion}{Orden y Acotación de Raíces Cuadradas}
+Para todos los números reales $a, b \ge 0$ se cumple que:
+\[
+    a < b \iff a^2 < b^2 \iff \sqrt{a} < \sqrt{b}.
+\]
+En particular, si $k \in \mathbb{N}$ satisface $k^2 < n < (k+1)^2$, entonces $k < \sqrt{n} < k + 1$. Además, para comparar un producto $c\sqrt{d}$ (con $c > 0$ y $d \ge 0$) con otra raíz, conviene ingresar el factor positivo dentro del radical:
+\[
+    c\sqrt{d} = \sqrt{c^2 \cdot d}.
+\]
+\end{definicion}
+
+\begin{ejemplo}{Acotar y estimar una raíz cuadrada con un decimal}
+\textbf{Enunciado:} Estima $\sqrt{50}$ entre dos enteros consecutivos y luego acótala con una cifra decimal.
+
+\textbf{Desarrollo:} Primero buscamos los cuadrados perfectos más cercanos a $50$. Como $7^2 = 49$ y $8^2 = 64$, tenemos:
+\[
+    49 < 50 < 64 \implies 7 < \sqrt{50} < 8.
+\]
+Como $50$ está mucho más cerca de $49$ que de $64$, probamos decimales justo por encima de $7$:
+\[
+    7{,}0^2 = 49{,}00, \qquad 7{,}1^2 = 50{,}41.
+\]
+Como $49{,}00 < 50 < 50{,}41$, concluimos que $\mathbf{7{,}0 < \sqrt{50} < 7{,}1}$ (y está más cerca de $7{,}1$, cerca de $7{,}07$).
+\end{ejemplo}
+
+\seccion{3. Operatoria exacta con raíces cuadradas y clausura}
+
+Cuando trabajas con números reales en problemas geométricos o algebraicos, aproximar demasiado pronto introduce errores acumulados. Lo recomendable es mantener las raíces en forma exacta, descomponiéndolas y agrupando términos semejantes.
+
+\begin{definicion}{Propiedades de la Raíz Cuadrada y Racionalización Simple}
+Para todos los números reales $a \ge 0$ y $b > 0$:
+\begin{itemize}
+    \item \textbf{Producto:} $\sqrt{a} \cdot \sqrt{b} = \sqrt{a \cdot b}$.
+    \item \textbf{Cociente:} $\dfrac{\sqrt{a}}{\sqrt{b}} = \sqrt{\dfrac{a}{b}}$.
+    \item \textbf{Extracción de factor:} $\sqrt{k^2 \cdot m} = k\sqrt{m}$ para todo $k \ge 0$ y $m \ge 0$.
+    \item \textbf{Racionalización simple:} para eliminar una raíz cuadrada del denominador sin alterar el valor de la fracción, se amplifica por $\sqrt{b}$:
+    \[
+        \frac{c}{\sqrt{b}} = \frac{c}{\sqrt{b}} \cdot \frac{\sqrt{b}}{\sqrt{b}} = \frac{c\sqrt{b}}{b} \qquad (c \in \mathbb{R},\; b > 0).
+    \]
+\end{itemize}
+\end{definicion}
+
+¿Por qué funciona la regla del producto $\sqrt{a}\cdot\sqrt{b} = \sqrt{ab}$, pero no existe una regla equivalente para la suma? Porque al elevar al cuadrado el producto $(\sqrt{a}\cdot\sqrt{b})^2 = (\sqrt{a})^2(\sqrt{b})^2 = ab$, mientras que al elevar al cuadrado la suma aparece un término cruzado: $(\sqrt{a}+\sqrt{b})^2 = a + 2\sqrt{ab} + b \neq a + b$ (siempre que $a, b > 0$).
+
+También es importante distinguir cómo se comportan la suma y el producto respecto a la pertenencia a $\mathbb{Q}$ o $\mathbb{I}$:
+\begin{itemize}
+    \item Si sumas o multiplicas un racional no nulo con un irracional, el resultado \textbf{siempre es irracional} (por ejemplo, $3 + \sqrt{2} \in \mathbb{I}$ y $5\sqrt{2} \in \mathbb{I}$).
+    \item En cambio, el conjunto $\mathbb{I}$ \textbf{no es cerrado} bajo la suma ni bajo el producto: puedes operar dos irracionales y obtener un racional, como $\sqrt{2} + (-\sqrt{2}) = 0 \in \mathbb{Q}$ o $\sqrt{2} \cdot \sqrt{8} = \sqrt{16} = 4 \in \mathbb{Q}$.
+\end{itemize}
+
+\begin{ojoerror}[No sumes radicandos ni canceles la raíz al restar]
+\begin{itemize}
+    \item \textbf{Error de suma:} $\sqrt{18} + \sqrt{32} \neq \sqrt{50}$. Al descomponer primero, $\sqrt{18} = 3\sqrt{2}$ y $\sqrt{32} = 4\sqrt{2}$, por lo que su suma es $7\sqrt{2} = \sqrt{98}$, muy distinto de $\sqrt{50} = 5\sqrt{2}$.
+    \item \textbf{Error de cancelación:} $5\sqrt{3} - \sqrt{3}$ \textbf{no} es $5$. Recuerda que $-\sqrt{3}$ tiene coeficiente $-1$, así que $5\sqrt{3} - 1\sqrt{3} = 4\sqrt{3}$.
+\end{itemize}
+\end{ojoerror}
+
+\begin{ejemplo}{Simplificación y comparación de expresiones con radicales}
+\textbf{Enunciado:} Simplifica $E = \sqrt{75} - \sqrt{27} + \dfrac{6}{\sqrt{3}}$ y determina si $E$ es mayor o menor que $7$.
+
+\textbf{Desarrollo:} Descomponemos cada radicando buscando el mayor cuadrado perfecto que lo divida y racionalizamos la fracción:
+\[
+    \sqrt{75} = \sqrt{25 \cdot 3} = 5\sqrt{3}, \qquad \sqrt{27} = \sqrt{9 \cdot 3} = 3\sqrt{3}, \qquad \frac{6}{\sqrt{3}} = \frac{6\sqrt{3}}{3} = 2\sqrt{3}.
+\]
+Agrupamos los términos semejantes con $\sqrt{3}$:
+\[
+    E = 5\sqrt{3} - 3\sqrt{3} + 2\sqrt{3} = (5 - 3 + 2)\sqrt{3} = 4\sqrt{3}.
+\]
+Para comparar $4\sqrt{3}$ con $7$, ingresamos el $4$ bajo la raíz: $4\sqrt{3} = \sqrt{16 \cdot 3} = \sqrt{48}$, mientras que $7 = \sqrt{49}$. Como $48 < 49$, se cumple que $\mathbf{E < 7}$.
+\end{ejemplo}
+
+\begin{ejemplo}{Modelamiento geométrico con números irracionales}
+\textbf{Enunciado:} En un parque urbano se diseña una plazoleta rectangular de $\sqrt{32}\text{ m}$ de ancho por $\sqrt{72}\text{ m}$ de largo. Se quiere instalar un borde de piedra alrededor de todo el contorno y cubrir la superficie interior con pasto. ¿Cuántos metros exactos de borde se necesitan y cuál es el área de pasto?
+
+\textbf{Desarrollo:} Primero simplificamos las medidas de los lados:
+\[
+    \text{ancho} = \sqrt{32} = \sqrt{16 \cdot 2} = 4\sqrt{2}\text{ m}, \qquad \text{largo} = \sqrt{72} = \sqrt{36 \cdot 2} = 6\sqrt{2}\text{ m}.
+\]
+El contorno corresponde al perímetro del rectángulo (dos anchos y dos largos):
+\[
+    P = 2\left(4\sqrt{2} + 6\sqrt{2}\right) = 2\left(10\sqrt{2}\right) = \mathbf{20\sqrt{2}\text{ m}}.
+\]
+El área interior corresponde al producto del ancho por el largo:
+\[
+    A = \left(4\sqrt{2}\right)\left(6\sqrt{2}\right) = 24 \cdot 2 = \mathbf{48\text{ m}^2}.
+\]
+Observa que el perímetro es un número irracional ($20\sqrt{2}\text{ m}$), mientras que el producto de dos lados irracionales resultó en un área racional exacta ($48\text{ m}^2$).
+\end{ejemplo}
+
+\seccion{Síntesis}
+
+Los números reales ($\mathbb{R} = \mathbb{Q} \cup \mathbb{I}$) completan la recta numérica incorporando los decimales infinitos no periódicos como $\sqrt{2}$ y $\pi$. Para trabajar con precisión sin calculadora, acota las raíces usando cuadrados perfectos, compara valores ingresando factores positivos dentro del radical, descompón antes de sumar o restar términos semejantes y racionaliza los denominadores simples para mantener resultados exactos y comparables.
+
+\end{document}

@@ -1,0 +1,116 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../estilo_2do_medio}
+
+\setencabezado{Matemática 2° Medio \textbar\ Números}{Clase 03: Logaritmos y sus Propiedades}
+
+\begin{document}
+
+\portada{Matemática 2° Medio \textbar\ Clase 03}{Logaritmos y sus Propiedades}{Cómo despejar exponentes, transformar productos en sumas y modelar escalas como el pH y la magnitud sísmica}
+
+Imagina que una población de bacterias se duplica cada hora: al inicio hay $1$, luego $2$, $4$, $8$, $16$, $32\dots$ Si te preguntan cuántas habrá después de $5$ horas, calculas una potencia: $2^5 = 32$. Si en cambio te preguntan \textbf{cuántas horas deben pasar} para llegar a $32$ bacterias, la incógnita está en el exponente: $2^x = 32$. La herramienta matemática que despeja ese exponente es el \textbf{logaritmo}: escribimos $\log_2(32) = 5$. Comprender esta relación te permitirá resolver problemas con escalas que crecen por potencias de $10$, como la acidez química (pH) o la magnitud de los sismos en Chile.
+
+\seccion{1. Definición de logaritmo y condiciones de existencia}
+
+En una potencia $b^c = a$ intervienen tres elementos: la base $b$, el exponente $c$ y el resultado $a$. El logaritmo responde siempre a la misma pregunta: \emph{«¿a qué exponente debo elevar la base $b$ para obtener el argumento $a$?»}. Para que esa respuesta sea única y esté bien definida para todo número real positivo, tanto la base como el argumento deben cumplir restricciones precisas.
+
+\begin{definicion}{Definición de Logaritmo en $\mathbb{R}$}
+Sean $b \in \mathbb{R}$ y $a \in \mathbb{R}$ tales que $b > 0$, $b \neq 1$ y $a > 0$. El \textbf{logaritmo en base $b$ de $a$}, denotado $\log_b(a)$, se define como el único número real $c$ que cumple:
+\[
+    \log_b(a) = c \iff b^c = a.
+\]
+Cuando la base es $10$, se omite el subíndice y se escribe simplemente $\log(a) = \log_{10}(a)$ (logaritmo decimal). De la definición se desprenden tres consecuencias inmediatas para toda base válida ($b > 0,\; b \neq 1$):
+\[
+    \log_b(1) = 0 \quad (\text{pues } b^0 = 1), \qquad \log_b(b) = 1 \quad (\text{pues } b^1 = b), \qquad \log_b(b^k) = k \quad (\forall k \in \mathbb{R}).
+\]
+\end{definicion}
+
+¿Por qué exigimos $b > 0$, $b \neq 1$ y $a > 0$? Si $b = 1$, entonces $1^c = 1$ para cualquier $c$, de modo que $1^c = 5$ no tendría solución y $1^c = 1$ tendría infinitas. Si $b < 0$, potencias como $(-2)^{1/2}$ no existen en $\mathbb{R}$. Finalmente, como una base positiva elevada a cualquier exponente real siempre da un resultado estrictamente positivo ($b^c > 0$), el argumento $a$ jamás puede ser cero ni negativo.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+    \draw[thick, azulinst, fill=azulinst!8, rounded corners=4pt] (-2.1,1.65) rectangle (2.1,2.45);
+    \node[font=\small\bfseries, azulinst] at (0,2.05) {Potencia: $2^3 = 8$};
+
+    \draw[thick, verdeinst, fill=verdeinst!8, rounded corners=4pt] (-5.0,-0.4) rectangle (-1.1,0.4);
+    \node[font=\small\bfseries, verdeinst] at (-3.05,0.0) {Raíz: $\sqrt[3]{8} = 2$};
+
+    \draw[thick, naranjainst, fill=naranjainst!8, rounded corners=4pt] (1.1,-0.4) rectangle (5.0,0.4);
+    \node[font=\small\bfseries, naranjainst] at (3.05,0.0) {Logaritmo: $\log_2(8) = 3$};
+
+    \draw[->, thick, darkgray] (-1.0,1.65) -- (-2.6,0.45) node[midway, left=4pt, font=\scriptsize, darkgray] {busca la base};
+    \draw[->, thick, darkgray] (1.0,1.65) -- (2.6,0.45) node[midway, right=4pt, font=\scriptsize, darkgray] {busca el exponente};
+\end{tikzpicture}
+\end{center}
+
+\seccion{2. Propiedades operatorias y cambio de base}
+
+Como los logaritmos son exponentes, cada propiedad de las potencias se traduce en una propiedad de los logaritmos. Por ejemplo, si $\log_b(x) = u$ y $\log_b(y) = v$, entonces $x = b^u$ e $y = b^v$. Al multiplicar ambos números obtenemos $x \cdot y = b^u \cdot b^v = b^{u + v}$, lo que significa que el exponente de $x \cdot y$ en base $b$ es exactamente $u + v = \log_b(x) + \log_b(y)$. Así, el logaritmo transforma multiplicaciones en sumas, divisiones en restas y potencias en multiplicaciones.
+
+\begin{definicion}{Propiedades Fundamentales de los Logaritmos}
+Para toda base $b > 0$ ($b \neq 1$), argumentos $x > 0$, $y > 0$ y cualquier exponente $k \in \mathbb{R}$:
+\begin{itemize}
+    \item \textbf{Logaritmo de un producto:} $\log_b(x \cdot y) = \log_b(x) + \log_b(y)$.
+    \item \textbf{Logaritmo de un cociente:} $\log_b\!\left(\dfrac{x}{y}\right) = \log_b(x) - \log_b(y)$.
+    \item \textbf{Logaritmo de una potencia:} $\log_b(x^k) = k \cdot \log_b(x)$.
+    \item \textbf{Logaritmo de una raíz:} $\log_b\!\left(\sqrt[n]{x}\right) = \dfrac{1}{n}\log_b(x)$ ($n \in \mathbb{N},\; n \ge 2$).
+    \item \textbf{Cambio de base:} para cualquier otra base $c > 0$ ($c \neq 1$),
+    \[
+        \log_b(x) = \frac{\log_c(x)}{\log_c(b)}.
+    \]
+\end{itemize}
+\end{definicion}
+
+\begin{ojoerror}[Propiedades que NO existen y verificación de dominio]
+\begin{itemize}
+    \item \textbf{No distribuyas el logaritmo en sumas ni cocientes:} $\log(x + y) \neq \log(x) + \log(y)$ y $\dfrac{\log(x)}{\log(y)} \neq \log(x) - \log(y)$. Contraejemplo concreto: $\log(10 + 10) = \log(20) \approx 1{,}30$, mientras que $\log(10) + \log(10) = 1 + 1 = 2$.
+    \item \textbf{No confundas $\log(x^2)$ con $(\log x)^2$:} en $\log(x^2) = 2\log(x)$ el cuadrado afecta al argumento; en $(\log x)^2$ afecta al logaritmo completo. Para $x = 10$, $\log(10^2) = 2$, mientras que $(\log 10)^2 = 1^2 = 1$.
+\end{itemize}
+\end{ojoerror}
+
+\seccion{3. Ejemplos guiados}
+
+\begin{ejemplo}{Evaluación directa por definición}
+\textbf{Enunciado:} Calcula el valor exacto de $M = \log_2(16) + \log_5\!\left(\dfrac{1}{25}\right) - \log(1.000)$.
+
+\textbf{Desarrollo:} Expresamos cada argumento como potencia de su base:
+\[
+    16 = 2^4 \implies \log_2(16) = 4, \qquad \frac{1}{25} = 5^{-2} \implies \log_5\!\left(\frac{1}{25}\right) = -2, \qquad 1.000 = 10^3 \implies \log(1.000) = 3.
+\]
+Sustituimos y operamos:
+\[
+    M = 4 + (-2) - 3 = \mathbf{-1}.
+\]
+\end{ejemplo}
+
+\begin{ejemplo}{Propiedades combinadas y cambio de base}
+\textbf{Enunciado:} Sabiendo que $\log(2) \approx 0{,}30$ y $\log(3) \approx 0{,}48$, calcula una aproximación de $\log(18)$ y determina el valor exacto de $\log_4(32)$.
+
+\textbf{Desarrollo:} Descomponemos $18 = 2 \cdot 3^2$ y aplicamos producto y potencia:
+\[
+    \log(18) = \log(2 \cdot 3^2) = \log(2) + 2\log(3) \approx 0{,}30 + 2(0{,}48) = 0{,}30 + 0{,}96 = \mathbf{1{,}26}.
+\]
+Para $\log_4(32)$, cambiamos a base $2$ porque tanto $4$ como $32$ son potencias de $2$:
+\[
+    \log_4(32) = \frac{\log_2(32)}{\log_2(4)} = \frac{\log_2(2^5)}{\log_2(2^2)} = \mathbf{\frac{5}{2}}.
+\]
+\end{ejemplo}
+
+\begin{ejemplo}{Modelamiento de escala sísmica sin calculadora}
+\textbf{Enunciado:} La magnitud $M$ de un sismo en la escala de Richter se modela mediante $M = \log\!\left(\dfrac{A}{A_0}\right)$, donde $A$ es la amplitud máxima de la onda registrada y $A_0$ es una amplitud de referencia. Si un temblor tiene magnitud $5{,}0$ y otro tiene magnitud $7{,}0$, ¿cuántas veces mayor es la amplitud del segundo respecto del primero?
+
+\textbf{Desarrollo:} Planteamos ambas igualdades y las restamos:
+\[
+    M_2 - M_1 = \log\!\left(\frac{A_2}{A_0}\right) - \log\!\left(\frac{A_1}{A_0}\right) = \log\!\left(\frac{A_2 / A_0}{A_1 / A_0}\right) = \log\!\left(\frac{A_2}{A_1}\right).
+\]
+Como $M_2 - M_1 = 7{,}0 - 5{,}0 = 2$, obtenemos:
+\[
+    \log\!\left(\frac{A_2}{A_1}\right) = 2 \iff \frac{A_2}{A_1} = 10^2 = \mathbf{100}.
+\]
+Aunque la diferencia en magnitud es solo de $2$ unidades, la amplitud de las ondas del segundo sismo es \textbf{$100$ veces mayor}.
+\end{ejemplo}
+
+\seccion{Síntesis}
+
+El logaritmo $\log_b(a)$ entrega el exponente al que debe elevarse una base $b > 0$ ($b \neq 1$) para obtener un argumento $a > 0$. Sus propiedades convierten productos en sumas, cocientes en restas y potencias en factores multiplicativos, mientras que el cambio de base permite reescribir cualquier logaritmo en una base conveniente. Al resolver ecuaciones o modelar escalas reales como el pH o la magnitud sísmica, verifica siempre que los argumentos sean estrictamente positivos.
+
+\end{document}

@@ -1,0 +1,139 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../estilo_2do_medio}
+
+\setencabezado{Matemática 2° Medio \textbar\ Álgebra}{Clase 04: Función Cuadrática y su Representación}
+
+\begin{document}
+
+\portada{Matemática 2° Medio \textbar\ Clase 04}{Función Cuadrática y su Representación}{Parábolas, vértice, discriminante y modelamiento de alturas máximas y áreas óptimas}
+
+Cuando lanzas una pelota hacia arriba, su altura no crece a ritmo constante: sube cada vez más lento hasta detenerse en un punto más alto y luego cae de manera simétrica. Lo mismo ocurre al calcular el área de un terreno rectangular cuyo perímetro es fijo: si lo haces demasiado angosto o demasiado alargado, el área disminuye, pero existe un punto intermedio donde el área alcanza su máximo. Todos estos fenómenos comparten la misma forma matemática: la \textbf{función cuadrática}, cuya gráfica es una \textbf{parábola}.
+
+\seccion{1. Forma general, concavidad y elementos clave de la parábola}
+
+Una función cuadrática se distingue por tener la variable elevada al cuadrado como término de mayor grado. Sus tres coeficientes $a$, $b$ y $c$ controlan por completo la geometría de su gráfica en el plano cartesiano.
+
+\begin{definicion}{Función Cuadrática y Elementos de su Gráfica}
+Una \textbf{función cuadrática} es una función $f: \mathbb{R} \to \mathbb{R}$ definida por:
+\[
+    f(x) = ax^2 + bx + c, \qquad \text{con } a, b, c \in \mathbb{R} \text{ y } a \neq 0.
+\]
+Su gráfica es una \textbf{parábola} determinada por los siguientes elementos:
+\begin{itemize}
+    \item \textbf{Concavidad:} si $a > 0$, la parábola se abre \textbf{hacia arriba} y posee un \textbf{valor mínimo}; si $a < 0$, se abre \textbf{hacia abajo} y posee un \textbf{valor máximo}.
+    \item \textbf{Intersección con el eje $Y$:} ocurre en $x = 0$, dando siempre el punto $(0, c)$.
+    \item \textbf{Eje de simetría:} es la recta vertical $x = -\dfrac{b}{2a}$ que divide la parábola en dos ramas exactamente simétricas.
+    \item \textbf{Vértice $V(x_v, y_v)$:} es el punto extremo (mínimo o máximo), cuyas coordenadas son:
+    \[
+        x_v = -\frac{b}{2a}, \qquad y_v = f(x_v) = c - \frac{b^2}{4a}.
+    \]
+    \item \textbf{Recorrido:} si $a > 0$, $\text{Rec}(f) = [y_v, +\infty)$; si $a < 0$, $\text{Rec}(f) = (-\infty, y_v]$.
+\end{itemize}
+\end{definicion}
+
+¿De dónde sale la fórmula del vértice $x_v = -\dfrac{b}{2a}$? Al completar el cuadrado en $ax^2 + bx + c$, se obtiene la \textbf{forma canónica}:
+\[
+    f(x) = a\left(x + \frac{b}{2a}\right)^2 + \left(c - \frac{b^2}{4a}\right) = a(x - h)^2 + k.
+\]
+Como $(x - h)^2 \ge 0$ para todo $x \in \mathbb{R}$ y vale $0$ únicamente cuando $x = h$, el término $a(x - h)^2$ alcanza su extremo exactamente en $x = h = -\dfrac{b}{2a}$, donde la función toma el valor $y = k$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.82]
+    \draw[->, thick, darkgray] (-1.2,0) -- (6.2,0) node[right, font=\small] {$x$};
+    \draw[->, thick, darkgray] (0,-2.4) -- (0,4.5) node[above, font=\small] {$y$};
+
+    \draw[dashed, verdeinst, thick] (2,-2.2) -- (2,4.2);
+    \node[above, font=\scriptsize\bfseries, verdeinst] at (2,4.2) {Eje $x = 2$};
+
+    \draw[very thick, azulinst, domain=-0.35:4.35, samples=60] plot (\x, {(\x - 2)^2 - 1});
+
+    \filldraw[alerta] (2,-1) circle (2.6pt);
+    \node[below right=2pt, font=\scriptsize\bfseries, alerta] at (2,-1) {$V(2,-1)$};
+
+    \filldraw[naranjainst] (1,0) circle (2.4pt);
+    \filldraw[naranjainst] (3,0) circle (2.4pt);
+    \node[above left=2pt, font=\scriptsize, naranjainst] at (1,0) {$(1,0)$};
+    \node[above right=2pt, font=\scriptsize, naranjainst] at (3,0) {$(3,0)$};
+
+    \filldraw[azulluz] (0,3) circle (2.4pt);
+    \node[left=3pt, font=\scriptsize\bfseries, azulluz] at (0,3) {$(0,3)$};
+
+    \node[right, font=\footnotesize\bfseries, azulinst] at (3.6,3.2) {$f(x) = x^2 - 4x + 3$};
+\end{tikzpicture}
+\end{center}
+
+\seccion{2. Tres formas de escritura y el discriminante}
+
+Dependiendo de qué información te entregue un problema, conviene reconocer y transitar entre tres representaciones equivalentes de la misma función cuadrática:
+\begin{itemize}
+    \item \textbf{Forma general:} $f(x) = ax^2 + bx + c$ (muestra de inmediato la concavidad $a$ y el corte $(0, c)$ con el eje $Y$).
+    \item \textbf{Forma canónica:} $f(x) = a(x - h)^2 + k$ (muestra directamente el vértice $V(h, k)$ y las traslaciones respecto de $y = ax^2$).
+    \item \textbf{Forma factorizada:} $f(x) = a(x - x_1)(x - x_2)$ (existe cuando la parábola corta al eje $X$ en $x_1$ y $x_2$; por simetría, el vértice siempre está en el punto medio $x_v = \dfrac{x_1 + x_2}{2}$).
+\end{itemize}
+
+Para saber cuántos cortes tiene la parábola con el eje $X$ sin resolver toda la ecuación $ax^2 + bx + c = 0$, basta examinar la expresión que queda dentro de la raíz cuadrada en la fórmula cuadrática: el \textbf{discriminante}.
+
+\begin{definicion}{Discriminante e Intersecciones con el Eje $X$}
+Dada $f(x) = ax^2 + bx + c$ ($a \neq 0$), su \textbf{discriminante} es $\Delta = b^2 - 4ac$:
+\begin{itemize}
+    \item Si $\Delta > 0$, la ecuación $f(x) = 0$ tiene dos soluciones reales distintas: la parábola corta al eje $X$ en \textbf{dos puntos}.
+    \item Si $\Delta = 0$, existe una única solución real doble: la parábola es \textbf{tangente} al eje $X$ en un único punto (su propio vértice).
+    \item Si $\Delta < 0$, no existen soluciones reales: la parábola \textbf{no intersecta} al eje $X$.
+\end{itemize}
+\end{definicion}
+
+\begin{ojoerror}[Dos errores clásicos con signos al trabajar con parábolas]
+\begin{itemize}
+    \item \textbf{Signo de $h$ en la forma canónica:} en $g(x) = 3(x - 4)^2 + 7$, el vértice es $(4, 7)$, \textbf{no} $(-4, 7)$, porque el cuadrado se anula cuando $x - 4 = 0 \implies x = 4$.
+    \item \textbf{Prioridad de potencias al evaluar $y_v$:} si $f(x) = 2x^2 + 12x + 10$ y $x_v = -3$, entonces $2(-3)^2 = 2 \cdot 9 = +18$, \textbf{no} $-18$. Primero se eleva $(-3)^2 = 9$ y luego se multiplica por $2$.
+\end{itemize}
+\end{ojoerror}
+
+\seccion{3. Ejemplos guiados}
+
+\begin{ejemplo}{Análisis completo de una función cuadrática}
+\textbf{Enunciado:} Para $f(x) = x^2 - 6x + 5$, determina su concavidad, vértice, intersecciones con los ejes y recorrido.
+
+\textbf{Desarrollo:} Identificamos $a = 1$, $b = -6$ y $c = 5$.
+\begin{itemize}
+    \item Como $a = 1 > 0$, la parábola es \textbf{cóncava hacia arriba} y tiene mínimo.
+    \item Intersección con el eje $Y$: $f(0) = 5 \implies \mathbf{(0, 5)}$.
+    \item Vértice: $x_v = -\dfrac{-6}{2(1)} = 3$, y $y_v = f(3) = 3^2 - 6(3) + 5 = 9 - 18 + 5 = -4$. Luego $\mathbf{V(3, -4)}$.
+    \item Intersecciones con el eje $X$: factorizamos $x^2 - 6x + 5 = (x - 1)(x - 5) = 0 \implies \mathbf{(1, 0)}$ y $\mathbf{(5, 0)}$.
+    \item Recorrido: como abre hacia arriba desde $y_v = -4$, $\mathbf{\text{Rec}(f) = [-4, +\infty)}$.
+\end{itemize}
+\end{ejemplo}
+
+\begin{ejemplo}{Reconstrucción a partir de los ceros y un punto}
+\textbf{Enunciado:} Una parábola corta al eje $X$ en $(-2, 0)$ y $(4, 0)$, y pasa por $(0, 16)$. Encuentra su expresión algebraica y su valor máximo.
+
+\textbf{Desarrollo:} Partimos de la forma factorizada $f(x) = a(x + 2)(x - 4)$. Usando $f(0) = 16$:
+\[
+    a(0 + 2)(0 - 4) = 16 \implies -8a = 16 \implies a = -2.
+\]
+Expandimos para obtener la forma general:
+\[
+    f(x) = -2(x + 2)(x - 4) = -2(x^2 - 2x - 8) = \mathbf{-2x^2 + 4x + 16}.
+\]
+Por simetría de los ceros, $x_v = \dfrac{-2 + 4}{2} = 1$, y el valor máximo es $f(1) = -2(1 + 2)(1 - 4) = -2(3)(-3) = \mathbf{18}$.
+\end{ejemplo}
+
+\begin{ejemplo}{Optimización de área con perímetro fijo}
+\textbf{Enunciado:} Con $40\text{ m}$ de reja se quiere cerrar un huerto rectangular de ancho $x$ metros. ¿Qué dimensiones maximizan el área del huerto y cuál es esa área máxima?
+
+\textbf{Desarrollo:} Si el perímetro es $2x + 2y = 40$, el largo es $y = 20 - x$ (con $0 < x < 20$). El área en función de $x$ es:
+\[
+    A(x) = x(20 - x) = -x^2 + 20x.
+\]
+Como $a = -1 < 0$, el vértice corresponde al máximo:
+\[
+    x_v = -\frac{20}{2(-1)} = 10\text{ m}, \qquad y = 20 - 10 = 10\text{ m}, \qquad A(10) = 10 \cdot 10 = \mathbf{100\text{ m}^2}.
+\]
+El área máxima se logra cuando el rectángulo es un \textbf{cuadrado de $10\text{ m} \times 10\text{ m}$}, alcanzando $\mathbf{100\text{ m}^2}$.
+\end{ejemplo}
+
+\seccion{Síntesis}
+
+La función cuadrática $f(x) = ax^2 + bx + c$ ($a \neq 0$) se representa mediante una parábola cuya concavidad depende del signo de $a$, cuyo eje de simetría es $x = -\dfrac{b}{2a}$ y cuyo extremo (mínimo o máximo) es el vértice $V(x_v, f(x_v))$. El discriminante $\Delta = b^2 - 4ac$ clasifica los cortes con el eje $X$, mientras que alternar entre forma general, canónica y factorizada permite modelar y resolver con fluidez problemas de trayectorias y optimización.
+
+\end{document}

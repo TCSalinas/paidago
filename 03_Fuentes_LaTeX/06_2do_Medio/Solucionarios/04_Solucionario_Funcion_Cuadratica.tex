@@ -1,0 +1,133 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../estilo_2do_medio}
+
+\setencabezado{Matemática 2° Medio \textbar\ Álgebra}{Solucionario 04: Función Cuadrática y su Representación}
+
+\begin{document}
+
+\portada{Solucionario \textbar\ Clase 04}{Función Cuadrática y su Representación}{Claves rápidas, desarrollo paso a paso y análisis de distractores para las preguntas 1 a 10}
+
+\begin{center}
+\textbf{\color{azulinst}CLAVES RÁPIDAS}\\[4pt]
+\small
+\begin{tabular}{cccccccccc}
+\toprule
+\textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{10} \\
+\midrule
+\color{azulinst}\textbf{B} & \color{azulinst}\textbf{C} & \color{azulinst}\textbf{B} & \color{azulinst}\textbf{A} & \color{azulinst}\textbf{D} & \color{azulinst}\textbf{B} & \color{azulinst}\textbf{C} & \color{azulinst}\textbf{A} & \color{azulinst}\textbf{C} & \color{azulinst}\textbf{D} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\seccion{Desarrollo y Análisis de Distractores}
+
+\begin{solucion}{1}{B}
+\metadatosol{Representar}{Concavidad e intercepto en el eje $Y$}
+En $f(x) = -2x^2 + 8x - 5$, el coeficiente principal es $a = -2 < 0$, por lo que la parábola es cóncava hacia abajo. Al evaluar en $x = 0$, $f(0) = -5$, de modo que intersecta al eje $Y$ en $(0, -5)$.
+
+\textbf{Distractores:} A invierte el criterio de concavidad; C invierte las coordenadas del intercepto poniendo $(-5, 0)$ (un punto sobre el eje $X$); D toma el coeficiente $b = 8$ como intercepto y además erra la concavidad.
+\end{solucion}
+
+\begin{solucion}{2}{C}
+\metadatosol{Representar}{Vértice en forma canónica}
+Comparando $g(x) = 3(x - 4)^2 + 7$ con la forma canónica $a(x - h)^2 + k$, obtenemos $h = 4$ y $k = 7$. El vértice es $(4, 7)$.
+
+\textbf{Distractores:} A cambia indebidamente el signo de $h$ al leer $(x - 4)$; B invierte el signo de $k$; D confunde el coeficiente $a = 3$ con la abscisa del vértice.
+\end{solucion}
+
+\begin{solucion}{3}{B}
+\metadatosol{Representar}{Discriminante y cortes con el eje $X$}
+Calculamos el discriminante para $a = 1$, $b = -6$ y $c = 9$:
+\[
+    \Delta = (-6)^2 - 4(1)(9) = 36 - 36 = 0.
+\]
+Como $\Delta = 0$, la parábola es tangente al eje $X$ en un único punto, $(3, 0)$ (pues $x^2 - 6x + 9 = (x - 3)^2$).
+
+\textbf{Distractores:} A confunde $\Delta = 0$ con ausencia de raíces reales ($\Delta < 0$); C asume que toda función cuadrática corta dos veces al eje $X$; D confunde el eje con la parábola.
+\end{solucion}
+
+\begin{solucion}{4}{A}
+\metadatosol{Resolver problemas}{Vértice y valor mínimo}
+Como $a = 1 > 0$, la función alcanza su mínimo en el vértice. Calculamos $x_v$ y luego evaluamos $f(x_v)$:
+\[
+    x_v = -\frac{-8}{2(1)} = 4 \implies y_v = f(4) = 4^2 - 8(4) + 12 = 16 - 32 + 12 = -4.
+\]
+
+\textbf{Distractores:} B entrega la abscisa $x_v = 4$ donde ocurre el mínimo, en vez del valor mínimo $y_v$; C entrega el intercepto $c = 12$; D cambia el signo del término independiente.
+\end{solucion}
+
+\begin{solucion}{5}{D}
+\metadatosol{Modelar}{Altura máxima en movimiento parabólico}
+En $h(t) = -5t^2 + 20t$ ($a = -5 < 0$, $b = 20$), el instante en que alcanza la altura máxima es:
+\[
+    t_v = -\frac{20}{2(-5)} = 2\text{ s}.
+\]
+La altura máxima corresponde a $h(2)$:
+\[
+    h(2) = -5(2)^2 + 20(2) = -20 + 40 = 20\text{ m}.
+\]
+
+\textbf{Distractores:} A entrega el tiempo del vértice ($2\text{ s}$) en vez de la altura; B entrega el tiempo total de vuelo ($t = 4\text{ s}$); C resta directamente los coeficientes ($20 - 5 = 15$).
+\end{solucion}
+
+\begin{solucion}{6}{B}
+\metadatosol{Modelar}{Optimización de área rectangular}
+Expandiendo $A(x) = x(30 - x) = -x^2 + 30x$, identificamos $a = -1 < 0$ y $b = 30$. El ancho que maximiza el área es:
+\[
+    x_v = -\frac{30}{2(-1)} = 15\text{ m}.
+\]
+El área máxima es $A(15) = 15(30 - 15) = 15 \cdot 15 = 225\text{ m}^2$.
+
+\textbf{Distractores:} A entrega la medida del lado óptimo ($15\text{ m}$) en lugar del área; C duplica el área máxima; D calcula $30^2 = 900$ confundiendo el semiperímetro con el lado del cuadrado.
+\end{solucion}
+
+\begin{solucion}{7}{C}
+\metadatosol{Resolver problemas}{Determinación de función cuadrática}
+A partir de los ceros $x_1 = -1$ y $x_2 = 5$, escribimos $f(x) = a(x + 1)(x - 5)$. Como pasa por $(0, -10)$:
+\[
+    f(0) = a(1)(-5) = -5a = -10 \implies a = 2.
+\]
+Expandiendo: $f(x) = 2(x^2 - 4x - 5) = 2x^2 - 8x - 10$.
+
+\textbf{Distractores:} A asume $a = 1$ y fuerza el término independiente a $-10$; B invierte los signos en la forma factorizada $(x - 1)(x + 5)$; D elige $a = -2$ equivocando el signo al despejar $-5a = -10$.
+\end{solucion}
+
+\begin{solucion}{8}{A}
+\metadatosol{Argumentar}{Recorrido y parámetro de traslación}
+Como $a = -1 < 0$, el extremo superior del recorrido $(-\infty, 14]$ corresponde a la ordenada del vértice $y_v = 14$. Primero hallamos $x_v$:
+\[
+    x_v = -\frac{6}{2(-1)} = 3.
+\]
+Evaluamos $f(3) = 14$:
+\[
+    -(3)^2 + 6(3) + k = 14 \implies -9 + 18 + k = 14 \implies 9 + k = 14 \implies k = 5.
+\]
+
+\textbf{Distractores:} B confunde el máximo de la función ($y_v = 14$) con el intercepto $k$; C suma $9$ al otro lado ($14 + 9 = 23$) en lugar de restarlo; D comete error de signo al despejar $k$.
+\end{solucion}
+
+\begin{solucion}{9}{C}
+\metadatosol{Argumentar}{Análisis de errores en evaluación de potencias}
+Los pasos 1 y 2 son correctos ($x_v = -3$). El primer error aparece en el Paso 3: al evaluar $2(-3)^2$, la estudiante obtuvo $-18$ en lugar de $2 \cdot 9 = 18$. El cálculo correcto es:
+\[
+    y_v = 2(9) + 12(-3) + 10 = 18 - 36 + 10 = -8,
+\]
+por lo que el vértice es $(-3, -8)$.
+
+\textbf{Distractores:} A y B señalan pasos válidos; D solo arrastra el valor incorrecto obtenido en el Paso 3.
+\end{solucion}
+
+\begin{solucion}{10}{D}
+\metadatosol{Argumentar}{Interpretación geométrica de los coeficientes}
+Analizamos cada condición por separado:
+\begin{itemize}
+    \item Cóncava hacia abajo $\implies a < 0$.
+    \item Corta al eje $Y$ en ordenada negativa $\implies f(0) = c < 0$.
+    \item Vértice en el primer cuadrante $\implies x_v = -\dfrac{b}{2a} > 0$. Como $a < 0$, el denominador $2a$ es negativo; para que $-\dfrac{b}{2a}$ sea positivo, el numerador $-b$ debe ser negativo, lo que exige $b > 0$.
+\end{itemize}
+Por lo tanto, $a < 0$, $b > 0$ y $c < 0$.
+
+\textbf{Distractores:} A asume erróneamente que $x_v > 0$ implica $b < 0$ sin considerar el signo negativo de $a$; B olvida que el corte con el eje $Y$ es negativo ($c < 0$); C contradice la concavidad hacia abajo ($a < 0$).
+\end{solucion}
+
+\end{document}
