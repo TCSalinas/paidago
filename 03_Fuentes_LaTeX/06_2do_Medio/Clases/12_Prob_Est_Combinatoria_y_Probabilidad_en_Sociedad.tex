@@ -1,0 +1,107 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../estilo_2do_medio}
+
+\setencabezado{Matemática 2° Medio \textbar\ Probabilidad y Estadística}{Clase 12: Combinatoria y Probabilidad en la Sociedad}
+
+\begin{document}
+
+\portada{CLASE 12 \textbar\ MATEMÁTICA 2° MEDIO}{Combinatoria y Probabilidad en la Sociedad}{Principio multiplicativo, permutaciones, variaciones, combinaciones y lectura crítica de probabilidades en medios y decisiones}
+
+\seccion{Contar sin enumerar: principio multiplicativo y orden}
+
+Para calcular una probabilidad clásica (casos favorables divididos por casos totales), muchas veces es imposible escribir una lista con todos los resultados posibles. La \textbf{combinatoria} entrega reglas sistemáticas para contar con exactitud. Su punto de partida es el \textbf{principio multiplicativo}: si una elección ocurre en etapas sucesivas con $m_1, m_2, \dots, m_r$ opciones independientes en cada etapa, el total de resultados distintos es el producto $m_1 \cdot m_2 \cdots m_r$.
+
+Cuando seleccionas $k$ elementos sin repetición a partir de un conjunto de $n$ elementos distintos, la pregunta decisiva que debes hacerte siempre es una sola: \textbf{¿importa el orden en que quedan elegidos?}
+\begin{itemize}
+    \item Si \textbf{importa el orden} (por ejemplo, asignar medallas de oro, plata y bronce, o formar una clave), estamos contando \textbf{permutaciones} (cuando se usan los $n$ elementos) o \textbf{variaciones} (cuando se eligen $k$ de los $n$).
+    \item Si \textbf{no importa el orden} (por ejemplo, formar una comisión sin cargos o sacar dos fichas al mismo tiempo), cada grupo de $k$ elementos se habría contado $k!$ veces si consideráramos el orden; por eso dividimos por $k!$ y obtenemos las \textbf{combinaciones}.
+\end{itemize}
+
+\begin{definicion}{Permutaciones, variaciones y combinaciones sin repetición}
+Para enteros $n, k$ con $0 \le k \le n$, definimos el factorial como $n! = n \cdot (n-1) \cdots 2 \cdot 1$ para $n \ge 1$ y $0! = 1$. Entonces:
+\begin{enumerate}
+    \item \textbf{Permutaciones de $n$ elementos distintos (importa el orden, entran todos):}
+    \[
+        P_n = n!.
+    \]
+    \item \textbf{Variaciones de $n$ elementos tomados de a $k$ (importa el orden, sin repetición):}
+    \[
+        V_k^n = \frac{n!}{(n - k)!} = n(n - 1)\cdots(n - k + 1).
+    \]
+    \item \textbf{Combinaciones de $n$ elementos tomados de a $k$ (no importa el orden, sin repetición):}
+    \[
+        C_k^n = \binom{n}{k} = \frac{V_k^n}{k!} = \frac{n!}{k!(n - k)!}.
+    \]
+\end{enumerate}
+\end{definicion}
+
+Observa por qué $C_k^n = \dfrac{V_k^n}{k!}$: si eliges $k$ personas de un grupo de $n$, existen $k!$ maneras de ordenarlas en distintos cargos. Al dividir $V_k^n$ por $k!$, eliminamos exactamente esas repeticiones de orden y contamos cada subconjunto de $k$ elementos una sola vez.
+
+\begin{ejemplo}{Directiva con cargos frente a comisión sin cargos}
+En un club escolar de $6$ estudiantes, ¿de cuántas maneras distintas se puede elegir: a) una directiva con presidente y secretario, y b) una comisión de $2$ representantes sin distinción de cargos?
+
+\textbf{Desarrollo:}
+\begin{enumerate}
+    \item \textbf{Directiva (importa el orden):} elegir a Ana como presidenta y a Bruno como secretario es distinto de invertir los cargos. Aplicamos variaciones sin repetición:
+    \[
+        V_2^6 = 6 \cdot 5 = 30 \text{ directivas distintas.}
+    \]
+    \item \textbf{Comisión (no importa el orden):} el par $\{\text{Ana}, \text{Bruno}\}$ es el mismo que $\{\text{Bruno}, \text{Ana}\}$. Dividimos por $2! = 2$:
+    \[
+        \binom{6}{2} = \frac{6 \cdot 5}{2 \cdot 1} = 15 \text{ comisiones distintas.}
+    \]
+\end{enumerate}
+\end{ejemplo}
+
+\begin{ejemplo}{Cálculo de probabilidades mediante combinaciones}
+Una caja contiene $5$ lámparas en buen estado y $3$ defectuosas ($8$ en total). Si se extraen $2$ lámparas al azar simultáneamente (sin reposición), ¿cuál es la probabilidad de que ambas estén en buen estado?
+
+\textbf{Análisis y desarrollo:}
+Como las $2$ lámparas se extraen simultáneamente, el orden no altera el resultado. El número total de pares posibles es $\binom{8}{2}$ y el número de pares con ambas lámparas buenas es $\binom{5}{2}$:
+\[
+    \binom{8}{2} = \frac{8 \cdot 7}{2} = 28, \qquad \binom{5}{2} = \frac{5 \cdot 4}{2} = 10.
+\]
+Por la regla de Laplace (todos los pares son equiprobables):
+\[
+    P(\text{ambas buenas}) = \frac{10}{28} = \frac{5}{14}.
+\]
+Verifica que si hubieras trabajado con orden ($\frac{5}{8}\cdot\frac{4}{7} = \frac{20}{56} = \frac{5}{14}$), llegas al mismo resultado, siempre que numerador y denominador usen el mismo criterio.
+\end{ejemplo}
+
+\seccion{Probabilidad, riesgo y lectura crítica en la sociedad}
+
+Todos los días nos enfrentamos a titulares de prensa, informes médicos o campañas publicitarias que comunican probabilidades: «Este alimento duplica el riesgo de enfermedad», «Un test tiene $90\%$ de precisión» o «Después de cinco derrotas seguidas, ahora toca ganar». Interpretar estas cifras con rigor matemático evita decisiones apresuradas.
+
+\begin{definicion}{Riesgo absoluto, riesgo relativo y tasa base}
+Si en un grupo de referencia un evento ocurre con probabilidad $p_0 > 0$ y en un grupo expuesto ocurre con probabilidad $p_1 \ge 0$:
+\begin{itemize}
+    \item El \textbf{cambio en el riesgo absoluto} es la diferencia directa $p_1 - p_0$ (expresada en puntos porcentuales o casos por cada $1\,000$ personas).
+    \item El \textbf{cambio en el riesgo relativo} mide el cambio proporcional respecto del valor inicial: $\dfrac{p_1 - p_0}{p_0}$.
+    \item La \textbf{tasa base} (o prevalencia) es la proporción real de individuos con cierta condición en la población antes de aplicar una prueba o filtro. Ignorar la tasa base distorsiona la interpretación de resultados positivos en pruebas diagnósticas.
+\end{itemize}
+\end{definicion}
+
+\begin{ojoerror}[Confundir variaciones con combinaciones al contar]
+Un error clásico es multiplicar sin preguntarse si el orden distingue resultados. Por ejemplo, para elegir $3$ integrantes de un equipo de $5$ personas sin roles diferenciados, calcular $5 \cdot 4 \cdot 3 = 60$ cuenta cada equipo $3! = 6$ veces; el número real de equipos distintos es $\binom{5}{3} = \dfrac{60}{6} = 10$.
+\end{ojoerror}
+
+\begin{ojoerror}[Caer en la falacia del apostador en eventos independientes]
+Si lanzas una moneda equilibrada $4$ veces y en todas sale cara, es tentador pensar que en el quinto lanzamiento «debe salir sello para compensar». Eso es falso: los lanzamientos son independientes y la moneda no tiene memoria. La probabilidad de obtener sello en el quinto lanzamiento sigue siendo exactamente $\frac{1}{2}$.
+\end{ojoerror}
+
+\begin{ejemplo}{Lectura crítica de un titular sobre riesgo relativo y absoluto}
+Un titular de prensa afirma: «Cierto hábito nocturno aumenta en $100\%$ el riesgo de padecer una afección ocular». Al leer el estudio original, descubres que la afección ocurre en $1$ de cada $1\,000$ personas sin el hábito ($0{,}1\%$) y en $2$ de cada $1\,000$ personas con el hábito ($0{,}2\%$). Analiza el titular desde el riesgo relativo y el riesgo absoluto.
+
+\textbf{Desarrollo:}
+\begin{itemize}
+    \item \textbf{Riesgo relativo:} pasar de $0{,}1\%$ a $0{,}2\%$ significa un cambio relativo de $\dfrac{0{,}2\% - 0{,}1\%}{0{,}1\%} = 1 = +100\%$ (efectivamente se duplica el riesgo).
+    \item \textbf{Riesgo absoluto:} la diferencia es $0{,}2\% - 0{,}1\% = 0{,}1$ puntos porcentuales, es decir, solo $1$ caso adicional por cada $1\,000$ personas.
+\end{itemize}
+Aunque el titular es aritméticamente verdadero en términos relativos, omitir la tasa base ($1$ en $1\,000$) hace que un aumento absoluto muy pequeño parezca alarmante. Para tomar decisiones informadas siempre se deben conocer ambos datos.
+\end{ejemplo}
+
+\seccion{Síntesis}
+
+En combinatoria, decidir si importa el orden separa las variaciones ($V_k^n$) y permutaciones ($n!$) de las combinaciones ($\binom{n}{k}$), herramientas clave para calcular probabilidades sin enumerar casos. En la vida cotidiana, evaluar críticamente una afirmación probabilística exige distinguir riesgo relativo de riesgo absoluto, incorporar siempre la tasa base en pruebas diagnósticas y recordar que los eventos independientes no «compensan» resultados pasados.
+
+\end{document}

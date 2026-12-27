@@ -1,0 +1,147 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../estilo_2do_medio}
+
+\setencabezado{Matemática 2° Medio \textbar\ Geometría}{Clase 09: Razones Trigonométricas en Triángulos Rectángulos}
+
+\begin{document}
+
+\portada{CLASE 09 \textbar\ MATEMÁTICA 2° MEDIO}{Razones Trigonométricas en Triángulos Rectángulos}{Definiciones en triángulos rectángulos, ángulos notables, relaciones fundamentales y aplicaciones a alturas y distancias}
+
+\seccion{¿Por qué las razones dependen solo del ángulo?}
+
+Imagina dos rampas distintas que tienen exactamente la misma inclinación respecto del suelo: una mide $4\text{ m}$ de largo y la otra mide $12\text{ m}$. Aunque la segunda es tres veces más grande, los dos triángulos rectángulos que forman con el suelo tienen el mismo ángulo agudo $\alpha$ y el ángulo recto de $90^\circ$. Por el criterio Ángulo-Ángulo (AA), ambos triángulos son semejantes.
+
+Como los triángulos semejantes tienen lados correspondientes proporcionales, al dividir la altura de la rampa por su longitud se obtiene exactamente el mismo número en ambas rampas. Lo mismo ocurre al dividir la base por la longitud o la altura por la base. Esta constancia geométrica es la razón de ser de la trigonometría: para cualquier ángulo agudo $\alpha$, las razones entre los lados de un triángulo rectángulo dependen únicamente de la medida de $\alpha$ y no del tamaño del triángulo.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+    \draw[thick, azulinst] (0,0) -- (4.8,0) -- (4.8,2.7) -- cycle;
+    \draw[thin, azulinst] (4.55,0) -- (4.55,0.25) -- (4.8,0.25);
+    \draw[thick, naranjainst] (0.9,0) arc (0:29.4:0.9);
+    \node[right=2pt, font=\footnotesize\bfseries, naranjainst] at (0.95,0.25) {$\alpha$};
+    \node[below=3pt, font=\footnotesize, darkgray] at (2.4,0) {Cateto adyacente ($CA$)};
+    \node[right=4pt, font=\footnotesize, darkgray] at (4.8,1.35) {Cateto opuesto ($CO$)};
+    \node[above left=2pt, font=\footnotesize\bfseries, azulinst] at (2.3,1.45) {Hipotenusa ($H$)};
+\end{tikzpicture}
+\end{center}
+
+\seccion{Definición formal de seno, coseno y tangente}
+
+En un triángulo rectángulo, la \textbf{hipotenusa} ($H$) es siempre el lado opuesto al ángulo recto y es el lado más largo. Los otros dos lados son los catetos, pero su nombre depende del ángulo agudo $\alpha$ que estés mirando: el \textbf{cateto opuesto} ($CO$) está frente a $\alpha$, mientras que el \textbf{cateto adyacente} ($CA$) forma el ángulo $\alpha$ junto con la hipotenusa.
+
+\begin{definicion}{Razones trigonométricas en un triángulo rectángulo}
+Para todo ángulo agudo $\alpha \in (0^\circ, 90^\circ)$ en un triángulo rectángulo de cateto opuesto $CO > 0$, cateto adyacente $CA > 0$ e hipotenusa $H > 0$, se definen:
+\[
+    \sen\alpha = \frac{CO}{H}, \qquad \cos\alpha = \frac{CA}{H}, \qquad \tan\alpha = \frac{CO}{CA}.
+\]
+Dado que $0 < CO < H$ y $0 < CA < H$, se cumple siempre que $0 < \sen\alpha < 1$, $0 < \cos\alpha < 1$ y $\tan\alpha > 0$.
+\end{definicion}
+
+Estas tres razones no son independientes entre sí. Si divides $\sen\alpha$ por $\cos\alpha$ (lo cual siempre es válido para $\alpha \in (0^\circ, 90^\circ)$ porque $\cos\alpha > 0$), la hipotenusa $H$ se simplifica y resulta $\tan\alpha$. Por otra parte, el teorema de Pitágoras establece que $CO^2 + CA^2 = H^2$; si divides toda esa igualdad por $H^2$, aparece de inmediato la identidad pitagórica.
+
+\begin{definicion}{Relaciones fundamentales y ángulos complementarios}
+Para todo ángulo agudo $\alpha \in (0^\circ, 90^\circ)$ se verifican las siguientes identidades:
+\begin{enumerate}
+    \item \textbf{Identidad del cociente:} $\tan\alpha = \dfrac{\sen\alpha}{\cos\alpha}$.
+    \item \textbf{Identidad pitagórica:} $\sen^2\alpha + \cos^2\alpha = 1$.
+    \item \textbf{Ángulos complementarios:} como el otro ángulo agudo del triángulo rectángulo mide $90^\circ - \alpha$, su cateto opuesto es el adyacente de $\alpha$, y viceversa. Por ello:
+    \[
+        \sen(90^\circ - \alpha) = \cos\alpha \qquad \text{y} \qquad \cos(90^\circ - \alpha) = \sen\alpha.
+    \]
+\end{enumerate}
+\end{definicion}
+
+\begin{ejemplo}{Cálculo directo en un triángulo rectángulo}
+En un triángulo rectángulo $ABC$, recto en $C$, los catetos miden $AC = 12\text{ cm}$ y $BC = 9\text{ cm}$. Calcula $\sen\alpha$, $\cos\alpha$ y $\tan\alpha$, donde $\alpha = \ang{BAC}$.
+
+\textbf{Desarrollo:}
+Primero obtenemos la hipotenusa $AB$ aplicando el teorema de Pitágoras:
+\[
+    H = \sqrt{12^2 + 9^2} = \sqrt{144 + 81} = \sqrt{225} = 15\text{ cm}.
+\]
+Respecto de $\alpha = \ang{BAC}$, el cateto opuesto es $BC = 9\text{ cm}$ y el cateto adyacente es $AC = 12\text{ cm}$. Sustituimos y simplificamos:
+\[
+    \sen\alpha = \frac{9}{15} = \frac{3}{5}, \qquad \cos\alpha = \frac{12}{15} = \frac{4}{5}, \qquad \tan\alpha = \frac{9}{12} = \frac{3}{4}.
+\]
+Observa que $\left(\frac{3}{5}\right)^2 + \left(\frac{4}{5}\right)^2 = \frac{9+16}{25} = 1$, confirmando la identidad pitagórica.
+\end{ejemplo}
+
+\seccion{Valores exactos para los ángulos notables}
+
+Tres ángulos aparecen con mucha frecuencia en geometría y física porque sus razones trigonométricas tienen valores exactos sencillos: $30^\circ$, $45^\circ$ y $60^\circ$. No necesitas memorizarlos a ciegas; ambos provienen de dos figuras básicas:
+\begin{itemize}
+    \item Al trazar la diagonal de un cuadrado de lado $1$, se forman dos triángulos rectángulos isósceles de ángulos $45^\circ$–$45^\circ$–$90^\circ$, con catetos $1$ e hipotenusa $\sqrt{2}$.
+    \item Al trazar la altura de un triángulo equilátero de lado $2$, se obtienen dos triángulos rectángulos de ángulos $30^\circ$–$60^\circ$–$90^\circ$, con catetos $1$ y $\sqrt{3}$, e hipotenusa $2$.
+\end{itemize}
+
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+\textbf{Ángulo $\alpha$} & $\sen\alpha$ & $\cos\alpha$ & $\tan\alpha$ \\
+\midrule
+$30^\circ$ & $\dfrac{1}{2}$ & $\dfrac{\sqrt{3}}{2}$ & $\dfrac{\sqrt{3}}{3}$ \\[6pt]
+$45^\circ$ & $\dfrac{\sqrt{2}}{2}$ & $\dfrac{\sqrt{2}}{2}$ & $1$ \\[6pt]
+$60^\circ$ & $\dfrac{\sqrt{3}}{2}$ & $\dfrac{1}{2}$ & $\sqrt{3}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Fíjate en la simetría de la tabla: $\sen 30^\circ = \cos 60^\circ = \frac{1}{2}$ y $\cos 30^\circ = \sen 60^\circ = \frac{\sqrt{3}}{2}$, tal como predice la propiedad de los ángulos complementarios.
+
+\begin{ejemplo}{Hallar todas las razones a partir de una sola (sin conocer los lados)}
+Sea $\alpha \in (0^\circ, 90^\circ)$ un ángulo agudo tal que $\cos\alpha = \dfrac{5}{13}$. Determina los valores exactos de $\sen\alpha$ y $\tan\alpha$.
+
+\textbf{Análisis y desarrollo:}
+Que $\cos\alpha = \frac{5}{13}$ no obliga a que los lados midan exactamente $5$ y $13$: en general, $CA = 5k$ y $H = 13k$ para algún factor de escala $k > 0$. Por el teorema de Pitágoras:
+\[
+    CO = \sqrt{(13k)^2 - (5k)^2} = \sqrt{169k^2 - 25k^2} = \sqrt{144k^2} = 12k.
+\]
+Al formar las razones restantes, el factor $k > 0$ se simplifica por completo:
+\[
+    \sen\alpha = \frac{12k}{13k} = \frac{12}{13}, \qquad \tan\alpha = \frac{12k}{5k} = \frac{12}{5}.
+\]
+También podrías usar $\sen\alpha = \sqrt{1 - \cos^2\alpha} = \sqrt{1 - \frac{25}{169}} = \frac{12}{13}$ (tomando la raíz positiva porque $\alpha$ es agudo).
+\end{ejemplo}
+
+\seccion{Ángulos de elevación, depresión y modelamiento de distancias}
+
+En problemas de medición indirecta (alturas de edificios, distancias a barcos o pendientes), la línea de referencia es siempre la \textbf{recta horizontal} que pasa por el ojo del observador:
+\begin{itemize}
+    \item Si el objeto está por encima de la horizontal, el ángulo entre la horizontal y la línea visual se llama \textbf{ángulo de elevación}.
+    \item Si el objeto está por debajo de la horizontal, el ángulo entre la horizontal y la línea visual se llama \textbf{ángulo de depresión}.
+\end{itemize}
+Como la horizontal del observador arriba y la horizontal del suelo abajo son rectas paralelas, el ángulo de depresión desde arriba es alterno interno con el ángulo de elevación visto desde abajo, por lo que ambos miden exactamente lo mismo.
+
+\begin{ojoerror}[Confundir el ángulo de depresión con el ángulo respecto de la vertical]
+Un error habitual es ubicar el ángulo de depresión entre la pared vertical y la línea visual. Si desde un faro de $18\text{ m}$ observas una boya con ángulo de depresión de $30^\circ$, ese ángulo se mide desde la \textbf{horizontal} hacia abajo, de modo que el ángulo en la boya es $30^\circ$ y la distancia horizontal es $d = \dfrac{18}{\tan 30^\circ} = 18\sqrt{3}\text{ m}$. Si lo ubicaras respecto de la vertical, calcularías $18\tan 30^\circ = 6\sqrt{3}\text{ m}$, un resultado tres veces menor que el real.
+\end{ojoerror}
+
+\begin{ojoerror}[Suponer que el seno o el coseno se distribuyen sobre la suma]
+Las razones trigonométricas no son funciones lineales: en general, $\sen(\alpha + \beta) \neq \sen\alpha + \sen\beta$. Por ejemplo, para $\alpha = \beta = 30^\circ$:
+\[
+    \sen(30^\circ + 30^\circ) = \sen 60^\circ = \frac{\sqrt{3}}{2} \approx 0{,}866, \quad \text{mientras que} \quad \sen 30^\circ + \sen 30^\circ = \frac{1}{2} + \frac{1}{2} = 1.
+\]
+\end{ojoerror}
+
+\begin{ejemplo}{Distancia entre dos puntos alineados desde una torre}
+Desde la terraza de una torre de vigilancia de $24\text{ m}$ de altura se observan dos boyas $P$ y $Q$ alineadas en el mar, al mismo lado de la torre, con ángulos de depresión de $45^\circ$ y $30^\circ$, respectivamente. ¿Cuál es la distancia exacta entre ambas boyas?
+
+\textbf{Desarrollo:}
+Por ángulos alternos internos entre paralelas, los ángulos de elevación desde $P$ y $Q$ hacia la terraza son $45^\circ$ y $30^\circ$. Sean $d_1$ y $d_2$ las distancias horizontales desde la base de la torre hasta $P$ y $Q$:
+\[
+    \tan 45^\circ = \frac{24}{d_1} \implies d_1 = \frac{24}{1} = 24\text{ m},
+\]
+\[
+    \tan 30^\circ = \frac{24}{d_2} \implies d_2 = \frac{24}{\frac{\sqrt{3}}{3}} = \frac{72}{\sqrt{3}} = 24\sqrt{3}\text{ m}.
+\]
+Como las dos boyas están alineadas al mismo lado de la torre, la distancia que las separa es:
+\[
+    PQ = d_2 - d_1 = 24\sqrt{3} - 24 = 24(\sqrt{3} - 1)\text{ m}.
+\]
+\end{ejemplo}
+
+\seccion{Síntesis}
+
+En todo triángulo rectángulo, las razones $\sen\alpha = \frac{CO}{H}$, $\cos\alpha = \frac{CA}{H}$ y $\tan\alpha = \frac{CO}{CA}$ dependen únicamente del ángulo agudo $\alpha$ gracias a la semejanza de triángulos. Identificar correctamente qué cateto es opuesto y cuál es adyacente respecto del ángulo de referencia, dominar los valores exactos de $30^\circ$, $45^\circ$ y $60^\circ$, y trazar siempre la línea horizontal en problemas de elevación y depresión te permite resolver con precisión cualquier situación de medición indirecta.
+
+\end{document}

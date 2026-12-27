@@ -1,0 +1,125 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../estilo_2do_medio}
+
+\setencabezado{Matemática 2° Medio \textbar\ Probabilidad y Estadística}{Clase 11: Variables Aleatorias Finitas y Función de Probabilidad}
+
+\begin{document}
+
+\portada{CLASE 11 \textbar\ MATEMÁTICA 2° MEDIO}{Variables Aleatorias Finitas y Función de Probabilidad}{Recorrido, función de probabilidad, distribución acumulada, valor esperado y dispersión}
+
+\seccion{De los resultados de un experimento a los números}
+
+Cuando lanzas dos monedas equilibradas, el espacio muestral es $\Omega = \{CC, CS, SC, SS\}$. Sin embargo, en la práctica rara vez nos interesa el orden exacto de cada cara o sello: casi siempre queremos medir una cantidad numérica asociada al resultado, como «la cantidad total de caras obtenidas» o «la ganancia en pesos de una apuesta».
+
+Esa regla que traduce cada resultado posible del espacio muestral en un número real se llama \textbf{variable aleatoria}. Gracias a ella podemos calcular promedios teóricos, comparar riesgos y resumir un experimento aleatorio en una tabla o un gráfico numérico.
+
+\begin{definicion}{Variable aleatoria discreta finita y función de probabilidad}
+Sea $\Omega$ un espacio muestral finito. Una \textbf{variable aleatoria discreta finita} es una función $X: \Omega \to \R$ que asigna a cada resultado $\omega \in \Omega$ un número real $X(\omega)$. El conjunto finito de todos los valores que puede tomar se llama \textbf{recorrido}, y se denota $R_X = \{x_1, x_2, \dots, x_n\}$.
+
+La \textbf{función de probabilidad} de $X$ es la función $f: R_X \to [0, 1]$ definida por $f(x_i) = P(X = x_i)$, que cumple dos condiciones obligatorias:
+\begin{enumerate}
+    \item $0 \le f(x_i) \le 1$ para todo $x_i \in R_X$.
+    \item $\displaystyle\sum_{i=1}^{n} f(x_i) = f(x_1) + f(x_2) + \dots + f(x_n) = 1$.
+\end{enumerate}
+\end{definicion}
+
+¿Por qué la suma de todas las probabilidades debe ser exactamente $1$? Porque los eventos $\{X = x_1\}, \{X = x_2\}, \dots, \{X = x_n\}$ son mutuamente excluyentes (en una realización del experimento $X$ solo puede tomar un único valor) y cubren por completo el espacio muestral $\Omega$, de modo que su unión es el evento seguro, cuya probabilidad es $1$.
+
+\begin{definicion}{Función de distribución acumulada}
+Para una variable aleatoria discreta finita $X$ con recorrido ordenado $x_1 < x_2 < \dots < x_n$, su \textbf{función de distribución acumulada} $F: \R \to [0, 1]$ se define como:
+\[
+    F(x) = P(X \le x) = \sum_{x_i \le x} P(X = x_i).
+\]
+Sus propiedades esenciales son: $F$ es no decreciente (si $a < b$, entonces $F(a) \le F(b)$), $F(x) = 0$ para todo $x < x_1$, $F(x) = 1$ para todo $x \ge x_n$, y para cada valor $x_k$ (con $k \ge 2$) se cumple $P(X = x_k) = F(x_k) - F(x_{k-1})$.
+\end{definicion}
+
+\begin{ejemplo}{Tabla de $f(x)$ y $F(x)$ al lanzar dos monedas}
+Se lanzan dos monedas equilibradas y se define $X$ como el número de caras obtenidas. Determina el recorrido $R_X$ y construye la tabla con $f(x)$ y $F(x)$.
+
+\textbf{Desarrollo:}
+El espacio muestral equiprobable tiene $4$ resultados: $\Omega = \{CC, CS, SC, SS\}$. Al contar las caras en cada resultado obtenemos $X(SS) = 0$, $X(CS) = X(SC) = 1$ y $X(CC) = 2$, por lo que $R_X = \{0, 1, 2\}$.
+
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$x$ & Casos favorables & $f(x) = P(X = x)$ & $F(x) = P(X \le x)$ \\
+\midrule
+$0$ & $\{SS\}$ & $1/4 = 0{,}25$ & $0{,}25$ \\
+$1$ & $\{CS, SC\}$ & $2/4 = 0{,}50$ & $0{,}75$ \\
+$2$ & $\{CC\}$ & $1/4 = 0{,}25$ & $1{,}00$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Comprobamos que $0{,}25 + 0{,}50 + 0{,}25 = 1$ y que $F(x)$ crece hasta alcanzar $1{,}00$ en el valor máximo $x = 2$.
+\end{ejemplo}
+
+\seccion{Valor esperado y variabilidad}
+
+Si repitieras un mismo experimento aleatorio miles de veces y promediaras los valores obtenidos por $X$, ese promedio se acercaría cada vez más a un número teórico fijo: el \textbf{valor esperado} (o \textbf{esperanza matemática}) de $X$. Como cada valor $x_i$ aparece aproximadamente con una frecuencia relativa igual a su probabilidad $P(X = x_i)$, el valor esperado es un promedio ponderado de los valores del recorrido.
+
+Sin embargo, dos variables aleatorias pueden tener exactamente el mismo valor esperado y comportarse de manera muy distinta: una puede concentrar sus resultados cerca del promedio y la otra puede fluctuar entre extremos muy alejados. Para medir esa dispersión se utiliza la \textbf{varianza} y su raíz cuadrada, la \textbf{desviación estándar}.
+
+\begin{definicion}{Valor esperado, varianza y desviación estándar}
+Sea $X$ una variable aleatoria discreta finita con recorrido $R_X = \{x_1, \dots, x_n\}$ y función de probabilidad $f(x_i) = P(X = x_i)$.
+\begin{enumerate}
+    \item \textbf{Valor esperado (esperanza):}
+    \[
+        E(X) = \mu = \sum_{i=1}^{n} x_i \cdot P(X = x_i).
+    \]
+    En un juego de azar donde $G$ representa la ganancia neta por jugada, el juego se dice \textbf{justo} (o equitativo) si y solo si $E(G) = 0$.
+    \item \textbf{Varianza y desviación estándar:}
+    \[
+        \operatorname{Var}(X) = \sum_{i=1}^{n} (x_i - \mu)^2 \cdot P(X = x_i), \qquad \sigma(X) = \sqrt{\operatorname{Var}(X)}.
+    \]
+    Siempre se cumple $\operatorname{Var}(X) \ge 0$ y $\sigma(X) \ge 0$.
+\end{enumerate}
+\end{definicion}
+
+\begin{ejemplo}{Determinar una constante $k$ y calcular esperanza}
+Una variable aleatoria $X$ con recorrido $R_X = \{1, 2, 3, 4\}$ tiene función de probabilidad dada por $P(X = x) = k \cdot x$, donde $k \in \R$ es una constante. Halla el valor de $k$, calcula $P(X \ge 3)$ y determina $E(X)$.
+
+\textbf{Análisis y desarrollo:}
+Para que $f$ sea una función de probabilidad válida, la suma de las probabilidades debe ser $1$ (y $k > 0$ para que todas sean no negativas):
+\[
+    k(1) + k(2) + k(3) + k(4) = 1 \implies 10k = 1 \implies k = \frac{1}{10}.
+\]
+Con $k = \frac{1}{10}$, las probabilidades son $\frac{1}{10}, \frac{2}{10}, \frac{3}{10}, \frac{4}{10}$ (todas en $[0, 1]$). Luego:
+\[
+    P(X \ge 3) = P(X = 3) + P(X = 4) = \frac{3}{10} + \frac{4}{10} = \frac{7}{10}.
+\]
+Finalmente, calculamos el valor esperado:
+\[
+    E(X) = 1\cdot\frac{1}{10} + 2\cdot\frac{2}{10} + 3\cdot\frac{3}{10} + 4\cdot\frac{4}{10} = \frac{1 + 4 + 9 + 16}{10} = \frac{30}{10} = 3.
+\]
+\end{ejemplo}
+
+\begin{ojoerror}[Confundir el recorrido $R_X$ con el espacio muestral $\Omega$]
+Al lanzar dos monedas, el espacio muestral tiene $4$ resultados equiprobables ($\Omega = \{CC, CS, SC, SS\}$), pero el recorrido de $X = \text{«cantidad de caras»}$ tiene solo $3$ valores ($R_X = \{0, 1, 2\}$) y \textbf{no} son equiprobables: $P(X = 1) = \frac{2}{4} = \frac{1}{2}$, mientras que $P(X = 0) = P(X = 2) = \frac{1}{4}$.
+\end{ojoerror}
+
+\begin{ojoerror}[Creer que el valor esperado debe pertenecer al recorrido $R_X$]
+El valor esperado es un promedio teórico a largo plazo, no necesariamente un resultado posible en una sola jugada. Al lanzar un dado equilibrado ($R_X = \{1, 2, 3, 4, 5, 6\}$), se tiene $E(X) = \dfrac{1+2+3+4+5+6}{6} = 3{,}5$, aunque ningún lanzamiento individual puede arrojar $3{,}5$.
+\end{ojoerror}
+
+\begin{ejemplo}{Evaluación de equidad en una rifa escolar}
+Para financiar una gira de estudios se venden $100$ boletos de rifa a $\$500$ cada uno. Hay $1$ premio mayor de $\$20\,000$ y $4$ premios menores de $\$5\,000$ (ningún boleto puede ganar dos premios). Si compras un boleto al azar y $G$ representa tu ganancia neta en pesos, calcula $E(G)$ e interpreta el resultado.
+
+\textbf{Desarrollo:}
+La ganancia neta descuenta siempre el costo del boleto ($\$500$):
+\begin{itemize}
+    \item Si ganas el premio mayor ($p = \frac{1}{100}$): $G = 20\,000 - 500 = +\$19\,500$.
+    \item Si ganas un premio menor ($p = \frac{4}{100}$): $G = 5\,000 - 500 = +\$4\,500$.
+    \item Si no ganas premio ($p = \frac{95}{100}$): $G = -\$500$.
+\end{itemize}
+Calculamos la esperanza matemática de $G$:
+\[
+    E(G) = 19\,500\cdot\frac{1}{100} + 4\,500\cdot\frac{4}{100} + (-500)\cdot\frac{95}{100} = 195 + 180 - 475 = -\$100.
+\]
+Como $E(G) = -\$100 < 0$, la rifa no es un juego justo para el comprador: en promedio, cada boleto deja una pérdida esperada de $\$100$ para quien lo compra (que equivale exactamente a la recaudación neta de $\$100$ por boleto, o $\$10\,000$ en total, para la gira).
+\end{ejemplo}
+
+\seccion{Síntesis}
+
+Una variable aleatoria discreta finita asigna un número a cada resultado de un experimento aleatorio y se describe por completo mediante su función de probabilidad $f(x) = P(X = x)$ (con valores en $[0, 1]$ que suman $1$) o su función acumulada $F(x) = P(X \le x)$. El valor esperado $E(X)$ resume el promedio teórico a largo plazo y permite juzgar la equidad de un juego, mientras que la varianza y la desviación estándar cuantifican qué tan dispersos son los resultados alrededor de ese promedio.
+
+\end{document}

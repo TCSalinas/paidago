@@ -1,0 +1,129 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../estilo_2do_medio}
+
+\setencabezado{Matemática 2° Medio \textbar\ Geometría}{Clase 10: Vectores en el Plano y Descomposición Trigonométrica}
+
+\begin{document}
+
+\portada{CLASE 10 \textbar\ MATEMÁTICA 2° MEDIO}{Vectores en el Plano y Descomposición Trigonométrica}{Representación cartesiana, módulo, operatoria vectorial, descomposición en componentes y proyecciones}
+
+\seccion{¿Qué es un vector en el plano cartesiano?}
+
+Cuando describes una temperatura o una masa, basta un solo número con su unidad ($22^\circ\text{C}$ o $5\text{ kg}$). En cambio, si quieres describir el desplazamiento de un barco, el empuje del viento o la velocidad de un avión, un número no alcanza: necesitas indicar cuánto mide, a lo largo de qué recta actúa y hacia qué extremo apunta. Esa información completa se modela mediante un \textbf{vector}.
+
+En el plano cartesiano $\R^2$, un vector libre se representa mediante un par ordenado $\vec{v} = (v_x, v_y)$, donde $v_x \in \R$ indica el desplazamiento horizontal (positivo hacia la derecha, negativo hacia la izquierda) y $v_y \in \R$ indica el desplazamiento vertical (positivo hacia arriba, negativo hacia abajo). Si un vector nace en el punto $A(x_1, y_1)$ y termina en el punto $B(x_2, y_2)$, sus componentes son simplemente la diferencia entre las coordenadas del extremo final y las del punto inicial.
+
+\begin{definicion}{Vector en $\R^2$, vector entre dos puntos y módulo}
+Un vector en el plano es un par ordenado $\vec{v} = (v_x, v_y) \in \R^2$.
+\begin{enumerate}
+    \item \textbf{Vector dirigido de $A(x_1, y_1)$ a $B(x_2, y_2)$:} $\overrightarrow{AB} = (x_2 - x_1,\; y_2 - y_1)$.
+    \item \textbf{Módulo (o magnitud):} es la longitud del vector y se calcula mediante el teorema de Pitágoras:
+    \[
+        |\vec{v}| = \sqrt{v_x^2 + v_y^2}.
+    \]
+    Para todo $\vec{v} \in \R^2$, se cumple $|\vec{v}| \ge 0$, y $|\vec{v}| = 0$ si y solo si $\vec{v} = (0, 0)$ (vector nulo).
+\end{enumerate}
+\end{definicion}
+
+\seccion{Operatoria algebraica y significado geométrico}
+
+Sumar dos vectores equivale a encadenar dos desplazamientos sucesivos: primero te mueves según $\vec{u}$ y, desde donde llegaste, te mueves según $\vec{v}$. Por eso los desplazamientos horizontales se suman entre sí y los verticales también. Multiplicar un vector por un número real $k$ (llamado \textbf{escalar}) conserva la recta sobre la que actúa, escala su longitud por $|k|$ y, si $k < 0$, invierte su sentido.
+
+\begin{definicion}{Adición, sustracción y ponderación por un escalar}
+Para todos $\vec{u} = (u_x, u_y), \vec{v} = (v_x, v_y) \in \R^2$ y todo escalar $k \in \R$:
+\begin{itemize}
+    \item \textbf{Adición:} $\vec{u} + \vec{v} = (u_x + v_x,\; u_y + v_y)$.
+    \item \textbf{Sustracción:} $\vec{u} - \vec{v} = \vec{u} + (-\vec{v}) = (u_x - v_x,\; u_y - v_y)$.
+    \item \textbf{Ponderación por escalar:} $k\vec{u} = (k u_x,\; k u_y)$, con módulo $|k\vec{u}| = |k| \cdot |\vec{u}|$.
+\end{itemize}
+Además, se cumple la \textbf{desigualdad triangular}: $|\vec{u} + \vec{v}| \le |\vec{u}| + |\vec{v}|$, donde la igualdad ocurre únicamente cuando $\vec{u}$ y $\vec{v}$ tienen la misma dirección y el mismo sentido (o alguno es nulo).
+\end{definicion}
+
+¿Por qué $|k\vec{u}| = |k|\,|\vec{u}|$ lleva valor absoluto en $k$? Porque al calcular $\sqrt{(ku_x)^2 + (ku_y)^2} = \sqrt{k^2(u_x^2 + u_y^2)} = \sqrt{k^2}\sqrt{u_x^2 + u_y^2}$, recuerda que $\sqrt{k^2} = |k|$ para todo $k \in \R$; un módulo nunca puede ser negativo.
+
+\begin{ejemplo}{Vector entre dos puntos, ponderación y módulo}
+Dados los puntos $A(2, -1)$ y $B(5, 3)$, determina las componentes de $\overrightarrow{AB}$, su módulo $|\overrightarrow{AB}|$ y el módulo de $-2\overrightarrow{AB}$.
+
+\textbf{Desarrollo:}
+Restamos las coordenadas del punto inicial $A$ a las del punto final $B$:
+\[
+    \overrightarrow{AB} = (5 - 2,\; 3 - (-1)) = (3, 4).
+\]
+Su módulo es:
+\[
+    |\overrightarrow{AB}| = \sqrt{3^2 + 4^2} = \sqrt{9 + 16} = \sqrt{25} = 5.
+\]
+Al ponderar por $k = -2$, obtenemos $-2\overrightarrow{AB} = (-6, -8)$, que apunta en sentido opuesto y cuyo módulo es $|-2| \cdot 5 = 2 \cdot 5 = 10$. Comprobación directa: $\sqrt{(-6)^2 + (-8)^2} = \sqrt{36 + 64} = 10$.
+\end{ejemplo}
+
+\seccion{Descomposición trigonométrica y proyecciones}
+
+En física y navegación es habitual conocer la magnitud $r = |\vec{v}| > 0$ de un vector y el ángulo $\theta$ que forma con el semieje positivo $X$, en lugar de sus componentes $(v_x, v_y)$. Al bajar las perpendiculares desde el extremo del vector hacia los ejes $X$ e $Y$, se forma un triángulo rectángulo cuya hipotenusa es $r$, el cateto adyacente a $\theta$ es $v_x$ y el cateto opuesto es $v_y$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+    \draw[->, thick, darkgray] (-0.4,0) -- (4.2,0) node[right=2pt, font=\footnotesize] {$x$};
+    \draw[->, thick, darkgray] (0,-0.4) -- (0,3.2) node[above=2pt, font=\footnotesize] {$y$};
+    \draw[dashed, azulinst] (3.1,2.2) -- (3.1,0);
+    \draw[dashed, verdeinst] (3.1,2.2) -- (0,2.2);
+    \draw[very thick, azulinst, ->] (0,0) -- (3.1,2.2) node[midway, above left=2pt, font=\footnotesize\bfseries, azulinst] {$\vec{v}$ ($r = |\vec{v}|$)};
+    \draw[thick, naranjainst] (0.85,0) arc (0:35.4:0.85);
+    \node[right=2pt, font=\footnotesize\bfseries, naranjainst] at (0.88,0.28) {$\theta$};
+    \node[below=3pt, font=\footnotesize, azulinst] at (3.1,0) {$v_x = r\cos\theta$};
+    \node[left=3pt, font=\footnotesize, verdeinst] at (0,2.2) {$v_y = r\sen\theta$};
+\end{tikzpicture}
+\end{center}
+
+\begin{definicion}{Descomposición trigonométrica de un vector}
+Sea $\vec{v} = (v_x, v_y)$ un vector en el primer cuadrante de módulo $r = |\vec{v}| > 0$ que forma un ángulo agudo $\theta \in (0^\circ, 90^\circ)$ con el semieje positivo $X$. Entonces sus componentes y proyecciones sobre los ejes coordenados son:
+\[
+    v_x = r\cos\theta, \qquad v_y = r\sen\theta,
+\]
+de modo que $\vec{v} = (r\cos\theta,\; r\sen\theta)$ y el ángulo satisface $\tan\theta = \dfrac{v_y}{v_x}$ (con $v_x \neq 0$). Si el vector apunta hacia otro cuadrante formando un ángulo agudo de referencia $\alpha$ con el eje $X$, se calculan las magnitudes $r\cos\alpha$ y $r\sen\alpha$ y se asignan los signos correspondientes al cuadrante.
+\end{definicion}
+
+La componente $v_x$ representa la \textbf{proyección escalar} de $\vec{v}$ sobre el eje horizontal (cuánto aporta el vector en la dirección $X$), y $v_y$ representa la proyección escalar sobre el eje vertical. Además, se verifica automáticamente que $v_x^2 + v_y^2 = r^2\cos^2\theta + r^2\sen^2\theta = r^2(\cos^2\theta + \sen^2\theta) = r^2$.
+
+\begin{ejemplo}{Descomposición de una fuerza y casos límite en los ejes}
+Una fuerza $\vec{F}$ de magnitud $16\text{ N}$ actúa formando un ángulo de $60^\circ$ sobre el semieje positivo $X$. Determina sus componentes exactas y analiza qué ocurriría si el ángulo fuera $0^\circ$ o $90^\circ$.
+
+\textbf{Desarrollo:}
+Aplicamos la descomposición trigonométrica con $r = 16\text{ N}$ y $\theta = 60^\circ$:
+\[
+    F_x = 16\cos 60^\circ = 16 \cdot \frac{1}{2} = 8\text{ N}, \qquad F_y = 16\sen 60^\circ = 16 \cdot \frac{\sqrt{3}}{2} = 8\sqrt{3}\text{ N}.
+\]
+Así, $\vec{F} = (8,\; 8\sqrt{3})\text{ N}$.
+\textbf{Análisis de casos límite:} si $\theta = 0^\circ$, toda la fuerza es horizontal y $\vec{F} = (16, 0)\text{ N}$ (proyección vertical nula); si $\theta = 90^\circ$, toda la fuerza es vertical y $\vec{F} = (0, 16)\text{ N}$ (proyección horizontal nula).
+\end{ejemplo}
+
+\begin{ojoerror}[Invertir el orden en $\overrightarrow{AB} = B - A$]
+Si $A(1, 2)$ y $B(4, 6)$, el vector que va desde $A$ hasta $B$ es $\overrightarrow{AB} = (4 - 1,\; 6 - 2) = (3, 4)$. Si restas en el orden inverso $A - B$, obtienes $(-3, -4) = \overrightarrow{BA}$, que tiene el mismo módulo ($5$) pero apunta en el sentido exactamente contrario.
+\end{ojoerror}
+
+\begin{ojoerror}[Sumar módulos en lugar de sumar componentes]
+En general, $|\vec{u} + \vec{v}| \neq |\vec{u}| + |\vec{v}|$. Por ejemplo, si $\vec{u} = (3, 0)$ y $\vec{v} = (0, 4)$, sus módulos son $|\vec{u}| = 3$ y $|\vec{v}| = 4$, cuya suma es $7$. Sin embargo, el vector resultante es $\vec{u} + \vec{v} = (3, 4)$, cuyo módulo es $\sqrt{3^2 + 4^2} = 5 < 7$. Para hallar el módulo de una resultante, primero suma los vectores componente a componente y solo al final calcula el módulo.
+\end{ojoerror}
+
+\begin{ejemplo}{Velocidad resultante de una embarcación con corriente}
+Una embarcación navega con una velocidad $\vec{v}_1$ de magnitud $10\text{ km/h}$ en una dirección de $30^\circ$ al norte del este (primer cuadrante). Simultáneamente, una corriente marina la empuja exactamente hacia el norte con una velocidad $\vec{v}_2 = (0, 5)\text{ km/h}$. Determina el vector velocidad resultante y su rapidez exacta.
+
+\textbf{Desarrollo:}
+Descomponemos $\vec{v}_1$ en componentes (eje $X$ hacia el este, eje $Y$ hacia el norte):
+\[
+    v_{1x} = 10\cos 30^\circ = 10 \cdot \frac{\sqrt{3}}{2} = 5\sqrt{3}\text{ km/h}, \qquad v_{1y} = 10\sen 30^\circ = 10 \cdot \frac{1}{2} = 5\text{ km/h}.
+\]
+Sumamos ambos vectores componente a componente:
+\[
+    \vec{v}_R = \vec{v}_1 + \vec{v}_2 = (5\sqrt{3}, 5) + (0, 5) = (5\sqrt{3},\; 10)\text{ km/h}.
+\]
+La rapidez resultante es el módulo de $\vec{v}_R$:
+\[
+    |\vec{v}_R| = \sqrt{(5\sqrt{3})^2 + 10^2} = \sqrt{75 + 100} = \sqrt{175} = 5\sqrt{7}\text{ km/h}.
+\]
+\end{ejemplo}
+
+\seccion{Síntesis}
+
+Los vectores en $\R^2$ permiten describir magnitudes con dirección y sentido mediante pares ordenados $(v_x, v_y)$, operar con ellos componente a componente y calcular su magnitud con $|\vec{v}| = \sqrt{v_x^2 + v_y^2}$. Al conectar los vectores con la trigonometría mediante $v_x = r\cos\theta$ y $v_y = r\sen\theta$, cualquier desplazamiento, fuerza o velocidad inclinada puede descomponerse en los ejes coordenados para combinarse con exactitud.
+
+\end{document}

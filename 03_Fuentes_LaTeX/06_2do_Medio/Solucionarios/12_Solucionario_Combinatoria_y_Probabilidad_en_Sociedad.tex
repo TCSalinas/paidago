@@ -1,0 +1,110 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../estilo_2do_medio}
+
+\setencabezado{Matemática 2° Medio \textbar\ Probabilidad y Estadística}{Solucionario 12: Combinatoria y Probabilidad en la Sociedad}
+
+\begin{document}
+
+\portada{SOLUCIONARIO 12 \textbar\ MATEMÁTICA 2° MEDIO}{Combinatoria y Probabilidad en la Sociedad}{Claves rápidas, resolución paso a paso y análisis de distractores para las 10 preguntas de la Guía 12}
+
+\begin{center}
+\textbf{\color{azulinst}CLAVES RÁPIDAS}\\[4pt]
+\small
+\begin{tabular}{cccccccccc}
+\toprule
+\textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{10} \\
+\midrule
+\color{azulinst}\textbf{C} & \color{azulinst}\textbf{A} & \color{azulinst}\textbf{D} & \color{azulinst}\textbf{B} & \color{azulinst}\textbf{A} & \color{azulinst}\textbf{C} & \color{azulinst}\textbf{D} & \color{azulinst}\textbf{B} & \color{azulinst}\textbf{A} & \color{azulinst}\textbf{D} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\seccion{Desarrollo y Análisis de Distractores}
+
+\begin{solucion}{1}{C}
+\metadatosol{Resolver problemas}{Permutaciones de elementos distintos}
+Se ordenan los $5$ libros diferentes en fila (importa el orden y entran todos):
+\[
+    P_5 = 5! = 5 \cdot 4 \cdot 3 \cdot 2 \cdot 1 = 120.
+\]
+\textbf{Por qué fallan los distractores:} A ($25$) calcula $5^2$; B ($60$) omite el factor $2$ (calcula $5!/2$); D ($24$) calcula $4!$.
+\end{solucion}
+
+\begin{solucion}{2}{A}
+\metadatosol{Representar}{Combinaciones sin repetición}
+Como la comisión no tiene cargos diferenciados, el orden no importa. Aplicamos combinaciones:
+\[
+    \binom{7}{3} = \frac{7 \cdot 6 \cdot 5}{3 \cdot 2 \cdot 1} = 7 \cdot 5 = 35.
+\]
+\textbf{Por qué fallan los distractores:} B ($210$) calcula variaciones $V_3^7 = 7 \cdot 6 \cdot 5$ considerando orden; C ($21$) multiplica $7 \cdot 3$; D ($42$) multiplica $7 \cdot 6$.
+\end{solucion}
+
+\begin{solucion}{3}{D}
+\metadatosol{Resolver problemas}{Variaciones sin repetición}
+El orden importa porque oro, plata y bronce son premios distintos, y no hay repetición:
+\[
+    V_3^8 = 8 \cdot 7 \cdot 6 = 336.
+\]
+\textbf{Por qué fallan los distractores:} A ($56$) calcula combinaciones $\binom{8}{3}$ ignorando el orden de las medallas; B ($512$) calcula $8^3$ permitiendo que un mismo atleta gane varias medallas; C ($24$) multiplica $8 \cdot 3$.
+\end{solucion}
+
+\begin{solucion}{4}{B}
+\metadatosol{Modelar}{Principio multiplicativo con restricciones}
+Aplicamos el principio multiplicativo etapa por etapa: hay $4$ opciones para la primera letra, $3$ para la segunda (debe ser distinta) y $5$ para el dígito impar:
+\[
+    4 \cdot 3 \cdot 5 = 60 \text{ claves distintas.}
+\]
+\textbf{Por qué fallan los distractores:} A ($80$) calcula $4 \cdot 4 \cdot 5$ permitiendo repetir letras; C ($30$) divide por $2$ como si el orden de las dos letras no importara en una clave; D ($12$) suma $4 + 3 + 5$ u olvida el dígito.
+\end{solucion}
+
+\begin{solucion}{5}{A}
+\metadatosol{Resolver problemas}{Probabilidad mediante combinaciones}
+El total de pares posibles al elegir $2$ fichas de $10$ es $\binom{10}{2} = \frac{10 \cdot 9}{2} = 45$, y el número de pares con ambas fichas rojas es $\binom{4}{2} = \frac{4 \cdot 3}{2} = 6$. Luego:
+\[
+    P(\text{ambas rojas}) = \frac{6}{45} = \frac{2}{15}.
+\]
+\textbf{Por qué fallan los distractores:} B ($\frac{4}{25}$) calcula $(\frac{4}{10})^2$ como si hubiera reposición; C ($\frac{2}{5}$) entrega la probabilidad de sacar una sola ficha roja; D ($\frac{1}{15}$) comete error de simplificación o conteo.
+\end{solucion}
+
+\begin{solucion}{6}{C}
+\metadatosol{Resolver problemas}{Selección de un comité mixto}
+Hay $\binom{7}{3} = 35$ comités posibles en total. Para elegir $2$ mujeres de $4$ y $1$ hombre de $3$ hay $\binom{4}{2} \cdot \binom{3}{1} = 6 \cdot 3 = 18$ casos favorables. Por lo tanto:
+\[
+    P(2\text{ mujeres y }1\text{ hombre}) = \frac{18}{35}.
+\]
+\textbf{Por qué fallan los distractores:} A ($\frac{12}{35}$) usa $4 \cdot 3$ en vez de $\binom{4}{2}\cdot 3$; B ($\frac{9}{35}$) usa $3 \cdot 3$; D ($\frac{6}{35}$) olvida multiplicar por las $3$ formas de elegir al hombre.
+\end{solucion}
+
+\begin{solucion}{7}{D}
+\metadatosol{Modelar}{Riesgo relativo y riesgo absoluto en noticias de salud}
+El cambio relativo al pasar de $2$ a $3$ casos por cada $1\,000$ personas es $\dfrac{3 - 2}{2} = \dfrac{1}{2} = +50\%$. El cambio en el riesgo absoluto es $0{,}3\% - 0{,}2\% = 0{,}1$ puntos porcentuales, equivalente a $1$ caso adicional por cada $1\,000$ personas.
+
+\textbf{Por qué fallan los distractores:} A confunde riesgo absoluto con riesgo relativo; B supone erróneamente que subir de $2$ a $3$ duplica la cifra; C confunde $1$ por mil ($0{,}1\%$) con $1$ por ciento ($1\%$).
+\end{solucion}
+
+\begin{solucion}{8}{B}
+\metadatosol{Argumentar}{Tasa base y falsos positivos en una prueba diagnóstica}
+El total de personas con resultado positivo es la suma de los positivos verdaderos y los falsos positivos: $90 + 990 = 1\,080$. De ellos, solo $90$ tienen realmente la condición:
+\[
+    \frac{90}{1\,080} = \frac{1}{12} \approx 8{,}3\%.
+\]
+Debido a la baja tasa base ($1\%$), los falsos positivos superan ampliamente a los positivos verdaderos.
+
+\textbf{Por qué fallan los distractores:} A ($90\%$) confunde la sensibilidad del test con la probabilidad de tener la condición dado un positivo; C ($50\%$) promedia arbitrariamente $90\%$ y $10\%$; D ($1\%$) ignora completamente la información del resultado positivo del test.
+\end{solucion}
+
+\begin{solucion}{9}{A}
+\metadatosol{Argumentar}{Falacia del apostador en eventos independientes}
+Cada lanzamiento de una moneda equilibrada es independiente de los anteriores: los resultados previos no alteran las probabilidades futuras. Que $6$ caras seguidas tenga baja probabilidad antes de empezar ($\frac{1}{64}$) no cambia que, una vez ocurridas las primeras $5$ caras, el sexto lanzamiento tenga exactamente probabilidad $\frac{1}{2}$ de ser sello.
+
+\textbf{Por qué fallan los distractores:} B inventa una dependencia inexistente («racha»); C confunde frecuencias pasadas con probabilidad condicional; D malinterpreta la ley de los grandes números (los promedios convergen por dilución a largo plazo, no por compensación inmediata).
+\end{solucion}
+
+\begin{solucion}{10}{D}
+\metadatosol{Argumentar}{Análisis de error al distinguir orden en conteo}
+Al no existir roles diferenciados en la dupla, elegir a $(A, B)$ forma la misma pareja que $(B, A)$. El producto $10 \cdot 9 = 90$ corresponde a variaciones $V_2^{10}$ (cuenta cada pareja dos veces), por lo que debe dividirse por $2! = 2$, obteniendo $\binom{10}{2} = 45$.
+
+\textbf{Por qué fallan los distractores:} A permite formar una pareja de una persona consigo misma; B cuenta ordenamientos de todo el curso; C ignora que una dupla sin roles es un subconjunto no ordenado.
+\end{solucion}
+
+\end{document}

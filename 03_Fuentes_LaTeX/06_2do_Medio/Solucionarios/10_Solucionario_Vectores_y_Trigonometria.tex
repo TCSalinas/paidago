@@ -1,0 +1,123 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../estilo_2do_medio}
+
+\setencabezado{Matemática 2° Medio \textbar\ Geometría}{Solucionario 10: Vectores en el Plano y Descomposición Trigonométrica}
+
+\begin{document}
+
+\portada{SOLUCIONARIO 10 \textbar\ MATEMÁTICA 2° MEDIO}{Vectores en el Plano y Descomposición Trigonométrica}{Claves rápidas, resolución paso a paso y análisis de distractores para las 10 preguntas de la Guía 10}
+
+\begin{center}
+\textbf{\color{azulinst}CLAVES RÁPIDAS}\\[4pt]
+\small
+\begin{tabular}{cccccccccc}
+\toprule
+\textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{10} \\
+\midrule
+\color{azulinst}\textbf{A} & \color{azulinst}\textbf{C} & \color{azulinst}\textbf{B} & \color{azulinst}\textbf{D} & \color{azulinst}\textbf{A} & \color{azulinst}\textbf{B} & \color{azulinst}\textbf{C} & \color{azulinst}\textbf{D} & \color{azulinst}\textbf{B} & \color{azulinst}\textbf{A} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\seccion{Desarrollo y Análisis de Distractores}
+
+\begin{solucion}{1}{A}
+\metadatosol{Representar}{Vector dirigido entre dos puntos}
+Aplicamos $\overrightarrow{AB} = B - A$:
+\[
+    \overrightarrow{AB} = (4 - (-2),\; -5 - 3) = (6, -8).
+\]
+\textbf{Por qué fallan los distractores:} B ($(-6, 8)$) calcula $A - B$ (vector opuesto $\overrightarrow{BA}$); C ($(2, -2)$) suma $A + B$; D ($(6, 8)$) comete error de signo al restar $-5 - 3$.
+\end{solucion}
+
+\begin{solucion}{2}{C}
+\metadatosol{Resolver problemas}{Combinación lineal de vectores}
+Calculamos cada ponderación y luego restamos componente a componente:
+\[
+    2\vec{u} - 3\vec{v} = (6, -4) - (-3, 15) = (6 - (-3),\; -4 - 15) = (9, -19).
+\]
+\textbf{Por qué fallan los distractores:} A ($(3, -19)$) resta $6 - 3$ ignorando el doble signo negativo; B ($(9, 11)$) suma $-4 + 15$; D ($(3, 11)$) calcula $2\vec{u} + 3\vec{v}$.
+\end{solucion}
+
+\begin{solucion}{3}{B}
+\metadatosol{Representar}{Cálculo de módulo}
+Elevamos al cuadrado cada componente (incluyendo el signo negativo entre paréntesis):
+\[
+    |\vec{w}| = \sqrt{(-6)^2 + 8^2} = \sqrt{36 + 64} = \sqrt{100} = 10.
+\]
+\textbf{Por qué fallan los distractores:} A ($2$) suma $-6 + 8$ sin usar Pitágoras; C ($14$) suma $|-6| + |8|$; D ($\sqrt{28}$) calcula $\sqrt{-36 + 64}$ por olvidar que $(-6)^2 = +36$.
+\end{solucion}
+
+\begin{solucion}{4}{D}
+\metadatosol{Representar}{Descomposición trigonométrica de una fuerza}
+Usando $F_x = |\vec{F}|\cos 30^\circ$ y $F_y = |\vec{F}|\sen 30^\circ$:
+\[
+    F_x = 12 \cdot \frac{\sqrt{3}}{2} = 6\sqrt{3}, \qquad F_y = 12 \cdot \frac{1}{2} = 6.
+\]
+Luego $(F_x, F_y) = (6\sqrt{3}, 6)$.
+
+\textbf{Por qué fallan los distractores:} A ($(6, 6\sqrt{3})$) intercambia seno y coseno; B ($(6\sqrt{2}, 6\sqrt{2})$) usa el ángulo de $45^\circ$; C ($(12\sqrt{3}, 6)$) omite dividir por $2$ en $\cos 30^\circ$.
+\end{solucion}
+
+\begin{solucion}{5}{A}
+\metadatosol{Modelar}{Desplazamiento resultante de un dron}
+Sumamos los dos desplazamientos para obtener la posición final:
+\[
+    \vec{d} = \vec{d}_1 + \vec{d}_2 = (4\sqrt{2} + 0,\; 4\sqrt{2} - 4\sqrt{2}) = (4\sqrt{2},\; 0)\text{ m}.
+\]
+La distancia al origen es $|\vec{d}| = \sqrt{(4\sqrt{2})^2 + 0^2} = 4\sqrt{2}\text{ m}$.
+
+\textbf{Por qué fallan los distractores:} B ($8\text{ m}$) es solo el módulo de $\vec{d}_1$; C ($(8 + 4\sqrt{2})\text{ m}$) suma los módulos $|\vec{d}_1| + |\vec{d}_2|$ en vez de sumar vectores; D ($4\sqrt{6}\text{ m}$) suma las componentes verticales en lugar de restarlas.
+\end{solucion}
+
+\begin{solucion}{6}{B}
+\metadatosol{Resolver problemas}{Módulo y dirección desde componentes}
+Calculamos el módulo y la tangente del ángulo en el primer cuadrante:
+\[
+    |\vec{v}| = \sqrt{5^2 + (5\sqrt{3})^2} = \sqrt{25 + 75} = \sqrt{100} = 10\text{ m/s},
+\]
+\[
+    \tan\theta = \frac{v_y}{v_x} = \frac{5\sqrt{3}}{5} = \sqrt{3} \implies \theta = 60^\circ.
+\]
+\textbf{Por qué fallan los distractores:} A ($10\text{ m/s}$ y $30^\circ$) invierte $v_x/v_y$ al calcular la tangente; C ($5\sqrt{2}\text{ m/s}$ y $45^\circ$) ignora el factor $\sqrt{3}$; D ($10\sqrt{3}\text{ m/s}$ y $60^\circ$) calcula mal el módulo.
+\end{solucion}
+
+\begin{solucion}{7}{C}
+\metadatosol{Modelar}{Fuerza resultante en el plano}
+Primero descomponemos $\vec{F}_1$:
+\[
+    F_{1x} = 10\cos 60^\circ = 10 \cdot \frac{1}{2} = 5\text{ N}, \qquad F_{1y} = 10\sen 60^\circ = 10 \cdot \frac{\sqrt{3}}{2} = 5\sqrt{3}\text{ N}.
+\]
+Al sumar con $\vec{F}_2 = (-5, 0)\text{ N}$ se cancela la componente horizontal:
+\[
+    \vec{F}_1 + \vec{F}_2 = (5 - 5,\; 5\sqrt{3} + 0) = (0,\; 5\sqrt{3})\text{ N}.
+\]
+Su módulo es $|\vec{F}_1 + \vec{F}_2| = 5\sqrt{3}\text{ N}$.
+
+\textbf{Por qué fallan los distractores:} A ($5\text{ N}$) resta módulos $10 - 5$; B ($15\text{ N}$) suma módulos $10 + 5$; D ($10\sqrt{3}\text{ N}$) olvida dividir por $2$ en $\sen 60^\circ$.
+\end{solucion}
+
+\begin{solucion}{8}{D}
+\metadatosol{Argumentar}{Módulo de un vector ponderado por escalar negativo}
+Por la propiedad del módulo de un vector ponderado, $|k\vec{u}| = |k| \cdot |\vec{u}|$. Con $k = -3$ y $|\vec{u}| = 7$:
+\[
+    |-3\vec{u}| = |-3| \cdot |\vec{u}| = 3 \cdot 7 = 21.
+\]
+\textbf{Por qué fallan los distractores:} A ($-21$) olvida el valor absoluto (un módulo nunca es negativo); B ($4$) resta $7 - 3$ en lugar de multiplicar; C ($63$) multiplica por $(-3)^2 = 9$ sin extraer raíz cuadrada.
+\end{solucion}
+
+\begin{solucion}{9}{B}
+\metadatosol{Argumentar}{Análisis de error en signos por cuadrante}
+Las magnitudes $4\sqrt{3}$ y $4$ están bien calculadas respecto del ángulo de referencia de $30^\circ$ con el eje $X$, pero como el vector apunta al \textbf{segundo cuadrante}, su abscisa es negativa ($v_x < 0$) y su ordenada es positiva ($v_y > 0$). Por tanto, $\vec{v} = (-4\sqrt{3}, 4)$.
+
+\textbf{Por qué fallan los distractores:} A corresponde al tercer cuadrante; C intercambia las proyecciones horizontal y vertical; D es falsa porque $\sqrt{(4\sqrt{3})^2 + 4^2} = \sqrt{48 + 16} = 8$.
+\end{solucion}
+
+\begin{solucion}{10}{A}
+\metadatosol{Argumentar}{Condición de igualdad en la desigualdad triangular}
+Geométricamente, $\vec{u}$, $\vec{v}$ y $\vec{u} + \vec{v}$ forman un triángulo cuya longitud del tercer lado es menor que la suma de los otros dos, salvo cuando el triángulo colapsa en un segmento: eso ocurre si y solo si ambos vectores apuntan en la misma dirección y el mismo sentido ($\vec{v} = k\vec{u}$ con $k > 0$), pues entonces $|\vec{u} + k\vec{u}| = (1 + k)|\vec{u}| = |\vec{u}| + |k\vec{u}|$.
+
+\textbf{Por qué fallan los distractores:} B da $\sqrt{|\vec{u}|^2 + |\vec{v}|^2} < |\vec{u}| + |\vec{v}|$; C no impide que formen ángulo entre sí; D produce $|\vec{u} + \vec{v}| = \big||\vec{u}| - |\vec{v}|\big| < |\vec{u}| + |\vec{v}|$.
+\end{solucion}
+
+\end{document}

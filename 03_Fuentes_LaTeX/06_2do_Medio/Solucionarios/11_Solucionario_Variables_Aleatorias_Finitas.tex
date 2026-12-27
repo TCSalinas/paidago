@@ -1,0 +1,119 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../estilo_2do_medio}
+
+\setencabezado{Matemática 2° Medio \textbar\ Probabilidad y Estadística}{Solucionario 11: Variables Aleatorias Finitas y Función de Probabilidad}
+
+\begin{document}
+
+\portada{SOLUCIONARIO 11 \textbar\ MATEMÁTICA 2° MEDIO}{Variables Aleatorias Finitas y Función de Probabilidad}{Claves rápidas, resolución paso a paso y análisis de distractores para las 10 preguntas de la Guía 11}
+
+\begin{center}
+\textbf{\color{azulinst}CLAVES RÁPIDAS}\\[4pt]
+\small
+\begin{tabular}{cccccccccc}
+\toprule
+\textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{10} \\
+\midrule
+\color{azulinst}\textbf{B} & \color{azulinst}\textbf{C} & \color{azulinst}\textbf{A} & \color{azulinst}\textbf{D} & \color{azulinst}\textbf{A} & \color{azulinst}\textbf{C} & \color{azulinst}\textbf{B} & \color{azulinst}\textbf{D} & \color{azulinst}\textbf{A} & \color{azulinst}\textbf{C} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\seccion{Desarrollo y Análisis de Distractores}
+
+\begin{solucion}{1}{B}
+\metadatosol{Representar}{Recorrido de una variable aleatoria}
+Si ambos dados muestran el mismo número, la diferencia absoluta es $|a - a| = 0$. La máxima diferencia posible se produce con los puntajes $1$ y $6$, dando $|6 - 1| = 5$. Como todos los enteros entre $0$ y $5$ son alcanzables, $R_X = \{0, 1, 2, 3, 4, 5\}$.
+
+\textbf{Por qué fallan los distractores:} A omite el valor $0$ (cuando salen iguales); C incluye el $6$, que es imposible porque los puntajes van de $1$ a $6$; D ignora el valor absoluto e incluye diferencias negativas.
+\end{solucion}
+
+\begin{solucion}{2}{C}
+\metadatosol{Resolver problemas}{Condición de suma igual a 1}
+La suma de las probabilidades de todos los valores del recorrido debe ser $1$:
+\[
+    0{,}15 + 0{,}30 + k + 0{,}20 = 1 \implies 0{,}65 + k = 1 \implies k = 0{,}35.
+\]
+\textbf{Por qué fallan los distractores:} A ($0{,}25$) y B ($0{,}45$) provienen de errores de suma/resta decimal; D ($0{,}65$) entrega la suma de las tres probabilidades conocidas en lugar del complemento a $1$.
+\end{solucion}
+
+\begin{solucion}{3}{A}
+\metadatosol{Representar}{Probabilidad puntual en lanzamiento de monedas}
+Al lanzar $3$ monedas equilibradas hay $2^3 = 8$ resultados equiprobables. Los casos con exactamente $2$ sellos son $\{CSS, SCS, SSC\}$ ($3$ casos favorables). Por tanto:
+\[
+    P(X = 2) = \frac{3}{8}.
+\]
+\textbf{Por qué fallan los distractores:} B ($\frac{1}{4}$) supone erróneamente que los $4$ valores del recorrido $\{0, 1, 2, 3\}$ son equiprobables; C ($\frac{1}{2}$) corresponde a $P(X \ge 2)$; D ($\frac{1}{8}$) cuenta solo un caso favorable (como si el orden estuviera fijo).
+\end{solucion}
+
+\begin{solucion}{4}{D}
+\metadatosol{Resolver problemas}{Lectura de función de distribución acumulada}
+Por la propiedad $P(X = x_k) = F(x_k) - F(x_{k-1})$:
+\[
+    P(X = 2) = F(2) - F(1) = 0{,}85 - 0{,}50 = 0{,}35.
+\]
+\textbf{Por qué fallan los distractores:} A ($0{,}85$) entrega $P(X \le 2)$ en lugar de $P(X = 2)$; B ($0{,}15$) calcula $1 - F(2) = P(X = 3)$; C ($0{,}30$) calcula $F(1) - F(0) = P(X = 1)$.
+\end{solucion}
+
+\begin{solucion}{5}{A}
+\metadatosol{Resolver problemas}{Valor esperado de una urna}
+Las probabilidades son $P(X = 10) = \frac{3}{5}$ y $P(X = 20) = \frac{2}{5}$. Aplicamos la definición de esperanza:
+\[
+    E(X) = 10\cdot\frac{3}{5} + 20\cdot\frac{2}{5} = 6 + 8 = 14.
+\]
+\textbf{Por qué fallan los distractores:} B ($15$) calcula el promedio simple $\frac{10 + 20}{2}$ ignorando las frecuencias; C ($16$) intercambia las probabilidades ($\frac{2}{5}$ y $\frac{3}{5}$); D ($12$) comete error aritmético en la ponderación.
+\end{solucion}
+
+\begin{solucion}{6}{C}
+\metadatosol{Modelar}{Función de probabilidad con constante desconocida}
+Primero determinamos $c$ imponiendo que la suma de probabilidades sea $1$:
+\[
+    c(1) + c(2) + c(3) = 1 \implies 6c = 1 \implies c = \frac{1}{6}.
+\]
+Luego calculamos $P(X \ge 2) = P(X = 2) + P(X = 3) = \frac{2}{6} + \frac{3}{6} = \frac{5}{6}$.
+
+\textbf{Por qué fallan los distractores:} A ($\frac{2}{3}$) asume que los tres valores son equiprobables; B ($\frac{1}{2}$) corresponde solo a $P(X = 3)$; D ($\frac{1}{3}$) corresponde solo a $P(X = 2)$.
+\end{solucion}
+
+\begin{solucion}{7}{B}
+\metadatosol{Modelar}{Esperanza de ganancia en un juego de dado}
+La probabilidad de obtener $6$ es $\frac{1}{6}$ y la de obtener cualquier otro número es $\frac{5}{6}$. Calculamos la esperanza de ganancia:
+\[
+    E(G) = 3\,000\cdot\frac{1}{6} + (-600)\cdot\frac{5}{6} = 500 - 500 = \$0.
+\]
+El juego es equitativo (justo).
+
+\textbf{Por qué fallan los distractores:} A ($\$400$) calcula $\frac{3\,000 - 600}{6}$ olvidando multiplicar $-600$ por $5$; C ($-\$100$) comete error en la fracción de pérdida; D ($\$1\,200$) promedia $3\,000$ y $-600$ con igual peso $\frac{1}{2}$.
+\end{solucion}
+
+\begin{solucion}{8}{D}
+\metadatosol{Argumentar}{Comparación de esperanza y varianza}
+Calculamos esperanzas y varianzas:
+\[
+    E(X) = 4(0{,}5) + 6(0{,}5) = 5, \qquad E(Y) = 1(0{,}5) + 9(0{,}5) = 5.
+\]
+\[
+    \operatorname{Var}(X) = (4 - 5)^2(0{,}5) + (6 - 5)^2(0{,}5) = 1, \qquad \operatorname{Var}(Y) = (1 - 5)^2(0{,}5) + (9 - 5)^2(0{,}5) = 16.
+\]
+Ambas tienen igual esperanza ($5$), pero $Y$ presenta mucha mayor dispersión ($\operatorname{Var}(Y) = 16 > 1 = \operatorname{Var}(X)$).
+
+\textbf{Por qué fallan los distractores:} A es falsa porque ambas esperanzas son iguales a $5$; B y C contradicen el hecho evidente de que los valores de $Y$ se alejan $4$ unidades del promedio mientras los de $X$ solo se alejan $1$ unidad.
+\end{solucion}
+
+\begin{solucion}{9}{A}
+\metadatosol{Argumentar}{Análisis de error en el cálculo del valor esperado}
+El valor esperado es una suma ponderada por las probabilidades, no un promedio simple del recorrido. El cálculo correcto es:
+\[
+    E(X) = 0(0{,}5) + 2(0{,}2) + 4(0{,}3) = 0 + 0{,}4 + 1{,}2 = 1{,}6.
+\]
+\textbf{Por qué fallan los distractores:} B es falsa porque $E(X)$ sí puede coincidir con un valor del recorrido (por ejemplo, en una variable simétrica en $\{1, 2, 3\}$); C es falsa porque el $0$ aporta probabilidad $0{,}5$ y desplaza el promedio hacia abajo; D es falsa porque el promedio simple solo coincide con $E(X)$ cuando todos los valores son equiprobables.
+\end{solucion}
+
+\begin{solucion}{10}{C}
+\metadatosol{Argumentar}{Validez de una función de distribución acumulada}
+Toda función de distribución acumulada $F(x) = P(X \le x)$ debe ser \textbf{no decreciente}. En la alternativa C se tiene $F(2) = 0{,}3 < 0{,}4 = F(1)$, lo que implicaría $P(X = 2) = F(2) - F(1) = -0{,}1 < 0$, algo imposible para una probabilidad.
+
+\textbf{Por qué fallan los distractores:} A, B y D son funciones válidas porque son crecientes, toman valores en $[0, 1]$ y alcanzan $1{,}0$ en el valor máximo $x = 3$.
+\end{solucion}
+
+\end{document}

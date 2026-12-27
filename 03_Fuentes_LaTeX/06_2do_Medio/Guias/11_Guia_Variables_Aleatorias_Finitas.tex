@@ -1,0 +1,120 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../estilo_2do_medio}
+
+\setencabezado{Matemática 2° Medio \textbar\ Probabilidad y Estadística}{Guía 11: Variables Aleatorias Finitas y Función de Probabilidad}
+
+\begin{document}
+
+\portada{GUÍA DE PRÁCTICA 11 \textbar\ MATEMÁTICA 2° MEDIO}{Variables Aleatorias Finitas y Función de Probabilidad}{10 preguntas progresivas de selección múltiple: recorrido, función de probabilidad, distribución acumulada, valor esperado y dispersión}
+
+\begin{instrucciones}
+Lee atentamente cada situación aleatoria, identifica el recorrido de la variable aleatoria y verifica siempre que la suma de las probabilidades sea $1$. Selecciona una única alternativa correcta (A, B, C o D) en cada ítem.
+\end{instrucciones}
+
+\seccion{Preguntas de Selección Múltiple}
+
+\pregunta{1}{Representar \textbar\ Recorrido de una variable aleatoria}
+Se lanzan dos dados comunes equilibrados de seis caras numeradas del $1$ al $6$ y se define la variable aleatoria $X$ como el valor absoluto de la diferencia entre los puntajes obtenidos. ¿Cuál es el recorrido $R_X$ de esta variable aleatoria?
+\begin{opciones}
+    \item $\{1, 2, 3, 4, 5\}$
+    \item $\{0, 1, 2, 3, 4, 5\}$
+    \item $\{0, 1, 2, 3, 4, 5, 6\}$
+    \item $\{-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5\}$
+\end{opciones}
+
+\pregunta{2}{Resolver problemas \textbar\ Condición de suma igual a 1}
+Una variable aleatoria discreta $X$ con recorrido $\{1, 2, 3, 4\}$ tiene función de probabilidad definida por $P(X = 1) = 0{,}15$, $P(X = 2) = 0{,}30$, $P(X = 3) = k$ y $P(X = 4) = 0{,}20$. ¿Cuál debe ser el valor de $k$?
+\begin{opciones}
+    \item $0{,}25$
+    \item $0{,}45$
+    \item $0{,}35$
+    \item $0{,}65$
+\end{opciones}
+
+\pregunta{3}{Representar \textbar\ Probabilidad puntual en lanzamiento de monedas}
+Se lanzan tres monedas equilibradas y se define la variable aleatoria $X$ como la cantidad de sellos obtenidos. ¿Cuál es el valor de $P(X = 2)$?
+\begin{opciones}
+    \item $\dfrac{3}{8}$
+    \item $\dfrac{1}{4}$
+    \item $\dfrac{1}{2}$
+    \item $\dfrac{1}{8}$
+\end{opciones}
+
+\pregunta{4}{Resolver problemas \textbar\ Lectura de función de distribución acumulada}
+La siguiente tabla muestra la función de distribución acumulada $F(x) = P(X \le x)$ de una variable aleatoria discreta $X$ con recorrido $\{0, 1, 2, 3\}$:
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$x$ & $0$ & $1$ & $2$ & $3$ \\
+\midrule
+$F(x)$ & $0{,}20$ & $0{,}50$ & $0{,}85$ & $1{,}00$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+¿Cuál es el valor de $P(X = 2)$?
+\begin{opciones}
+    \item $0{,}85$
+    \item $0{,}15$
+    \item $0{,}30$
+    \item $0{,}35$
+\end{opciones}
+
+\pregunta{5}{Resolver problemas \textbar\ Valor esperado de una urna}
+Una urna contiene $3$ bolitas numeradas con el $10$ y $2$ bolitas numeradas con el $20$. Se extrae una bolita al azar y se define $X$ como el número inscrito en ella. ¿Cuál es el valor esperado $E(X)$?
+\begin{opciones}
+    \item $14$
+    \item $15$
+    \item $16$
+    \item $12$
+\end{opciones}
+
+\pregunta{6}{Modelar \textbar\ Función de probabilidad con constante desconocida}
+Una variable aleatoria $X$ toma únicamente los valores $1$, $2$ y $3$, con función de probabilidad $P(X = x) = c \cdot x$ para cierta constante $c$. ¿Cuál es el valor de $P(X \ge 2)$?
+\begin{opciones}
+    \item $\dfrac{2}{3}$
+    \item $\dfrac{1}{2}$
+    \item $\dfrac{5}{6}$
+    \item $\dfrac{1}{3}$
+\end{opciones}
+
+\pregunta{7}{Modelar \textbar\ Esperanza de ganancia en un juego de dado}
+En un juego se lanza un dado común equilibrado: si sale el número $6$, el jugador gana $\$3\,000$; si sale cualquier otro número, el jugador pierde $\$600$ (ganancia de $-\$600$). ¿Cuál es la ganancia esperada por jugada?
+\begin{opciones}
+    \item $\$400$
+    \item $\$0$
+    \item $-\$100$
+    \item $\$1\,200$
+\end{opciones}
+
+\pregunta{8}{Argumentar \textbar\ Comparación de esperanza y varianza}
+Considera dos variables aleatorias discretas: $X$ toma los valores $4$ y $6$ con probabilidad $0{,}5$ cada uno; $Y$ toma los valores $1$ y $9$ con probabilidad $0{,}5$ cada uno. ¿Cuál de las siguientes afirmaciones es correcta?
+\begin{opciones}
+    \item $Y$ tiene un valor esperado estrictamente mayor que $X$.
+    \item Ambas variables tienen la misma esperanza y la misma varianza.
+    \item $X$ tiene una desviación estándar mayor que $Y$.
+    \item Ambas variables tienen el mismo valor esperado ($5$), pero $Y$ tiene una varianza mayor que $X$.
+\end{opciones}
+
+\pregunta{9}{Argumentar \textbar\ Análisis de error en el cálculo del valor esperado}
+Una variable aleatoria $X$ tiene recorrido $\{0, 2, 4\}$ con probabilidades $P(X = 0) = 0{,}5$, $P(X = 2) = 0{,}2$ y $P(X = 4) = 0{,}3$. Para calcular su valor esperado, un estudiante escribe:
+\[
+    E(X) = \frac{0 + 2 + 4}{3} = 2.
+\]
+¿Por qué es incorrecto este procedimiento?
+\begin{opciones}
+    \item Porque promedió los valores del recorrido como si fueran equiprobables, sin ponderar por sus probabilidades; el valor correcto es $E(X) = 1{,}6$.
+    \item Porque el valor esperado de una variable aleatoria discreta nunca puede coincidir con un valor de su recorrido.
+    \item Porque no debió incluir el $0$ en el cálculo, debiendo dividir $2 + 4$ por $2$.
+    \item El procedimiento no es incorrecto, pues el valor esperado coincide siempre con el promedio simple del recorrido.
+\end{opciones}
+
+\pregunta{10}{Argumentar \textbar\ Validez de una función de distribución acumulada}
+¿Cuál de las siguientes asignaciones de valores \textbf{no} puede corresponder a la función de distribución acumulada $F(x)$ de una variable aleatoria discreta con recorrido $\{1, 2, 3\}$?
+\begin{opciones}
+    \item $F(1) = 0{,}2$, \; $F(2) = 0{,}6$, \; $F(3) = 1{,}0$
+    \item $F(1) = 0{,}5$, \; $F(2) = 0{,}8$, \; $F(3) = 1{,}0$
+    \item $F(1) = 0{,}4$, \; $F(2) = 0{,}3$, \; $F(3) = 1{,}0$
+    \item $F(1) = 0{,}1$, \; $F(2) = 0{,}9$, \; $F(3) = 1{,}0$
+\end{opciones}
+
+\end{document}
