@@ -13,7 +13,11 @@ import {
   listAdminStudents,
   updateAdminCohort,
 } from "../../lib/adminApi";
-import { COURSE_TRACK_OPTIONS } from "../../lib/blockText";
+import {
+  ACADEMIC_STAGE_OPTIONS,
+  COURSE_TRACK_OPTIONS,
+  formatAcademicStage,
+} from "../../lib/blockText";
 import { useDocumentMeta } from "../../lib/useDocumentMeta";
 import type { AdminCohort, AdminStudentSummary } from "../../types/admin";
 
@@ -143,8 +147,7 @@ export function AdminStudentsPage() {
     }
   };
 
-  const courseLabel = (id: string) =>
-    COURSE_TRACK_OPTIONS.find((c) => c.id === id)?.label || id;
+  const courseLabel = (id: string) => formatAcademicStage(id);
 
   return (
     <div className="space-y-6">
@@ -188,13 +191,13 @@ export function AdminStudentsPage() {
         </div>
 
         <select
-          aria-label="Filtrar por curso"
+          aria-label="Filtrar por etapa"
           value={trackFilter}
           onChange={(e) => setTrackFilter(e.target.value)}
           className="h-11 w-full rounded-[12px] border border-[var(--border-control)] bg-[var(--bg-surface)] pl-3 pr-9 text-[14.5px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none"
         >
-          <option value="">Todos los cursos</option>
-          {COURSE_TRACK_OPTIONS.map((opt) => (
+          <option value="">Todas las etapas</option>
+          {ACADEMIC_STAGE_OPTIONS.map((opt) => (
             <option key={opt.id} value={opt.id}>
               {opt.label}
             </option>

@@ -145,10 +145,10 @@ export function HomePage() {
             <div className="space-y-3">
               <p className="text-[13.5px] font-medium text-[var(--text-muted)]">
                 {featured.isCompleted
-                  ? `Completada · ${featured.track.shortLabel} · ${featured.mod.code}`
+                  ? `Completada · ${featured.track.shortLabel} · ${featured.mod.kind === "module" ? `Clase ${featured.mod.order}` : "Repaso"}`
                   : featured.isResume
-                    ? `En curso · ${featured.track.shortLabel} · ${featured.mod.code}`
-                    : `Tu clase de hoy · ${featured.track.shortLabel} · ${featured.mod.code}`}
+                    ? `En curso · ${featured.track.shortLabel} · ${featured.mod.kind === "module" ? `Clase ${featured.mod.order}` : "Repaso"}`
+                    : `Tu clase de hoy · ${featured.track.shortLabel} · ${featured.mod.kind === "module" ? `Clase ${featured.mod.order}` : "Repaso"}`}
               </p>
 
               <h1 className="mx-auto max-w-[18ch] font-display text-[clamp(2rem,4.8vw,3.15rem)] font-bold text-[var(--text-primary)]">

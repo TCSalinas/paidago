@@ -13,7 +13,11 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { toast } from "sonner";
 import { ConfirmDialog } from "../components/ConfirmDialog";
-import { COURSE_TRACK_OPTIONS } from "../lib/blockText";
+import {
+  ACADEMIC_STAGE_OPTIONS,
+  defaultTrackForStage,
+  formatAcademicStage,
+} from "../lib/blockText";
 import { useApp } from "../lib/store";
 import { useDocumentMeta } from "../lib/useDocumentMeta";
 
@@ -45,14 +49,14 @@ export function AccountPage() {
   const [displayName, setDisplayName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [courseLevel, setCourseLevel] = useState("paes-m1");
+  const [courseLevel, setCourseLevel] = useState("4m");
   const [cohortCode, setCohortCode] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
 
   // Campos de edición de perfil autenticado
   const [profileName, setProfileName] = useState("");
-  const [profileCourse, setProfileCourse] = useState("paes-m1");
+  const [profileCourse, setProfileCourse] = useState("4m");
   const [profileCohort, setProfileCohort] = useState("");
   const [savingProfile, setSavingProfile] = useState(false);
 
@@ -62,7 +66,7 @@ export function AccountPage() {
   useEffect(() => {
     if (user) {
       setProfileName(user.displayName || "");
-      setProfileCourse(user.courseLevel || user.preferredTrack || "paes-m1");
+      setProfileCourse(user.courseLevel || user.preferredTrack || "4m");
       setProfileCohort(user.cohortCode || "");
     }
   }, [user]);
@@ -82,7 +86,7 @@ export function AccountPage() {
       if (authMode === "register") {
         await register(email.trim(), password, displayName.trim(), {
           courseLevel,
-          preferredTrack: courseLevel,
+          preferredTrack: defaultTrackForStage(courseLevel),
           cohortCode: cohortCode.trim() || undefined,
         });
         toast.success("Cuenta creada y progreso sincronizado");
@@ -109,7 +113,7 @@ export function AccountPage() {
       await updateProfile({
         displayName: profileName.trim(),
         courseLevel: profileCourse,
-        preferredTrack: profileCourse,
+        preferredTrack: defaultTrackForStage(profileCourse),
         cohortCode: profileCohort.trim() ? profileCohort.trim() : null,
       });
       toast.success("Perfil actualizado");
@@ -145,8 +149,7 @@ export function AccountPage() {
     reader.readAsText(file);
   };
 
-  const courseLabel = (id: string | undefined) =>
-    COURSE_TRACK_OPTIONS.find((c) => c.id === id)?.label || id || "PAES M1";
+  const courseLabel = (id: string | undefined) => formatAcademicStage(id);
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">
@@ -251,7 +254,7 @@ export function AccountPage() {
                   htmlFor="prof-course"
                   className="mb-1 block text-[13.5px] font-medium text-[var(--text-primary)]"
                 >
-                  Curso principal
+                  Etapa académica
                 </label>
                 <select
                   id="prof-course"
@@ -259,12 +262,18 @@ export function AccountPage() {
                   onChange={(e) => setProfileCourse(e.target.value)}
                   className="h-11 w-full rounded-[12px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3 text-[16px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-cta)]/35"
                 >
-                  {COURSE_TRACK_OPTIONS.map((opt) => (
+                  {ACADEMIC_STAGE_OPTIONS.map((opt) => (
                     <option key={opt.id} value={opt.id}>
                       {opt.label}
                     </option>
                   ))}
+                  {!ACADEMIC_STAGE_OPTIONS.some((opt) => opt.id === profileCourse) && (
+                    <option value={profileCourse}>{formatAcademicStage(profileCourse)}</option>
+                  )}
                 </select>
+                <p className="mt-1 text-[12px] text-[var(--text-muted)]">
+                  Solo dato de perfil: tienes acceso libre a todos los cursos y PAES.
+                </p>
               </div>
 
               <div>
@@ -411,7 +420,7 @@ export function AccountPage() {
                       htmlFor="acc-course"
                       className="mb-1 block text-[14px] font-medium text-[var(--text-primary)]"
                     >
-                      Curso
+                      ¿En qué etapa estás?
                     </label>
                     <select
                       id="acc-course"
@@ -419,12 +428,15 @@ export function AccountPage() {
                       onChange={(e) => setCourseLevel(e.target.value)}
                       className="h-11 w-full rounded-[12px] border border-[var(--border-control)] bg-[var(--bg-canvas)] px-3 text-[16px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-cta)]/35"
                     >
-                      {COURSE_TRACK_OPTIONS.map((opt) => (
+                      {ACADEMIC_STAGE_OPTIONS.map((opt) => (
                         <option key={opt.id} value={opt.id}>
                           {opt.label}
                         </option>
                       ))}
                     </select>
+                    <p className="mt-1 text-[12px] text-[var(--text-muted)]">
+                      Solo para tu perfil: podrás entrar libremente a todos los cursos y PAES.
+                    </p>
                   </div>
 
                   <div>

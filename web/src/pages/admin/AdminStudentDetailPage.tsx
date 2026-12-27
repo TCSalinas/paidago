@@ -12,7 +12,12 @@ import {
   resetAdminStudentPassword,
   updateAdminStudent,
 } from "../../lib/adminApi";
-import { AXIS_OPTIONS, COURSE_TRACK_OPTIONS } from "../../lib/blockText";
+import {
+  ACADEMIC_STAGE_OPTIONS,
+  AXIS_OPTIONS,
+  COURSE_TRACK_OPTIONS,
+  formatAcademicStage,
+} from "../../lib/blockText";
 import { computeStreak } from "../../lib/storage";
 import { useApp } from "../../lib/store";
 import { useDocumentMeta } from "../../lib/useDocumentMeta";
@@ -300,7 +305,7 @@ export function AdminStudentDetailPage() {
               htmlFor="st-course"
               className="mb-1 block text-[13px] font-medium text-[var(--text-muted)]"
             >
-              Curso asignado
+              Etapa académica
             </label>
             <select
               id="st-course"
@@ -308,11 +313,14 @@ export function AdminStudentDetailPage() {
               onChange={(e) => setCourseLevel(e.target.value)}
               className="h-11 w-full rounded-[12px] border border-[var(--border-control)] bg-[var(--bg-canvas)] pl-3 pr-9 text-[15px] text-[var(--text-primary)] focus:border-[var(--accent-cta)] focus:outline-none"
             >
-              {COURSE_TRACK_OPTIONS.map((opt) => (
+              {ACADEMIC_STAGE_OPTIONS.map((opt) => (
                 <option key={opt.id} value={opt.id}>
                   {opt.label}
                 </option>
               ))}
+              {!ACADEMIC_STAGE_OPTIONS.some((opt) => opt.id === courseLevel) && (
+                <option value={courseLevel}>{formatAcademicStage(courseLevel)}</option>
+              )}
             </select>
           </div>
 

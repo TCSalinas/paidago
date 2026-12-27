@@ -607,7 +607,7 @@ export async function handleAdminRoutes(
     const cohort = (url.searchParams.get("cohort") || "").trim();
     const status = (url.searchParams.get("status") || "").trim();
 
-    const conditions: string[] = [];
+    const conditions: string[] = ["u.role = 'student'"];
     const params: unknown[] = [];
 
     if (q) {

@@ -12,7 +12,12 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { PaesReformCard } from "../components/PaesReformCard";
 import { TrackSkeleton } from "../components/Skeletons";
-import { getCleanTrackDescription, getModuleStepState, getNextRecommendedModule } from "../lib/learningPath";
+import {
+  formatModuleDisplayLabel,
+  getCleanTrackDescription,
+  getModuleStepState,
+  getNextRecommendedModule,
+} from "../lib/learningPath";
 import { useApp } from "../lib/store";
 import { useDocumentMeta } from "../lib/useDocumentMeta";
 import type { AxisId, ManifestModule } from "../types/content";
@@ -146,7 +151,7 @@ export function TrackPage() {
             <div className="min-w-0 space-y-1">
               <div className="flex flex-wrap items-center gap-2 text-[12.5px] text-[var(--text-muted)]">
                 <span className="font-mono-tabular font-semibold text-[var(--text-primary)]">
-                  {mod.code}
+                  {formatModuleDisplayLabel(mod)}
                 </span>
                 <span>·</span>
                 <span>{axisName(mod.axisId)}</span>
@@ -276,7 +281,7 @@ export function TrackPage() {
         <div className="space-y-1.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="font-mono-tabular text-[12px] font-semibold text-[var(--text-primary)]">
-              {mod.code}
+              {formatModuleDisplayLabel(mod)}
             </span>
             {prog?.bestScorePct != null && (
               <span className="font-mono-tabular text-[12.5px] font-medium text-[var(--sem-tip)]">

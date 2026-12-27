@@ -19,7 +19,7 @@ import { ClassJourneyBar } from "../components/ClassJourneyBar";
 import { ContentBlocks } from "../components/MathText";
 import { LessonSkeleton } from "../components/Skeletons";
 import { loadModuleDetail, resolvePdfUrl } from "../lib/contentLoader";
-import { getModuleNeighbors } from "../lib/learningPath";
+import { formatModuleDisplayLabel, getModuleNeighbors } from "../lib/learningPath";
 import { getScrollBehavior } from "../lib/scroll";
 import { useApp } from "../lib/store";
 import { useDocumentMeta } from "../lib/useDocumentMeta";
@@ -267,8 +267,7 @@ export function LessonPage() {
               {mod.lesson.title || mod.title}
             </h1>
             <p className="font-mono-tabular text-[13px] text-[var(--text-muted)]">
-              {mod.code}
-              {mod.oas.length > 0 ? ` · ${mod.oas.join(" · ")}` : ""}
+              {formatModuleDisplayLabel(mod)}
               {mod.estimatedMinutes ? ` · ~${mod.estimatedMinutes} min` : ""}
             </p>
             {(mod.lesson.subtitle || mod.subtitle) && (

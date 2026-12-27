@@ -2,7 +2,7 @@ import clsx from "clsx";
 import { Check, ChevronLeft } from "lucide-react";
 import { useMemo, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { getModuleNeighbors } from "../lib/learningPath";
+import { formatModuleDisplayLabel, getModuleNeighbors } from "../lib/learningPath";
 import { useApp } from "../lib/store";
 import type { ModuleDetail } from "../types/content";
 
@@ -41,7 +41,7 @@ export function ClassJourneyBar({
   const classPosition =
     neighbors.regularIndex > 0
       ? `${trackLabel} · Clase ${neighbors.regularIndex} de ${neighbors.regularTotal}`
-      : `${trackLabel} · ${mod.code}`;
+      : `${trackLabel} · ${formatModuleDisplayLabel(mod)}`;
 
   const go = (to: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (onBeforeNavigate && !onBeforeNavigate(to)) {

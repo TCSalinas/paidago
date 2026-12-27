@@ -30,6 +30,18 @@ export interface TrackRecommendation {
 }
 
 /**
+ * Etiqueta limpia orientada al estudiante (sin códigos internos como C01-02 ni códigos OA).
+ */
+export function formatModuleDisplayLabel(
+  mod: Pick<ManifestModule, "kind" | "order" | "code">,
+): string {
+  if (mod.kind === "module") return `Clase ${mod.order}`;
+  if (mod.kind === "simulacro") return "Simulacro";
+  if (mod.kind === "extra") return "Repaso";
+  return `Clase ${mod.order}`;
+}
+
+/**
  * Orden pedagógico natural de una ruta: primero módulos regulares publicados
  * ordenados por `order`, luego extras y simulacros publicados ordenados por `order`.
  */

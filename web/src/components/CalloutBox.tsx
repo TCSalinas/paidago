@@ -1,102 +1,72 @@
-import {
-  AlertTriangle,
-  BookOpen,
-  Compass,
-  GitBranch,
-  Info,
-  Lightbulb,
-  ListChecks,
-  Target,
-} from "lucide-react";
 import { Link } from "react-router-dom";
 import type { CalloutVariant, ContentBlock } from "../types/content";
 import { ContentBlocks } from "./MathText";
-import { useIsNestedSurface } from "./SurfaceNesting";
 
-const VARIANT_META: Record<
+/**
+ * Hilo editorial limpio (estándar Paidago):
+ * - Cero cajas de colores ni etiquetas repetitivas ("Idea clave", etc.).
+ * - Definiciones y procedimientos usan borde izquierdo sutil (2px) sobre el lienzo.
+ * - Notas de error frecuente y atajos usan un bloque editorial sobrio con borde fino.
+ * - Prosa orientadora (estratega, panorama, puente) fluye con separador tipográfico discreto.
+ */
+const VARIANT_STYLE: Record<
   CalloutVariant,
-  { color: string; bg: string; border: string; icon: typeof BookOpen; hint: string }
+  { borderColor: string; titleColor: string; subtleBg?: string; label?: string }
 > = {
   definicion: {
-    color: "var(--sem-definition)",
-    bg: "var(--sem-definition-bg)",
-    border: "var(--sem-definition-border)",
-    icon: BookOpen,
-    hint: "Idea clave",
-  },
-  estratega: {
-    color: "var(--sem-neutral)",
-    bg: "var(--sem-neutral-bg)",
-    border: "var(--sem-neutral-border)",
-    icon: Compass,
-    hint: "Cómo pensarlo",
-  },
-  atajo: {
-    color: "var(--sem-tip)",
-    bg: "var(--sem-tip-bg)",
-    border: "var(--sem-tip-border)",
-    icon: Lightbulb,
-    hint: "Forma rápida",
+    borderColor: "var(--sem-definition)",
+    titleColor: "var(--text-primary)",
   },
   procedimiento: {
-    color: "var(--sem-tip)",
-    bg: "var(--sem-tip-bg)",
-    border: "var(--sem-tip-border)",
-    icon: ListChecks,
-    hint: "Paso a paso",
-  },
-  demretip: {
-    color: "var(--sem-alert)",
-    bg: "var(--sem-alert-bg)",
-    border: "var(--sem-alert-border)",
-    icon: AlertTriangle,
-    hint: "Clave DEMRE",
+    borderColor: "var(--sem-tip)",
+    titleColor: "var(--text-primary)",
   },
   ojoerror: {
-    color: "var(--sem-alert)",
-    bg: "var(--sem-alert-bg)",
-    border: "var(--sem-alert-border)",
-    icon: AlertTriangle,
-    hint: "Ojo con esta trampa",
+    borderColor: "var(--sem-alert)",
+    titleColor: "var(--sem-alert)",
+    subtleBg: "var(--bg-surface-subtle)",
+    label: "Error frecuente",
   },
-  puenteMdos: {
-    color: "var(--sem-bridge)",
-    bg: "var(--sem-bridge-bg)",
-    border: "var(--sem-bridge-border)",
-    icon: GitBranch,
-    hint: "Puente a PAES M2",
+  demretip: {
+    borderColor: "var(--sem-alert)",
+    titleColor: "var(--sem-alert)",
+    subtleBg: "var(--bg-surface-subtle)",
+    label: "Nota de prueba",
+  },
+  atajo: {
+    borderColor: "var(--border-strong)",
+    titleColor: "var(--text-primary)",
+    subtleBg: "var(--bg-surface-subtle)",
+  },
+  estratega: {
+    borderColor: "var(--border-subtle)",
+    titleColor: "var(--text-primary)",
   },
   panorama: {
-    color: "var(--sem-neutral)",
-    bg: "var(--sem-neutral-bg)",
-    border: "var(--sem-neutral-border)",
-    icon: Target,
-    hint: "Qué verás aquí",
+    borderColor: "var(--border-subtle)",
+    titleColor: "var(--text-primary)",
   },
   instrucciones: {
-    color: "var(--sem-definition)",
-    bg: "var(--sem-definition-bg)",
-    border: "var(--sem-definition-border)",
-    icon: Info,
-    hint: "Indicaciones",
+    borderColor: "var(--border-strong)",
+    titleColor: "var(--text-primary)",
   },
   suficienciabox: {
-    color: "var(--sem-bridge)",
-    bg: "var(--sem-bridge-bg)",
-    border: "var(--sem-bridge-border)",
-    icon: Info,
-    hint: "Cómo evaluar (1) y (2)",
+    borderColor: "var(--sem-bridge)",
+    titleColor: "var(--text-primary)",
+    subtleBg: "var(--bg-surface-subtle)",
+  },
+  puenteMdos: {
+    borderColor: "var(--sem-bridge)",
+    titleColor: "var(--text-primary)",
   },
 };
 
-function shouldShowHint(hint: string, title: string): boolean {
-  const normHint = hint.toLowerCase();
-  const normTitle = title.toLowerCase();
-  if (normTitle.includes(normHint)) return false;
-  if (normHint === "clave demre" && normTitle.includes("demre")) return false;
-  if (normHint === "puente a paes m2" && normTitle.includes("m2")) return false;
-  if (normHint === "ojo con esta trampa" && (normTitle.includes("ojo") || normTitle.includes("error"))) return false;
-  return true;
+function normalizeTitle(variant: CalloutVariant, title: string): string {
+  const trimmed = title.trim();
+  if (!trimmed) return "";
+  if (variant === "estratega" && /^estrategia/i.test(trimmed)) return "";
+  if (variant === "panorama" && /^objetivos de aprendizaje/i.test(trimmed)) return "";
+  return trimmed;
 }
 
 export function CalloutBox({
@@ -110,56 +80,56 @@ export function CalloutBox({
   blocks: ContentBlock[];
   fallbackPdfUrl?: string | null;
 }) {
-  const meta = VARIANT_META[variant] || VARIANT_META.definicion;
-  const Icon = meta.icon;
-  const isNested = useIsNestedSurface();
-  const showHint = shouldShowHint(meta.hint, title);
+  const styleCfg = VARIANT_STYLE[variant] || VARIANT_STYLE.definicion;
+  const cleanTitle = normalizeTitle(variant, title);
+  const showLabel =
+    Boolean(styleCfg.label) &&
+    !cleanTitle.toLowerCase().includes((styleCfg.label || "").toLowerCase()) &&
+    !cleanTitle.toLowerCase().includes("error") &&
+    !cleanTitle.toLowerCase().includes("trampa");
 
   return (
     <aside
       className={
-        isNested
-          ? "my-4 rounded-[12px] px-4 py-3.5"
-          : "my-6 rounded-[16px] border px-5 py-4"
+        styleCfg.subtleBg
+          ? "my-6 border-l-2 py-3 pl-4 pr-4"
+          : "my-6 border-l-2 py-0.5 pl-4"
       }
       style={{
-        borderColor: isNested ? "transparent" : meta.border,
-        backgroundColor: meta.bg,
+        borderLeftColor: styleCfg.borderColor,
+        backgroundColor: styleCfg.subtleBg || "transparent",
         minWidth: 0,
         overflowWrap: "anywhere",
       }}
     >
-      <div className="mb-2.5 flex items-start gap-2.5">
-        <Icon
-          size={17}
-          strokeWidth={1.75}
-          style={{ color: meta.color }}
-          className="mt-0.5 shrink-0"
-          aria-hidden="true"
-        />
-        <div className="min-w-0 flex-1 space-y-0.5">
-          {showHint && (
-            <p className="text-[12px] font-medium leading-tight text-[var(--text-muted)]">
-              {meta.hint}
+      {(showLabel || cleanTitle) && (
+        <div className="mb-2 space-y-0.5">
+          {showLabel && (
+            <p
+              className="text-[11.5px] font-semibold uppercase tracking-[0.04em]"
+              style={{ color: styleCfg.titleColor }}
+            >
+              {styleCfg.label}
             </p>
           )}
-          <h4
-            className="font-display text-[15px] font-bold leading-snug tracking-tight"
-            style={{ color: meta.color }}
-          >
-            {title}
-          </h4>
+          {cleanTitle && (
+            <h4
+              className="font-display text-[15.5px] font-bold leading-snug tracking-tight"
+              style={{ color: styleCfg.titleColor }}
+            >
+              {cleanTitle}
+            </h4>
+          )}
         </div>
-      </div>
-      <div className="space-y-3 text-[15px] leading-[1.65]">
+      )}
+      <div className="space-y-3 text-[15.5px] leading-[1.7] text-[var(--text-primary)]">
         <ContentBlocks blocks={blocks} fallbackPdfUrl={fallbackPdfUrl} />
       </div>
       {variant === "puenteMdos" && (
-        <div className="mt-3.5 border-t border-[var(--border-subtle)] pt-2.5">
+        <div className="mt-3 pt-1">
           <Link
             to="/ruta/paes-m2"
-            className="inline-flex min-h-[44px] items-center text-[13.5px] font-medium underline underline-offset-4 md:min-h-[34px]"
-            style={{ color: meta.color }}
+            className="inline-flex min-h-[44px] items-center text-[13.5px] font-medium text-[var(--sem-bridge)] underline underline-offset-4 md:min-h-[32px]"
           >
             Ver ruta PAES M2
           </Link>

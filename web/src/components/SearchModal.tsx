@@ -3,6 +3,7 @@ import { Command } from "cmdk";
 import { BookOpen, ClipboardList, Search, X } from "lucide-react";
 import { useMemo } from "react";
 import { useNavigate } from "react-router-dom";
+import { formatModuleDisplayLabel } from "../lib/learningPath";
 import { useApp } from "../lib/store";
 
 function normalizeText(raw: string): string {
@@ -105,7 +106,7 @@ export function SearchModal({ open, onClose }: { open: boolean; onClose: () => v
                             {mod.title}
                           </p>
                           <p className="truncate text-[12.5px] text-[var(--text-muted)]">
-                            {mod.code}
+                            {formatModuleDisplayLabel(mod)}
                             {mod.status !== "published"
                               ? " · En preparación"
                               : mod.stats.questionCount > 0
@@ -150,7 +151,7 @@ export function SearchModal({ open, onClose }: { open: boolean; onClose: () => v
                             {mod.title}
                           </p>
                           <p className="truncate text-[12.5px] text-[var(--text-muted)]">
-                            {mod.code}
+                            {formatModuleDisplayLabel(mod)}
                             {mod.status !== "published"
                               ? " · En preparación"
                               : mod.stats.questionCount > 0

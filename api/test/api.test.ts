@@ -456,6 +456,15 @@ describe("Paidago API (Worker unificado + D1 + Admin CMS + Exercise Bank)", () =
     expect(ov.cohorts.active).toBe(1);
     expect(ov.attemptsLast7Days).toBe(1);
 
+    // List all students excludes admin accounts
+    const allStuList = (await (await req("/api/admin/students", {
+      headers: adminHeaders,
+    })).json()) as {
+      students: Array<{ id: string; email: string; role?: string }>;
+    };
+    expect(allStuList.students).toHaveLength(2);
+    expect(allStuList.students.some((s) => s.email === "tomas9276@gmail.com")).toBe(false);
+
     // List students filtered by cohort
     const stuList = (await (await req("/api/admin/students?cohort=PAES-2027A", {
       headers: adminHeaders,

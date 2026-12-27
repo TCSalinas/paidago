@@ -761,7 +761,7 @@ export function PracticePage() {
                   itemKey: qBookmarkKey,
                   itemType: "question",
                   moduleId: mod.id,
-                  label: `${mod.code} · P${activeQ.number}`,
+                  label: `${mod.kind === "module" ? `Clase ${mod.order}` : mod.title} · P${activeQ.number}`,
                 });
                 toast(isBookmarked ? "Quitada de guardados" : "Pregunta guardada");
               }}

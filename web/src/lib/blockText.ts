@@ -56,6 +56,31 @@ export const COURSE_TRACK_OPTIONS: Array<{ id: ModuleDetail["trackId"]; label: s
   { id: "paes-m2", label: "PAES M2" },
 ];
 
+export const ACADEMIC_STAGE_OPTIONS: Array<{ id: string; label: string }> = [
+  { id: "1m", label: "1° Medio" },
+  { id: "2m", label: "2° Medio" },
+  { id: "3m", label: "3° Medio" },
+  { id: "4m", label: "4° Medio" },
+  { id: "egresado", label: "Egresado / Año sabático" },
+  { id: "universitario_otro", label: "Universitario / Otro" },
+];
+
+export function formatAcademicStage(id: string | null | undefined): string {
+  if (!id) return "Sin definir";
+  const stage = ACADEMIC_STAGE_OPTIONS.find((s) => s.id === id);
+  if (stage) return stage.label;
+  const legacyTrack = COURSE_TRACK_OPTIONS.find((c) => c.id === id);
+  if (legacyTrack) return legacyTrack.label;
+  return id;
+}
+
+export function defaultTrackForStage(stageId: string): ModuleDetail["trackId"] {
+  if (stageId === "1m" || stageId === "2m" || stageId === "3m" || stageId === "4m") {
+    return stageId;
+  }
+  return "paes-m1";
+}
+
 export const AXIS_OPTIONS: Array<{ id: ModuleDetail["axisId"]; label: string }> = [
   { id: "numeros", label: "Números" },
   { id: "algebra_funciones", label: "Álgebra y Funciones" },
