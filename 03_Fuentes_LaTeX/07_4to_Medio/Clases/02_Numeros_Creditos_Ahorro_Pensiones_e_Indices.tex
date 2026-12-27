@@ -1,0 +1,126 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../estilo_4to_medio}
+
+\setencabezado{Matemática 4° Medio · Números}{Clase 2: Créditos, Ahorro, Pensiones e Índices}
+
+\begin{document}
+
+\portada{Matemática 4° Medio · Números}{Créditos, Ahorro, Pensiones e Índices Económicos}{Costo total del crédito, CAE, ahorro sistemático, cotizaciones previsionales y poder adquisitivo}
+
+\seccion{1. Créditos en Cuotas, Costo Total (CTC) y CAE}
+
+Al financiar una compra o pedir un crédito de consumo en Chile, los bancos e instituciones financieras presentan dos indicadores obligatorios diseñados para comparar ofertas de forma transparente: el \textbf{Costo Total del Crédito (CTC)} y la \textbf{Carga Anual Equivalente (CAE)}.
+
+Cuando un crédito de capital $C_0 > 0$ se pacta en $n \in \N$ cuotas periódicas iguales de monto $M$, cada cuota incluye una parte de devolución del capital (\emph{amortización}), intereses y gastos obligatorios (como seguros o impuestos). Así, el desembolso total acumulado es simplemente el producto $n \cdot M$.
+
+\begin{definicion}{Indicadores de un Crédito en Cuotas Iguales}
+Sea $C_0 > 0$ el monto solicitado, $n \in \N$ el número de cuotas iguales y $M > 0$ el valor de cada cuota (incluyendo intereses y gastos obligatorios).
+\begin{itemize}
+    \item \textbf{Costo Total del Crédito (CTC):} $\text{CTC} = n \cdot M$.
+    \item \textbf{Sobrecosto total (intereses y gastos):} $I_{\text{total}} = \text{CTC} - C_0$.
+    \item \textbf{Carga Anual Equivalente (CAE):} tasa porcentual anual única que resume los intereses, comisiones y seguros obligatorios del crédito. A \textbf{igual monto y plazo}, el crédito más conveniente es siempre el de \textbf{menor CAE}.
+\end{itemize}
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    width=8.4cm, height=4.2cm,
+    ymin=0, ymax=1600,
+    xmin=0.4, xmax=3.6,
+    xtick={1,2,3},
+    xticklabels={Capital,Plan 12m,Plan 24m},
+    ytick={0,400,800,1200,1600},
+    grid=major,
+    ylabel={Monto (miles de pesos)},
+    title={Comparación del CTC para un crédito de \$1\,000 mil}
+]
+    \addplot[draw=azulinst, fill=azulluz!45] coordinates {(1,1000) (2,1152) (3,1392)};
+    \node[font=\scriptsize, azulinst] at (axis cs:1,1065) {1\,000};
+    \node[font=\scriptsize, azulinst] at (axis cs:2,1217) {1\,152};
+    \node[font=\scriptsize, azulinst] at (axis cs:3,1457) {1\,392};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+Observa el gráfico: extender el plazo de $12$ a $24$ meses reduce la cuota mensual (de \$96\,000 a \$58\,000), pero aumenta drásticamente el Costo Total del Crédito (de \$1\,152\,000 a \$1\,392\,000) porque el capital permanece adeudado durante el doble de tiempo.
+
+\begin{ojoerror}[Elegir un crédito mirando solo el valor de la cuota mensual]
+Un error frecuente es creer que una cuota más baja significa un crédito más barato. \textbf{Contraejemplo:} para financiar \$600\,000, el Plan A ofrece $6$ cuotas de \$108\,000 ($\text{CTC} = \$648\,000$) y el Plan B ofrece $12$ cuotas de \$59\,000 ($\text{CTC} = \$708\,000$). Aunque la cuota del Plan B es casi la mitad, termina costando \$60\,000 más en total.
+\end{ojoerror}
+
+\seccion{2. Ahorro Sistemático y Cotizaciones Previsionales}
+
+En la planificación del ahorro y las pensiones, lo habitual no es hacer un único depósito, sino aportar una cantidad periódica $R > 0$ (por ejemplo, la cotización obligatoria mensual del $10\,\%$ del sueldo imponible en una AFP, más la comisión de administración que se cobra aparte sobre ese mismo sueldo imponible).
+
+¿Cómo se acumula el ahorro si se deposita una cuota fija $R$ al final de cada período durante $n$ períodos a una tasa compuesta $i > 0$? El último depósito no alcanza a ganar intereses ($R$), el penúltimo capitaliza $1$ período ($R(1+i)$), y así sucesivamente hasta el primer depósito, que capitaliza $n - 1$ períodos ($R(1+i)^{n-1}$). Al sumar esta progresión geométrica de razón $1 + i$, se obtiene una fórmula cerrada muy útil.
+
+\begin{definicion}{Valor Futuro de Ahorro Periódico (Anualidad Vencida)}
+Si se deposita un monto constante $R > 0$ al final de cada uno de $n \in \N$ períodos en una cuenta con tasa de interés compuesto efectiva $i > 0$ por período, el capital acumulado inmediatamente después del último depósito es:
+\[
+A = R + R(1 + i) + \dots + R(1 + i)^{n-1} = R \cdot \frac{(1 + i)^n - 1}{i}.
+\]
+\end{definicion}
+
+En el contexto previsional, el exponente $n$ cumple un rol decisivo: un aporte realizado al comienzo de la vida laboral tiene décadas para capitalizar interés sobre interés, por lo que suele generar un fondo mayor que un aporte más grande realizado tarde.
+
+\seccion{3. Índices Económicos (IPC y UF) y Variación Real}
+
+El \textbf{Índice de Precios al Consumidor (IPC)} mide la variación porcentual promedio de los precios de una canasta representativa de bienes y servicios en Chile (inflación). A partir del IPC se reajusta diariamente la \textbf{Unidad de Fomento (UF)}, usada en arriendos, dividendos hipotecarios y contratos para proteger su valor frente a la inflación.
+
+Cuando tu sueldo sube en pesos (variación \textbf{nominal}), eso no garantiza que puedas comprar más bienes: debes comparar el alza de tu sueldo con el alza de los precios (inflación $\pi$). Si tu sueldo se multiplica por $1 + r_{\text{nom}}$ y los precios se multiplican por $1 + \pi$, la cantidad de canastas que puedes comprar se multiplica por la razón de ambos factores.
+
+\begin{definicion}{Relación entre Variación Nominal, Inflación y Variación Real}
+Sea $r_{\text{nom}}$ la variación porcentual nominal de un monto (en decimal) y $\pi > -1$ la tasa de inflación del mismo período (medida por el IPC). La variación \textbf{real} $r_{\text{real}}$ (cambio efectivo en poder adquisitivo) satisface la identidad de Fisher:
+\[
+1 + r_{\text{real}} = \frac{1 + r_{\text{nom}}}{1 + \pi} \iff r_{\text{real}} = \frac{1 + r_{\text{nom}}}{1 + \pi} - 1.
+\]
+En particular: si $r_{\text{nom}} > \pi$, el poder adquisitivo aumenta; si $r_{\text{nom}} = \pi$, se mantiene constante; y si $r_{\text{nom}} < \pi$, disminuye.
+\end{definicion}
+
+\begin{ojoerror}[Restar la inflación linealmente cuando las tasas son significativas]
+Muchos estudiantes estiman $r_{\text{real}} \approx r_{\text{nom}} - \pi$, pero esa aproximación deja de ser exacta cuando las tasas no son muy pequeñas. \textbf{Contraejemplo:} si un sueldo sube $20\,\%$ ($r_{\text{nom}} = 0{,}20$) y los precios suben $20\,\%$ ($\pi = 0{,}20$), el poder adquisitivo es $\frac{1{,}20}{1{,}20} - 1 = 0\,\%$. En cambio, si el sueldo sube $10\,\%$ y el IPC sube $25\,\%$, el cálculo exacto da $\frac{1{,}10}{1{,}25} - 1 = 0{,}88 - 1 = -12\,\%$, mientras que la resta simple daría erróneamente $-15\,\%$.
+\end{ojoerror}
+
+\seccion{4. Ejemplos Resueltos Progresivos}
+
+\begin{ejemplo}{Cálculo de CTC y porcentaje de sobrecosto}
+Camila pide un crédito de consumo de \$1\,500\,000 en $18$ cuotas mensuales iguales de \$95\,000. ¿Cuál es el CTC y qué porcentaje del capital solicitado corresponde a intereses y gastos?
+
+\textbf{Resolución:} Multiplicamos el número de cuotas por el valor de cada una:
+\[
+\text{CTC} = 18 \cdot 95\,000 = \$1\,710\,000.
+\]
+El sobrecosto total es $1\,710\,000 - 1\,500\,000 = \$210\,000$. Expresado como porcentaje del capital inicial:
+\[
+\frac{210\,000}{1\,500\,000} = \frac{21}{150} = \frac{7}{50} = 0{,}14 = 14\,\%.
+\]
+Camila paga un $14\,\%$ adicional sobre el dinero que recibió.
+\end{ejemplo}
+
+\begin{ejemplo}{Análisis de poder adquisitivo con inflación}
+Durante un año, el sueldo nominal de Rodrigo aumentó en un $5\,\%$, mientras que el IPC acumulado del mismo período fue de un $8\,\%$. ¿Aumentó o disminuyó su poder adquisitivo, y en qué porcentaje aproximado?
+
+\textbf{Resolución:} Aplicamos la relación de factores entre el sueldo y los precios:
+\[
+1 + r_{\text{real}} = \frac{1{,}05}{1{,}08} = \frac{35}{36} \approx 0{,}9722.
+\]
+Luego $r_{\text{real}} \approx 0{,}9722 - 1 = -0{,}0278$, es decir, su poder adquisitivo \textbf{disminuyó} aproximadamente en un $2{,}8\,\%$, a pesar de haber recibido un aumento nominal en pesos.
+\end{ejemplo}
+
+\begin{ejemplo}{Ahorro sistemático y comparación temporal}
+Una joven ahorra \$200\,000 al final de cada año durante $3$ años en un fondo con rentabilidad anual compuesta del $10\,\%$. Calcula el saldo acumulado tras el tercer depósito usando la suma geométrica y verifica cuánto de ese saldo corresponde a intereses ganados.
+
+\textbf{Resolución:} Con $R = 200\,000$, $i = 0{,}10$ y $n = 3$:
+\[
+A = 200\,000 \cdot \frac{(1{,}10)^3 - 1}{0{,}10} = 200\,000 \cdot \frac{1{,}331 - 1}{0{,}10} = 200\,000 \cdot 3{,}31 = \$662\,000.
+\]
+Como ella aportó de su bolsillo $3 \cdot 200\,000 = \$600\,000$, los intereses compuestos ganados ascienden exactamente a $\$62\,000$ (el primer depósito ganó $21\,\%$, es decir \$42\,000; el segundo ganó $10\,\%$, es decir \$20\,000; y el tercero aún no ha capitalizado).
+\end{ejemplo}
+
+\seccion{Síntesis}
+
+Tomar decisiones financieras informadas exige mirar más allá de las cifras aisladas: en créditos se debe comparar el CTC y la CAE a igual monto y plazo; en ahorro y pensiones el tiempo de capitalización potencia exponencialmente cada aporte periódico; y frente a la inflación, el verdadero bienestar económico se mide comparando el factor de crecimiento nominal con el factor del IPC.
+
+\end{document}

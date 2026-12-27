@@ -1,0 +1,172 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../estilo_4to_medio}
+
+\setencabezado{Matemática 4° Medio · Solucionario 4}{Distribución Normal e Incerteza}
+
+\begin{document}
+
+\portada{Matemática 4° Medio · Solucionario}{Solucionario Guía 4: Distribución Normal y Decisiones bajo Incerteza}{Claves rápidas y desarrollos paso a paso con análisis de distractores}
+
+\seccion{Claves Rápidas}
+
+\begin{center}
+\small
+\begin{tabular}{cccccccccc}
+\toprule
+\textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{10} \\
+\midrule
+\textbf{C} & \textbf{B} & \textbf{B} & \textbf{C} & \textbf{B} & \textbf{C} & \textbf{B} & \textbf{B} & \textbf{C} & \textbf{E} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\seccion{Resoluciones Paso a Paso}
+
+\begin{solucion}{1}{C}
+\metadatosol{Fluidez}{Original Paidago}
+Con $\mu = 170$ y $\sigma = 6$, expresamos los extremos del intervalo respecto de la media:
+\[
+158 = 170 - 2(6) = \mu - 2\sigma, \qquad 182 = 170 + 2(6) = \mu + 2\sigma.
+\]
+Por la regla empírica $68\,\%$--$95\,\%$--$99{,}7\,\%$, el intervalo $[\mu - 2\sigma,\; \mu + 2\sigma]$ concentra aproximadamente el $95\,\%$ de los datos.
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A (incorrecta):} corresponde a $[\mu - \sigma,\; \mu + \sigma] = [164,\; 176]$.
+    \item \textbf{B (incorrecta):} confunde el intervalo de dos desviaciones estándar con el porcentaje $90\,\%$.
+    \item \textbf{D (incorrecta):} corresponde a $[\mu - 3\sigma,\; \mu + 3\sigma] = [152,\; 188]$.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{2}{B}
+\metadatosol{Fluidez}{Original Paidago}
+Aplicamos la fórmula de estandarización con $\mu = 50$, $\sigma = 4$ y $x = 44$:
+\[
+Z = \frac{44 - 50}{4} = \frac{-6}{4} = -1{,}5.
+\]
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A (incorrecta):} calcula solo la diferencia $44 - 50 = -6$ sin dividir por $\sigma = 4$.
+    \item \textbf{C (incorrecta):} divide erróneamente por $8$ en vez de $4$.
+    \item \textbf{D (incorrecta):} invierte la resta como $\frac{50 - 44}{4} = +1{,}5$, olvidando que $44 < 50$ debe dar $Z$ negativo.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{3}{B}
+\metadatosol{Concepto}{Original Paidago}
+Por la simetría perfecta de la campana normal respecto del eje $x = \mu$, el área de la cola izquierda bajo $\mu - k\sigma$ es exactamente igual al área de la cola derecha sobre $\mu + k\sigma$:
+\[
+P(X \le \mu - k\sigma) = P(X \ge \mu + k\sigma).
+\]
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A (incorrecta):} al ser una variable continua, la probabilidad de un valor exacto aislado es $P(X = \mu) = 0$, no $0{,}5$.
+    \item \textbf{C (incorrecta):} como $k > 0$, $\mu + k\sigma > \mu$, por lo que $P(X \le \mu + k\sigma) > 0{,}5 > P(X \ge \mu + k\sigma)$.
+    \item \textbf{D (incorrecta):} como $P(X = \mu) = 0$, se cumple la igualdad $P(X < \mu) = P(X \le \mu) = 0{,}5$.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{4}{C}
+\metadatosol{Modelar}{Original Paidago}
+Con $\mu = 1000$ y $\sigma = 15$, tenemos $985 = \mu - \sigma$ y $1030 = \mu + 2\sigma$. Partimos el intervalo en la media $\mu = 1000$:
+\begin{itemize}
+    \item Entre $\mu - \sigma$ y $\mu$ hay $\frac{68\,\%}{2} = 34\,\%$.
+    \item Entre $\mu$ y $\mu + 2\sigma$ hay $\frac{95\,\%}{2} = 47{,}5\,\%$.
+\end{itemize}
+Sumando ambas regiones: $34\,\% + 47{,}5\,\% = 81{,}5\,\%$.
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A (incorrecta):} incluye solo el tramo $[\mu,\; \mu + 2\sigma] = 47{,}5\,\%$.
+    \item \textbf{B (incorrecta):} entrega el $68\,\%$ correspondiente a $[985,\; 1015]$.
+    \item \textbf{D (incorrecta):} supone erróneamente que el intervalo completo es $[\mu - 2\sigma,\; \mu + 2\sigma]$.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{5}{B}
+\metadatosol{Resolver problemas}{Original Paidago}
+Estandarizamos $x = 24$ con $\mu = 18$ y $\sigma = 4$:
+\[
+Z = \frac{24 - 18}{4} = \frac{6}{4} = 1{,}50.
+\]
+Como se pide la cola derecha ($X > 24$), aplicamos el complemento usando $P(Z \le 1{,}50) = 0{,}933$:
+\[
+P(X > 24) = P(Z > 1{,}50) = 1 - P(Z \le 1{,}50) = 1 - 0{,}933 = 0{,}067.
+\]
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A (incorrecta):} usa $Z = 2{,}00$ ($1 - 0{,}977 = 0{,}023$).
+    \item \textbf{C (incorrecta):} usa $Z = 1{,}00$ ($1 - 0{,}841 = 0{,}159$).
+    \item \textbf{D (incorrecta):} lee directamente el área izquierda $P(Z \le 1{,}50) = 0{,}933$ sin restar de $1$.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{6}{C}
+\metadatosol{Resolver problemas}{Original Paidago}
+Calculamos el puntaje estandarizado $Z$ en cada ensayo:
+\[
+Z_A = \frac{680 - 600}{40} = \frac{80}{40} = 2{,}0, \qquad Z_B = \frac{720 - 640}{50} = \frac{80}{50} = 1{,}6.
+\]
+Como $Z_A = 2{,}0 > Z_B = 1{,}6$, Valentina se ubicó más desviaciones estándar por encima del promedio en el ensayo A, logrando allí una mejor posición relativa.
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A (incorrecta):} compara puntajes brutos de escalas distintas sin estandarizar.
+    \item \textbf{B (incorrecta):} compara solo las diferencias $x - \mu = 80$ ignorando las desviaciones estándar.
+    \item \textbf{D (incorrecta):} una mayor $\sigma$ hace que la misma diferencia de $80$ puntos represente menos desviaciones estándar.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{7}{B}
+\metadatosol{Argumentar}{Original Paidago}
+Estandarizamos el umbral de multa ($x = 34$ horas) en cada proveedor:
+\[
+Z_1 = \frac{34 - 30}{2} = 2{,}0, \qquad Z_2 = \frac{34 - 28}{6} = 1{,}0.
+\]
+La probabilidad de multa es $P(X > 34) = P(Z > Z_{\text{umbral}})$. Como $Z_1 = 2{,}0 > Z_2 = 1{,}0$, la cola derecha a partir de $2{,}0$ ($\approx 2{,}3\,\%$) es mucho menor que la cola a partir de $1{,}0$ ($\approx 15{,}9\,\%$). Por lo tanto, el Proveedor 1 tiene menor riesgo de multa.
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A (incorrecta):} mira solo el promedio e ignora la alta variabilidad ($\sigma = 6$) del Proveedor 2.
+    \item \textbf{C (incorrecta):} el hecho de superar ambas medias solo implica probabilidades menores que $0{,}5$, no iguales.
+    \item \textbf{D (incorrecta):} una mayor desviación estándar aplana la campana y dispersa más datos hacia las colas, no hacia el centro.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{8}{B}
+\metadatosol{Argumentar}{Original Paidago}
+El puntaje $Z = \frac{88 - 100}{10} = -1{,}2$ está bien calculado, pero toda probabilidad pertenece al intervalo $[0, 1]$ y jamás puede ser negativa. Por simetría de la normal estándar:
+\[
+P(Z \le -1{,}2) = P(Z \ge 1{,}2) = 1 - P(Z \le 1{,}2) = 1 - 0{,}885 = 0{,}115.
+\]
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A (incorrecta):} como $88 < 100$, el puntaje $Z$ es efectivamente negativo y la probabilidad debe ser menor que $0{,}5$.
+    \item \textbf{C (incorrecta):} no existe relación de división por $2$ entre $P(Z \le z)$ y $P(Z \le -z)$.
+    \item \textbf{D (incorrecta):} confunde el signo de la coordenada $Z$ con el valor del área (probabilidad), que es siempre no negativo.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{9}{C}
+\metadatosol{Suficiencia de datos}{Original Paidago}
+Evaluamos cada afirmación por separado:
+\begin{itemize}
+    \item \textbf{(1) por sí sola es insuficiente:} saber que $\mu = 80$ no entrega información sobre la dispersión $\sigma$. \textbf{Contraejemplo:} $N(80,\; 5)$ y $N(80,\; 10)$ cumplen (1) con distinta $\sigma$.
+    \item \textbf{(2) por sí sola es insuficiente:} sin saber que $\mu$ es el centro del intervalo $[70,\; 90]$, existen infinitas distribuciones normales con distinta media y distinta $\sigma$ que concentran un $68\,\%$ en $[70,\; 90]$. \textbf{Contraejemplo:} $N(80,\; 10)$ concentra $\approx 68{,}3\,\%$ en $[70,\; 90]$, pero una normal desplazada con $\mu = 85$ y $\sigma \approx 8{,}51$ también concentra exactamente el mismo $68{,}3\,\%$ en $[70,\; 90]$.
+    \item \textbf{Ambas juntas, (1) y (2), son suficientes:} al fijar $\mu = 80$, el intervalo $[70,\; 90] = [80 - 10,\; 80 + 10]$ queda simétrico respecto de la media. Por la regla empírica, si $[\mu - 10,\; \mu + 10]$ concentra el $68\,\%$, entonces $\sigma = 10$ de manera única.
+\end{itemize}
+Por lo tanto, la respuesta correcta es \textbf{C) Ambas juntas, (1) y (2)}.
+\end{solucion}
+
+\begin{solucion}{10}{E}
+\metadatosol{Suficiencia de datos}{Original Paidago}
+Evaluamos las afirmaciones buscando comparar $Z_A = \frac{70 - \mu_A}{\sigma_A}$ con $Z_B = \frac{70 - \mu_B}{\sigma_B}$:
+\begin{itemize}
+    \item \textbf{(1) por sí sola es insuficiente:} con $\mu_A = 60$ y $\mu_B = 65$ tenemos $Z_A = \frac{10}{\sigma_A}$ y $Z_B = \frac{5}{\sigma_B}$, pero al desconocer $\sigma_A$ y $\sigma_B$ no podemos compararlos.
+    \item \textbf{(2) por sí sola es insuficiente:} conocer solo $\sigma_A > \sigma_B > 0$ sin las medias no determina siquiera el signo de $Z_A$ ni de $Z_B$.
+    \item \textbf{Ambas juntas, (1) y (2), siguen siendo insuficientes:} tenemos $Z_A > Z_B \iff \frac{10}{\sigma_A} > \frac{5}{\sigma_B} \iff \sigma_A < 2\sigma_B$, pero (2) solo garantiza $\sigma_A > \sigma_B$. \textbf{Contraejemplos:}
+    \begin{itemize}
+        \item Si $\sigma_A = 6$ y $\sigma_B = 4$ (cumplen $\sigma_A > \sigma_B$), entonces $Z_A = \frac{10}{6} \approx 1{,}67 > Z_B = \frac{5}{4} = 1{,}25$ (mejor en A).
+        \item Si $\sigma_A = 10$ y $\sigma_B = 4$ (también cumplen $\sigma_A > \sigma_B$), entonces $Z_A = \frac{10}{10} = 1{,}0 < Z_B = \frac{5}{4} = 1{,}25$ (mejor en B).
+    \end{itemize}
+\end{itemize}
+Por lo tanto, la respuesta correcta es \textbf{E) Se requiere información adicional}.
+\end{solucion}
+
+\end{document}

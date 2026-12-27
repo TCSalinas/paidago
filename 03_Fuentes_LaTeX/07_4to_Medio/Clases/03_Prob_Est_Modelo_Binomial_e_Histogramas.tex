@@ -1,0 +1,129 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../estilo_4to_medio}
+
+\setencabezado{Matemática 4° Medio · Probabilidad y Estadística}{Clase 3: Modelo Binomial e Histogramas}
+
+\begin{document}
+
+\portada{Matemática 4° Medio · Probabilidad y Estadística}{Modelo Binomial e Histogramas de Probabilidad}{Ensayos de Bernoulli, función de probabilidad binomial, lectura de histogramas y medidas resumen}
+
+\seccion{1. Experimentos de Bernoulli y Modelo Binomial}
+
+Muchas situaciones aleatorias consisten en repetir un mismo experimento varias veces y contar cuántas veces ocurre un resultado de interés: lanzar un dado $6$ veces y contar cuántos «seis» salen, responder $5$ preguntas al azar y contar las correctas, o revisar $10$ envases en una línea de producción y contar cuántos presentan fallas.
+
+Cuando cada repetición tiene exactamente dos resultados posibles (\textbf{éxito} o \textbf{fracaso}), con la misma probabilidad $p$ de éxito y sin que un intento influya sobre los demás (independencia), el conteo total de éxitos sigue una \textbf{distribución binomial}.
+
+¿Por qué aparece el número combinatorio $\binom{n}{k}$ en la fórmula? Si lanzas $5$ tiros libres con probabilidad $p$ de encestar y logras $2$ aciertos, esos $2$ éxitos pueden ocurrir en cualquiera de los $5$ intentos (por ejemplo, en el 1° y 3°, o en el 4° y 5°). Cada secuencia específica con $2$ éxitos y $3$ fracasos tiene la misma probabilidad $p^2(1-p)^3$, y existen exactamente $\binom{5}{2} = \frac{5!}{2!\,3!} = 10$ maneras distintas de elegir en qué posiciones ocurren los éxitos. Por eso multiplicamos $\binom{n}{k}$ por la probabilidad de una secuencia individual.
+
+\begin{definicion}{Distribución Binomial $X \sim B(n, p)$}
+Sea $X$ la variable aleatoria que cuenta el número de éxitos en $n \in \N$ ensayos que cumplen cuatro condiciones: (i) número fijo $n$ de intentos, (ii) exactamente dos resultados excluyentes por ensayo, (iii) probabilidad de éxito $p \in [0, 1]$ constante y (iv) ensayos independientes entre sí. Entonces la función de probabilidad de $X$ es:
+\[
+P(X = k) = \binom{n}{k} \cdot p^k \cdot (1 - p)^{n - k}, \qquad k \in \{0, 1, 2, \dots, n\},
+\]
+con $\sum_{k=0}^{n} P(X = k) = 1$. Sus medidas resumen son:
+\begin{itemize}
+    \item \textbf{Valor esperado (esperanza):} $\mu = E(X) = n \cdot p$.
+    \item \textbf{Varianza:} $\sigma^2 = \operatorname{Var}(X) = n \cdot p \cdot (1 - p)$.
+    \item \textbf{Desviación estándar:} $\sigma = \sqrt{n \cdot p \cdot (1 - p)}$.
+\end{itemize}
+\end{definicion}
+
+Un atajo indispensable al calcular probabilidades acumuladas es el \textbf{evento complemento}: calcular «al menos un éxito» ($P(X \ge 1)$) sumando desde $k = 1$ hasta $n$ es extenso, mientras que su complemento es «ningún éxito» ($k = 0$), por lo que:
+\[
+P(X \ge 1) = 1 - P(X = 0) = 1 - (1 - p)^n.
+\]
+
+\begin{ojoerror}[Omitir el coeficiente combinatorio o ignorar la independencia]
+\begin{itemize}
+    \item \textbf{Olvidar $\binom{n}{k}$:} en $5$ intentos con $p = 0{,}4$, la probabilidad de lograr exactamente $2$ éxitos \textbf{no} es $(0{,}4)^2(0{,}6)^3 = 0{,}03456$ (eso mide solo una secuencia fija). Multiplicando por $\binom{5}{2} = 10$ se obtiene el valor real: $0{,}3456$.
+    \item \textbf{Muestreo sin reposición en poblaciones pequeñas:} si extraes $3$ cartas \emph{sin reposición} de una baraja para contar ases, la probabilidad cambia en cada extracción ($\frac{4}{52}, \frac{3}{51}, \dots$), por lo que el modelo binomial \textbf{no} aplica.
+\end{itemize}
+\end{ojoerror}
+
+\seccion{2. Histogramas de Probabilidad, Simetría y Dispersión}
+
+Una distribución binomial discreta se representa visualmente mediante un \textbf{histograma de probabilidad} (o gráfico de barras de probabilidad), donde cada barra centrada en $k \in \{0, 1, \dots, n\}$ tiene altura igual a $P(X = k)$. La suma de las alturas de todas las barras es siempre igual a $1$, y la probabilidad de un rango como $P(a \le X \le b)$ se obtiene sumando las barras comprendidas entre $a$ y $b$.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    width=8.6cm, height=4.4cm,
+    ymin=0, ymax=0.40,
+    xmin=-0.5, xmax=5.5,
+    xtick={0,1,2,3,4,5},
+    ytick={0,0.1,0.2,0.3,0.4},
+    grid=major,
+    xlabel={Número de éxitos (k)},
+    ylabel={Probabilidad P(X = k)},
+    title={Histograma de probabilidad de B(5; 0,4)}
+]
+    \addplot[draw=azulinst, fill=azulluz!45] coordinates {(0,0.0778) (1,0.2592) (2,0.3456) (3,0.2304) (4,0.0768) (5,0.0102)};
+    \node[font=\scriptsize, azulinst] at (axis cs:2,0.37) {Media = 2};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+La forma del histograma depende directamente del parámetro $p$:
+\begin{itemize}
+    \item Si $p = 0{,}5$, la distribución es \textbf{perfectamente simétrica} respecto de su valor esperado $\mu = \frac{n}{2}$, porque $P(X = k) = P(X = n - k)$.
+    \item Si $p < 0{,}5$, las barras se concentran en valores bajos y la cola se estira hacia la derecha (\textbf{asimetría positiva} o sesgo a la derecha), como en $B(5;\; 0{,}4)$.
+    \item Si $p > 0{,}5$, las barras se concentran en valores altos y la cola se extiende hacia la izquierda (\textbf{asimetría negativa} o sesgo a la izquierda).
+\end{itemize}
+
+Además, para un $n$ fijo, la varianza $\sigma^2 = n \cdot p(1 - p)$ es una parábola cuadrática en $p$ cuyo máximo ocurre en $p = 0{,}5$ (máxima incertidumbre) y toma el mismo valor para los parámetros $p$ y $1 - p$.
+
+\begin{ojoerror}[Confundir varianza con desviación estándar]
+Si $X \sim B(25,\; 0{,}2)$, su valor esperado es $\mu = 25 \cdot 0{,}2 = 5$ y su varianza es $\sigma^2 = 25 \cdot 0{,}2 \cdot 0{,}8 = 4$. Un error frecuente es reportar $\sigma = 4$, olvidando extraer la raíz cuadrada. La desviación estándar real es $\sigma = \sqrt{4} = 2$ éxitos.
+\end{ojoerror}
+
+\seccion{3. Ejemplos Resueltos Progresivos}
+
+\begin{ejemplo}{Probabilidad puntual y complemento en una prueba al azar}
+Una evaluación breve consta de $4$ preguntas de selección múltiple con $4$ alternativas cada una (solo una correcta). Si un estudiante responde todas al azar ($p = 0{,}25$), calcula la probabilidad de que acierte \textbf{exactamente $2$} y la probabilidad de que acierte \textbf{al menos $1$}.
+
+\textbf{Resolución:} Definimos $X \sim B(4,\; 0{,}25)$ con $p = \frac{1}{4}$ y $1 - p = \frac{3}{4}$.
+\begin{enumerate}
+    \item Para exactamente $2$ aciertos:
+    \[
+    P(X = 2) = \binom{4}{2}\left(\frac{1}{4}\right)^2\left(\frac{3}{4}\right)^2 = 6 \cdot \frac{1}{16} \cdot \frac{9}{16} = \frac{54}{256} = \frac{27}{128} \approx 0{,}2109.
+    \]
+    \item Para al menos $1$ acierto, usamos el complemento:
+    \[
+    P(X \ge 1) = 1 - P(X = 0) = 1 - \left(\frac{3}{4}\right)^4 = 1 - \frac{81}{256} = \frac{175}{256} \approx 0{,}6836.
+    \]
+\end{enumerate}
+\end{ejemplo}
+
+\begin{ejemplo}{Lectura de histograma y máxima variabilidad}
+Considera el histograma de $X \sim B(5;\; 0{,}4)$ mostrado en la sección anterior. Calcula $P(X \ge 3)$ y determina qué valor de $p \in [0, 1]$ haría que la desviación estándar de $B(5, p)$ fuese máxima.
+
+\textbf{Resolución:}
+\begin{enumerate}
+    \item Sumamos las alturas de las barras correspondientes a $k = 3, 4, 5$:
+    \[
+    P(X \ge 3) = P(X = 3) + P(X = 4) + P(X = 5) = 0{,}2304 + 0{,}0768 + 0{,}0102 = 0{,}3174.
+    \]
+    \item La varianza es $\sigma^2(p) = 5p(1 - p) = -5p^2 + 5p$, cuyo vértice está en $p = \frac{-5}{2(-5)} = 0{,}5$. En $p = 0{,}5$, la varianza alcanza su máximo $\sigma^2 = 5 \cdot 0{,}25 = 1{,}25$ (mayor que $5 \cdot 0{,}4 \cdot 0{,}6 = 1{,}20$).
+\end{enumerate}
+\end{ejemplo}
+
+\begin{ejemplo}{Recuperación algebraica de parámetros $n$ y $p$}
+Una variable aleatoria binomial $X \sim B(n, p)$ tiene valor esperado $\mu = 12$ y varianza $\sigma^2 = 9{,}6$. Determina los valores exactos de $p$ y $n$.
+
+\textbf{Resolución:} Sabemos que $\mu = np = 12$ y $\sigma^2 = np(1 - p) = 9{,}6$. Como $\mu > 0$, dividimos la segunda ecuación por la primera para cancelar $np$:
+\[
+\frac{\sigma^2}{\mu} = \frac{np(1 - p)}{np} = 1 - p \implies 1 - p = \frac{9{,}6}{12} = 0{,}8.
+\]
+De aquí despejamos $p = 1 - 0{,}8 = 0{,}2$. Finalmente, sustituimos en $np = 12$:
+\[
+n \cdot 0{,}2 = 12 \implies n = \frac{12}{0{,}2} = 60.
+\]
+Esta relación $\frac{\sigma^2}{\mu} = 1 - p$ también explica por qué en toda distribución binomial siempre se cumple $\sigma^2 \le \mu$ (ya que $0 \le 1 - p \le 1$).
+\end{ejemplo}
+
+\seccion{Síntesis}
+
+El modelo binomial $X \sim B(n, p)$ describe el conteo de éxitos en $n$ ensayos independientes con probabilidad constante $p$. Su histograma refleja la simetría o sesgo según si $p$ es igual, menor o mayor que $0{,}5$, y sus fórmulas $\mu = np$ y $\sigma^2 = np(1 - p)$ permiten no solo resumir el experimento, sino también recuperar los parámetros desconocidos mediante relaciones algebraicas directas.
+
+\end{document}

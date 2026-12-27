@@ -1,0 +1,114 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../estilo_4to_medio}
+
+\setencabezado{Matemática 4° Medio · Guía 4}{Distribución Normal e Incerteza}
+
+\begin{document}
+
+\portada{Matemática 4° Medio · Guía de Práctica}{Guía 4: Distribución Normal y Decisiones bajo Incerteza}{10 preguntas progresivas de selección múltiple (P1--P8) y Suficiencia de Datos (P9--P10)}
+
+Resuelve cada ejercicio sin calculadora. En las preguntas 1 a 8 selecciona la única alternativa correcta (A--D). En las preguntas 9 y 10 evalúa si la información de las afirmaciones (1) y/o (2) es suficiente para responder con certeza, eligiendo entre las cinco alternativas canónicas (A--E).
+
+\seccion{I. Fluidez y Conceptos (Preguntas 1 a 3)}
+
+\pregunta{1}{Fluidez} La estatura de un grupo de estudiantes se modela mediante una distribución normal $X \sim N(170,\; 6)$ centímetros. Aplicando la regla empírica $68\,\%$--$95\,\%$--$99{,}7\,\%$, ¿qué porcentaje aproximado de estudiantes mide entre $158\text{ cm}$ y $182\text{ cm}$?
+\begin{opciones}
+    \item $68\,\%$
+    \item $90\,\%$
+    \item $95\,\%$
+    \item $99{,}7\,\%$
+\end{opciones}
+
+\pregunta{2}{Fluidez} Si una variable aleatoria sigue una distribución normal $X \sim N(50,\; 4)$, ¿cuál es el puntaje estandarizado $Z$ correspondiente al valor $x = 44$?
+\begin{opciones}
+    \item $-6$
+    \item $-1{,}5$
+    \item $-0{,}75$
+    \item $1{,}5$
+\end{opciones}
+
+\pregunta{3}{Concepto} Si $X \sim N(\mu, \sigma)$ es una variable aleatoria con distribución normal y $k > 0$ es un número real positivo, ¿cuál de las siguientes igualdades es \textbf{siempre verdadera}?
+\begin{opciones}
+    \item $P(X = \mu) = 0{,}5$
+    \item $P(X \le \mu - k\sigma) = P(X \ge \mu + k\sigma)$
+    \item $P(X \le \mu + k\sigma) = P(X \ge \mu + k\sigma)$
+    \item $P(X < \mu) < P(X \le \mu)$
+\end{opciones}
+
+\seccion{II. Aplicación y Modelamiento (Preguntas 4 a 6)}
+
+\pregunta{4}{Modelar} Una planta envasadora produce paquetes de arroz cuya masa sigue una distribución $X \sim N(1000,\; 15)$ gramos. Aplicando la regla empírica $68\,\%$--$95\,\%$--$99{,}7\,\%$, ¿qué porcentaje aproximado de paquetes pesa entre $985\text{ g}$ y $1030\text{ g}$?
+\begin{opciones}
+    \item $47{,}5\,\%$
+    \item $68\,\%$
+    \item $81{,}5\,\%$
+    \item $95\,\%$
+\end{opciones}
+
+\pregunta{5}{Resolver problemas} El tiempo de espera en una sucursal bancaria se modela con $X \sim N(18,\; 4)$ minutos. Observa la región sombreada y utiliza los valores de referencia $P(Z \le 1{,}00) = 0{,}841$, $P(Z \le 1{,}50) = 0{,}933$ y $P(Z \le 2{,}00) = 0{,}977$. ¿Cuál es la probabilidad de que un cliente espere \textbf{más de $24$ minutos}?
+\begin{center}
+\begin{tikzpicture}[scale=0.86]
+    \draw[thick, ->, darkgray] (-3.5,0) -- (3.65,0) node[right, font=\footnotesize] {$X$ (min)};
+    \fill[alerta!35] (1.5,0) -- (1.5,0.88) -- (1.9,0.44) -- (2.4,0.15) -- (2.9,0.04) -- (3.4,0.01) -- (3.4,0) -- cycle;
+    \draw[very thick, azulinst] (-3.4,0.01) -- (-2.8,0.05) -- (-2.2,0.23) -- (-1.6,0.72) -- (-1.0,1.58) -- (-0.4,2.42) -- (0,2.62) -- (0.4,2.42) -- (1.0,1.58) -- (1.5,0.88) -- (1.9,0.44) -- (2.4,0.15) -- (2.9,0.04) -- (3.4,0.01);
+    \draw[dashed, darkgray] (0,0) -- (0,2.65);
+    \draw[dashed, alerta] (1.5,0) -- (1.5,0.88);
+    \node[below, font=\scriptsize] at (0,0) {$18$};
+    \node[below, font=\scriptsize, alerta] at (1.5,0) {$24$};
+    \node[above right, font=\scriptsize\bfseries, alerta] at (1.75,0.42) {?};
+\end{tikzpicture}
+\end{center}
+\begin{opciones}
+    \item $0{,}023$
+    \item $0{,}067$
+    \item $0{,}159$
+    \item $0{,}933$
+\end{opciones}
+
+\pregunta{6}{Resolver problemas} En un colegio se aplican dos ensayos cuyos puntajes siguen distribuciones normales. Valentina obtuvo $680$ puntos en el ensayo A ($\mu_A = 600$, $\sigma_A = 40$) y $720$ puntos en el ensayo B ($\mu_B = 640$, $\sigma_B = 50$). ¿Cuál afirmación describe correctamente su desempeño relativo dentro de cada grupo?
+\begin{opciones}
+    \item Tuvo mejor posición relativa en el ensayo B porque $720 > 680$.
+    \item Tuvo la misma posición relativa en ambos porque superó el promedio en $80$ puntos en los dos ensayos.
+    \item Tuvo mejor posición relativa en el ensayo A porque $Z_A = 2{,}0$ es mayor que $Z_B = 1{,}6$.
+    \item Tuvo mejor posición relativa en el ensayo B porque su desviación estándar es mayor.
+\end{opciones}
+
+\seccion{III. Razonamiento y Análisis de Errores (Preguntas 7 y 8)}
+
+\pregunta{7}{Argumentar} Dos proveedores entregan pedidos con tiempos modelados normalmente: el Proveedor 1 sigue $N(30,\; 2)$ horas y el Proveedor 2 sigue $N(28,\; 6)$ horas. Una empresa recibe una multa si el pedido demora \textbf{más de $34$ horas}. ¿Cuál proveedor presenta menor probabilidad de generar una multa y por qué?
+\begin{opciones}
+    \item El Proveedor 2, porque su tiempo promedio ($28$ horas) es menor que el del Proveedor 1 ($30$ horas).
+    \item El Proveedor 1, porque $34$ horas equivale a $Z_1 = 2{,}0$ desviaciones estándar sobre su media, mientras que en el Proveedor 2 equivale solo a $Z_2 = 1{,}0$.
+    \item Ambos presentan exactamente la misma probabilidad de multa, porque $34$ supera ambas medias.
+    \item El Proveedor 2, porque al tener mayor desviación estándar concentra más datos en el centro.
+\end{opciones}
+
+\pregunta{8}{Argumentar} Para una variable $X \sim N(100,\; 10)$, se sabe que $P(Z \le 1{,}2) = 0{,}885$. Un estudiante quiere calcular $P(X \le 88)$ y escribe:
+\[
+P(X \le 88) = P(Z \le -1{,}2) = -0{,}885.
+\]
+¿Cuál es el error cometido y cuál es el valor correcto de $P(X \le 88)$?
+\begin{opciones}
+    \item El signo del puntaje $Z$ debía ser positivo, por lo que el resultado correcto es $0{,}885$.
+    \item Una probabilidad no puede ser negativa; por simetría, $P(Z \le -1{,}2) = 1 - 0{,}885 = 0{,}115$.
+    \item Debió dividir $0{,}885$ por $2$, obteniendo $0{,}4425$.
+    \item El procedimiento es correcto, pues el signo negativo indica que el área está a la izquierda de la media.
+\end{opciones}
+
+\seccion{IV. Suficiencia de Datos (Preguntas 9 y 10)}
+
+\pregunta{9}{Suficiencia de datos} Sea $X \sim N(\mu, \sigma)$ con $\sigma > 0$. Se puede determinar el valor numérico de la desviación estándar $\sigma$, si se sabe que:
+\begin{enumerate}[label=(\arabic*)]
+    \item La media de la distribución es $\mu = 80$.
+    \item El intervalo $[70,\; 90]$ concentra aproximadamente el $68\,\%$ de la distribución según la regla empírica.
+\end{enumerate}
+\opcionesSuficiencia
+
+\pregunta{10}{Suficiencia de datos} Dos cursos A y B rindieron una prueba cuyos puntajes se modelan mediante distribuciones normales $X_A \sim N(\mu_A, \sigma_A)$ y $X_B \sim N(\mu_B, \sigma_B)$. Se puede determinar si el puntaje $70$ tiene una mejor posición relativa (mayor puntaje $Z$) en el curso A que en el curso B, si se sabe que:
+\begin{enumerate}[label=(\arabic*)]
+    \item $\mu_A = 60$ y $\mu_B = 65$.
+    \item $\sigma_A > \sigma_B > 0$.
+\end{enumerate}
+\opcionesSuficiencia
+
+\end{document}

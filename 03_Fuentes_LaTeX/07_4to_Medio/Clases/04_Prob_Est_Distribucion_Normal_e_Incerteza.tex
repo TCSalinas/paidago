@@ -1,0 +1,122 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../estilo_4to_medio}
+
+\setencabezado{Matemática 4° Medio · Probabilidad y Estadística}{Clase 4: Distribución Normal e Incerteza}
+
+\begin{document}
+
+\portada{Matemática 4° Medio · Probabilidad y Estadística}{Distribución Normal y Decisiones bajo Incerteza}{Campana de Gauss, regla empírica, estandarización al puntaje Z y comparación de riesgo}
+
+\seccion{1. Distribución Normal y Regla Empírica}
+
+Cuando medimos magnitudes continuas —como estaturas, masas de envases, tiempos de espera o puntajes en evaluaciones masivas—, los datos suelen concentrarse alrededor de un promedio $\mu$ y volverse cada vez menos frecuentes hacia los extremos, formando una curva simétrica con forma de campana: la \textbf{distribución normal}, denotada $X \sim N(\mu, \sigma)$.
+
+Aquí $\mu \in \R$ fija el centro de simetría de la campana y $\sigma > 0$ determina su dispersión: a menor $\sigma$, la campana es más angosta y alta (datos más concentrados); a mayor $\sigma$, la campana es más ancha y baja (datos más dispersos). Como $X$ es una variable continua, las probabilidades corresponden a \textbf{áreas bajo la curva} sobre un intervalo, y el área de un punto aislado es cero ($P(X = c) = 0$).
+
+\begin{definicion}{Propiedades de la Distribución Normal $X \sim N(\mu, \sigma)$}
+Sea $X \sim N(\mu, \sigma)$ con $\mu \in \R$ y $\sigma > 0$. Entonces:
+\begin{itemize}
+    \item \textbf{Simetría y área total:} la curva es simétrica respecto de $x = \mu$ (coinciden media, mediana y moda), el área total bajo la curva es $1$, y $P(X \le \mu) = P(X \ge \mu) = 0{,}5$.
+    \item \textbf{Continuidad:} para todo $c \in \R$, $P(X = c) = 0$, por lo que $P(X < c) = P(X \le c)$.
+    \item \textbf{Regla empírica ($68\,\%$--$95\,\%$--$99{,}7\,\%$):}
+    \[
+    P(\mu - \sigma \le X \le \mu + \sigma) \approx 68\,\%, \quad
+    P(\mu - 2\sigma \le X \le \mu + 2\sigma) \approx 95\,\%, \quad
+    P(\mu - 3\sigma \le X \le \mu + 3\sigma) \approx 99{,}7\,\%.
+    \]
+\end{itemize}
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.92]
+    \draw[thick, ->, darkgray] (-3.7,0) -- (3.85,0) node[right, font=\footnotesize] {$X$};
+    \fill[azulinst!12] (-3,0) -- (-3,0.04) -- (-2.5,0.12) -- (-2,0.40) -- (-1.5,0.98) -- (-1,1.82) -- (-0.5,2.65) -- (0,3.00) -- (0.5,2.65) -- (1,1.82) -- (1.5,0.98) -- (2,0.40) -- (2.5,0.12) -- (3,0.04) -- (3,0) -- cycle;
+    \fill[azulluz!22] (-2,0) -- (-2,0.40) -- (-1.5,0.98) -- (-1,1.82) -- (-0.5,2.65) -- (0,3.00) -- (0.5,2.65) -- (1,1.82) -- (1.5,0.98) -- (2,0.40) -- (2,0) -- cycle;
+    \fill[azulinst!34] (-1,0) -- (-1,1.82) -- (-0.5,2.65) -- (0,3.00) -- (0.5,2.65) -- (1,1.82) -- (1,0) -- cycle;
+    \draw[very thick, azulinst] (-3.5,0.01) -- (-3,0.04) -- (-2.5,0.12) -- (-2,0.40) -- (-1.5,0.98) -- (-1,1.82) -- (-0.5,2.65) -- (0,3.00) -- (0.5,2.65) -- (1,1.82) -- (1.5,0.98) -- (2,0.40) -- (2.5,0.12) -- (3,0.04) -- (3.5,0.01);
+    \draw[dashed, darkgray] (0,0) -- (0,3.05);
+    \draw[dashed, darkgray!70] (-1,0) -- (-1,1.82);
+    \draw[dashed, darkgray!70] (1,0) -- (1,1.82);
+    \draw[dashed, darkgray!60] (-2,0) -- (-2,0.40);
+    \draw[dashed, darkgray!60] (2,0) -- (2,0.40);
+    \node[below, font=\scriptsize] at (-2,0) {$\mu-2\sigma$};
+    \node[below, font=\scriptsize] at (-1,0) {$\mu-\sigma$};
+    \node[below, font=\scriptsize\bfseries] at (0,0) {$\mu$};
+    \node[below, font=\scriptsize] at (1,0) {$\mu+\sigma$};
+    \node[below, font=\scriptsize] at (2,0) {$\mu+2\sigma$};
+    \node[font=\scriptsize\bfseries, azulinst] at (0,1.25) {$68\,\%$};
+    \node[font=\scriptsize, azulluz!90!black] at (-1.48,0.45) {$13{,}5\,\%$};
+    \node[font=\scriptsize, azulluz!90!black] at (1.48,0.45) {$13{,}5\,\%$};
+\end{tikzpicture}
+\end{center}
+
+Gracias a la simetría respecto de $\mu$, cada intervalo simétrico se divide en dos mitades iguales: entre $\mu$ y $\mu + \sigma$ hay $34\,\%$ (y lo mismo entre $\mu - \sigma$ y $\mu$), mientras que entre $\mu$ y $\mu + 2\sigma$ hay $47{,}5\,\%$. Esto permite calcular áreas en intervalos asimétricos sumando o restando mitades.
+
+\seccion{2. Estandarización al Puntaje $Z$ y Uso de Tabla}
+
+Cada variable normal tiene su propia media $\mu$ y desviación estándar $\sigma$, por lo que sería inviable construir una tabla para cada par $(\mu, \sigma)$. La solución es \textbf{estandarizar}: transformar cualquier observación $X$ en el número de desviaciones estándar que se encuentra sobre o bajo su media.
+
+\begin{definicion}{Estandarización y Distribución Normal Estándar $Z \sim N(0, 1)$}
+Si $X \sim N(\mu, \sigma)$ con $\sigma > 0$, la variable transformada
+\[
+Z = \frac{X - \mu}{\sigma}
+\]
+sigue la \textbf{distribución normal estándar} $Z \sim N(0, 1)$ (media $0$ y desviación estándar $1$). Para cualquier $z \ge 0$, las tablas entregan el área acumulada a la izquierda $P(Z \le z)$, y por simetría y complemento se cumple:
+\[
+P(Z \ge z) = 1 - P(Z \le z), \qquad P(Z \le -z) = P(Z \ge z) = 1 - P(Z \le z).
+\]
+\end{definicion}
+
+El puntaje $Z$ también sirve para comparar resultados provenientes de distribuciones distintas: un puntaje con mayor $Z$ ocupa una posición relativa más alta dentro de su propio grupo, aunque su valor bruto sea menor.
+
+\begin{ojoerror}[Dos errores críticos con la normal estándar]
+\begin{itemize}
+    \item \textbf{Olvidar el complemento en colas derechas:} si una tabla indica $P(Z \le 1{,}28) = 0{,}900$ y te piden $P(Z > 1{,}28)$, la respuesta \textbf{no} es $0{,}900$, sino $1 - 0{,}900 = 0{,}100$.
+    \item \textbf{Comparar puntajes brutos sin estandarizar:} obtener $74$ puntos en una prueba con $\mu = 62, \sigma = 6$ da $Z = \frac{74-62}{6} = 2{,}0$, lo que representa una posición relativa superior a obtener $82$ puntos en otra prueba con $\mu = 70, \sigma = 8$ ($Z = \frac{82-70}{8} = 1{,}5$).
+\end{itemize}
+\end{ojoerror}
+
+\seccion{3. Toma de Decisiones bajo Incerteza}
+
+Al elegir entre dos proveedores, rutas de transporte o máquinas, mirar solo el promedio $\mu$ puede llevar a malas decisiones si la variabilidad $\sigma$ es alta. Una alternativa con promedio levemente menos favorable, pero con una desviación estándar mucho más pequeña, suele ofrecer un riesgo drásticamente menor de superar un umbral crítico (como llegar tarde o fallar una tolerancia de calidad). Evaluar la probabilidad de la cola de riesgo mediante $Z$ permite decidir con respaldo cuantitativo.
+
+\seccion{4. Ejemplos Resueltos Progresivos}
+
+\begin{ejemplo}{Intervalo asimétrico con la regla empírica}
+La duración de las baterías de un teléfono sigue una distribución $X \sim N(300,\; 20)$ minutos. Usando la regla empírica $68\,\%$--$95\,\%$--$99{,}7\,\%$, ¿qué porcentaje aproximado de baterías dura entre $280$ y $340$ minutos?
+
+\textbf{Resolución:} Expresamos los extremos en función de $\mu = 300$ y $\sigma = 20$:
+\[
+280 = 300 - 20 = \mu - \sigma, \qquad 340 = 300 + 2(20) = \mu + 2\sigma.
+\]
+Por simetría de la curva normal: entre $\mu - \sigma$ y $\mu$ hay $\frac{68\,\%}{2} = 34\,\%$, y entre $\mu$ y $\mu + 2\sigma$ hay $\frac{95\,\%}{2} = 47{,}5\,\%$. Sumando ambos tramos obtenemos $34\,\% + 47{,}5\,\% = 81{,}5\,\%$.
+\end{ejemplo}
+
+\begin{ejemplo}{Estandarización con $Z$ negativo y lectura de tabla}
+El peso neto de los envases de yogur de una planta sigue $X \sim N(125,\; 5)$ gramos. Si se sabe que $P(Z \le 1{,}40) = 0{,}919$, ¿cuál es la probabilidad de elegir al azar un envase que pese \textbf{menos de $118$ gramos}?
+
+\textbf{Resolución:} Estandarizamos $x = 118$:
+\[
+Z = \frac{118 - 125}{5} = \frac{-7}{5} = -1{,}40.
+\]
+Por simetría de la normal estándar respecto de $0$:
+\[
+P(X < 118) = P(Z < -1{,}40) = 1 - P(Z \le 1{,}40) = 1 - 0{,}919 = 0{,}081 \quad (8{,}1\,\%).
+\]
+\end{ejemplo}
+
+\begin{ejemplo}{Decisión bajo incerteza comparando colas de riesgo}
+Dos líneas de buses realizan el mismo trayecto al aeropuerto con tiempos modelados normalmente: la Línea A sigue $N(45,\; 3)$ minutos y la Línea B sigue $N(42,\; 6)$ minutos. Si un pasajero pierde su vuelo cuando el viaje tarda \textbf{más de $51$ minutos}, ¿qué línea conviene tomar para minimizar el riesgo?
+
+\textbf{Resolución:} Calculamos el puntaje $Z$ del umbral crítico $x = 51$ en cada línea:
+\[
+Z_A = \frac{51 - 45}{3} = 2{,}0, \qquad Z_B = \frac{51 - 42}{6} = 1{,}5.
+\]
+El riesgo de perder el vuelo es la probabilidad de la cola derecha $P(Z > Z_{\text{umbral}})$. Como $Z_A = 2{,}0 > Z_B = 1{,}5$, el área a la derecha de $2{,}0$ ($\approx 2{,}3\,\%$) es significativamente menor que el área a la derecha de $1{,}5$ ($\approx 6{,}7\,\%$). Aunque la Línea B es $3$ minutos más rápida en promedio, su mayor variabilidad casi triplica la probabilidad de perder el vuelo; por lo tanto, conviene elegir la \textbf{Línea A}.
+\end{ejemplo}
+
+\seccion{Síntesis}
+
+La distribución normal $N(\mu, \sigma)$ organiza los datos continuos simétricamente en torno a $\mu$ con la escala dada por $\sigma$. La regla empírica permite estimar áreas rápidas en múltiplos de $\sigma$, mientras que la estandarización $Z = \frac{X - \mu}{\sigma}$ unifica cualquier distribución normal en $N(0, 1)$, haciendo posible comparar posiciones relativas y tomar decisiones fundamentadas bajo incerteza.
+
+\end{document}

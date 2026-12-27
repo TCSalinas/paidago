@@ -1,0 +1,145 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../estilo_4to_medio}
+
+\setencabezado{Matemática 4° Medio · Números}{Clase 1: Variación Porcentual e Interés Compuesto}
+
+\begin{document}
+
+\portada{Matemática 4° Medio · Números}{Variación Porcentual e Interés Compuesto}{Factores multiplicativos, capitalización compuesta y razonamiento algebraico en finanzas}
+
+\seccion{1. Variación Porcentual y Factores Multiplicativos}
+
+En la vida cotidiana los precios, tarifas e inversiones cambian en porcentaje más de una vez: un producto sube por inflación y luego entra en liquidación, o una cuenta acumula intereses cada mes. Pensar cada cambio como una suma o resta separada vuelve los cálculos lentos y propensos a errores. La clave está en expresar toda variación porcentual como una \textbf{multiplicación por un factor}.
+
+Si una cantidad positiva $C_0$ aumenta en un $p\,\%$, le sumamos $\frac{p}{100}C_0$, por lo que el nuevo valor es:
+\[
+C_1 = C_0 + \frac{p}{100}C_0 = C_0\left(1 + \frac{p}{100}\right).
+\]
+De igual modo, si disminuye en un $p\,\%$ (con $0 \le p < 100$), restamos $\frac{p}{100}C_0$ y obtenemos $C_1 = C_0\left(1 - \frac{p}{100}\right)$. Al aplicar varias variaciones sucesivas, cada nuevo factor multiplica al resultado anterior, porque cada porcentaje se calcula sobre la \textbf{base vigente} en ese momento y no sobre el monto original.
+
+\begin{definicion}{Factor de Variación y Variaciones Sucesivas}
+Sea $C_0 > 0$ una cantidad inicial y sea $r = \frac{p}{100}$ la tasa porcentual expresada como número decimal.
+\begin{itemize}
+    \item Un \textbf{aumento} del $p\,\%$ (con $r \ge 0$) transforma $C_0$ en $C_1 = C_0(1 + r)$.
+    \item Un \textbf{descuento} del $p\,\%$ (con $0 \le r < 1$) transforma $C_0$ en $C_1 = C_0(1 - r)$.
+    \item Si se aplican $k$ variaciones sucesivas con factores $f_1, f_2, \dots, f_k > 0$, el valor final es
+    \[
+    C_k = C_0 \cdot f_1 \cdot f_2 \cdots f_k,
+    \]
+    y la variación porcentual total acumulada respecto de $C_0$ es $(f_1 \cdot f_2 \cdots f_k - 1) \cdot 100\,\%$.
+\end{itemize}
+\end{definicion}
+
+Esta estructura explica por qué subir un $p\,\%$ y luego bajar el mismo $p\,\%$ \textbf{no} devuelve al valor inicial cuando $p > 0$. Al multiplicar ambos factores obtenemos una suma por su diferencia:
+\[
+(1 + r)(1 - r) = 1 - r^2 < 1 \qquad \text{para todo } r \in (0, 1).
+\]
+Como el segundo porcentaje se aplica sobre una base más grande, el descuento en pesos es mayor que el aumento previo, provocando una pérdida neta igual a $r^2 \cdot 100\,\%$. Además, gracias a la propiedad conmutativa de la multiplicación, el orden en que se aplican dos variaciones porcentuales sucesivas no altera el resultado final.
+
+\begin{ojoerror}[Sumar o restar porcentajes sucesivos]
+Un error muy común es suponer que un aumento del $20\,\%$ seguido de un descuento del $20\,\%$ deja el precio intacto ($+20\,\% - 20\,\% = 0\,\%$). \textbf{Contraejemplo:} si un artículo cuesta \$10\,000, al subir un $20\,\%$ pasa a $\$10\,000 \cdot 1{,}2 = \$12\,000$. Luego, al descontar un $20\,\%$ sobre $\$12\,000$, se rebajan $\$2\,400$ y el precio final es $\$9\,600$, equivalente a una baja neta del $4\,\%$ ($1 - 0{,}2^2 = 0{,}96$).
+\end{ojoerror}
+
+\seccion{2. Interés Simple versus Interés Compuesto}
+
+Cuando depositas dinero en un banco o pides un préstamo, el interés es el porcentaje que se paga por usar ese capital durante un tiempo determinado. Existen dos regímenes fundamentales:
+
+\begin{itemize}
+    \item En el \textbf{interés simple}, los intereses de cada período se calculan siempre sobre el capital inicial $C_0$. El crecimiento es lineal: cada período se suma la misma cantidad $C_0 \cdot i$, obteniendo $C_n = C_0(1 + n \cdot i)$.
+    \item En el \textbf{interés compuesto}, los intereses generados al final de cada período se incorporan al capital (\emph{se capitalizan}), de modo que en el período siguiente también producen intereses. El crecimiento es exponencial.
+\end{itemize}
+
+\begin{definicion}{Modelo de Interés Compuesto}
+Sea $C_0 > 0$ el capital inicial, $i > 0$ la tasa de interés efectiva por período de capitalización (en forma decimal) y $n \in \N_0$ el número total de períodos capitalizados. El capital final $C_n$ está dado por:
+\[
+C_n = C_0(1 + i)^n.
+\]
+Si se entrega una \textbf{tasa nominal anual} $j > 0$ con $m \in \N$ capitalizaciones por año durante $t$ años (con $m \cdot t \in \N_0$), la tasa efectiva periódica es $i = \frac{j}{m}$ y el total de períodos es $n = m \cdot t$, resultando:
+\[
+C_n = C_0\left(1 + \frac{j}{m}\right)^{m \cdot t}.
+\]
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=8.8cm, height=4.5cm,
+    xmin=0, xmax=5.2,
+    ymin=90, ymax=265,
+    xtick={0,1,2,3,4,5},
+    ytick={100,150,200,250},
+    grid=major,
+    xlabel={Períodos (n)},
+    ylabel={Capital (miles de pesos)},
+    title={Crecimiento de \$100 mil al 20\% por período}
+]
+    \addplot[thick, azulinst, mark=*] coordinates {(0,100) (1,120) (2,144) (3,172.8) (4,207.4) (5,248.8)};
+    \addplot[thick, dashed, naranjainst, mark=square*] coordinates {(0,100) (1,120) (2,140) (3,160) (4,180) (5,200)};
+    \node[font=\scriptsize, azulinst] at (axis cs:3.6,232) {Compuesto};
+    \node[font=\scriptsize, naranjainst] at (axis cs:4.1,168) {Simple};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+En el gráfico se aprecia que en $n = 0$ y $n = 1$ ambos modelos coinciden exactamente ($C_1 = C_0(1 + i)$). A partir del segundo período, la curva compuesta se despega por encima de la recta del interés simple porque comienza a generar «interés sobre el interés».
+
+\begin{ojoerror}[Usar la tasa anual sin ajustarla al período de capitalización]
+Si un depósito ofrece una tasa nominal anual del $12\,\%$ con capitalización semestral durante $1$ año, es incorrecto calcular $C = C_0(1{,}12)^2 = 1{,}2544\,C_0$, ya que eso equivale a cobrar un $12\,\%$ en cada semestre ($24\,\%$ nominal anual). \textbf{Contraejemplo correcto:} como hay $m = 2$ semestres en el año, la tasa efectiva semestral es $i = \frac{12\,\%}{2} = 6\,\% = 0{,}06$, y en $n = 2$ semestres se obtiene $C_2 = C_0(1{,}06)^2 = 1{,}1236\,C_0$.
+\end{ojoerror}
+
+\seccion{3. Ejemplos Resueltos Progresivos}
+
+\begin{ejemplo}{Variaciones sucesivas y capitalización directa}
+Una tienda vende una chaqueta en \$40\,000. Al inicio de la temporada sube su precio en un $15\,\%$ y, un mes después, aplica un descuento del $20\,\%$ sobre el precio vigente. ¿Cuál es el precio final y qué variación porcentual neta experimentó?
+
+\textbf{Resolución:} Expresamos cada cambio mediante su factor multiplicativo: subir $15\,\%$ multiplica por $1{,}15$ y bajar $20\,\%$ multiplica por $0{,}80$.
+\[
+P_{\text{final}} = 40\,000 \cdot 1{,}15 \cdot 0{,}80 = 40\,000 \cdot 0{,}92 = 36\,800.
+\]
+Como el factor acumulado es $0{,}92 = 1 - 0{,}08$, el precio final es \$36\,800, lo que representa una disminución neta del $8\,\%$ respecto del valor original.
+\end{ejemplo}
+
+\begin{ejemplo}{Capitalización subanual y comparación con interés simple}
+Matías invierte \$500\,000 durante $1$ año en un instrumento que paga una tasa nominal anual del $12\,\%$ capitalizable trimestralmente. ¿Cuánto dinero adicional gana respecto de haber invertido el mismo capital al $12\,\%$ de interés simple anual?
+
+\textbf{Resolución:} En $1$ año hay $m = 4$ trimestres, por lo que la tasa efectiva trimestral es $i = \frac{0{,}12}{4} = 0{,}03$ y el número de períodos es $n = 4$.
+\begin{enumerate}
+    \item En interés compuesto:
+    \[
+    C_{\text{comp}} = 500\,000 \cdot (1{,}03)^4.
+    \]
+    Calculamos paso a paso: $(1{,}03)^2 = 1{,}0609$ y $(1{,}0609)^2 \approx 1{,}125509$. Luego:
+    \[
+    C_{\text{comp}} \approx 500\,000 \cdot 1{,}125509 = \$562\,754{,}4.
+    \]
+    \item En interés simple al $12\,\%$ anual durante $1$ año:
+    \[
+    C_{\text{simp}} = 500\,000 \cdot (1 + 0{,}12) = \$560\,000.
+    \]
+    \item La diferencia a favor de la capitalización trimestral es aproximadamente \$2\,754 (una tasa efectiva anual de $12{,}55\,\%$ frente al $12\,\%$ nominal).
+\end{enumerate}
+\end{ejemplo}
+
+\begin{ejemplo}{Cancelación algebraica y suficiencia de información}
+Un fondo de inversión capitaliza a una tasa anual compuesta constante $i > 0$. Al cabo de $2$ años, el saldo acumulado supera en un $69\,\%$ al capital inicial $C_0 > 0$. ¿Es necesario conocer el valor de $C_0$ para determinar exactamente la tasa anual $i$?
+
+\textbf{Resolución:} Escribimos la relación entre el saldo a los $2$ años y el capital inicial:
+\[
+C_2 = C_0(1 + i)^2 = 1{,}69\,C_0.
+\]
+Como $C_0 > 0$, podemos dividir ambos lados de la ecuación por $C_0$, cancelándolo por completo:
+\[
+(1 + i)^2 = 1{,}69.
+\]
+Dado que $i > 0$, se cumple $1 + i > 1$, por lo que tomamos la raíz cuadrada positiva:
+\[
+1 + i = \sqrt{1{,}69} = 1{,}3 \implies i = 0{,}3 = 30\,\%.
+\]
+Concluimos que \textbf{no} es necesario conocer $C_0$: la razón $\frac{C_n}{C_0} = (1 + i)^n$ depende únicamente de la tasa $i$ y del plazo $n$. Este tipo de cancelación es fundamental para analizar problemas de suficiencia de datos y despejar parámetros sin datos superfluos.
+\end{ejemplo}
+
+\seccion{Síntesis}
+
+Modelar porcentajes mediante factores multiplicativos permite encadenar aumentos y descuentos con exactitud y comprender el interés compuesto como una potencia $C_n = C_0(1 + i)^n$. Al resolver problemas financieros, verifica siempre que la tasa $i$ y el número de períodos $n$ estén expresados en la misma unidad de tiempo, y recuerda que las razones de crecimiento $\frac{C_n}{C_0}$ son independientes del capital inicial $C_0$.
+
+\end{document}

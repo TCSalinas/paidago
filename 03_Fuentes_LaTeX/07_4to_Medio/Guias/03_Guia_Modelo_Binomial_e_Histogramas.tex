@@ -1,0 +1,119 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../estilo_4to_medio}
+
+\setencabezado{Matemática 4° Medio · Guía 3}{Modelo Binomial e Histogramas}
+
+\begin{document}
+
+\portada{Matemática 4° Medio · Guía de Práctica}{Guía 3: Modelo Binomial e Histogramas de Probabilidad}{10 preguntas progresivas de selección múltiple (P1--P8) y Suficiencia de Datos (P9--P10)}
+
+Resuelve cada ejercicio sin calculadora. En las preguntas 1 a 8 selecciona la única alternativa correcta (A--D). En las preguntas 9 y 10 evalúa si la información de las afirmaciones (1) y/o (2) es suficiente para responder con certeza, eligiendo entre las cinco alternativas canónicas (A--E).
+
+\seccion{I. Fluidez y Conceptos (Preguntas 1 a 3)}
+
+\pregunta{1}{Fluidez} En un ensayo de control de calidad se revisan $5$ chips independientes, cada uno con probabilidad $0{,}8$ de aprobar la prueba. ¿Qué expresión representa la probabilidad de que aprueben \textbf{exactamente $3$} chips?
+\begin{opciones}
+    \item $(0{,}8)^3 \cdot (0{,}2)^2$
+    \item $\binom{5}{3} \cdot (0{,}8)^3 \cdot (0{,}2)^2$
+    \item $\binom{5}{3} \cdot (0{,}2)^3 \cdot (0{,}8)^2$
+    \item $3 \cdot (0{,}8)^3 \cdot (0{,}2)^2$
+\end{opciones}
+
+\pregunta{2}{Fluidez} Sea $X \sim B(25,\; 0{,}2)$ una variable aleatoria binomial. ¿Cuáles son su valor esperado $\mu$ y su desviación estándar $\sigma$, respectivamente?
+\begin{opciones}
+    \item $5$ y $4$
+    \item $5$ y $2$
+    \item $20$ y $2$
+    \item $5$ y $2{,}5$
+\end{opciones}
+
+\pregunta{3}{Concepto} ¿En cuál de las siguientes situaciones \textbf{NO} es válido modelar la variable aleatoria mediante una distribución binomial?
+\begin{opciones}
+    \item Lanzar una moneda equilibrada $10$ veces y contar la cantidad de caras obtenidas.
+    \item Responder al azar $8$ preguntas de verdadero o falso y contar las respuestas correctas.
+    \item Extraer $4$ bolitas \textbf{sin reposición} de una urna con $6$ bolitas rojas y $4$ azules, y contar cuántas resultan rojas.
+    \item Inspeccionar $5$ envases independientes de una línea de producción donde el $3\,\%$ presenta fallas, y contar los envases defectuosos.
+\end{opciones}
+
+\seccion{II. Aplicación y Modelamiento (Preguntas 4 a 6)}
+
+\pregunta{4}{Modelar} En una planta embotelladora, el $10\,\%$ de las tapas presenta una falla de sellado, de manera independiente entre botellas. Si se selecciona un paquete de $3$ botellas al azar, ¿cuál es la probabilidad de que \textbf{al menos una} botella tenga falla de sellado?
+\begin{opciones}
+    \item $0{,}271$
+    \item $0{,}300$
+    \item $0{,}729$
+    \item $0{,}999$
+\end{opciones}
+
+\pregunta{5}{Representar} El histograma muestra la distribución de probabilidad de una variable aleatoria $X \sim B(3;\; 0{,}4)$. A partir del gráfico, ¿cuál es la probabilidad de obtener \textbf{a lo sumo $1$ éxito}, es decir, $P(X \le 1)$?
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    width=7.8cm, height=3.9cm,
+    ymin=0, ymax=0.52,
+    xmin=-0.5, xmax=3.5,
+    xtick={0,1,2,3},
+    ytick={0,0.1,0.2,0.3,0.4,0.5},
+    grid=major,
+    xlabel={Número de éxitos (k)},
+    ylabel={P(X = k)}
+]
+    \addplot[draw=azulinst, fill=azulluz!45] coordinates {(0,0.216) (1,0.432) (2,0.288) (3,0.064)};
+    \node[font=\tiny, azulinst] at (axis cs:0,0.245) {0,216};
+    \node[font=\tiny, azulinst] at (axis cs:1,0.462) {0,432};
+    \node[font=\tiny, azulinst] at (axis cs:2,0.318) {0,288};
+    \node[font=\tiny, azulinst] at (axis cs:3,0.094) {0,064};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{opciones}
+    \item $0{,}352$
+    \item $0{,}432$
+    \item $0{,}648$
+    \item $0{,}784$
+\end{opciones}
+
+\pregunta{6}{Resolver problemas} Un test rápido detecta correctamente una condición médica en el $80\,\%$ de los casos, de forma independiente en cada aplicación. Si se aplica a $3$ pacientes independientes que tienen la condición, ¿cuál es la probabilidad de que el test acierte en \textbf{exactamente $2$} de ellos?
+\begin{opciones}
+    \item $0{,}096$
+    \item $0{,}128$
+    \item $0{,}384$
+    \item $0{,}512$
+\end{opciones}
+
+\seccion{III. Razonamiento y Análisis de Errores (Preguntas 7 y 8)}
+
+\pregunta{7}{Resolver problemas} Una variable aleatoria binomial $X \sim B(n, p)$ tiene valor esperado $\mu = 12$ y varianza $\sigma^2 = 9$. ¿Cuál es el valor de $n$?
+\begin{opciones}
+    \item $16$
+    \item $36$
+    \item $48$
+    \item $108$
+\end{opciones}
+
+\pregunta{8}{Argumentar} Se comparan dos distribuciones binomiales con el mismo número de ensayos $n = 20$: $X \sim B(20;\; 0{,}2)$ e $Y \sim B(20;\; 0{,}8)$. ¿Cuál afirmación sobre sus histogramas y medidas es verdadera?
+\begin{opciones}
+    \item $Y$ tiene mayor varianza que $X$, porque su valor esperado es mayor.
+    \item Ambos histogramas son perfectamente simétricos respecto de $k = 10$.
+    \item Ambas distribuciones tienen la misma varianza ($\sigma^2 = 3{,}2$), pero el histograma de $X$ está sesgado a la derecha y el de $Y$ está sesgado a la izquierda.
+    \item Ambas distribuciones tienen el mismo valor esperado, pero distinta desviación estándar.
+\end{opciones}
+
+\seccion{IV. Suficiencia de Datos (Preguntas 9 y 10)}
+
+\pregunta{9}{Suficiencia de datos} Sea $X \sim B(n, p)$ con $n \in \N$ y $0 < p < 1$. Se puede determinar el valor exacto de $p$, si se sabe que:
+\begin{enumerate}[label=(\arabic*)]
+    \item La distribución de $X$ es perfectamente simétrica respecto de su valor esperado.
+    \item $P(X = 0) = \dfrac{1}{16}$ y $n = 4$.
+\end{enumerate}
+\opcionesSuficiencia
+
+\pregunta{10}{Suficiencia de datos} Sea $X \sim B(n, p)$ con $n \in \N$ y $0 < p < 1$. Se puede determinar el valor numérico de $P(X = 1)$, si se sabe que:
+\begin{enumerate}[label=(\arabic*)]
+    \item El valor esperado de $X$ es $\mu = 3$.
+    \item La probabilidad de éxito es $p = 0{,}5$.
+\end{enumerate}
+\opcionesSuficiencia
+
+\end{document}

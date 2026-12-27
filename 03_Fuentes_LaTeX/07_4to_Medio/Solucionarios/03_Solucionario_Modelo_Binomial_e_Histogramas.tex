@@ -1,0 +1,158 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../estilo_4to_medio}
+
+\setencabezado{Matemática 4° Medio · Solucionario 3}{Modelo Binomial e Histogramas}
+
+\begin{document}
+
+\portada{Matemática 4° Medio · Solucionario}{Solucionario Guía 3: Modelo Binomial e Histogramas de Probabilidad}{Claves rápidas y desarrollos paso a paso con análisis de distractores}
+
+\seccion{Claves Rápidas}
+
+\begin{center}
+\small
+\begin{tabular}{cccccccccc}
+\toprule
+\textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{10} \\
+\midrule
+\textbf{B} & \textbf{B} & \textbf{C} & \textbf{A} & \textbf{C} & \textbf{C} & \textbf{C} & \textbf{C} & \textbf{D} & \textbf{C} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\seccion{Resoluciones Paso a Paso}
+
+\begin{solucion}{1}{B}
+\metadatosol{Fluidez}{Original Paidago}
+Con $n = 5$ ensayos independientes, probabilidad de éxito $p = 0{,}8$ y fracaso $1 - p = 0{,}2$, la probabilidad de obtener $k = 3$ éxitos es:
+\[
+P(X = 3) = \binom{5}{3} \cdot (0{,}8)^3 \cdot (0{,}2)^2.
+\]
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A (incorrecta):} omite el coeficiente combinatorio $\binom{5}{3} = 10$.
+    \item \textbf{C (incorrecta):} intercambia las probabilidades de éxito y fracaso ($p$ con $1 - p$).
+    \item \textbf{D (incorrecta):} multiplica por $k = 3$ en lugar de $\binom{5}{3} = 10$.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{2}{B}
+\metadatosol{Fluidez}{Original Paidago}
+Para $X \sim B(25,\; 0{,}2)$ con $n = 25$, $p = 0{,}2$ y $1 - p = 0{,}8$:
+\[
+\mu = np = 25 \cdot 0{,}2 = 5, \qquad \sigma^2 = np(1 - p) = 5 \cdot 0{,}8 = 4, \qquad \sigma = \sqrt{4} = 2.
+\]
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A (incorrecta):} entrega la varianza ($\sigma^2 = 4$) sin extraer la raíz cuadrada.
+    \item \textbf{C (incorrecta):} calcula $\mu = 25 \cdot 0{,}8 = 20$ usando $1 - p$ en lugar de $p$.
+    \item \textbf{D (incorrecta):} divide $\mu$ por $2$ en vez de calcular $\sqrt{np(1-p)}$.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{3}{C}
+\metadatosol{Concepto}{Original Paidago}
+Al extraer $4$ bolitas \textbf{sin reposición} de una urna pequeña ($10$ bolitas), el resultado de cada extracción altera la composición de la urna y cambia la probabilidad de sacar roja en el intento siguiente. Como no hay independencia ni probabilidad constante $p$, no es un modelo binomial (sigue una distribución hipergeométrica).
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A, B y D (incorrectas):} en las tres situaciones hay un número fijo $n$ de ensayos independientes con dos resultados posibles y probabilidad constante $p$.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{4}{A}
+\metadatosol{Modelar}{Original Paidago}
+Sea $X \sim B(3;\; 0{,}1)$ la cantidad de botellas con falla. Usando el complemento de «ninguna falla»:
+\[
+P(X \ge 1) = 1 - P(X = 0) = 1 - (0{,}9)^3 = 1 - 0{,}729 = 0{,}271.
+\]
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{B (incorrecta):} calcula $3 \cdot 0{,}1 = 0{,}300$ (el valor esperado $\mu$, no la probabilidad $P(X \ge 1)$).
+    \item \textbf{C (incorrecta):} entrega $P(X = 0) = 0{,}729$ y olvida restar de $1$.
+    \item \textbf{D (incorrecta):} calcula $1 - (0{,}1)^3 = 0{,}999$, que corresponde a «no fallen las tres».
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{5}{C}
+\metadatosol{Representar}{Original Paidago}
+La expresión «a lo sumo $1$ éxito» significa $X \le 1$, lo que incluye los casos $k = 0$ y $k = 1$. Sumando las barras del histograma:
+\[
+P(X \le 1) = P(X = 0) + P(X = 1) = 0{,}216 + 0{,}432 = 0{,}648.
+\]
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A (incorrecta):} calcula el complemento $P(X \ge 2) = 0{,}288 + 0{,}064 = 0{,}352$.
+    \item \textbf{B (incorrecta):} considera solo $P(X = 1) = 0{,}432$, olvidando $k = 0$.
+    \item \textbf{D (incorrecta):} calcula $P(X \ge 1) = 1 - 0{,}216 = 0{,}784$.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{6}{C}
+\metadatosol{Resolver problemas}{Original Paidago}
+Modelamos el número de aciertos con $X \sim B(3;\; 0{,}8)$:
+\[
+P(X = 2) = \binom{3}{2} (0{,}8)^2 (0{,}2)^1 = 3 \cdot 0{,}64 \cdot 0{,}2 = 0{,}384.
+\]
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A (incorrecta):} intercambia éxito y fracaso: $3(0{,}2)^2(0{,}8) = 0{,}096$.
+    \item \textbf{B (incorrecta):} omite el factor $\binom{3}{2} = 3$ y calcula $(0{,}8)^2(0{,}2) = 0{,}128$.
+    \item \textbf{D (incorrecta):} corresponde a $P(X = 3) = (0{,}8)^3 = 0{,}512$.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{7}{C}
+\metadatosol{Resolver problemas}{Original Paidago}
+Dividimos la varianza por el valor esperado para despejar $1 - p$:
+\[
+\frac{\sigma^2}{\mu} = \frac{np(1 - p)}{np} = 1 - p \implies 1 - p = \frac{9}{12} = 0{,}75 \implies p = 0{,}25.
+\]
+Ahora reemplazamos $p = 0{,}25$ en $\mu = np = 12$:
+\[
+n = \frac{12}{0{,}25} = 48.
+\]
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A (incorrecta):} confunde $1 - p = 0{,}75$ con $p$ y calcula $\frac{12}{0{,}75} = 16$.
+    \item \textbf{B (incorrecta):} multiplica $12 \cdot \sqrt{9} = 36$.
+    \item \textbf{D (incorrecta):} multiplica $\mu \cdot \sigma^2 = 12 \cdot 9 = 108$.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{8}{C}
+\metadatosol{Argumentar}{Original Paidago}
+Calculamos esperanza y varianza de cada distribución:
+\[
+\mu_X = 20 \cdot 0{,}2 = 4, \quad \mu_Y = 20 \cdot 0{,}8 = 16, \qquad \sigma_X^2 = 20(0{,}2)(0{,}8) = 3{,}2 = \sigma_Y^2.
+\]
+Como $0{,}2 < 0{,}5$, $X$ tiene sesgo hacia la derecha; como $0{,}8 > 0{,}5$, $Y$ es la imagen especular de $X$ y tiene sesgo hacia la izquierda.
+\textbf{Análisis de distractores:}
+\begin{itemize}
+    \item \textbf{A (incorrecta):} la varianza depende del producto $p(1-p)$, que es igual para $0{,}2$ y $0{,}8$.
+    \item \textbf{B (incorrecta):} la simetría exacta solo ocurre cuando $p = 0{,}5$.
+    \item \textbf{D (incorrecta):} invierte lo que coincide (varianza) con lo que difiere (esperanza).
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{9}{D}
+\metadatosol{Suficiencia de datos}{Original Paidago}
+Evaluamos cada afirmación por separado:
+\begin{itemize}
+    \item \textbf{(1) por sí sola es suficiente:} una distribución binomial $B(n, p)$ con $n \in \N$ es perfectamente simétrica respecto de su valor esperado si y solo si $p = 1 - p$, es decir, $p = 0{,}5$.
+    \item \textbf{(2) por sí sola es suficiente:} con $n = 4$ y $P(X = 0) = (1 - p)^4 = \frac{1}{16}$, como $0 < p < 1$ tenemos $1 - p > 0$, por lo que $1 - p = \left(\frac{1}{16}\right)^{1/4} = \frac{1}{2}$, determinando de forma única $p = 0{,}5$.
+\end{itemize}
+Como cada afirmación determina $p$ de manera independiente, la respuesta correcta es \textbf{D) Cada una por sí sola, (1) ó (2)}.
+\end{solucion}
+
+\begin{solucion}{10}{C}
+\metadatosol{Suficiencia de datos}{Original Paidago}
+Evaluamos cada afirmación por separado:
+\begin{itemize}
+    \item \textbf{(1) por sí sola es insuficiente:} la ecuación $np = 3$ admite infinitos pares $(n, p)$ con distintos valores de $P(X = 1)$. \textbf{Contraejemplo:} si $n = 6$ y $p = 0{,}5$, entonces $P(X = 1) = 6(0{,}5)^6 = \frac{3}{32} = 0{,}09375$; si $n = 10$ y $p = 0{,}3$, entonces $P(X = 1) = 10(0{,}3)(0{,}7)^9 \approx 0{,}1211$.
+    \item \textbf{(2) por sí sola es insuficiente:} conocer $p = 0{,}5$ no fija el número de ensayos $n$. \textbf{Contraejemplo:} si $n = 2$, $P(X = 1) = 0{,}5$; si $n = 4$, $P(X = 1) = 0{,}25$.
+    \item \textbf{Ambas juntas, (1) y (2), son suficientes:} de $np = 3$ y $p = 0{,}5$ se despeja unívocamente $n = 6$, lo que permite calcular $P(X = 1) = \binom{6}{1}(0{,}5)^1(0{,}5)^5 = \frac{3}{32}$.
+\end{itemize}
+Por lo tanto, la respuesta correcta es \textbf{C) Ambas juntas, (1) y (2)}.
+\end{solucion}
+
+\end{document}
