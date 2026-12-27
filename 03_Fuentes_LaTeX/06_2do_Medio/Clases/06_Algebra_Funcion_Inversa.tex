@@ -1,0 +1,141 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../estilo_2do_medio}
+
+\setencabezado{Matemática 2° Medio \textbar\ Álgebra}{Clase 06: Función Inversa}
+
+\begin{document}
+
+\portada{CLASE 06 \textbar\ MATEMÁTICA 2° MEDIO}{Función Inversa}{Concepto de invertibilidad, determinación algebraica, simetría gráfica respecto de $y = x$ y restricción de dominio en funciones cuadráticas}
+
+\seccion{1. La idea de deshacer una función y condiciones de existencia}
+
+Cuando conviertes una temperatura de grados Celsius a grados Fahrenheit aplicas una regla precisa; si luego necesitas volver a grados Celsius, aplicas la regla contraria. En matemática, una \textbf{función inversa} cumple exactamente ese papel: toma el resultado que produjo una función original y recupera el valor de entrada del cual provino.
+
+Sin embargo, no toda función puede deshacerse sin ambigüedad. Si dos entradas distintas producen exactamente la misma salida —por ejemplo, en $f(x) = x^2$ ocurre que $f(-3) = 9$ y $f(3) = 9$—, al recibir el resultado $9$ resulta imposible saber con certeza si la entrada original fue $-3$ o $3$. Para que la vuelta atrás defina una función bien determinada, cada salida debe provenir de una \textbf{única} entrada.
+
+\begin{definicion}{Función inyectiva, biyectiva y función inversa}
+Sea $f: A \to B$ una función con dominio $A$ y codominio $B$.
+\begin{itemize}
+    \item $f$ es \textbf{inyectiva} (uno a uno) si a elementos distintos del dominio les corresponden imágenes distintas: para todo $x_1, x_2 \in A$, si $f(x_1) = f(x_2)$, entonces $x_1 = x_2$.
+    \item $f$ es \textbf{biyectiva} si es inyectiva y además su recorrido coincide con $B$ (todo elemento de $B$ es imagen de algún $x \in A$).
+    \item Si $f: A \to B$ es biyectiva, existe una única \textbf{función inversa} $f^{-1}: B \to A$ definida por
+    \[
+        f^{-1}(y) = x \iff f(x) = y \qquad (\forall\, x \in A,\; \forall\, y \in B).
+    \]
+\end{itemize}
+En consecuencia, se cumplen las identidades de cancelación $f^{-1}\bigl(f(x)\bigr) = x$ para todo $x \in A$ y $f\bigl(f^{-1}(y)\bigr) = y$ para todo $y \in B$, y se intercambian el dominio y el recorrido:
+\[
+    \operatorname{Dom}(f^{-1}) = \operatorname{Rec}(f) \qquad \text{y} \qquad \operatorname{Rec}(f^{-1}) = \operatorname{Dom}(f).
+\]
+\end{definicion}
+
+\begin{ojoerror}[Error frecuente: confundir $f^{-1}(x)$ con el recíproco $\dfrac{1}{f(x)}$]
+El superíndice $-1$ en $f^{-1}(x)$ \textbf{no} indica una potencia negativa ni un recíproco multiplicativo; es la notación estándar para la función inversa. Por ejemplo, si $f(x) = 2x + 1$, su inversa es $f^{-1}(x) = \dfrac{x - 1}{2}$, de modo que $f^{-1}(3) = 1$ (porque $f(1) = 3$). En cambio, el recíproco $\dfrac{1}{f(3)} = \dfrac{1}{7}$ entrega un valor completamente distinto.
+\end{ojoerror}
+
+\seccion{2. Determinación algebraica y simetría gráfica}
+
+Para obtener la expresión algebraica de $f^{-1}$ a partir de $f$ seguimos un procedimiento sistemático basado en la definición $y = f(x) \iff x = f^{-1}(y)$:
+\begin{enumerate}
+    \item Escribimos $y = f(x)$ y verificamos que $f$ sea inyectiva en su dominio.
+    \item Despejamos $x$ en términos de $y$.
+    \item Intercambiamos los nombres de las variables $x$ e $y$ para expresar $f^{-1}(x)$ con la variable independiente habitual, especificando explícitamente su dominio ($\operatorname{Rec}(f)$).
+    \item Comprobamos que $f\bigl(f^{-1}(x)\bigr) = x$.
+\end{enumerate}
+
+\begin{ejemplo}{Inversa de una función afín}
+Sea $f: \mathbb{R} \to \mathbb{R}$ definida por $f(x) = 3x - 4$. Determina $f^{-1}(x)$ y verifica el resultado.
+
+\textbf{Desarrollo:} Como $f$ es una función afín de pendiente $3 \neq 0$, es biyectiva de $\mathbb{R}$ en $\mathbb{R}$. Escribimos $y = 3x - 4$ y despejamos $x$:
+\[
+    y + 4 = 3x \implies x = \frac{y + 4}{3}.
+\]
+Intercambiando $x$ e $y$, resulta $f^{-1}(x) = \dfrac{x + 4}{3}$, con dominio y recorrido $\mathbb{R}$.
+
+\textbf{Verificación:} $f\bigl(f^{-1}(x)\bigr) = 3\left(\dfrac{x + 4}{3}\right) - 4 = (x + 4) - 4 = x$.
+\end{ejemplo}
+
+¿Cómo se relacionan las gráficas de $f$ y $f^{-1}$ en el plano cartesiano? Si un punto $(a, b)$ pertenece a la gráfica de $f$, significa que $f(a) = b$; por definición de inversa, $f^{-1}(b) = a$, lo que implica que el punto $(b, a)$ pertenece a la gráfica de $f^{-1}$. Geométricamente, intercambiar las coordenadas de un punto equivale a reflejarlo respecto de la recta identidad $y = x$. Por eso, \textbf{la gráfica de $f^{-1}$ es siempre la reflexión de la gráfica de $f$ respecto de la diagonal $y = x$}.
+
+\begin{center}
+\begin{tikzpicture}
+    \begin{axis}[
+        width=7.8cm, height=5.8cm,
+        axis lines=middle,
+        xmin=-0.5, xmax=5.5,
+        ymin=-0.5, ymax=5.5,
+        xtick={1,2,3,4,5},
+        ytick={1,2,3,4,5},
+        grid=both,
+        xlabel={$x$},
+        ylabel={$y$}
+    ]
+        \addplot[domain=0:2.3, very thick, azulinst] {x^2};
+        \addplot[domain=0:5.2, very thick, verdeinst] {sqrt(x)};
+        \addplot[domain=-0.4:5.2, dashed, gray] {x};
+        \fill[azulinst] (axis cs:2,4) circle (2.4pt);
+        \fill[verdeinst] (axis cs:4,2) circle (2.4pt);
+        \node[left=3pt, font=\scriptsize\bfseries, azulinst] at (axis cs:2,4) {$(2,4)$};
+        \node[below=3pt, font=\scriptsize\bfseries, verdeinst] at (axis cs:4,2) {$(4,2)$};
+        \node[above right, font=\scriptsize\bfseries, azulinst] at (axis cs:1.4,4.4) {$f(x)=x^2$};
+        \node[above, font=\scriptsize\bfseries, verdeinst] at (axis cs:4.1,2.2) {$f^{-1}(x)=\sqrt{x}$};
+        \node[above left, font=\scriptsize, gray] at (axis cs:4.9,4.9) {$y=x$};
+    \end{axis}
+\end{tikzpicture}
+\end{center}
+
+\seccion{3. Restricción de dominio en funciones cuadráticas y modelación}
+
+Una función cuadrática $f(x) = a(x - h)^2 + k$ (con $a \neq 0$) es simétrica respecto de la recta vertical $x = h$, por lo que cualquier recta horizontal que corte la parábola por encima (si $a > 0$) o por debajo (si $a < 0$) del vértice la intersecta en dos puntos. Esto muestra que \textbf{una función cuadrática nunca es inyectiva en todo $\mathbb{R}$}.
+
+Para que admita función inversa, debemos restringir su dominio a una sola de sus dos ramas a partir del vértice: $[h, +\infty)$ o $(-\infty, h]$.
+
+\begin{definicion}{Inversa de una función cuadrática con dominio restringido}
+Sea $f(x) = a(x - h)^2 + k$ con $a > 0$ (el caso $a < 0$ es análogo invirtiendo el sentido de las desigualdades). Su recorrido es $[k, +\infty)$ y al despejar $x$ desde $y = a(x - h)^2 + k$ resulta $x - h = \pm\sqrt{\dfrac{y - k}{a}}$:
+\begin{itemize}
+    \item Si el dominio se restringe a la \textbf{rama derecha} $[h, +\infty)$, entonces $x - h \ge 0$ y corresponde elegir el signo positivo:
+    \[
+        f^{-1}(x) = h + \sqrt{\frac{x - k}{a}}, \qquad \text{con } \operatorname{Dom}(f^{-1}) = [k, +\infty).
+    \]
+    \item Si el dominio se restringe a la \textbf{rama izquierda} $(-\infty, h]$, entonces $x - h \le 0$ y corresponde elegir el signo negativo:
+    \[
+        f^{-1}(x) = h - \sqrt{\frac{x - k}{a}}, \qquad \text{con } \operatorname{Dom}(f^{-1}) = [k, +\infty).
+    \]
+\end{itemize}
+\end{definicion}
+
+\begin{ejemplo}{Inversa de una función cuadrática en su rama izquierda}
+Considera la función $g: (-\infty, 2] \to [1, +\infty)$ definida por $g(x) = (x - 2)^2 + 1$. Encuentra $g^{-1}(x)$ e indica su dominio y recorrido.
+
+\textbf{Desarrollo:} El vértice de la parábola está en $(2, 1)$. Como el dominio es $(-\infty, 2]$, la función es estrictamente decreciente y, por tanto, inyectiva. Escribimos $y = (x - 2)^2 + 1$:
+\[
+    (x - 2)^2 = y - 1 \implies x - 2 = \pm\sqrt{y - 1}.
+\]
+Como $x \le 2$, se cumple que $x - 2 \le 0$. Por ello debemos elegir obligatoriamente el signo negativo:
+\[
+    x - 2 = -\sqrt{y - 1} \implies x = 2 - \sqrt{y - 1}.
+\]
+Al intercambiar variables obtenemos $g^{-1}(x) = 2 - \sqrt{x - 1}$, con $\operatorname{Dom}(g^{-1}) = [1, +\infty)$ y $\operatorname{Rec}(g^{-1}) = (-\infty, 2]$. Podemos verificar con un punto: $g(0) = (-2)^2 + 1 = 5$ y $g^{-1}(5) = 2 - \sqrt{4} = 0$.
+\end{ejemplo}
+
+\begin{ojoerror}[Error frecuente: elegir siempre la raíz positiva sin mirar el dominio]
+Si $g(x) = x^2$ está definida en $(-\infty, 0]$, escribir $g^{-1}(x) = \sqrt{x}$ es incorrecto porque el recorrido de $\sqrt{x}$ es $[0, +\infty)$ y no coincide con el dominio original $(-\infty, 0]$. Por ejemplo, $g(-4) = 16$, pero $\sqrt{16} = 4 \neq -4$. La inversa correcta en ese dominio es $g^{-1}(x) = -\sqrt{x}$, pues $-\sqrt{16} = -4$.
+\end{ojoerror}
+
+\begin{ejemplo}{Modelación e interpretación de una función inversa}
+La temperatura en grados Fahrenheit $F$ se obtiene a partir de grados Celsius $C$ mediante $F(C) = \dfrac{9}{5}C + 32$. Determina $F^{-1}(x)$ e interpreta el valor $F^{-1}(68)$.
+
+\textbf{Desarrollo:} Despejamos $C$ en $y = \dfrac{9}{5}C + 32$:
+\[
+    y - 32 = \frac{9}{5}C \implies C = \frac{5}{9}(y - 32).
+\]
+Por lo tanto, $F^{-1}(x) = \dfrac{5}{9}(x - 32)$, función que permite convertir grados Fahrenheit de vuelta a grados Celsius. Al evaluar en $x = 68$:
+\[
+    F^{-1}(68) = \frac{5}{9}(68 - 32) = \frac{5}{9}(36) = 20.
+\]
+Esto significa que una temperatura de $68\,^\circ\text{F}$ equivale exactamente a $20\,^\circ\text{C}$.
+\end{ejemplo}
+
+\textbf{Síntesis:} Una función admite inversa solo cuando es inyectiva en su dominio; en el caso de las cuadráticas, esto exige restringir el dominio a una de las dos ramas a partir del vértice y elegir el signo adecuado al extraer la raíz cuadrada. Algebraicamente, $f^{-1}$ se halla despejando $x$ e intercambiando variables; geométricamente, su gráfica refleja la de $f$ respecto de la recta $y = x$, intercambiando dominio y recorrido.
+
+\end{document}

@@ -1,0 +1,177 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../estilo_2do_medio}
+
+\setencabezado{Matemática 2° Medio \textbar\ Álgebra}{Clase 05: Ecuación Cuadrática}
+
+\begin{document}
+
+\portada{CLASE 05 \textbar\ MATEMÁTICA 2° MEDIO}{Ecuación Cuadrática}{Resolución por factorización, completación de cuadrados y fórmula general, análisis del discriminante y propiedades de las raíces}
+
+\seccion{1. Forma general y ecuaciones incompletas}
+
+En muchas situaciones geométricas y de modelación aparece una incógnita multiplicada por sí misma: el área de un terreno rectangular cuyo largo depende del ancho, el instante en que un objeto lanzado al aire vuelve a cierta altura o el precio que iguala ingresos y costos. Todas estas situaciones conducen a una \textbf{ecuación de segundo grado} o \textbf{ecuación cuadrática}.
+
+\begin{definicion}{Ecuación cuadrática en una incógnita}
+Una ecuación cuadrática en la variable real $x$ es toda igualdad reducible a la forma general
+\[
+    ax^2 + bx + c = 0, \qquad \text{con } a, b, c \in \mathbb{R} \text{ y } a \neq 0.
+\]
+Los números $a$, $b$ y $c$ se llaman coeficientes cuadrático, lineal e independiente, respectivamente. La restricción $a \neq 0$ es esencial: si $a = 0$, el término cuadrático desaparece y la ecuación pasa a ser lineal.
+\end{definicion}
+
+Antes de recurrir a fórmulas generales, conviene reconocer dos casos particulares llamados \textbf{ecuaciones incompletas}, porque se resuelven en pocos pasos sin riesgo de errores aritméticos:
+
+\begin{itemize}
+    \item \textbf{Si $b = 0$ ($ax^2 + c = 0$):} despejamos $x^2 = -\dfrac{c}{a}$. Si $-\dfrac{c}{a} > 0$, existen dos soluciones opuestas, $x = \pm\sqrt{-\dfrac{c}{a}}$; si $-\dfrac{c}{a} = 0$, la única solución es $x = 0$; y si $-\dfrac{c}{a} < 0$, no hay soluciones en $\mathbb{R}$, pues el cuadrado de ningún número real es negativo.
+    \item \textbf{Si $c = 0$ ($ax^2 + bx = 0$):} factorizamos por factor común $x$:
+    \[
+        x(ax + b) = 0.
+    \]
+    Por la \textbf{propiedad del producto nulo} (en $\mathbb{R}$, un producto es cero si y solo si al menos uno de sus factores es cero), obtenemos siempre $x_1 = 0$ y $x_2 = -\dfrac{b}{a}$.
+\end{itemize}
+
+\begin{ojoerror}[Error frecuente: dividir ambos lados por la incógnita]
+Al resolver $x^2 = 5x$, un error muy habitual consiste en dividir ambos miembros por $x$ para obtener $x = 5$. Al hacer esto se supone implícitamente que $x \neq 0$, lo que hace desaparecer una solución válida. En efecto, al reemplazar $x = 0$ en la ecuación original se cumple $0^2 = 5 \cdot 0$. El camino seguro es llevar todo a un lado y factorizar: $x^2 - 5x = 0 \implies x(x - 5) = 0$, cuyas soluciones son $x_1 = 0$ y $x_2 = 5$.
+\end{ojoerror}
+
+\seccion{2. Factorización, completación de cuadrados y fórmula general}
+
+Cuando la ecuación está completa ($b \neq 0$ y $c \neq 0$), disponemos de tres herramientas equivalentes que se complementan según la forma de los coeficientes.
+
+\subsection*{Factorización por producto nulo}
+
+Si logramos escribir $ax^2 + bx + c$ como producto de dos factores lineales, la propiedad del producto nulo transforma una ecuación cuadrática en dos ecuaciones lineales inmediatas. En el caso particular $a = 1$, buscamos dos números reales $p$ y $q$ tales que
+\[
+    x^2 + bx + c = (x + p)(x + q) = x^2 + (p + q)x + pq,
+\]
+es decir, $p + q = b$ y $p \cdot q = c$.
+
+\begin{ejemplo}{Resolución directa por factorización}
+Resuelve en $\mathbb{R}$ la ecuación $x^2 - 7x + 12 = 0$.
+
+\textbf{Desarrollo:} Como $a = 1$, buscamos dos números que sumen $-7$ y cuyo producto sea $+12$. Como el producto es positivo y la suma es negativa, ambos números deben ser negativos: $-3$ y $-4$.
+\[
+    (x - 3)(x - 4) = 0 \implies x - 3 = 0 \quad \text{o} \quad x - 4 = 0.
+\]
+Por lo tanto, las soluciones son $x_1 = 3$ y $x_2 = 4$. Verificación: $3^2 - 7(3) + 12 = 9 - 21 + 12 = 0$ y $4^2 - 7(4) + 12 = 16 - 28 + 12 = 0$.
+\end{ejemplo}
+
+\subsection*{De la completación de cuadrados a la fórmula general}
+
+¿Qué ocurre cuando los coeficientes no permiten factorizar a simple vista? La idea geométrica de \textbf{completar el cuadrado} consiste en reescribir la ecuación en la forma $(x + h)^2 = k$ para poder despejar $x$ extrayendo raíz cuadrada.
+
+Partimos de $ax^2 + bx + c = 0$ con $a \neq 0$. Dividimos ambos lados por $a$ y trasladamos el término independiente:
+\[
+    x^2 + \frac{b}{a}x = -\frac{c}{a}.
+\]
+Para formar un cuadrado de binomio en el lado izquierdo, sumamos $\left(\dfrac{b}{2a}\right)^2 = \dfrac{b^2}{4a^2}$ en ambos lados:
+\[
+    x^2 + \frac{b}{a}x + \frac{b^2}{4a^2} = \frac{b^2}{4a^2} - \frac{c}{a} \implies \left(x + \frac{b}{2a}\right)^2 = \frac{b^2 - 4ac}{4a^2}.
+\]
+Si el numerador $b^2 - 4ac$ es mayor o igual que cero, podemos extraer raíz cuadrada a ambos lados (recordando el signo $\pm$ porque tanto $+\sqrt{k}$ como $-\sqrt{k}$ elevadas al cuadrado dan $k$) y despejar $x$:
+\[
+    x + \frac{b}{2a} = \pm\frac{\sqrt{b^2 - 4ac}}{2a} \implies x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}.
+\]
+Así queda demostrada la fórmula general, válida para cualquier ecuación cuadrática con coeficientes reales.
+
+\begin{definicion}{Fórmula general y discriminante}
+Dada la ecuación $ax^2 + bx + c = 0$ con $a, b, c \in \mathbb{R}$ y $a \neq 0$, se define su \textbf{discriminante} como
+\[
+    \Delta = b^2 - 4ac.
+\]
+La cantidad de soluciones reales queda determinada por el signo de $\Delta$:
+\begin{itemize}
+    \item Si $\Delta > 0$, la ecuación tiene \textbf{dos soluciones reales distintas}: $x_{1,2} = \dfrac{-b \pm \sqrt{\Delta}}{2a}$.
+    \item Si $\Delta = 0$, la ecuación tiene \textbf{una única solución real} (raíz doble): $x = -\dfrac{b}{2a}$.
+    \item Si $\Delta < 0$, la ecuación \textbf{no tiene soluciones reales}, pues $\sqrt{\Delta}$ no es un número real.
+\end{itemize}
+\end{definicion}
+
+Geométricamente, las soluciones reales de $ax^2 + bx + c = 0$ corresponden a las abscisas de los puntos donde la parábola $y = ax^2 + bx + c$ intersecta al eje $X$. Cuando $\Delta > 0$ la parábola cruza el eje en dos puntos; cuando $\Delta = 0$ es tangente al eje en su vértice; y cuando $\Delta < 0$ no lo toca.
+
+\begin{center}
+\begin{tikzpicture}
+    \begin{axis}[
+        width=9.2cm, height=4.8cm,
+        axis lines=middle,
+        xmin=-2.5, xmax=4.5,
+        ymin=-2.5, ymax=4.5,
+        xtick={-2,-1,1,2,3,4},
+        ytick={-2,-1,1,2,3,4},
+        grid=both,
+        xlabel={$x$},
+        ylabel={$y$}
+    ]
+        \addplot[domain=-1.2:3.2, very thick, azulinst] {(x-1)^2 - 1.5};
+        \addplot[domain=-1.1:3.1, very thick, verdeinst] {(x-1)^2};
+        \addplot[domain=-0.8:2.8, very thick, alerta] {(x-1)^2 + 1.5};
+        \node[right, font=\scriptsize\bfseries, azulinst] at (axis cs:2.9,2.2) {$\Delta > 0$ (2 cortes)};
+        \node[right, font=\scriptsize\bfseries, verdeinst] at (axis cs:2.5,3.2) {$\Delta = 0$ (1 corte)};
+        \node[left, font=\scriptsize\bfseries, alerta] at (axis cs:0.4,3.6) {$\Delta < 0$ (0 cortes)};
+    \end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{ejemplo}{Uso de la fórmula general y caso borde $\Delta = 0$}
+Resuelve las ecuaciones: \textbf{a)} $3x^2 - 2x - 5 = 0$ \quad y \quad \textbf{b)} $x^2 - 6x + 9 = 0$.
+
+\textbf{Desarrollo:}
+\begin{enumerate}[label=\textbf{\alph*)}]
+    \item Identificamos $a = 3$, $b = -2$ y $c = -5$. Calculamos el discriminante:
+    \[
+        \Delta = (-2)^2 - 4(3)(-5) = 4 + 60 = 64 > 0.
+    \]
+    Como $\Delta = 64 > 0$, hay dos soluciones reales distintas:
+    \[
+        x = \frac{-(-2) \pm \sqrt{64}}{2(3)} = \frac{2 \pm 8}{6} \implies x_1 = \frac{10}{6} = \frac{5}{3}, \qquad x_2 = \frac{-6}{6} = -1.
+    \]
+    \item Identificamos $a = 1$, $b = -6$ y $c = 9$. El discriminante es:
+    \[
+        \Delta = (-6)^2 - 4(1)(9) = 36 - 36 = 0.
+    \]
+    Al ser $\Delta = 0$, la ecuación admite una única solución real doble: $x = -\dfrac{-6}{2(1)} = 3$. De hecho, la expresión es un cuadrado perfecto: $(x - 3)^2 = 0$.
+\end{enumerate}
+\end{ejemplo}
+
+\begin{ojoerror}[Error frecuente: olvidar el doble signo $\pm$ o el signo de $-b$]
+Al despejar $(x - 3)^2 = 16$, escribir solo $x - 3 = 4 \implies x = 7$ omite la segunda solución. Como $(-4)^2 = 16$, debe plantearse $x - 3 = \pm 4$, obteniendo $x_1 = 7$ y $x_2 = -1$. Del mismo modo, en la fórmula general para $x^2 - 5x + 6 = 0$, como $b = -5$, el primer término del numerador es $-b = -(-5) = +5$, no $-5$.
+\end{ojoerror}
+
+\seccion{3. Propiedades de las raíces y modelación}
+
+Si una ecuación cuadrática $ax^2 + bx + c = 0$ ($a \neq 0$) tiene soluciones reales $x_1$ y $x_2$, podemos factorizarla como $a(x - x_1)(x - x_2) = 0$. Al expandir el producto obtenemos:
+\[
+    a\bigl(x^2 - (x_1 + x_2)x + x_1 x_2\bigr) = ax^2 - a(x_1 + x_2)x + a x_1 x_2 = 0.
+\]
+Igualando término a término con $ax^2 + bx + c = 0$ se deduce que $-a(x_1 + x_2) = b$ y $a x_1 x_2 = c$, lo que permite conocer la suma y el producto de las raíces sin necesidad de calcularlas por separado.
+
+\begin{definicion}{Relaciones entre coeficientes y raíces (fórmulas de Vieta)}
+Si $x_1, x_2 \in \mathbb{R}$ son las soluciones de $ax^2 + bx + c = 0$ (con $a \neq 0$ y $\Delta \ge 0$), entonces:
+\[
+    x_1 + x_2 = -\frac{b}{a} \qquad \text{y} \qquad x_1 \cdot x_2 = \frac{c}{a}.
+\]
+\end{definicion}
+
+En problemas aplicados, resolver la ecuación algebraica es solo la mitad del trabajo: siempre debes \textbf{interpretar las soluciones en el contexto} y descartar aquellas que contradigan las condiciones físicas o geométricas (por ejemplo, longitudes o tiempos negativos).
+
+\begin{ejemplo}{Modelación geométrica y descarte de soluciones}
+Un jardín rectangular mide $8\text{ m}$ de largo por $5\text{ m}$ de ancho. Se desea rodearlo por un sendero de ancho uniforme $x$ metros alrededor de los cuatro lados, de modo que el área total (jardín más sendero) sea de $88\text{ m}^2$. Determina el ancho $x$ del sendero.
+
+\textbf{Desarrollo:} Como el sendero rodea ambos extremos de cada lado, las nuevas dimensiones exteriores son $(8 + 2x)\text{ m}$ de largo y $(5 + 2x)\text{ m}$ de ancho, con $x > 0$. Planteamos la ecuación del área total:
+\[
+    (8 + 2x)(5 + 2x) = 88 \implies 40 + 26x + 4x^2 = 88 \implies 4x^2 + 26x - 48 = 0.
+\]
+Dividimos toda la ecuación por $2$ para simplificar los coeficientes:
+\[
+    2x^2 + 13x - 24 = 0.
+\]
+Aplicamos la fórmula general con $a = 2$, $b = 13$ y $c = -24$:
+\[
+    \Delta = 13^2 - 4(2)(-24) = 169 + 192 = 361 = 19^2 \implies x = \frac{-13 \pm 19}{4}.
+\]
+Obtenemos $x_1 = \dfrac{6}{4} = 1{,}5$ y $x_2 = \dfrac{-32}{4} = -8$. Como $x$ representa un ancho físico ($x > 0$), descartamos $x_2 = -8$. Así, el sendero debe medir $1{,}5\text{ m}$ de ancho. Verificación: $(8 + 3)(5 + 3) = 11 \cdot 8 = 88\text{ m}^2$.
+\end{ejemplo}
+
+\textbf{Síntesis:} Toda ecuación cuadrática $ax^2 + bx + c = 0$ ($a \neq 0$) puede abordarse eligiendo la estrategia más directa: despeje o factor común si es incompleta, factorización cuando los factores son visibles, o fórmula general en cualquier caso. El discriminante $\Delta = b^2 - 4ac$ anticipa cuántas soluciones reales existen, las relaciones de Vieta conectan directamente suma y producto de raíces con los coeficientes, y en todo problema contextualizado es indispensable verificar que las soluciones obtenidas tengan sentido físico.
+
+\end{document}

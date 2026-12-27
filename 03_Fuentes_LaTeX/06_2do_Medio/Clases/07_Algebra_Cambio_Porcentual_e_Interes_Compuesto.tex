@@ -1,0 +1,128 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../estilo_2do_medio}
+
+\setencabezado{Matemática 2° Medio \textbar\ Álgebra}{Clase 07: Cambio Porcentual e Interés Compuesto}
+
+\begin{document}
+
+\portada{CLASE 07 \textbar\ MATEMÁTICA 2° MEDIO}{Cambio Porcentual e Interés Compuesto}{Factores de variación porcentual sucesiva, modelación recursiva y explícita, y comparación entre interés simple y compuesto}
+
+\seccion{1. Factores de variación y cambios porcentuales sucesivos}
+
+Cuando un precio sube un $10\,\%$ y a la semana siguiente baja un $10\,\%$, muchas personas creen que vuelve al valor original. Sin embargo, el segundo porcentaje se calcula sobre una cantidad \textbf{más grande} que la inicial, de modo que la rebaja en pesos resulta mayor que el aumento previo y el precio final queda por debajo del original.
+
+Para trabajar cambios porcentuales sin confusiones, conviene expresar cada aumento o disminución como una multiplicación directa mediante un \textbf{factor de variación}.
+
+\begin{definicion}{Factor de variación porcentual}
+Sea $C_0 > 0$ una cantidad inicial y $p > 0$ un porcentaje. Si definimos la tasa decimal $i = \dfrac{p}{100}$:
+\begin{itemize}
+    \item Un \textbf{aumento} de $p\,\%$ transforma $C_0$ en $C_1 = C_0 + iC_0 = C_0(1 + i)$. El número $(1 + i)$ es el factor de aumento.
+    \item Una \textbf{disminución} de $p\,\%$ (con $0 < i < 1$) transforma $C_0$ en $C_1 = C_0 - iC_0 = C_0(1 - i)$. El número $(1 - i)$ es el factor de disminución.
+\end{itemize}
+Si se aplican variaciones sucesivas con tasas $i_1, i_2, \dots, i_k$, el factor neto total es el \textbf{producto} de los factores individuales:
+\[
+    C_k = C_0 \cdot (1 \pm i_1)(1 \pm i_2)\cdots(1 \pm i_k).
+\]
+\end{definicion}
+
+\begin{ejemplo}{Variaciones porcentuales sucesivas}
+Un televisor cuesta inicialmente $\$40.000$. Primero recibe un recargo del $20\,\%$ y, luego, sobre el nuevo precio, se aplica un descuento del $15\,\%$. ¿Cuál es el precio final y cuál fue el cambio porcentual neto?
+
+\textbf{Desarrollo:} El factor de aumento del $20\,\%$ es $1 + 0{,}20 = 1{,}20$, y el factor de descuento del $15\,\%$ es $1 - 0{,}15 = 0{,}85$. Multiplicamos ambos factores:
+\[
+    \text{Factor neto} = 1{,}20 \cdot 0{,}85 = 1{,}02.
+\]
+Por lo tanto, el precio final es $40.000 \cdot 1{,}02 = \$40.800$. Como el factor neto es $1{,}02 = 1 + 0{,}02$, el cambio porcentual neto equivale a un \textbf{aumento del $2\,\%$} (y no del $5\,\%$, como se obtendría restando $20 - 15$).
+\end{ejemplo}
+
+\begin{ojoerror}[Error frecuente: sumar o restar porcentajes sucesivos]
+Los porcentajes aplicados de forma consecutiva actúan sobre bases distintas, por lo que \textbf{no se suman ni se restan directamente}. Por ejemplo, si un valor sube $20\,\%$ y luego baja $20\,\%$, el factor neto es $1{,}20 \cdot 0{,}80 = 0{,}96$, lo que representa una pérdida neta del $4\,\%$ y no un $0\,\%$ de cambio.
+\end{ojoerror}
+
+\seccion{2. Interés compuesto y cambio porcentual reiterado}
+
+Cuando el mismo porcentaje se aplica repetidamente período tras período —por ejemplo, en un depósito a plazo, en el crecimiento de una población o en la depreciación anual de un vehículo—, cada nuevo período toma como base el valor acumulado del período anterior.
+
+Si depositamos un capital inicial $C_0 > 0$ a una tasa constante $i > 0$ por período:
+\begin{itemize}
+    \item Al finalizar el período $1$: $C_1 = C_0(1 + i)$.
+    \item Al finalizar el período $2$: $C_2 = C_1(1 + i) = C_0(1 + i)^2$.
+    \item Al finalizar el período $3$: $C_3 = C_2(1 + i) = C_0(1 + i)^3$.
+\end{itemize}
+Al continuar este proceso $n$ veces, el factor $(1 + i)$ aparece multiplicado $n$ veces por sí mismo, originando una potencia. Esto distingue radicalmente al \textbf{interés compuesto} (crecimiento exponencial, donde los intereses generan nuevos intereses) del \textbf{interés simple} (crecimiento lineal $C_n = C_0(1 + n \cdot i)$, donde el interés de cada período se calcula siempre sobre $C_0$).
+
+\begin{definicion}{Modelo de cambio porcentual constante e interés compuesto}
+Sea $C_0 > 0$ el valor inicial, $i > 0$ la tasa de variación decimal por período y $n \in \mathbb{N}_0$ el número de períodos transcurridos:
+\begin{itemize}
+    \item \textbf{Relación recursiva:} $C_{n+1} = (1 + i)\,C_n$ (en crecimiento) \; o \; $C_{n+1} = (1 - i)\,C_n$ (en decrecimiento, con $0 < i < 1$).
+    \item \textbf{Fórmula explícita:}
+    \[
+        C_n = C_0(1 + i)^n \quad \text{(crecimiento / interés compuesto)} \qquad \text{y} \qquad C_n = C_0(1 - i)^n \quad \text{(depreciación / decrecimiento)}.
+    \]
+\end{itemize}
+Es fundamental que la tasa $i$ y el número de períodos $n$ estén expresados en la \textbf{misma unidad de tiempo} (por ejemplo, tasa semestral con cantidad de semestres, o tasa mensual con cantidad de meses).
+\end{definicion}
+
+\begin{center}
+\begin{tikzpicture}
+    \begin{axis}[
+        width=9.2cm, height=4.8cm,
+        axis lines=left,
+        xmin=0, xmax=6.3,
+        ymin=0.8, ymax=3.4,
+        xtick={0,1,2,3,4,5,6},
+        ytick={1,1.5,2,2.5,3},
+        grid=both,
+        xlabel={Períodos $n$},
+        ylabel={Capital relativo ($C_n / C_0$)}
+    ]
+        \addplot[domain=0:6, very thick, azulinst] {1.2^x};
+        \addplot[domain=0:6, very thick, dashed, verdeinst] {1 + 0.2*x};
+        \node[left, font=\scriptsize\bfseries, azulinst] at (axis cs:5.7,3.0) {Compuesto: $(1{,}2)^n$};
+        \node[below right, font=\scriptsize\bfseries, verdeinst] at (axis cs:3.6,1.65) {Simple: $1 + 0{,}2n$};
+    \end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{ejemplo}{Comparación entre interés compuesto e interés simple}
+Se invierten $C_0 = \$500.000$ durante $3$ años a una tasa del $10\,\%$ anual. Compara el capital final obtenido con interés compuesto frente al obtenido con interés simple.
+
+\textbf{Desarrollo:} Aquí $C_0 = 500.000$, $i = 0{,}10$ y $n = 3$:
+\begin{itemize}
+    \item \textbf{Con interés compuesto:}
+    \[
+        C_3 = 500.000(1{,}1)^3 = 500.000 \cdot 1{,}331 = \$665.500.
+    \]
+    \item \textbf{Con interés simple:} cada año se ganan $\$50.000$ fijos ($10\,\%$ de $\$500.000$):
+    \[
+        C_3^{\text{simple}} = 500.000(1 + 3 \cdot 0{,}10) = 500.000 \cdot 1{,}30 = \$650.000.
+    \]
+\end{itemize}
+La diferencia a favor del interés compuesto es de $665.500 - 650.000 = \$15.500$, que corresponde exactamente a los intereses generados sobre los intereses acumulados en los años $1$ y $2$.
+\end{ejemplo}
+
+\begin{ojoerror}[Error frecuente: confundir $(1 + i)^n$ con $1 + n \cdot i$]
+Para $n \ge 2$ e $i > 0$, la potencia $(1 + i)^n$ es estrictamente mayor que $1 + n \cdot i$. Por ejemplo, con $i = 0{,}10$ y $n = 3$, se tiene $(1{,}1)^3 = 1{,}331$, mientras que $1 + 3(0{,}10) = 1{,}300$. Reemplazar $(1 + i)^n$ por $1 + n \cdot i$ equivale a calcular interés simple en lugar de interés compuesto.
+\end{ojoerror}
+
+\seccion{3. Decrecimiento porcentual y modelación}
+
+El mismo principio exponencial describe fenómenos donde una magnitud disminuye en un porcentaje constante en cada período, como la pérdida de valor comercial de un equipo tecnológico (depreciación) o la eliminación progresiva de un medicamento en la sangre. En estos casos el factor es $(1 - i) \in (0, 1)$, de modo que la cantidad disminuye cada vez en un monto menor en pesos, sin llegar nunca a ser cero en un número finito de pasos.
+
+\begin{ejemplo}{Depreciación anual de un equipo}
+Un computador adquirido en $\$800.000$ pierde el $20\,\%$ de su valor al final de cada año respecto del año anterior. Modela su valor $V(n)$ tras $n$ años, calcula su valor al cabo de $3$ años y determina qué porcentaje del precio inicial perdió en total.
+
+\textbf{Desarrollo:} Como pierde el $20\,\%$ anual, conserva el $80\,\%$ cada año (factor $1 - 0{,}20 = 0{,}80$). El modelo es:
+\[
+    V(n) = 800.000 \cdot (0{,}8)^n, \qquad n \in \mathbb{N}_0.
+\]
+Para $n = 3$:
+\[
+    V(3) = 800.000 \cdot (0{,}8)^3 = 800.000 \cdot 0{,}512 = \$409.600.
+\]
+Al conservar el $51{,}2\,\%$ del valor original, la depreciación total acumulada en los $3$ años es $100\,\% - 51{,}2\,\% = 48{,}8\,\%$ (y no $3 \cdot 20\,\% = 60\,\%$).
+\end{ejemplo}
+
+\textbf{Síntesis:} Toda variación porcentual de tasa $i$ se representa multiplicando por $(1 + i)$ si es aumento o por $(1 - i)$ si es disminución. Cuando las variaciones se encadenan, los factores se multiplican; y cuando la tasa es constante durante $n$ períodos, surge el modelo exponencial $C_n = C_0(1 \pm i)^n$, cuya curva se separa progresivamente del crecimiento lineal del interés simple.
+
+\end{document}

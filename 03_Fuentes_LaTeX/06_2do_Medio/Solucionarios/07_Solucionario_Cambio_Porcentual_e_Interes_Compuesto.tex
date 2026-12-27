@@ -1,0 +1,119 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../estilo_2do_medio}
+
+\setencabezado{Matemática 2° Medio \textbar\ Álgebra}{Solucionario 07: Cambio Porcentual e Interés Compuesto}
+
+\begin{document}
+
+\portada{SOLUCIONARIO 07 \textbar\ MATEMÁTICA 2° MEDIO}{Cambio Porcentual e Interés Compuesto}{Claves rápidas, resolución paso a paso y análisis de distractores (Preguntas 1 a 10)}
+
+\begin{center}
+\textbf{\color{azulinst}CLAVES RÁPIDAS}\\[4pt]
+\small
+\begin{tabular}{cccccccccc}
+\toprule
+\textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{10} \\
+\midrule
+\color{azulinst}\textbf{B} & \color{azulinst}\textbf{C} & \color{azulinst}\textbf{A} & \color{azulinst}\textbf{D} & \color{azulinst}\textbf{B} & \color{azulinst}\textbf{A} & \color{azulinst}\textbf{C} & \color{azulinst}\textbf{D} & \color{azulinst}\textbf{C} & \color{azulinst}\textbf{B} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\seccion{Desarrollo y Análisis de Distractores}
+
+\begin{solucion}{1}{B}
+\metadatosol{Representar}{Factor de disminución porcentual}
+Un descuento del $30\,\%$ implica pagar el $100\,\% - 30\,\% = 70\,\%$ del precio original. El factor multiplicativo es $1 - 0{,}30 = 0{,}7$, por lo que el precio final es $50.000 \cdot 0{,}7$.
+
+\textbf{Por qué fallan los distractores:} A calcula el monto descontado y no el precio final; C aplica un aumento del $30\,\%$; D divide por $0{,}7$ en lugar de multiplicar, obteniendo un precio mayor al original.
+\end{solucion}
+
+\begin{solucion}{2}{C}
+\metadatosol{Resolver problemas}{Aumentos porcentuales sucesivos}
+Cada aumento del $10\,\%$ multiplica por el factor $1{,}1$:
+\[
+    C_2 = 20.000 \cdot 1{,}1 \cdot 1{,}1 = 20.000 \cdot 1{,}21 = \$24.200.
+\]
+\textbf{Por qué fallan los distractores:} A aplica solo un aumento del $10\,\%$; B suma los porcentajes ($20\,\%$) olvidando el $10\,\%$ sobre el primer aumento; D calcula mal $(1{,}1)^2$ como $1{,}22$.
+\end{solucion}
+
+\begin{solucion}{3}{A}
+\metadatosol{Representar}{Interpretación de la regla recursiva}
+En $C_{n+1} = (1 + i)C_n$, comparamos $1 + i = 1{,}05 \implies i = 0{,}05 = 5\,\%$.
+
+\textbf{Por qué fallan los distractores:} B mueve mal la coma decimal al convertir $0{,}05$ a porcentaje; C toma el factor completo $1{,}05$ como tasa porcentual; D convierte $1{,}05$ a $105\,\%$ sin restar la unidad base.
+\end{solucion}
+
+\begin{solucion}{4}{D}
+\metadatosol{Resolver problemas}{Cálculo de interés compuesto}
+Aplicamos $C_n = C_0(1 + i)^n$ con $C_0 = 300.000$, $i = 0{,}10$ y $n = 2$:
+\[
+    C_2 = 300.000 \cdot (1{,}1)^2 = 300.000 \cdot 1{,}21 = \$363.000.
+\]
+\textbf{Por qué fallan los distractores:} A calcula solo el primer año; B aplica interés simple ($300.000 \cdot 1{,}20 = \$360.000$); C comete un error aritmético al sumar el interés del segundo año.
+\end{solucion}
+
+\begin{solucion}{5}{B}
+\metadatosol{Modelar}{Modelo exponencial de depreciación}
+Al depreciarse $20\,\%$ anual, cada año conserva el factor $1 - 0{,}20 = 0{,}80$. Tras $2$ años:
+\[
+    V_2 = 1.000.000 \cdot (0{,}8)^2 = 1.000.000 \cdot 0{,}64 = \$640.000.
+\]
+\textbf{Por qué fallan los distractores:} A resta linealmente $2 \cdot 20\,\% = 40\,\%$; C calcula la depreciación de un solo año; D usa el factor de pérdida $(0{,}2)^2 = 0{,}04$ en lugar del factor de conservación $(0{,}8)^2$.
+\end{solucion}
+
+\begin{solucion}{6}{A}
+\metadatosol{Resolver problemas}{Producto de factores de variación}
+Multiplicamos el factor de recargo ($1{,}25$) por el factor de descuento ($0{,}80$):
+\[
+    1{,}25 \cdot 0{,}80 = \frac{5}{4} \cdot \frac{4}{5} = 1.
+\]
+Como el factor neto es $1$, el precio vuelve exactamente al valor inicial ($0\,\%$ de variación).
+
+\textbf{Por qué fallan los distractores:} B resta directamente $25 - 20 = 5\,\%$; C invierte el signo de esa resta errónea; D suma ambos porcentajes como si fueran aumentos.
+\end{solucion}
+
+\begin{solucion}{7}{C}
+\metadatosol{Modelar}{Concordancia entre tasa y períodos de capitalización}
+Como la tasa de $4\,\%$ es \textbf{semestral} ($i = 0{,}04$ por semestre) y el plazo es de $3$ años, debemos expresar el tiempo en semestres: $n = 3 \cdot 2 = 6$ semestres. Así, $C_6 = C_0(1{,}04)^6$.
+
+\textbf{Por qué fallan los distractores:} A usa $n = 3$ años sin convertir a semestres; B aplica interés simple; D divide la tasa por $2$ innecesariamente, pues el $4\,\%$ ya está dado en forma semestral.
+\end{solucion}
+
+\begin{solucion}{8}{D}
+\metadatosol{Resolver problemas}{Diferencia entre interés compuesto y simple}
+Calculamos ambos montos para $C_0 = \$200.000$, $i = 0{,}10$ y $n = 3$:
+\[
+    C_3^{\text{comp}} = 200.000 \cdot (1{,}1)^3 = 200.000 \cdot 1{,}331 = \$266.200,
+\]
+\[
+    C_3^{\text{simple}} = 200.000 \cdot (1 + 3 \cdot 0{,}10) = 200.000 \cdot 1{,}30 = \$260.000.
+\]
+La diferencia es $266.200 - 260.000 = \$6.200$.
+
+\textbf{Por qué fallan los distractores:} A considera solo la diferencia acumulada hasta el año $2$; B omite los $\$200$ de interés sobre el interés del segundo año; C entrega el interés compuesto total en lugar de la diferencia respecto del simple.
+\end{solucion}
+
+\begin{solucion}{9}{C}
+\metadatosol{Argumentar}{Independencia del capital inicial en el tiempo de duplicación}
+Para duplicar cualquier capital inicial $C_0 > 0$ a tasa $8\,\%$ anual, debe cumplirse:
+\[
+    2C_0 = C_0(1{,}08)^n \implies 2 = (1{,}08)^n.
+\]
+El capital inicial $C_0$ se cancela en ambos lados, por lo que el tiempo $n$ depende únicamente de la tasa y es idéntico para Sofía y Mateo.
+
+\textbf{Por qué fallan los distractores:} A y B suponen erróneamente que el tiempo de duplicación depende del monto inicial; D es falso porque el capital de Mateo es el cuádruple del de Sofía, de modo que gana el cuádruple (no el doble) cada año.
+\end{solucion}
+
+\begin{solucion}{10}{B}
+\metadatosol{Argumentar}{Evaluación de descuentos sucesivos}
+Cada descuento del $15\,\%$ multiplica por el factor $1 - 0{,}15 = 0{,}85$. Al aplicar dos veces ese factor:
+\[
+    0{,}85 \cdot 0{,}85 = 0{,}7225.
+\]
+El cliente paga el $72{,}25\,\%$ del precio original, por lo que el descuento real es $100\,\% - 72{,}25\,\% = 27{,}75\,\%$, menor que el $30\,\%$ anunciado.
+
+\textbf{Por qué fallan los distractores:} A suma los porcentajes de forma incorrecta; C comete un error al restar $100 - 72{,}25$ o suma en vez de restar el producto $0{,}15^2$; D desconoce que el segundo descuento sí reduce nuevamente el precio.
+\end{solucion}
+
+\end{document}

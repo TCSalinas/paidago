@@ -1,0 +1,112 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../estilo_2do_medio}
+
+\setencabezado{Matemática 2° Medio \textbar\ Álgebra}{Solucionario 06: Función Inversa}
+
+\begin{document}
+
+\portada{SOLUCIONARIO 06 \textbar\ MATEMÁTICA 2° MEDIO}{Función Inversa}{Claves rápidas, resolución paso a paso y análisis de distractores (Preguntas 1 a 10)}
+
+\begin{center}
+\textbf{\color{azulinst}CLAVES RÁPIDAS}\\[4pt]
+\small
+\begin{tabular}{cccccccccc}
+\toprule
+\textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{10} \\
+\midrule
+\color{azulinst}\textbf{A} & \color{azulinst}\textbf{B} & \color{azulinst}\textbf{C} & \color{azulinst}\textbf{D} & \color{azulinst}\textbf{B} & \color{azulinst}\textbf{A} & \color{azulinst}\textbf{C} & \color{azulinst}\textbf{D} & \color{azulinst}\textbf{D} & \color{azulinst}\textbf{B} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\seccion{Desarrollo y Análisis de Distractores}
+
+\begin{solucion}{1}{A}
+\metadatosol{Representar}{Determinación algebraica de la inversa afín}
+Escribimos $y = 4x - 7$ y despejamos $x$:
+\[
+    y + 7 = 4x \implies x = \frac{y + 7}{4}.
+\]
+Intercambiando variables, resulta $f^{-1}(x) = \dfrac{x + 7}{4}$.
+
+\textbf{Por qué fallan los distractores:} B mantiene el signo negativo al transponer $-7$; C confunde la inversa con el recíproco $\frac{1}{f(x)}$; D solo cambia el signo del término independiente sin invertir la multiplicación por $4$.
+\end{solucion}
+
+\begin{solucion}{2}{B}
+\metadatosol{Representar}{Definición de función inversa}
+Por definición, $f(a) = b \iff f^{-1}(b) = a$. Como $f(3) = 11$, se concluye necesariamente que $f^{-1}(11) = 3$.
+
+\textbf{Por qué fallan los distractores:} A no intercambia entrada y salida; C confunde la inversa con el recíproco de la imagen; D introduce signos negativos sin respaldo en la definición.
+\end{solucion}
+
+\begin{solucion}{3}{C}
+\metadatosol{Representar}{Simetría gráfica de la función inversa}
+Si $(-2, 5)$ pertenece a la gráfica de $f$, entonces $f(-2) = 5$, lo que equivale a $f^{-1}(5) = -2$. Por tanto, el punto $(5, -2)$ pertenece a la gráfica de $f^{-1}$.
+
+\textbf{Por qué fallan los distractores:} A corresponde a la simetría respecto del origen; B corresponde a la simetría respecto del eje $X$; D reemplaza las coordenadas por sus recíprocos.
+\end{solucion}
+
+\begin{solucion}{4}{D}
+\metadatosol{Resolver problemas}{Despeje de función lineal fraccionaria}
+Desde $y = \dfrac{5 - 2x}{3}$, multiplicamos por $3$ y despejamos $x$:
+\[
+    3y = 5 - 2x \implies 2x = 5 - 3y \implies x = \frac{5 - 3y}{2}.
+\]
+Al intercambiar variables obtenemos $f^{-1}(x) = \dfrac{5 - 3x}{2}$.
+
+\textbf{Por qué fallan los distractores:} A invierte el signo de toda la expresión al olvidar el signo negativo delante de $2x$; B suma $3x$ y $5$ por error de signo al transponer términos; C mantiene el denominador original $3$ en lugar de dividir por $2$.
+\end{solucion}
+
+\begin{solucion}{5}{B}
+\metadatosol{Representar}{Inversa de cuadrática en rama derecha}
+Desde $y = x^2 + 4$ con $x \ge 0$, despejamos $x^2 = y - 4$. Como $x \ge 0$, tomamos la raíz positiva: $x = \sqrt{y - 4}$. Así, $g^{-1}(x) = \sqrt{x - 4}$ y su dominio es el recorrido de $g$, es decir, $[4, +\infty)$.
+
+\textbf{Por qué fallan los distractores:} A transpone $+4$ con signo incorrecto; C elige la rama negativa que contradice $x \ge 0$; D distribuye erróneamente la raíz cuadrada como $\sqrt{x - 4} = \sqrt{x} - 2$.
+\end{solucion}
+
+\begin{solucion}{6}{A}
+\metadatosol{Representar}{Inversa de función raíz cuadrada y dominio}
+Desde $y = \sqrt{x - 3}$ (donde $y \ge 0$), elevamos al cuadrado: $y^2 = x - 3 \implies x = y^2 + 3$. Intercambiando variables, $h^{-1}(x) = x^2 + 3$, y su dominio debe coincidir con el recorrido de $h$, que es $[0, +\infty)$.
+
+\textbf{Por qué fallan los distractores:} B deja el dominio como $\mathbb{R}$, perdiendo la correspondencia con $\operatorname{Rec}(h)$; C resta $3$ en lugar de sumar $3$ y confunde dominio con recorrido; D suma $3$ antes de elevar al cuadrado.
+\end{solucion}
+
+\begin{solucion}{7}{C}
+\metadatosol{Modelar}{Interpretación contextual de la función inversa}
+La función $C$ recibe cantidad de copias $n$ y entrega el costo en pesos; por tanto, $C^{-1}$ recibe un costo en pesos y entrega la cantidad de copias. Resolvemos $150n + 2.000 = 5.000$:
+\[
+    150n = 3.000 \implies n = \frac{3.000}{150} = 20.
+\]
+Así, $C^{-1}(5.000) = 20$ representa las $20$ copias que se pueden imprimir con $\$5.000$.
+
+\textbf{Por qué fallan los distractores:} A evalúa $C(5.000)$ en vez de $C^{-1}(5.000)$; B calcula $5.000 / 20$ como costo promedio; D suma el cargo fijo en vez de restarlo ($\approx 7.000 / 150$).
+\end{solucion}
+
+\begin{solucion}{8}{D}
+\metadatosol{Resolver problemas}{Elección de rama en inversa cuadrática}
+Despejamos $x$ desde $y = (x - 1)^2 - 2$:
+\[
+    (x - 1)^2 = y + 2 \implies x - 1 = \pm\sqrt{y + 2}.
+\]
+Como el dominio de $f$ es $(-\infty, 1]$, se tiene $x \le 1$, luego $x - 1 \le 0$. Por eso debemos tomar el signo negativo: $x - 1 = -\sqrt{y + 2} \implies x = 1 - \sqrt{y + 2}$. Así, $f^{-1}(x) = 1 - \sqrt{x + 2}$.
+
+\textbf{Por qué fallan los distractores:} A elige el signo positivo (correspondiente a la rama $[1, +\infty)$); B cambia erróneamente el signo de $+1$; C transpone $-2$ sin cambiar su signo.
+\end{solucion}
+
+\begin{solucion}{9}{D}
+\metadatosol{Argumentar}{Condición de inyectividad mediante el vértice}
+El eje de simetría de $f(x) = x^2 - 6x + 5$ es $x_v = -\dfrac{-6}{2(1)} = 3$. Una parábola es inyectiva solo en subconjuntos contenidos completamente a un lado del vértice, es decir, en $(-\infty, 3]$ o en $[3, +\infty)$. El intervalo $[0, 6]$ contiene al vértice $x = 3$ en su interior y repite imágenes: por ejemplo, $f(0) = 5$ y $f(6) = 5$, por lo que $f$ no es inyectiva ni invertible en $[0, 6]$.
+
+\textbf{Por qué fallan los distractores:} A y B están contenidos en $[3, +\infty)$, y C está contenido en $(-\infty, 3]$, por lo que en los tres casos la función es estrictamente monótona y admite inversa.
+\end{solucion}
+
+\begin{solucion}{10}{B}
+\metadatosol{Argumentar}{Diferencia entre función inversa y recíproco}
+El estudiante confundió $f^{-1}(x)$ con el recíproco $\dfrac{1}{f(x)}$. Para hallar la inversa correcta despejamos $x$ de $y = 2x + 6$:
+\[
+    x = \frac{y - 6}{2} \implies f^{-1}(x) = \frac{x - 6}{2} \implies f^{-1}(10) = \frac{10 - 6}{2} = 2.
+\]
+\textbf{Por qué fallan los distractores:} A valida el error conceptual; C suma $6$ en vez de restar $6$ al calcular $\frac{10 + 6}{2} = 8$; D confunde $f^{-1}(10)$ con la evaluación directa $f(10) = 26$.
+\end{solucion}
+
+\end{document}

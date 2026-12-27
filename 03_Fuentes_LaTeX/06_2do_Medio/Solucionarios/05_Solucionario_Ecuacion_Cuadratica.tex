@@ -1,0 +1,128 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../estilo_2do_medio}
+
+\setencabezado{Matemática 2° Medio \textbar\ Álgebra}{Solucionario 05: Ecuación Cuadrática}
+
+\begin{document}
+
+\portada{SOLUCIONARIO 05 \textbar\ MATEMÁTICA 2° MEDIO}{Ecuación Cuadrática}{Claves rápidas, resolución paso a paso y análisis de distractores (Preguntas 1 a 10)}
+
+\begin{center}
+\textbf{\color{azulinst}CLAVES RÁPIDAS}\\[4pt]
+\small
+\begin{tabular}{cccccccccc}
+\toprule
+\textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{10} \\
+\midrule
+\color{azulinst}\textbf{B} & \color{azulinst}\textbf{C} & \color{azulinst}\textbf{A} & \color{azulinst}\textbf{C} & \color{azulinst}\textbf{B} & \color{azulinst}\textbf{C} & \color{azulinst}\textbf{B} & \color{azulinst}\textbf{D} & \color{azulinst}\textbf{A} & \color{azulinst}\textbf{D} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\seccion{Desarrollo y Análisis de Distractores}
+
+\begin{solucion}{1}{B}
+\metadatosol{Resolver problemas}{Ecuaciones cuadráticas incompletas}
+Factorizamos por el factor común $3x$:
+\[
+    3x^2 - 12x = 0 \implies 3x(x - 4) = 0 \implies x_1 = 0 \quad \text{o} \quad x_2 = 4.
+\]
+El conjunto solución es $\{0, 4\}$.
+
+\textbf{Por qué fallan los distractores:} A divide ambos lados por $x$ y pierde la solución $x = 0$; C cambia el signo al despejar $x - 4 = 0$; D resuelve la ecuación distinta $3x^2 - 12 = 0$.
+\end{solucion}
+
+\begin{solucion}{2}{C}
+\metadatosol{Resolver problemas}{Factorización cuadrática}
+Buscamos dos números enteros cuya suma sea $+3$ y cuyo producto sea $-28$: son $+7$ y $-4$.
+\[
+    (x + 7)(x - 4) = 0 \implies x_1 = -7 \quad \text{y} \quad x_2 = 4.
+\]
+\textbf{Por qué fallan los distractores:} A toma los valores de los factores sin invertir su signo al despejar; B asigna signo negativo a ambas raíces; D elige dos divisores de $-28$ cuya suma es $12$ en lugar de $3$.
+\end{solucion}
+
+\begin{solucion}{3}{A}
+\metadatosol{Argumentar}{Análisis del discriminante}
+Identificamos $a = 2$, $b = -4$ y $c = 5$. El discriminante es:
+\[
+    \Delta = b^2 - 4ac = (-4)^2 - 4(2)(5) = 16 - 40 = -24 < 0.
+\]
+Como $\Delta < 0$, la ecuación no tiene soluciones reales.
+
+\textbf{Por qué fallan los distractores:} B confunde la condición $\Delta < 0$ con $\Delta = 0$; C suma $16 + 40 = 56$ cometiendo un error de signo en $-4ac$; D confunde una ecuación cuadrática con una identidad algebraica.
+\end{solucion}
+
+\begin{solucion}{4}{C}
+\metadatosol{Resolver problemas}{Fórmula general}
+Con $a = 2$, $b = -7$ y $c = 3$, calculamos el discriminante y aplicamos la fórmula general:
+\[
+    \Delta = (-7)^2 - 4(2)(3) = 49 - 24 = 25 \implies x = \frac{7 \pm \sqrt{25}}{4} = \frac{7 \pm 5}{4}.
+\]
+Así, $x_1 = \dfrac{12}{4} = 3$ y $x_2 = \dfrac{2}{4} = \dfrac{1}{2}$. El conjunto solución es $\left\{\dfrac{1}{2}, 3\right\}$.
+
+\textbf{Por qué fallan los distractores:} A usa $b$ en vez de $-b$ en el numerador; B no divide por $2$ al despejar el factor $(2x - 1)$; D divide erróneamente ambas raíces por $2$.
+\end{solucion}
+
+\begin{solucion}{5}{B}
+\metadatosol{Resolver problemas}{Despeje de cuadrado de binomio}
+Extraemos raíz cuadrada en ambos lados considerando ambos signos:
+\[
+    (x - 5)^2 = 9 \implies x - 5 = \pm 3 \implies x_1 = 5 + 3 = 8 \quad \text{o} \quad x_2 = 5 - 3 = 2.
+\]
+\textbf{Por qué fallan los distractores:} A omite la rama negativa $x - 5 = -3$; C resta $5$ en lugar de sumar $5$ al despejar; D olvida extraer la raíz cuadrada de $9$ y plantea $x - 5 = \pm 9$.
+\end{solucion}
+
+\begin{solucion}{6}{C}
+\metadatosol{Modelar}{Aplicación geométrica de la ecuación cuadrática}
+Sea $x > 0$ el ancho del cartel en metros; entonces el largo es $x + 4$. Planteamos el área:
+\[
+    x(x + 4) = 45 \implies x^2 + 4x - 45 = 0 \implies (x + 9)(x - 5) = 0.
+\]
+Descartamos $x = -9$ por ser una longitud negativa, así que el ancho es $5\text{ m}$ y el largo es $9\text{ m}$. El perímetro es $2(5 + 9) = 28\text{ m}$.
+
+\textbf{Por qué fallan los distractores:} A entrega solo el semiperímetro $5 + 9$; B calcula $4 \cdot 5$ suponiendo un cuadrado de lado $5\text{ m}$; D calcula $4 \cdot 9$ usando solo el largo.
+\end{solucion}
+
+\begin{solucion}{7}{B}
+\metadatosol{Modelar}{Planteamiento algebraico con enteros consecutivos}
+Sean $n$ y $n + 1$ los enteros positivos consecutivos. La condición del enunciado da:
+\[
+    n^2 + (n + 1)^2 = 85 \implies 2n^2 + 2n + 1 = 85 \implies n^2 + n - 42 = 0.
+\]
+Factorizamos: $(n + 7)(n - 6) = 0$. Como $n > 0$, resulta $n = 6$ y el mayor es $n + 1 = 7$ (comprobación: $6^2 + 7^2 = 36 + 49 = 85$).
+
+\textbf{Por qué fallan los distractores:} A responde el menor de los dos números ($6$) en vez del mayor; C y D no satisfacen la suma de cuadrados ($7^2 + 8^2 = 113$ y $8^2 + 9^2 = 145$).
+\end{solucion}
+
+\begin{solucion}{8}{D}
+\metadatosol{Argumentar}{Condición de raíz doble mediante discriminante}
+Una ecuación cuadrática tiene exactamente una solución real si y solo si su discriminante es cero:
+\[
+    \Delta = k^2 - 4(1)(16) = k^2 - 64 = 0 \implies k^2 = 64 \implies k = 8 \quad \text{o} \quad k = -8.
+\]
+\textbf{Por qué fallan los distractores:} A omite la solución negativa $k = -8$; B olvida multiplicar $16$ por $4$ en $4ac$; C olvida extraer la raíz cuadrada de $64$.
+\end{solucion}
+
+\begin{solucion}{9}{A}
+\metadatosol{Representar}{Relaciones entre coeficientes y raíces}
+Sumamos las fracciones algebraicas y aplicamos las fórmulas de Vieta ($x_1 + x_2 = -\frac{b}{a} = 9$ y $x_1 x_2 = \frac{c}{a} = 14$):
+\[
+    \frac{1}{x_1} + \frac{1}{x_2} = \frac{x_1 + x_2}{x_1 x_2} = \frac{9}{14}.
+\]
+(También se puede comprobar hallando las raíces $x_1 = 2$ y $x_2 = 7$, pues $\frac{1}{2} + \frac{1}{7} = \frac{9}{14}$.)
+
+\textbf{Por qué fallan los distractores:} B omite el signo menos en $x_1 + x_2 = -b/a$; C invierte el numerador y el denominador; D aplica la identidad falsa $\frac{1}{x_1} + \frac{1}{x_2} = \frac{1}{x_1 + x_2}$.
+\end{solucion}
+
+\begin{solucion}{10}{D}
+\metadatosol{Argumentar}{Análisis de error por división por cero}
+Si reescribimos la ecuación llevando todo al mismo lado y factorizando:
+\[
+    x(x - 3) - 4(x - 3) = 0 \implies (x - 3)(x - 4) = 0 \implies x_1 = 3 \quad \text{o} \quad x_2 = 4.
+\]
+Al dividir por $(x - 3)$ en el Paso 1, el estudiante descartó sin darse cuenta el caso $x - 3 = 0$, perdiendo la solución $x = 3$.
+
+\textbf{Por qué fallan los distractores:} A valida una división por una expresión que puede anularse; B afirma falsamente que no hay soluciones reales; C atribuye un error de signo inexistente en el cociente.
+\end{solucion}
+
+\end{document}
