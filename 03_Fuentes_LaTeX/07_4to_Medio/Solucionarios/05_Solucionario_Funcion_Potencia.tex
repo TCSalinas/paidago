@@ -1,0 +1,147 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../estilo_4to_medio}
+
+\setencabezado{Matemática 4° Medio — Solucionario 5}{Función Potencia}
+
+\begin{document}
+
+\portada{Matemática 4° Medio · Solucionario}{Solucionario Guía 5: Función Potencia}{Claves rápidas y resoluciones detalladas con análisis de distractores}
+
+\seccion{Claves Rápidas}
+
+\begin{center}
+\small
+\begin{tabular}{cccccccccc}
+\toprule
+\textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{10} \\
+\midrule
+\textbf{C} & \textbf{B} & \textbf{A} & \textbf{D} & \textbf{B} & \textbf{C} & \textbf{A} & \textbf{D} & \textbf{C} & \textbf{B} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\seccion{Resoluciones Paso a Paso}
+
+\begin{solucion}{1}{C}
+\metadatosol{Representar · Función potencia}{Paidago 4° Medio}
+En $f(x) = -\frac{1}{2}x^6$, el exponente es $n = 6$ (positivo par), por lo que no existe restricción para $x$: $\mathrm{Dom}(f) = \R$. Como $x^6 \ge 0$ para todo $x \in \R$ y el coeficiente $a = -\frac{1}{2}$ es negativo, se cumple $-\frac{1}{2}x^6 \le 0$. Por tanto, $\mathrm{Rec}(f) = (-\infty, 0]$.
+\begin{itemize}
+    \item \textbf{A (incorrecta):} ignora el signo negativo del coeficiente $a = -\frac{1}{2}$.
+    \item \textbf{B (incorrecta):} excluye erróneamente el $0$ como si el exponente fuera negativo.
+    \item \textbf{D (incorrecta):} intercambia dominio y recorrido.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{2}{B}
+\metadatosol{Argumentar · Función potencia}{Paidago 4° Medio}
+En $g(x) = \frac{4}{x^3}$, el exponente es $n = -3$ (negativo impar). Verificamos paridad: $g(-x) = \frac{4}{(-x)^3} = -\frac{4}{x^3} = -g(x)$, luego es impar. El denominador se anula en $x = 0$ (asíntota vertical), y como $\frac{4}{x^3} \neq 0$ pero toma cualquier otro valor real positivo o negativo, $\mathrm{Rec}(g) = \R \setminus \{0\}$ con asíntota horizontal $y = 0$.
+\begin{itemize}
+    \item \textbf{A (incorrecta):} olvida que para $x < 0$ resulta $x^3 < 0$ y, por ende, $g(x) < 0$.
+    \item \textbf{C (incorrecta):} $x = 0$ no pertenece al dominio de $g$.
+    \item \textbf{D (incorrecta):} en $(0, +\infty)$, al crecer $x$ el cociente $\frac{4}{x^3}$ disminuye, así que es decreciente.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{3}{A}
+\metadatosol{Representar · Traslaciones de la función potencia}{Paidago 4° Medio}
+Como $(x + 3)^4 \ge 0$ para todo $x \in \R$ y se anula únicamente en $x = -3$, al multiplicar por $2 > 0$ y restar $5$ se obtiene $h(x) = 2(x + 3)^4 - 5 \ge -5$. Así, el valor mínimo es $-5$ y se alcanza en $x = -3$.
+\begin{itemize}
+    \item \textbf{B (incorrecta):} invierte el signo del desplazamiento horizontal ($x + 3 = 0 \implies x = -3$, no $3$).
+    \item \textbf{C (incorrecta):} confunde mínimo con máximo; como $a = 2 > 0$, la gráfica abre hacia arriba.
+    \item \textbf{D (incorrecta):} cambia el signo de la ordenada del vértice ($k = -5$).
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{4}{D}
+\metadatosol{Modelar · Función potencia de exponente negativo}{Paidago 4° Medio}
+Determinamos la constante $k$ a partir de $I(3) = 80$:
+\[
+80 = \frac{k}{3^2} = \frac{k}{9} \implies k = 720.
+\]
+Buscamos ahora $d > 0$ tal que $I(d) = 5$:
+\[
+\frac{720}{d^2} = 5 \implies d^2 = \frac{720}{5} = 144 \implies d = 12\text{ m}.
+\]
+\begin{itemize}
+    \item \textbf{A (incorrecta):} supone que dividir la intensidad por $16$ duplica la distancia ($3 \cdot 2 = 6$).
+    \item \textbf{B (incorrecta):} toma $d = 3^2 = 9$ sin resolver la ecuación.
+    \item \textbf{C (incorrecta):} aplica proporcionalidad inversa lineal ($3 \cdot \frac{80}{5} = 48$) en vez de ley cuadrática inversa.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{5}{B}
+\metadatosol{Modelar · Función potencia cúbica}{Paidago 4° Medio}
+A partir de $M(2) = 40$ despejamos la constante $c$:
+\[
+40 = c \cdot 2^3 = 8c \implies c = 5.
+\]
+Evaluamos en $r = 5\text{ cm}$:
+\[
+M(5) = 5 \cdot 5^3 = 5 \cdot 125 = 625\text{ g}.
+\]
+\begin{itemize}
+    \item \textbf{A (incorrecta):} usa proporcionalidad directa lineal ($40 \cdot \frac{5}{2} = 100$).
+    \item \textbf{C (incorrecta):} eleva el radio al cuadrado en lugar de al cubo ($40 \cdot \frac{25}{4} = 250$).
+    \item \textbf{D (incorrecta):} multiplica $c = 8$ por $5^3$ tras despejar mal $c$.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{6}{C}
+\metadatosol{Representar · Lectura de parámetros en gráfica}{Paidago 4° Medio}
+Las asíntotas $x = 1$ e $y = 2$ entregan de inmediato $h = 1$ y $k = 2$, de modo que $f(x) = \frac{a}{(x - 1)^2} + 2$. Evaluando en $(2, 5)$:
+\[
+5 = \frac{a}{(2 - 1)^2} + 2 \implies 5 = a + 2 \implies a = 3.
+\]
+Verificamos también con $(0, 5)$: $f(0) = \frac{3}{(-1)^2} + 2 = 5$. Luego $f(x) = \frac{3}{(x - 1)^2} + 2$.
+\begin{itemize}
+    \item \textbf{A (incorrecta):} ubica la asíntota vertical en $x = -1$ en vez de $x = 1$.
+    \item \textbf{B (incorrecta):} usa directamente la ordenada $5$ del punto como coeficiente $a$, sin restar $k = 2$.
+    \item \textbf{D (incorrecta):} intercambia los valores de $h = 1$ y $k = 2$.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{7}{A}
+\metadatosol{Argumentar · Análisis de errores}{Paidago 4° Medio}
+La condición $f(-2) = f(2)$ se cumple siempre que $(-2)^n = 2^n$, lo cual ocurre para \textbf{todo} entero par $n \neq 0$, sea positivo o negativo. Por ejemplo, para $f(x) = x^{-2}$ se cumple $f(-2) = \frac{1}{4} = f(2)$, refutando que $n$ deba ser necesariamente positivo.
+\begin{itemize}
+    \item \textbf{B (incorrecta):} si $a < 0$ y $n$ es par, igual se cumple $a(-2)^n = a \cdot 2^n$.
+    \item \textbf{C (incorrecta):} es falso que $(-2)^3 = 2^3$, ya que $-8 \neq 8$.
+    \item \textbf{D (incorrecta):} que dos imágenes coincidan contradice que la función sea estrictamente creciente.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{8}{D}
+\metadatosol{Argumentar · Monotonía y signo de la función potencia}{Paidago 4° Medio}
+Como $n$ es entero positivo impar y $p < q < 0$, la función $x \mapsto x^n$ es estrictamente creciente y conserva el signo negativo: $p^n < q^n < 0$. Al multiplicar toda la desigualdad por $a < 0$, los sentidos se invierten:
+\[
+a\,p^n > a\,q^n > 0 \implies f(p) > f(q) > 0.
+\]
+\begin{itemize}
+    \item \textbf{A (incorrecta):} omite el efecto del coeficiente negativo $a < 0$.
+    \item \textbf{B (incorrecta):} cambia el signo de las imágenes pero olvida invertir el orden entre $f(p)$ y $f(q)$.
+    \item \textbf{C (incorrecta):} invierte el orden entre $f(p)$ y $f(q)$, pero mantiene erróneamente signo negativo.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{9}{C}
+\metadatosol{Resolver problemas · Suficiencia de datos}{Paidago 4° Medio}
+Necesitamos conocer $f(2) = a \cdot 2^n$, para lo cual requerimos los valores de $a$ y $n$.
+\begin{itemize}
+    \item \textbf{Con (1) por sí sola:} $f(1) = a \cdot 1^n = a = 3$, pero $n$ queda indeterminado. Contraejemplo: si $n = 2$, $f(2) = 3 \cdot 2^2 = 12$; si $n = 3$, $f(2) = 3 \cdot 2^3 = 24$. No basta.
+    \item \textbf{Con (2) por sí sola:} $a \cdot 3^n = 27\,a$. Como $a \neq 0$, dividimos por $a$ y resulta $3^n = 27 = 3^3 \implies n = 3$, pero $a$ queda libre. Contraejemplo: si $a = 1$, $f(2) = 8$; si $a = 2$, $f(2) = 16$. No basta.
+    \item \textbf{Con ambas juntas, (1) y (2):} obtenemos $a = 3$ y $n = 3$, por lo que $f(2) = 3 \cdot 2^3 = 24$ queda determinado de manera única.
+\end{itemize}
+Por lo tanto, la alternativa correcta es \textbf{C}.
+\end{solucion}
+
+\begin{solucion}{10}{B}
+\metadatosol{Argumentar · Suficiencia de datos}{Paidago 4° Medio}
+Debemos determinar si la información garantiza que $\mathrm{Rec}(g) \neq \R$.
+\begin{itemize}
+    \item \textbf{Con (1) por sí sola:} saber que $a < 0$ no basta. Contraejemplo: para $g_1(x) = -x^3$ ($n = 3$), se tiene $\mathrm{Rec}(g_1) = \R$; en cambio, para $g_2(x) = -x^2$ ($n = 2$), se tiene $\mathrm{Rec}(g_2) = (-\infty, 0] \neq \R$.
+    \item \textbf{Con (2) por sí sola:} si $n$ es un entero par (con $n \neq 0$), entonces $(x - h)^n \ge 0$ cuando $n > 0$ y $(x - h)^n > 0$ cuando $n < 0$. En cualquier caso, $a(x - h)^n$ mantiene un signo fijo (no positivo si $a < 0$, o no negativo si $a > 0$), de modo que $g(x) = a(x - h)^n + k$ queda acotada superior o inferiormente por $k$. Así, $\mathrm{Rec}(g)$ es siempre una semirrecta y nunca todo $\R$.
+\end{itemize}
+Por lo tanto, \textbf{(2) por sí sola} es suficiente y la alternativa correcta es \textbf{B}.
+\end{solucion}
+
+\end{document}

@@ -1,0 +1,154 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../estilo_4to_medio}
+
+\setencabezado{Matemática 4° Medio — Clase 6}{Funciones Seno y Coseno}
+
+\begin{document}
+
+\portada{Matemática 4° Medio · Funciones}{Clase 6: Funciones Seno y Coseno}{Circunferencia unitaria, radianes, amplitud, período, desfase y modelación de fenómenos periódicos}
+
+Muchos fenómenos de la naturaleza y la ingeniería se repiten siguiendo un mismo ritmo una y otra vez: la altura de una cabina en una rueda de la fortuna, la oscilación diaria de las mareas, la vibración de una cuerda o la temperatura a lo largo del día. Para describir estos ciclos con precisión no bastan rectas ni parábolas; necesitamos funciones periódicas cuyo patrón se repita indefinidamente: las \textbf{funciones seno y coseno}.
+
+\seccion{La circunferencia unitaria y los radianes}
+
+En el trabajo con funciones trigonométricas medimos los ángulos en \textbf{radianes}, ya que así el ángulo coincide directamente con la longitud del arco recorrido sobre la circunferencia de radio $1$. Como una vuelta completa tiene perímetro $2\pi$, la equivalencia fundamental es
+\[
+2\pi\text{ rad} = 360^\circ \iff \pi\text{ rad} = 180^\circ.
+\]
+
+\begin{definicion}{Funciones seno y coseno en la circunferencia unitaria}
+Para cada ángulo $\theta \in \R$ medido en radianes desde el semieje positivo $X$ (en sentido antihorario si $\theta > 0$ y horario si $\theta < 0$), sea $P(\theta) = (x, y)$ el punto en que el lado terminal de $\theta$ interseca a la circunferencia unitaria $x^2 + y^2 = 1$. Se define:
+\[
+\cos(\theta) = x, \qquad \sen(\theta) = y.
+\]
+De esta definición se deducen directamente las siguientes propiedades para todo $\theta \in \R$:
+\begin{itemize}
+    \item \textbf{Dominio y acotación:} $\mathrm{Dom}(\sen) = \mathrm{Dom}(\cos) = \R$ y $-1 \le \sen(\theta) \le 1$, $-1 \le \cos(\theta) \le 1$.
+    \item \textbf{Identidad pitagórica:} $\sen^2(\theta) + \cos^2(\theta) = 1$.
+    \item \textbf{Periodicidad:} $\sen(\theta + 2\pi) = \sen(\theta)$ y $\cos(\theta + 2\pi) = \cos(\theta)$.
+    \item \textbf{Paridad:} el coseno es par ($\cos(-\theta) = \cos(\theta)$) y el seno es impar ($\sen(-\theta) = -\sen(\theta)$).
+\end{itemize}
+\end{definicion}
+
+Conviene recordar los valores exactos en los ángulos notables del primer cuadrante y en los ejes coordenados:
+
+\begin{center}
+\small
+\begin{tabular}{ccccccccc}
+\toprule
+$\theta$ & $0$ & $\dfrac{\pi}{6}$ & $\dfrac{\pi}{4}$ & $\dfrac{\pi}{3}$ & $\dfrac{\pi}{2}$ & $\pi$ & $\dfrac{3\pi}{2}$ & $2\pi$ \\
+\midrule
+$\sen(\theta)$ & $0$ & $\dfrac{1}{2}$ & $\dfrac{\sqrt{2}}{2}$ & $\dfrac{\sqrt{3}}{2}$ & $1$ & $0$ & $-1$ & $0$ \\
+$\cos(\theta)$ & $1$ & $\dfrac{\sqrt{3}}{2}$ & $\dfrac{\sqrt{2}}{2}$ & $\dfrac{1}{2}$ & $0$ & $-1$ & $0$ & $1$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Para cualquier ángulo fuera del primer cuadrante, determina su cuadrante para fijar el signo (el seno sigue el signo de $y$; el coseno sigue el signo de $x$) y utiliza su ángulo de referencia respecto del eje $X$.
+
+\seccion{Parámetros de las funciones sinusoidales}
+
+Al estirar, comprimir o trasladar las gráficas básicas de $y = \sen(x)$ e $y = \cos(x)$, obtenemos una familia capaz de modelar cualquier oscilación armónica.
+
+\begin{definicion}{Forma general de las funciones sinusoidales}
+Para constantes reales $a, b \in \R \setminus \{0\}$ y $c, d \in \R$, las funciones
+\[
+f(x) = a\sen(bx + c) + d \qquad \text{y} \qquad g(x) = a\cos(bx + c) + d
+\]
+tienen dominio $\R$ y los siguientes parámetros estructurales:
+\begin{itemize}
+    \item \textbf{Línea media (eje de oscilación):} la recta horizontal $y = d$.
+    \item \textbf{Amplitud:} $A = |a| > 0$. Representa la distancia desde la línea media hasta el máximo o el mínimo.
+    \item \textbf{Recorrido:} $[d - |a|,\; d + |a|]$, con valor máximo $d + |a|$ y valor mínimo $d - |a|$.
+    \item \textbf{Período:} $T = \dfrac{2\pi}{|b|} > 0$. Es la longitud horizontal de un ciclo completo.
+    \item \textbf{Desfase horizontal:} al factorizar el argumento como $bx + c = b\!\left(x + \dfrac{c}{b}\right)$, el desplazamiento horizontal respecto de la curva sin desfase es $-\dfrac{c}{b}$ (hacia la derecha si $-\frac{c}{b} > 0$, hacia la izquierda si $-\frac{c}{b} < 0$).
+\end{itemize}
+\end{definicion}
+
+¿Por qué el período se divide por $|b|$ en lugar de multiplicarse? Un ciclo completo de seno o coseno exige que el argumento $bx + c$ avance exactamente $2\pi$. Si $x$ aumenta en una cantidad $T$, el argumento aumenta en $|b|\,T$; igualando $|b|\,T = 2\pi$ se obtiene $T = \frac{2\pi}{|b|}$. De manera análoga, el punto donde el argumento se anula satisface $bx + c = 0$, es decir, $x = -\frac{c}{b}$: por eso el desfase siempre exige factorizar $b$ primero.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=11cm, height=4.8cm,
+    axis lines=middle,
+    xmin=-0.2, xmax=6.6,
+    ymin=-1.6, ymax=3.6,
+    xtick={0,1.57,3.14,4.71,6.28},
+    ytick={-1,1,2,3},
+    grid=major,
+    xlabel={$x$ (rad)},
+    ylabel={$y$}
+]
+    \addplot[domain=0:6.28, thick, dashed, darkgray] {sin(deg(x))};
+    \addplot[domain=0:6.28, very thick, azulinst] {2*sin(deg(2*x)) + 1};
+    \draw[dashed, naranjainst] (axis cs:0,1) -- (axis cs:6.28,1);
+    \node[azulinst, font=\small] at (axis cs:4.2,3.25) {$2\sen(2x)+1$};
+    \node[darkgray, font=\small] at (axis cs:5.2,-1.25) {$\sen(x)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{ojoerror}[No confundir el desfase con $-c$]
+En $h(x) = \sen(2x - \pi)$, el desfase \textbf{no} es $\pi$ hacia la derecha. Al factorizar el coeficiente de $x$ se obtiene $h(x) = \sen\!\left(2\left(x - \frac{\pi}{2}\right)\right)$, por lo que el desplazamiento es de $\dfrac{\pi}{2}$ unidades hacia la derecha. Compruébalo evaluando en $x = \frac{\pi}{2}$: el argumento resulta $2(\frac{\pi}{2}) - \pi = 0$.
+\end{ojoerror}
+
+\begin{ojoerror}[La amplitud nunca es negativa]
+En $f(x) = -5\cos(x)$, el signo negativo refleja la gráfica respecto del eje $X$, pero la amplitud es una distancia positiva: $A = |-5| = 5$, jamás $-5$.
+\end{ojoerror}
+
+\seccion{Ejemplos resueltos}
+
+\begin{ejemplo}{Evaluación exacta fuera del primer cuadrante}
+Calcula el valor exacto de $\cos\!\left(\dfrac{4\pi}{3}\right)$ y $\sen\!\left(\dfrac{7\pi}{6}\right)$.
+
+\textbf{Desarrollo:} Como $\pi < \frac{4\pi}{3} < \frac{3\pi}{2}$, el ángulo $\frac{4\pi}{3}$ se ubica en el tercer cuadrante, donde tanto el coseno como el seno son negativos. Su ángulo de referencia es $\frac{4\pi}{3} - \pi = \frac{\pi}{3}$, luego:
+\[
+\cos\!\left(\frac{4\pi}{3}\right) = -\cos\!\left(\frac{\pi}{3}\right) = -\frac{1}{2}.
+\]
+Análogamente, $\frac{7\pi}{6}$ también pertenece al tercer cuadrante con ángulo de referencia $\frac{7\pi}{6} - \pi = \frac{\pi}{6}$, por lo que:
+\[
+\sen\!\left(\frac{7\pi}{6}\right) = -\sen\!\left(\frac{\pi}{6}\right) = -\frac{1}{2}.
+\]
+\end{ejemplo}
+
+\begin{ejemplo}{Lectura completa de parámetros con reflexión vertical}
+Determina la amplitud, el período, el desfase horizontal y el recorrido de la función
+\[
+f(x) = -3\cos\!\left(4x - \frac{2\pi}{3}\right) + 2.
+\]
+
+\textbf{Desarrollo:} Identificamos $a = -3$, $b = 4$, $c = -\frac{2\pi}{3}$ y $d = 2$.
+\begin{itemize}
+    \item \textbf{Amplitud:} $A = |-3| = 3$ (el signo menos refleja verticalmente la onda, pero la amplitud es positiva).
+    \item \textbf{Período:} $T = \dfrac{2\pi}{|4|} = \dfrac{\pi}{2}$.
+    \item \textbf{Desfase:} factorizamos $4x - \dfrac{2\pi}{3} = 4\!\left(x - \dfrac{\pi}{6}\right)$, por lo que la gráfica se desplaza $\dfrac{\pi}{6}$ unidades hacia la derecha respecto de $y = -3\cos(4x) + 2$.
+    \item \textbf{Recorrido:} $[d - A,\, d + A] = [2 - 3,\, 2 + 3] = [-1, 5]$.
+\end{itemize}
+\end{ejemplo}
+
+\begin{ejemplo}{Modelación de una rueda de la fortuna y resolución trigonométrica}
+Una rueda de la fortuna tiene un diámetro de $24\text{ m}$ y su punto más bajo se encuentra a $2\text{ m}$ del suelo. Da una vuelta completa cada $40$ segundos a velocidad constante. Si una cabina parte desde el punto más bajo en $t = 0$, determina el modelo de su altura $h(t)$ (en metros) y encuentra los dos primeros instantes ($t > 0$) en que la cabina se ubica a $20\text{ m}$ de altura.
+
+\textbf{Desarrollo:} El radio de la rueda es la amplitud: $A = \frac{24}{2} = 12\text{ m}$. La altura mínima es $2\text{ m}$ y la máxima es $2 + 24 = 26\text{ m}$, por lo que la línea media es $d = \frac{2 + 26}{2} = 14\text{ m}$. Como el período es $T = 40\text{ s}$, obtenemos $b = \frac{2\pi}{40} = \frac{\pi}{20}$.
+
+Puesto que en $t = 0$ la cabina está en su mínimo ($h(0) = 2$), elegimos coseno negativo ($a = -12$):
+\[
+h(t) = -12\cos\!\left(\frac{\pi}{20}t\right) + 14.
+\]
+Para hallar cuándo $h(t) = 20$, resolvemos:
+\[
+-12\cos\!\left(\frac{\pi}{20}t\right) + 14 = 20 \implies -12\cos\!\left(\frac{\pi}{20}t\right) = 6 \implies \cos\!\left(\frac{\pi}{20}t\right) = -\frac{1}{2}.
+\]
+En la primera vuelta ($0 \le \frac{\pi}{20}t < 2\pi$), el coseno vale $-\frac{1}{2}$ en el segundo y tercer cuadrante:
+\[
+\frac{\pi}{20}t = \frac{2\pi}{3} \implies t = \frac{40}{3}\text{ s}, \qquad \frac{\pi}{20}t = \frac{4\pi}{3} \implies t = \frac{80}{3}\text{ s}.
+\]
+Es decir, la cabina alcanza los $20\text{ m}$ por primera vez a los $\frac{40}{3}\text{ s}$ (subiendo) y por segunda vez a los $\frac{80}{3}\text{ s}$ (bajando).
+\end{ejemplo}
+
+\seccion{Síntesis}
+
+En las funciones sinusoidales $a\sen(bx + c) + d$ y $a\cos(bx + c) + d$, los parámetros verticales ($a$ y $d$) fijan el recorrido $[d - |a|, d + |a|]$ y la amplitud $|a|$, mientras que los parámetros horizontales ($b$ y $c$) determinan el período $\frac{2\pi}{|b|}$ y el desfase $-\frac{c}{b}$. Separar con claridad el eje vertical del eje horizontal permite leer gráficas y modelar fenómenos periódicos sin confusiones.
+
+\end{document}

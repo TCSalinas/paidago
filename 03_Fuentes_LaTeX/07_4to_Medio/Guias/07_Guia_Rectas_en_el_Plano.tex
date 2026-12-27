@@ -1,0 +1,117 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../estilo_4to_medio}
+
+\setencabezado{Matemática 4° Medio — Guía 7}{Rectas en el Plano Cartesiano}
+
+\begin{document}
+
+\portada{Matemática 4° Medio · Guía de Práctica}{Guía 7: Rectas en el Plano Cartesiano}{10 ejercicios progresivos de selección múltiple: 8 preguntas (A--D) y 2 de Suficiencia de Datos (A--E)}
+
+Resuelve cada ejercicio verificando signos, pendientes y condiciones de paralelismo o perpendicularidad. En las preguntas 9 y 10 evalúa con rigor si los datos entregados en (1) y (2) determinan una única respuesta.
+
+\seccion{I. Selección Múltiple (Preguntas 1 a 8)}
+
+\pregunta{1}{Representar} ¿Cuáles son la pendiente $m$ y el coeficiente de posición $n$ de la recta cuya ecuación general es $3x - 2y + 8 = 0$?
+\begin{opcionescols}[2]
+    \item $m = \dfrac{3}{2}$ y $n = 4$
+    \item $m = -\dfrac{3}{2}$ y $n = 4$
+    \item $m = 3$ y $n = 8$
+    \item $m = \dfrac{3}{2}$ y $n = -4$
+\end{opcionescols}
+
+\pregunta{2}{Resolver problemas} ¿Cuál es la ecuación principal de la recta que pasa por el punto $(2, -3)$ y es paralela a la recta $4x + 2y - 5 = 0$?
+\begin{opcionescols}[2]
+    \item $y = 2x - 7$
+    \item $y = -2x - 1$
+    \item $y = -2x + 1$
+    \item $y = \dfrac{1}{2}x - 4$
+\end{opcionescols}
+
+\pregunta{3}{Resolver problemas} ¿Cuál es la ecuación principal de la recta perpendicular a $y = \dfrac{3}{4}x - 2$ que pasa por el punto $(6, 1)$?
+\begin{opcionescols}[2]
+    \item $y = \dfrac{4}{3}x - 7$
+    \item $y = -\dfrac{3}{4}x + \dfrac{11}{2}$
+    \item $y = -\dfrac{4}{3}x - 7$
+    \item $y = -\dfrac{4}{3}x + 9$
+\end{opcionescols}
+
+\pregunta{4}{Modelar} En un plano de control aéreo, dos drones vuelan a la misma altitud siguiendo trayectorias rectilíneas modeladas por $L_1: 2x - y = 1$ y $L_2: x + 2y = 8$. ¿En qué punto se cruzan sus trayectorias y qué ángulo forman al intersecarse?
+\begin{opcionescols}[2]
+    \item En $(3, 5)$ formando un ángulo de $90^\circ$.
+    \item En $(2, 3)$ formando un ángulo de $90^\circ$.
+    \item En $(2, 3)$ formando un ángulo agudo distinto de $90^\circ$.
+    \item En $(4, 2)$ formando un ángulo de $90^\circ$.
+\end{opcionescols}
+
+\pregunta{5}{Resolver problemas} La recta $L: 3x + 4y - 12 = 0$ forma un triángulo rectángulo con los semiejes positivos $X$ e $Y$, tal como muestra la figura. ¿Cuál es la distancia perpendicular desde el origen $O(0, 0)$ hasta la recta $L$?
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=7.4cm, height=4.4cm,
+    axis lines=middle,
+    xmin=-0.6, xmax=5.2,
+    ymin=-0.6, ymax=4.0,
+    xtick={1,2,3,4},
+    ytick={1,2,3},
+    grid=major,
+    xlabel={$x$},
+    ylabel={$y$}
+]
+    \addplot[domain=-0.4:4.6, very thick, azulinst] {-0.75*x + 3};
+    \draw[dashed, thick, naranjainst] (axis cs:0,0) -- (axis cs:1.44,1.92);
+    \fill[azulinst] (axis cs:4,0) circle (2.2pt);
+    \fill[azulinst] (axis cs:0,3) circle (2.2pt);
+    \fill[alerta] (axis cs:0,0) circle (2.2pt);
+    \node[azulinst, font=\small] at (axis cs:3.2,1.6) {$L$};
+    \node[naranjainst, font=\small] at (axis cs:0.95,0.8) {$d$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{opcionescols}[4]
+    \item $\dfrac{12}{5}$
+    \item $\dfrac{12}{7}$
+    \item $\dfrac{5}{2}$
+    \item $3$
+\end{opcionescols}
+
+\pregunta{6}{Resolver problemas} ¿Cuál es la ecuación general de la simetral (mediatriz) del segmento cuyos extremos son $P(-2, 1)$ y $Q(4, 5)$?
+\begin{opcionescols}[2]
+    \item $2x - 3y + 7 = 0$
+    \item $3x + 2y + 9 = 0$
+    \item $3x + 2y - 9 = 0$
+    \item $3x - 2y + 3 = 0$
+\end{opcionescols}
+
+\pregunta{7}{Argumentar} Al analizar el sistema formado por las rectas $L_1: 2x + 3y = 6$ y $L_2: 4x + 6y = 12$, un estudiante afirma: \emph{«Como ambas rectas tienen pendiente $-\frac{2}{3}$, son paralelas y por lo tanto no se intersecan en ningún punto»}. ¿Cuál es el error en el razonamiento del estudiante?
+\begin{opciones}
+    \item Las pendientes no son iguales: la de $L_1$ es $-\frac{2}{3}$ y la de $L_2$ es $-\frac{4}{3}$.
+    \item Ambas ecuaciones representan la misma recta (son coincidentes), por lo que se intersecan en infinitos puntos.
+    \item Dos rectas con la misma pendiente negativa siempre se cortan en el origen.
+    \item Para verificar paralelismo se debe multiplicar sus pendientes y comprobar que el producto sea $-1$.
+\end{opciones}
+
+\pregunta{8}{Argumentar} ¿Para qué valor real de $k$ la recta $L_1: kx + (k - 1)y - 5 = 0$ es perpendicular a la recta $L_2: 2x - 3y + 1 = 0$?
+\begin{opcionescols}[4]
+    \item $k = -3$
+    \item $k = \dfrac{3}{5}$
+    \item $k = 1$
+    \item $k = 3$
+\end{opcionescols}
+
+\seccion{II. Suficiencia de Datos (Preguntas 9 y 10)}
+
+\pregunta{9}{Suficiencia de datos · Argumentar} Se puede determinar de manera única la ecuación de una recta $L$ que pasa por el punto $P(2, 5)$ si se sabe que:
+\begin{enumerate}[label=(\arabic*)]
+    \item $L$ es perpendicular a la recta $3x - y + 4 = 0$.
+    \item $L$ interseca al eje $X$ en el punto $(7, 0)$.
+\end{enumerate}
+\opcionesSuficiencia
+
+\pregunta{10}{Suficiencia de datos · Resolver problemas} Sea la recta $L: Ax + By + 6 = 0$, con $A, B \in \R$ y $(A, B) \neq (0, 0)$. Se puede determinar el valor numérico exacto de $A + B$ si se sabe que:
+\begin{enumerate}[label=(\arabic*)]
+    \item $L$ pasa por el punto $(3, 0)$.
+    \item La pendiente de $L$ es $\dfrac{2}{3}$.
+\end{enumerate}
+\opcionesSuficiencia
+
+\end{document}

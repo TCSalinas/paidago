@@ -1,0 +1,136 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../estilo_4to_medio}
+
+\setencabezado{Matemática 4° Medio — Clase 5}{Función Potencia}
+
+\begin{document}
+
+\portada{Matemática 4° Medio · Funciones}{Clase 5: Función Potencia}{Comportamiento según paridad y signo del exponente, asíntotas y traslaciones en el plano cartesiano}
+
+Muchas leyes de la física y la geometría conectan dos magnitudes elevando una de ellas a un exponente entero fijo. El volumen de un cubo crece con el cubo de su arista ($V = a^3$), el área de un círculo depende del cuadrado de su radio ($A = \pi r^2$) y la intensidad de la luz que llega a una superficie disminuye con el inverso del cuadrado de la distancia ($I = k\,d^{-2}$). Todos estos fenómenos comparten una misma estructura algebraica: la \textbf{función potencia}.
+
+\seccion{Definición y casos según el exponente}
+
+Para analizar una función potencia sin memorizar fórmulas sueltas, conviene observar dos ingredientes: el signo del coeficiente $a$ y si el exponente entero $n$ es positivo o negativo, par o impar.
+
+\begin{definicion}{Función potencia}
+Una \textbf{función potencia} de exponente entero es una función real de la forma
+\[
+f(x) = a\,x^n, \qquad \text{con } a \in \R \setminus \{0\} \text{ y } n \in \Z \setminus \{0\}.
+\]
+Su dominio, recorrido y simetría dependen exclusivamente de la paridad y del signo de $n$, junto con el signo de $a$:
+\begin{itemize}
+    \item \textbf{Exponente entero positivo par ($n > 0$ par):} $\mathrm{Dom}(f) = \R$. Si $a > 0$, entonces $\mathrm{Rec}(f) = [0, +\infty)$; si $a < 0$, entonces $\mathrm{Rec}(f) = (-\infty, 0]$. Es una función \textbf{par} (simétrica respecto del eje $Y$).
+    \item \textbf{Exponente entero positivo impar ($n > 0$ impar):} $\mathrm{Dom}(f) = \R$ y $\mathrm{Rec}(f) = \R$. Si $a > 0$, es estrictamente creciente en $\R$; si $a < 0$, es estrictamente decreciente en $\R$. Es una función \textbf{impar} (simétrica respecto del origen).
+    \item \textbf{Exponente entero negativo par ($n < 0$ par):} $\mathrm{Dom}(f) = \R \setminus \{0\}$. Si $a > 0$, entonces $\mathrm{Rec}(f) = (0, +\infty)$; si $a < 0$, entonces $\mathrm{Rec}(f) = (-\infty, 0)$. Es \textbf{par} y posee asíntota vertical en $x = 0$ y asíntota horizontal en $y = 0$.
+    \item \textbf{Exponente entero negativo impar ($n < 0$ impar):} $\mathrm{Dom}(f) = \R \setminus \{0\}$ y $\mathrm{Rec}(f) = \R \setminus \{0\}$. Es \textbf{impar} y posee asíntota vertical en $x = 0$ y asíntota horizontal en $y = 0$.
+\end{itemize}
+\end{definicion}
+
+¿Por qué ocurren exactamente estas propiedades? Si evalúas $f$ en $-x$, obtienes $f(-x) = a(-x)^n = a(-1)^n x^n$. Cuando $n$ es par (ya sea positivo o negativo), $(-1)^n = 1$, por lo que $f(-x) = f(x)$ y la gráfica se refleja exactamente sobre el eje $Y$. Cuando $n$ es impar, $(-1)^n = -1$, por lo que $f(-x) = -f(x)$ y la gráfica es simétrica respecto del origen.
+
+Por otro lado, cuando $n < 0$ puedes escribir $n = -m$ con $m \in \N$, de modo que $f(x) = \dfrac{a}{x^m}$. Esto excluye de inmediato el valor $x = 0$ del dominio (no existe división por cero) y explica las dos asíntotas: a medida que $x$ se acerca a $0$, $|x^m|$ se vuelve diminuto y $|f(x)|$ crece sin límite (asíntota vertical $x = 0$); a medida que $|x|$ crece sin límite, $|a/x^m|$ se acerca a $0$ sin alcanzarlo jamás (asíntota horizontal $y = 0$). Finalmente, cambiar el signo de $a$ multiplica todas las ordenadas por $-1$, reflejando la curva completa respecto del eje $X$.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=11cm, height=5.2cm,
+    axis lines=middle,
+    xmin=-2.6, xmax=2.6,
+    ymin=-4.2, ymax=4.2,
+    xtick={-2,-1,1,2},
+    ytick={-4,-2,2,4},
+    grid=major,
+    xlabel={$x$},
+    ylabel={$y$}
+]
+    \addplot[domain=-2:2, very thick, azulinst] {x^2};
+    \addplot[domain=-1.6:1.6, very thick, naranjainst] {x^3};
+    \addplot[domain=-2.5:-0.5, thick, dashed, verdeinst] {1/(x^2)};
+    \addplot[domain=0.5:2.5, thick, dashed, verdeinst] {1/(x^2)};
+    \node[azulinst, font=\small] at (axis cs:1.85,3.7) {$x^2$};
+    \node[naranjainst, font=\small] at (axis cs:-1.75,-3.3) {$x^3$};
+    \node[verdeinst, font=\small] at (axis cs:-2.0,0.85) {$x^{-2}$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{ojoerror}[Exponente negativo no significa función impar]
+Es frecuente pensar que toda función con exponente negativo es impar. Basta probar con $f(x) = x^{-2} = \dfrac{1}{x^2}$: al evaluar en $x = -2$ y $x = 2$ se obtiene
+\[
+f(-2) = \frac{1}{(-2)^2} = \frac{1}{4} = f(2).
+\]
+La paridad depende únicamente de si $n$ es divisible por $2$, no de su signo.
+\end{ojoerror}
+
+\seccion{Traslaciones en el plano cartesiano}
+
+Al trasladar una función potencia horizontal y verticalmente, su forma se conserva intacta, pero su punto de referencia —el vértice, el punto de inflexión o el cruce de asíntotas— se desplaza desde el origen $(0,0)$ hasta un nuevo punto $(h, k)$.
+
+\begin{definicion}{Forma trasladada de la función potencia}
+Dada $g(x) = a(x - h)^n + k$, con $a \in \R \setminus \{0\}$, $n \in \Z \setminus \{0\}$ y $h, k \in \R$:
+\begin{itemize}
+    \item La gráfica corresponde a la de $f(x) = ax^n$ trasladada $h$ unidades en el eje $X$ (hacia la derecha si $h > 0$, hacia la izquierda si $h < 0$) y $k$ unidades en el eje $Y$ (hacia arriba si $k > 0$, hacia abajo si $k < 0$).
+    \item Si $n > 0$ par, el punto $(h, k)$ es el vértice: $k$ es el valor mínimo de $g$ si $a > 0$, o el valor máximo si $a < 0$.
+    \item Si $n > 0$ impar, $(h, k)$ es el centro de simetría de la curva y $\mathrm{Dom}(g) = \mathrm{Rec}(g) = \R$.
+    \item Si $n < 0$, la asíntota vertical se ubica en $x = h$ (donde se anula el denominador) y la asíntota horizontal en $y = k$. Por tanto, $\mathrm{Dom}(g) = \R \setminus \{h\}$ y el valor $k$ nunca pertenece al recorrido.
+\end{itemize}
+\end{definicion}
+
+Para verificar el desplazamiento horizontal sin equivocarte, pregúntate qué valor de $x$ hace cero la base $(x - h)$. Ese valor es siempre $x = h$, y allí se concentra la simetría de la curva o su asíntota vertical.
+
+\begin{ojoerror}[Signo del desplazamiento horizontal]
+En $g(x) = \dfrac{1}{x + 3} - 2$, la asíntota vertical \textbf{no} es $x = 3$. Al reescribir $x + 3 = x - (-3)$, ves que $h = -3$; en efecto, en $x = 3$ la función está perfectamente definida ($g(3) = \frac{1}{6} - 2 = -\frac{11}{6}$), mientras que el denominador se anula en $x = -3$.
+\end{ojoerror}
+
+\seccion{Ejemplos resueltos}
+
+\begin{ejemplo}{Análisis directo de dominio, recorrido y paridad}
+Considera la función $f(x) = -3x^4$. Determina su dominio, su recorrido, su paridad y el valor de $f(-2)$.
+
+\textbf{Desarrollo:} Como el exponente es $n = 4$ (entero positivo par), la expresión está definida para cualquier número real, de modo que $\mathrm{Dom}(f) = \R$. Además, para todo $x \in \R$ se cumple $x^4 \ge 0$; al multiplicar por $a = -3 < 0$, el sentido de la desigualdad se invierte y resulta $-3x^4 \le 0$. Así, $\mathrm{Rec}(f) = (-\infty, 0]$.
+
+Para la paridad, calculamos $f(-x) = -3(-x)^4 = -3x^4 = f(x)$, por lo que $f$ es una función par. Finalmente,
+\[
+f(-2) = -3(-2)^4 = -3 \cdot 16 = -48.
+\]
+\end{ejemplo}
+
+\begin{ejemplo}{Función potencia trasladada con exponente negativo par}
+Analiza $g(x) = -\dfrac{4}{(x - 2)^2} + 5$: indica sus asíntotas, dominio, recorrido e intersecciones con los ejes coordenados.
+
+\textbf{Desarrollo:} Identificamos $a = -4$, $n = -2$, $h = 2$ y $k = 5$. El denominador se anula únicamente en $x = 2$, luego la asíntota vertical es $x = 2$ y $\mathrm{Dom}(g) = \R \setminus \{2\}$. Como $(x - 2)^2 > 0$ para todo $x \neq 2$, el término $-\frac{4}{(x - 2)^2}$ toma todos los valores estrictamente negativos; al sumar $5$, obtenemos $\mathrm{Rec}(g) = (-\infty, 5)$ y asíntota horizontal $y = 5$.
+
+\begin{itemize}
+    \item \textbf{Intersección con el eje $Y$ ($x = 0$):} $g(0) = -\dfrac{4}{(-2)^2} + 5 = -1 + 5 = 4$, es decir, el punto $(0, 4)$.
+    \item \textbf{Intersecciones con el eje $X$ ($g(x) = 0$):}
+    \[
+    -\frac{4}{(x - 2)^2} + 5 = 0 \implies (x - 2)^2 = \frac{4}{5} \implies x = 2 \pm \frac{2}{\sqrt{5}} = 2 \pm \frac{2\sqrt{5}}{5}.
+    \]
+\end{itemize}
+Observa que ambas intersecciones son simétricas respecto de la asíntota vertical $x = 2$.
+\end{ejemplo}
+
+\begin{ejemplo}{Determinación de parámetros y resolución de ecuación cúbica}
+Una función potencia trasladada de la forma $f(x) = a(x - h)^3 + k$ tiene su centro de simetría en el punto $(1, -2)$ y pasa por el punto $(3, 14)$. Determina su expresión algebraica y resuelve $f(x) = 52$.
+
+\textbf{Desarrollo:} Como el exponente es $n = 3$ (positivo impar), el centro de simetría corresponde exactamente a $(h, k) = (1, -2)$. Por lo tanto,
+\[
+f(x) = a(x - 1)^3 - 2.
+\]
+Usamos la condición $f(3) = 14$ para despejar $a$:
+\[
+14 = a(3 - 1)^3 - 2 \implies 16 = 8a \implies a = 2.
+\]
+Así, $f(x) = 2(x - 1)^3 - 2$. Ahora resolvemos $f(x) = 52$:
+\[
+2(x - 1)^3 - 2 = 52 \implies 2(x - 1)^3 = 54 \implies (x - 1)^3 = 27.
+\]
+Como la función cúbica es inyectiva en $\R$, existe una única solución real: $x - 1 = \sqrt[3]{27} = 3$, de donde $x = 4$.
+\end{ejemplo}
+
+\seccion{Síntesis}
+
+En toda función potencia $g(x) = a(x - h)^n + k$, el exponente $n$ determina la arquitectura básica de la curva (paridad y existencia de asíntotas), el coeficiente $a$ controla su apertura y orientación vertical, y el par $(h, k)$ fija su posición en el plano. Antes de operar algebraicamente, identifica estos cuatro parámetros para anticipar el dominio, el recorrido y el comportamiento gráfico de la función.
+
+\end{document}

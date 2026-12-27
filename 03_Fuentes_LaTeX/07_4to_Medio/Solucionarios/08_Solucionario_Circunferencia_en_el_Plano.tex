@@ -1,0 +1,171 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../estilo_4to_medio}
+
+\setencabezado{Matemática 4° Medio — Solucionario 8}{Circunferencia en el Plano Cartesiano}
+
+\begin{document}
+
+\portada{Matemática 4° Medio · Solucionario}{Solucionario Guía 8: Circunferencia en el Plano Cartesiano}{Claves rápidas y resoluciones detalladas con análisis de distractores}
+
+\seccion{Claves Rápidas}
+
+\begin{center}
+\small
+\begin{tabular}{cccccccccc}
+\toprule
+\textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{10} \\
+\midrule
+\textbf{B} & \textbf{D} & \textbf{A} & \textbf{C} & \textbf{B} & \textbf{A} & \textbf{C} & \textbf{D} & \textbf{C} & \textbf{B} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\seccion{Resoluciones Paso a Paso}
+
+\begin{solucion}{1}{B}
+\metadatosol{Representar · Lectura de ecuación canónica}{Paidago 4° Medio}
+Reescribimos $(x + 5)^2 + (y - 3)^2 = 16$ en la forma $(x - h)^2 + (y - k)^2 = r^2$:
+\[
+(x - (-5))^2 + (y - 3)^2 = 4^2.
+\]
+Por tanto, $C(-5, 3)$ y $r = \sqrt{16} = 4$.
+\begin{itemize}
+    \item \textbf{A (incorrecta):} invierte los signos de ambas coordenadas del centro.
+    \item \textbf{C (incorrecta):} olvida extraer la raíz cuadrada de $r^2 = 16$.
+    \item \textbf{D (incorrecta):} invierte los signos del centro y no extrae la raíz cuadrada del radio.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{2}{D}
+\metadatosol{Resolver problemas · Completación de cuadrados}{Paidago 4° Medio}
+Agrupamos términos y completamos cuadrados sumando $(-3)^2 = 9$ y $4^2 = 16$ en ambos lados:
+\[
+(x^2 - 6x + 9) + (y^2 + 8y + 16) = 11 + 9 + 16 \implies (x - 3)^2 + (y + 4)^2 = 36.
+\]
+Así, el centro es $C(3, -4)$ y el radio es $r = \sqrt{36} = 6$.
+\begin{itemize}
+    \item \textbf{A (incorrecta):} invierte los signos de las coordenadas del centro.
+    \item \textbf{B (incorrecta):} olvida sumar $9 + 16$ en el miembro derecho al completar cuadrados.
+    \item \textbf{C (incorrecta):} resta $11$ en lugar de sumarlo ($9 + 16 - 11 = 14$).
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{3}{A}
+\metadatosol{Resolver problemas · Circunferencia dados los extremos de un diámetro}{Paidago 4° Medio}
+El centro $C$ es el punto medio del diámetro $\seg{AB}$:
+\[
+C = \left(\frac{-1 + 5}{2},\; \frac{2 + 10}{2}\right) = (2, 6).
+\]
+El radio es la distancia desde $C(2, 6)$ hasta $B(5, 10)$:
+\[
+r = \sqrt{(5 - 2)^2 + (10 - 6)^2} = \sqrt{3^2 + 4^2} = 5 \implies r^2 = 25.
+\]
+La ecuación canónica es $(x - 2)^2 + (y - 6)^2 = 25$.
+\begin{itemize}
+    \item \textbf{B (incorrecta):} utiliza el diámetro ($10$) al cuadrado ($100$) en lugar del radio al cuadrado ($25$).
+    \item \textbf{C (incorrecta):} cambia los signos del centro en la ecuación canónica.
+    \item \textbf{D (incorrecta):} usa el semidesplazamiento $(3, 4)$ como centro en vez del punto medio $(2, 6)$.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{4}{C}
+\metadatosol{Modelar · Posición de puntos respecto de una circunferencia}{Paidago 4° Medio}
+La zona de cobertura corresponde a los puntos $(x, y)$ que satisfacen $(x - 2)^2 + (y + 1)^2 \le 5^2 = 25$. Evaluamos cada alternativa:
+\begin{itemize}
+    \item \textbf{A:} $(5 - 2)^2 + (3 + 1)^2 = 9 + 16 = 25 \le 25$ (en el borde, dentro de cobertura).
+    \item \textbf{B:} $(0 - 2)^2 + (3 + 1)^2 = 4 + 16 = 20 < 25$ (interior, dentro de cobertura).
+    \item \textbf{C:} $(6 - 2)^2 + (3 + 1)^2 = 16 + 16 = 32 > 25$ (\textbf{exterior}, queda fuera de cobertura).
+    \item \textbf{D:} $(-2 - 2)^2 + (2 + 1)^2 = 16 + 9 = 25 \le 25$ (en el borde, dentro de cobertura).
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{5}{B}
+\metadatosol{Representar · Circunferencia tangente a un eje}{Paidago 4° Medio}
+Como la circunferencia tiene centro $C(3, 4)$ y es tangente al eje $X$, la distancia perpendicular desde el centro hasta el eje $X$ es igual al radio: $r = |4| = 4$. Su ecuación canónica es:
+\[
+(x - 3)^2 + (y - 4)^2 = 16.
+\]
+Desarrollando los cuadrados:
+\[
+x^2 - 6x + 9 + y^2 - 8y + 16 = 16 \implies x^2 + y^2 - 6x - 8y + 9 = 0.
+\]
+\begin{itemize}
+    \item \textbf{A (incorrecta):} toma $r = 3$ (tangente al eje $Y$) en lugar de $r = 4$, obteniendo $9 + 16 - 9 = 16$.
+    \item \textbf{C (incorrecta):} comete un error de signo al cancelar $16$ y deja $-9$ en vez de $+9$.
+    \item \textbf{D (incorrecta):} invierte los signos de los términos lineales (corresponde al centro $(-3, -4)$).
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{6}{A}
+\metadatosol{Resolver problemas · Posición relativa recta-circunferencia}{Paidago 4° Medio}
+De $(x - 2)^2 + (y + 1)^2 = 16$ leemos el centro $C(2, -1)$ y el radio $r = 4$. Calculamos la distancia desde $C(2, -1)$ hasta $L: 3x + 4y - 26 = 0$:
+\[
+d(C, L) = \frac{|3(2) + 4(-1) - 26|}{\sqrt{3^2 + 4^2}} = \frac{|6 - 4 - 26|}{5} = \frac{|-24|}{5} = \frac{24}{5} = 4{,}8.
+\]
+Como $d(C, L) = \frac{24}{5} > 4 = r$, la recta $L$ es \textbf{exterior} a la circunferencia $\mathcal{C}$.
+\begin{itemize}
+    \item \textbf{B (incorrecta):} confunde la distancia con el radio $r = 4$.
+    \item \textbf{C (incorrecta):} calcula erróneamente $|6 + 4 - 26| = 16$, cambiando el signo de $4(-1)$.
+    \item \textbf{D (incorrecta):} al evaluar $C(2, -1)$ en $L$ resulta $-24 \neq 0$, luego $L$ no pasa por el centro.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{7}{C}
+\metadatosol{Argumentar · Condición de existencia de circunferencia real}{Paidago 4° Medio}
+Completamos cuadrados en $x^2 + y^2 - 4x + 6y + k = 0$:
+\[
+(x^2 - 4x + 4) + (y^2 + 6y + 9) = -k + 4 + 9 \implies (x - 2)^2 + (y + 3)^2 = 13 - k.
+\]
+Para que represente una circunferencia de radio positivo se exige $r^2 > 0$, es decir:
+\[
+13 - k > 0 \iff k < 13.
+\]
+\begin{itemize}
+    \item \textbf{A (incorrecta):} invierte el sentido de la desigualdad (si $k > 13$, el conjunto es vacío).
+    \item \textbf{B (incorrecta):} incluye $k = 13$, caso en que $r = 0$ y la ecuación solo representa el punto $(2, -3)$.
+    \item \textbf{D (incorrecta):} omite dividir por $4$ al usar $D^2 + E^2 - 4F = 16 + 36 - 4k > 0$.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{8}{D}
+\metadatosol{Resolver problemas · Recta tangente a una circunferencia}{Paidago 4° Medio}
+La circunferencia $x^2 + y^2 = 25$ tiene centro en el origen $C(0, 0)$ y radio $r = 5$. Verificamos que $T(-3, 4)$ pertenece a ella: $(-3)^2 + 4^2 = 9 + 16 = 25$. La pendiente del radio $\seg{CT}$ es:
+\[
+m_{CT} = \frac{4 - 0}{-3 - 0} = -\frac{4}{3}.
+\]
+La recta tangente en $T$ es perpendicular al radio, por lo que su pendiente es $m_{\text{tan}} = \frac{3}{4}$. Aplicando punto-pendiente con $T(-3, 4)$:
+\[
+y - 4 = \frac{3}{4}(x + 3) \implies 4y - 16 = 3x + 9 \implies 3x - 4y + 25 = 0.
+\]
+\begin{itemize}
+    \item \textbf{A (incorrecta):} corresponde a la recta que contiene al radio $\seg{CT}$, no a la tangente.
+    \item \textbf{B (incorrecta):} usa pendiente $-\frac{3}{4}$ en lugar de $+\frac{3}{4}$.
+    \item \textbf{C (incorrecta):} comete un error de signo en el término constante ($-25$ en vez de $+25$).
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{9}{C}
+\metadatosol{Argumentar · Suficiencia de datos}{Paidago 4° Medio}
+Para determinar de forma única una circunferencia necesitamos su centro $(h, k)$ y su radio $r > 0$.
+\begin{itemize}
+    \item \textbf{Con (1) por sí sola:} conocemos $C(2, -3)$, pero el radio es libre. Contraejemplo: $(x - 2)^2 + (y + 3)^2 = 1$ y $(x - 2)^2 + (y + 3)^2 = 4$ son dos circunferencias distintas que cumplen (1). No basta.
+    \item \textbf{Con (2) por sí sola:} ser tangente al eje $Y$ implica $r = |h|$, pero el centro queda libre. Contraejemplo: $(x - 1)^2 + y^2 = 1$ y $(x - 2)^2 + (y - 1)^2 = 4$ cumplen (2). No basta.
+    \item \textbf{Con ambas juntas, (1) y (2):} el centro es $C(2, -3)$ y, al ser tangente al eje $Y$, la distancia del centro al eje $Y$ fija el radio en $r = |2| = 2$. Así se obtiene una única circunferencia: $(x - 2)^2 + (y + 3)^2 = 4$.
+\end{itemize}
+Por lo tanto, \textbf{ambas juntas, (1) y (2)}, son necesarias y la alternativa correcta es \textbf{C}.
+\end{solucion}
+
+\begin{solucion}{10}{B}
+\metadatosol{Argumentar · Suficiencia de datos}{Paidago 4° Medio}
+El origen $O(0, 0)$ es interior a $\mathcal{C}$ si y solo si $d(O, C)^2 < r^2$, es decir:
+\[
+(0 - h)^2 + (0 - k)^2 < r^2 \iff h^2 + k^2 < r^2.
+\]
+\begin{itemize}
+    \item \textbf{Con (1) por sí sola:} conocer $h = 3$ y $k = 4$ determina $h^2 + k^2 = 25$, pero sin conocer $r$ no podemos comparar con $r^2$. Contraejemplo: si $r = 6$, $25 < 36$ y $O$ es interior; si $r = 4$, $25 > 16$ y $O$ es exterior. No basta.
+    \item \textbf{Con (2) por sí sola:} la desigualdad $h^2 + k^2 < r^2$ es exactamente la condición necesaria y suficiente para asegurar que $O(0, 0)$ es un punto interior a $\mathcal{C}$. Sí basta.
+\end{itemize}
+Por lo tanto, \textbf{(2) por sí sola} es suficiente y la alternativa correcta es \textbf{B}.
+\end{solucion}
+
+\end{document}

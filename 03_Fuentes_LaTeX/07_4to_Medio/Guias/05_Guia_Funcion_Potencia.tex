@@ -1,0 +1,116 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../estilo_4to_medio}
+
+\setencabezado{Matemática 4° Medio — Guía 5}{Función Potencia}
+
+\begin{document}
+
+\portada{Matemática 4° Medio · Guía de Práctica}{Guía 5: Función Potencia}{10 ejercicios progresivos de selección múltiple: 8 preguntas (A--D) y 2 de Suficiencia de Datos (A--E)}
+
+Resuelve cada pregunta sin calculadora, justificando mentalmente el dominio, el recorrido y las simetrías antes de marcar tu alternativa. En las preguntas 9 y 10 deberás evaluar si la información entregada en (1) y (2) es suficiente para responder con certeza.
+
+\seccion{I. Selección Múltiple (Preguntas 1 a 8)}
+
+\pregunta{1}{Representar} Considera la función real $f(x) = -\dfrac{1}{2}x^6$. ¿Cuáles son su dominio y su recorrido, respectivamente?
+\begin{opcionescols}[2]
+    \item $\R$ y $[0, +\infty)$
+    \item $\R \setminus \{0\}$ y $(-\infty, 0)$
+    \item $\R$ y $(-\infty, 0]$
+    \item $(-\infty, 0]$ y $\R$
+\end{opcionescols}
+
+\pregunta{2}{Argumentar} Respecto de la función potencia $g(x) = 4x^{-3} = \dfrac{4}{x^3}$, ¿cuál de las siguientes afirmaciones es \textbf{verdadera}?
+\begin{opciones}
+    \item Su recorrido es $(0, +\infty)$ porque el coeficiente $4$ es positivo.
+    \item Es una función impar cuyo recorrido es $\R \setminus \{0\}$ y posee asíntotas en $x = 0$ e $y = 0$.
+    \item El punto $(0, 4)$ pertenece a su gráfica.
+    \item Es estrictamente creciente en el intervalo $(0, +\infty)$.
+\end{opciones}
+
+\pregunta{3}{Representar} La función $h(x) = 2(x + 3)^4 - 5$ tiene un extremo global en $\R$. ¿Cuál es dicho valor y en qué valor de $x$ se alcanza?
+\begin{opcionescols}[2]
+    \item Valor mínimo $-5$, alcanzado en $x = -3$.
+    \item Valor mínimo $-5$, alcanzado en $x = 3$.
+    \item Valor máximo $-5$, alcanzado en $x = -3$.
+    \item Valor mínimo $5$, alcanzado en $x = -3$.
+\end{opcionescols}
+
+\pregunta{4}{Modelar} La intensidad sonora $I$ (en $\text{W/m}^2$) producida por una fuente puntual a una distancia $d > 0$ (en metros) se modela mediante $I(d) = k\,d^{-2}$, donde $k$ es una constante positiva. Si a $3\text{ m}$ de la fuente la intensidad es de $80\text{ W/m}^2$, ¿a qué distancia de la fuente la intensidad será de $5\text{ W/m}^2$?
+\begin{opcionescols}[4]
+    \item $6\text{ m}$
+    \item $9\text{ m}$
+    \item $48\text{ m}$
+    \item $12\text{ m}$
+\end{opcionescols}
+
+\pregunta{5}{Modelar} La masa $M$ (en gramos) de esferas sólidas fabricadas con una misma aleación depende de su radio $r$ (en centímetros) según el modelo $M(r) = c\,r^3$, con $c > 0$. Si una esfera de radio $2\text{ cm}$ tiene una masa de $40\text{ g}$, ¿cuál es la masa de una esfera de radio $5\text{ cm}$ fabricada con la misma aleación?
+\begin{opcionescols}[4]
+    \item $100\text{ g}$
+    \item $625\text{ g}$
+    \item $250\text{ g}$
+    \item $1\,000\text{ g}$
+\end{opcionescols}
+
+\pregunta{6}{Representar} La figura muestra la gráfica de una función de la forma $f(x) = a(x - h)^{-2} + k$, cuyas asíntotas son las rectas segmentadas $x = 1$ e $y = 2$, y que pasa por los puntos $(0, 5)$ y $(2, 5)$. ¿Cuál es la expresión algebraica de $f(x)$?
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=8.2cm, height=4.4cm,
+    axis lines=middle,
+    xmin=-2.2, xmax=4.2,
+    ymin=-0.5, ymax=8.5,
+    xtick={-2,-1,1,2,3,4},
+    ytick={2,5,8},
+    grid=major,
+    xlabel={$x$},
+    ylabel={$y$}
+]
+    \addplot[domain=-2:0.32, very thick, azulinst] {3/((x-1)^2) + 2};
+    \addplot[domain=1.68:4, very thick, azulinst] {3/((x-1)^2) + 2};
+    \draw[dashed, thick, alerta] (axis cs:1,-0.5) -- (axis cs:1,8.5);
+    \draw[dashed, thick, alerta] (axis cs:-2.2,2) -- (axis cs:4.2,2);
+    \fill[naranjainst] (axis cs:0,5) circle (2.3pt);
+    \fill[naranjainst] (axis cs:2,5) circle (2.3pt);
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{opcionescols}[2]
+    \item $f(x) = \dfrac{3}{(x + 1)^2} + 2$
+    \item $f(x) = \dfrac{5}{(x - 1)^2} + 2$
+    \item $f(x) = \dfrac{3}{(x - 1)^2} + 2$
+    \item $f(x) = \dfrac{3}{(x - 2)^2} + 1$
+\end{opcionescols}
+
+\pregunta{7}{Argumentar} Martín analiza una función potencia $f(x) = a\,x^n$ (con $a \neq 0$ y $n \in \Z \setminus \{0\}$) y afirma: \emph{«Como $f(-2) = f(2)$, necesariamente el exponente $n$ debe ser un entero positivo par»}. ¿Cuál de los siguientes argumentos refuta correctamente la conclusión de Martín?
+\begin{opciones}
+    \item El exponente $n$ también podría ser un entero negativo par, como en $f(x) = x^{-2}$, donde $f(-2) = f(2) = \dfrac{1}{4}$.
+    \item Si $a < 0$, entonces $f(-2)$ y $f(2)$ nunca pueden ser iguales para ningún exponente par.
+    \item También podría cumplirse para un exponente impar si $a = 1$, porque $(-2)^3 = 2^3$.
+    \item La igualdad $f(-2) = f(2)$ solo garantiza que $f$ es creciente, no que $n$ sea par.
+\end{opciones}
+
+\pregunta{8}{Argumentar} Sea $f(x) = a\,x^n$ con $a < 0$ y $n$ un número entero positivo impar. Si $p$ y $q$ son dos números reales tales que $p < q < 0$, ¿cuál de las siguientes relaciones es \textbf{siempre verdadera}?
+\begin{opcionescols}[2]
+    \item $f(p) < f(q) < 0$
+    \item $0 < f(p) < f(q)$
+    \item $f(q) < f(p) < 0$
+    \item $f(p) > f(q) > 0$
+\end{opcionescols}
+
+\seccion{II. Suficiencia de Datos (Preguntas 9 y 10)}
+
+\pregunta{9}{Suficiencia de datos · Resolver problemas} Sea $f(x) = a\,x^n$ una función potencia con $a \in \R \setminus \{0\}$ y $n \in \Z \setminus \{0\}$. Se puede determinar el valor exacto de $f(2)$ si se sabe que:
+\begin{enumerate}[label=(\arabic*)]
+    \item $f(1) = 3$.
+    \item $f(3) = 27 \cdot f(1)$.
+\end{enumerate}
+\opcionesSuficiencia
+
+\pregunta{10}{Suficiencia de datos · Argumentar} Sea $g(x) = a(x - h)^n + k$ con $a \in \R \setminus \{0\}$, $n \in \Z \setminus \{0\}$ y $h, k \in \R$. Se puede asegurar que el recorrido de $g$ \textbf{no} es todo $\R$ (es decir, $\mathrm{Rec}(g) \neq \R$) si se sabe que:
+\begin{enumerate}[label=(\arabic*)]
+    \item $a < 0$.
+    \item $n$ es un número entero par.
+\end{enumerate}
+\opcionesSuficiencia
+
+\end{document}

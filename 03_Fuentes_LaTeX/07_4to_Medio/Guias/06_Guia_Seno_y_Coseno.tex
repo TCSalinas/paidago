@@ -1,0 +1,114 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../estilo_4to_medio}
+
+\setencabezado{Matemática 4° Medio — Guía 6}{Funciones Seno y Coseno}
+
+\begin{document}
+
+\portada{Matemática 4° Medio · Guía de Práctica}{Guía 6: Funciones Seno y Coseno}{10 ejercicios progresivos de selección múltiple: 8 preguntas (A--D) y 2 de Suficiencia de Datos (A--E)}
+
+Trabaja todos los ángulos en radianes y sin calculadora. En cada pregunta identifica por separado los parámetros verticales (amplitud y línea media) y horizontales (período y desfase). En las preguntas 9 y 10 determina si la información entregada basta para responder con certeza.
+
+\seccion{I. Selección Múltiple (Preguntas 1 a 8)}
+
+\pregunta{1}{Resolver problemas} ¿Cuál es el valor exacto de la expresión $\cos\!\left(\dfrac{5\pi}{6}\right) + \sen\!\left(\dfrac{3\pi}{2}\right)$?
+\begin{opcionescols}[4]
+    \item $\dfrac{\sqrt{3} - 2}{2}$
+    \item $-\dfrac{\sqrt{3} + 2}{2}$
+    \item $-\dfrac{3}{2}$
+    \item $\dfrac{2 - \sqrt{3}}{2}$
+\end{opcionescols}
+
+\pregunta{2}{Representar} Considera la función real $f(x) = -5\sen\!\left(3x + \dfrac{\pi}{2}\right) + 4$. ¿Cuáles son su amplitud, su período y su recorrido, respectivamente?
+\begin{opciones}
+    \item $-5$, $\dfrac{2\pi}{3}$ y $[-1, 9]$.
+    \item $5$, $6\pi$ y $[-1, 9]$.
+    \item $5$, $\dfrac{2\pi}{3}$ y $[-5, 5]$.
+    \item $5$, $\dfrac{2\pi}{3}$ y $[-1, 9]$.
+\end{opciones}
+
+\pregunta{3}{Representar} La gráfica de $g(x) = 3\cos\!\left(4x + \dfrac{2\pi}{3}\right) - 1$ se obtiene al trasladar horizontalmente la gráfica de $y = 3\cos(4x) - 1$. ¿Cuál es la magnitud y el sentido exactos de ese desfase?
+\begin{opcionescols}[2]
+    \item $\dfrac{\pi}{6}$ unidades hacia la izquierda.
+    \item $\dfrac{\pi}{6}$ unidades hacia la derecha.
+    \item $\dfrac{2\pi}{3}$ unidades hacia la izquierda.
+    \item $\dfrac{2\pi}{3}$ unidades hacia la derecha.
+\end{opcionescols}
+
+\pregunta{4}{Modelar} En cierta ciudad, la temperatura ambiental $T$ (en $^\circ\text{C}$) a lo largo de un día se modela por $T(t) = 18 - 6\cos\!\left(\dfrac{\pi}{12}t\right)$, donde $t \in [0, 24]$ representa las horas transcurridas desde la medianoche. ¿Cuántas horas después de la medianoche la temperatura alcanza por \textbf{primera vez} los $21^\circ\text{C}$?
+\begin{opcionescols}[4]
+    \item $4$ horas
+    \item $6$ horas
+    \item $8$ horas
+    \item $16$ horas
+\end{opcionescols}
+
+\pregunta{5}{Representar} El siguiente gráfico corresponde a una función de la forma $y = a\cos(bx) + d$, con $a > 0$ y $b > 0$. De acuerdo con los valores máximos, mínimos y el período observado, ¿cuál ecuación representa a la curva?
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=8.8cm, height=4.0cm,
+    axis lines=middle,
+    xmin=-0.2, xmax=6.5,
+    ymin=-1.8, ymax=5.8,
+    xtick={0,1.57,3.14,4.71,6.28},
+    ytick={-1,2,5},
+    grid=major,
+    xlabel={$x$ (rad)},
+    ylabel={$y$}
+]
+    \addplot[domain=0:6.28, very thick, azulinst] {3*cos(deg(2*x)) + 2};
+    \fill[naranjainst] (axis cs:0,5) circle (2.3pt);
+    \fill[naranjainst] (axis cs:1.57,-1) circle (2.3pt);
+    \fill[naranjainst] (axis cs:3.14,5) circle (2.3pt);
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{opcionescols}[2]
+    \item $y = 3\cos(x) + 2$
+    \item $y = 3\cos(2x) + 2$
+    \item $y = 2\cos(2x) + 3$
+    \item $y = 3\cos\!\left(\dfrac{x}{2}\right) + 2$
+\end{opcionescols}
+
+\pregunta{6}{Modelar} Una rueda hidráulica de radio $4\text{ m}$ gira con rapidez constante completando una vuelta cada $12$ segundos, y su centro se encuentra a $5\text{ m}$ sobre el nivel del río. Si en $t = 0$ una paleta marcada se ubica en el punto más alto de la rueda, ¿a qué altura sobre el nivel del río se encuentra dicha paleta cuando han transcurrido $4$ segundos?
+\begin{opcionescols}[4]
+    \item $1\text{ m}$
+    \item $5\text{ m}$
+    \item $7\text{ m}$
+    \item $3\text{ m}$
+\end{opcionescols}
+
+\pregunta{7}{Argumentar} Sofía compara las funciones $f(x) = 2\sen(3x) + 1$ y $g(x) = 2\sen(6x) + 1$ y concluye: \emph{«Ambas funciones tienen el mismo recorrido, y el período de $g$ es el doble del período de $f$»}. ¿Cuál de las siguientes evaluaciones sobre la afirmación de Sofía es correcta?
+\begin{opciones}
+    \item Toda la afirmación es correcta porque al duplicar el coeficiente de $x$ también se duplica el período.
+    \item Toda la afirmación es incorrecta porque el recorrido de $g$ también se duplica respecto del de $f$.
+    \item El recorrido sí es el mismo ($[-1, 3]$), pero el período de $g$ es la mitad del período de $f$.
+    \item El período de $g$ es efectivamente el doble del de $f$, pero el recorrido de $g$ es $[-2, 2]$.
+\end{opciones}
+
+\pregunta{8}{Resolver problemas} ¿Cuántas soluciones reales tiene la ecuación $2\sen(2x) + 1 = 0$ en el intervalo $[0, 2\pi)$?
+\begin{opcionescols}[4]
+    \item $4$
+    \item $2$
+    \item $1$
+    \item $3$
+\end{opcionescols}
+
+\seccion{II. Suficiencia de Datos (Preguntas 9 y 10)}
+
+\pregunta{9}{Suficiencia de datos · Argumentar} Para la función $f(x) = a\sen(bx) + d$, con $a > 0$, $b > 0$ y $d \in \R$, se puede determinar el valor máximo de $f$ si se sabe que:
+\begin{enumerate}[label=(\arabic*)]
+    \item $a + d = 9$.
+    \item La longitud del recorrido de $f$ es $10$ y $b = 2$.
+\end{enumerate}
+\opcionesSuficiencia
+
+\pregunta{10}{Suficiencia de datos · Argumentar} Para la función $g(x) = a\cos(bx) + d$, con $a \in \R \setminus \{0\}$, $b > 0$ y $d \in \R$, se puede determinar el valor exacto de $g(0)$ si se sabe que:
+\begin{enumerate}[label=(\arabic*)]
+    \item El recorrido de $g$ es $[-2, 8]$.
+    \item El período de $g$ es $\pi$.
+\end{enumerate}
+\opcionesSuficiencia
+
+\end{document}

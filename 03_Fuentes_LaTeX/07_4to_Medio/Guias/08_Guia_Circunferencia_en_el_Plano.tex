@@ -1,0 +1,105 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../estilo_4to_medio}
+
+\setencabezado{Matemática 4° Medio — Guía 8}{Circunferencia en el Plano Cartesiano}
+
+\begin{document}
+
+\portada{Matemática 4° Medio · Guía de Práctica}{Guía 8: Circunferencia en el Plano Cartesiano}{10 ejercicios progresivos de selección múltiple: 8 preguntas (A--D) y 2 de Suficiencia de Datos (A--E)}
+
+Resuelve cada pregunta verificando los signos del centro, la condición $r > 0$ al completar cuadrados y la relación de perpendicularidad entre radio y recta tangente. En las preguntas 9 y 10 determina si los datos entregados bastan para responder con certeza.
+
+\seccion{I. Selección Múltiple (Preguntas 1 a 8)}
+
+\pregunta{1}{Representar} ¿Cuáles son las coordenadas del centro $C$ y la medida del radio $r$ de la circunferencia de ecuación $(x + 5)^2 + (y - 3)^2 = 16$?
+\begin{opcionescols}[2]
+    \item $C(5, -3)$ y $r = 4$
+    \item $C(-5, 3)$ y $r = 4$
+    \item $C(-5, 3)$ y $r = 16$
+    \item $C(5, -3)$ y $r = 16$
+\end{opcionescols}
+
+\pregunta{2}{Resolver problemas} Al completar cuadrados en la ecuación $x^2 + y^2 - 6x + 8y - 11 = 0$, ¿cuáles son el centro $C$ y el radio $r$ de la circunferencia?
+\begin{opcionescols}[2]
+    \item $C(-3, 4)$ y $r = 6$
+    \item $C(3, -4)$ y $r = \sqrt{11}$
+    \item $C(3, -4)$ y $r = \sqrt{14}$
+    \item $C(3, -4)$ y $r = 6$
+\end{opcionescols}
+
+\pregunta{3}{Resolver problemas} ¿Cuál es la ecuación canónica de la circunferencia cuyo diámetro tiene extremos en los puntos $A(-1, 2)$ y $B(5, 10)$?
+\begin{opcionescols}[2]
+    \item $(x - 2)^2 + (y - 6)^2 = 25$
+    \item $(x - 2)^2 + (y - 6)^2 = 100$
+    \item $(x + 2)^2 + (y + 6)^2 = 25$
+    \item $(x - 3)^2 + (y - 4)^2 = 25$
+\end{opcionescols}
+
+\pregunta{4}{Modelar} Una antena de telecomunicaciones ubicada en el punto $C(2, -1)$ de un plano coordenado (en kilómetros) tiene un radio máximo de cobertura de $5\text{ km}$, incluyendo el borde. ¿Cuál de los siguientes puntos queda \textbf{fuera} de la zona de cobertura de la antena?
+\begin{opcionescols}[4]
+    \item $(5, 3)$
+    \item $(0, 3)$
+    \item $(6, 3)$
+    \item $(-2, 2)$
+\end{opcionescols}
+
+\pregunta{5}{Representar} La figura muestra una circunferencia de centro $C(3, 4)$ que es tangente al eje $X$. ¿Cuál es su ecuación general?
+\begin{center}
+\begin{tikzpicture}[scale=0.52]
+    \draw[bordergray, thin] (-2,-1) grid (8,9);
+    \draw[->, thick, darkgray] (-2.3,0) -- (8.4,0) node[right] {$x$};
+    \draw[->, thick, darkgray] (0,-1.3) -- (0,9.4) node[above] {$y$};
+    \draw[very thick, azulinst] (3,4) circle (4);
+    \draw[dashed, thick, naranjainst] (3,4) -- (3,0);
+    \fill[azulinst] (3,4) circle (3pt) node[above right] {$C(3,4)$};
+    \fill[alerta] (3,0) circle (3pt) node[below] {$T(3,0)$};
+\end{tikzpicture}
+\end{center}
+\begin{opcionescols}[2]
+    \item $x^2 + y^2 - 6x - 8y + 16 = 0$
+    \item $x^2 + y^2 - 6x - 8y + 9 = 0$
+    \item $x^2 + y^2 - 6x - 8y - 9 = 0$
+    \item $x^2 + y^2 + 6x + 8y + 9 = 0$
+\end{opcionescols}
+
+\pregunta{6}{Resolver problemas} Considera la circunferencia $\mathcal{C}: (x - 2)^2 + (y + 1)^2 = 16$ y la recta $L: 3x + 4y - 26 = 0$. ¿Cuál es la posición relativa de $L$ respecto de $\mathcal{C}$?
+\begin{opciones}
+    \item $L$ es exterior a $\mathcal{C}$ porque la distancia del centro a $L$ es $\dfrac{24}{5} > 4$.
+    \item $L$ es tangente a $\mathcal{C}$ porque la distancia del centro a $L$ es exactamente $4$.
+    \item $L$ es secante a $\mathcal{C}$ porque la distancia del centro a $L$ es $\dfrac{16}{5} < 4$.
+    \item $L$ pasa por el centro de $\mathcal{C}$ y determina un diámetro de longitud $8$.
+\end{opciones}
+
+\pregunta{7}{Argumentar} ¿Qué condición debe cumplir la constante real $k$ para que la ecuación $x^2 + y^2 - 4x + 6y + k = 0$ represente una circunferencia de radio positivo en el plano cartesiano?
+\begin{opcionescols}[4]
+    \item $k > 13$
+    \item $k \le 13$
+    \item $k < 13$
+    \item $k < 52$
+\end{opcionescols}
+
+\pregunta{8}{Resolver problemas} ¿Cuál es la ecuación general de la recta tangente a la circunferencia $x^2 + y^2 = 25$ en el punto $T(-3, 4)$?
+\begin{opcionescols}[2]
+    \item $4x + 3y = 0$
+    \item $3x + 4y - 7 = 0$
+    \item $3x - 4y - 25 = 0$
+    \item $3x - 4y + 25 = 0$
+\end{opcionescols}
+
+\seccion{II. Suficiencia de Datos (Preguntas 9 y 10)}
+
+\pregunta{9}{Suficiencia de datos · Argumentar} Se puede determinar de manera única la ecuación de una circunferencia $\mathcal{C}$ en el plano cartesiano si se sabe que:
+\begin{enumerate}[label=(\arabic*)]
+    \item Su centro es el punto $C(2, -3)$.
+    \item Es tangente al eje $Y$.
+\end{enumerate}
+\opcionesSuficiencia
+
+\pregunta{10}{Suficiencia de datos · Argumentar} Sea la circunferencia $\mathcal{C}: (x - h)^2 + (y - k)^2 = r^2$, con $h, k \in \R$ y $r > 0$. Se puede determinar con certeza si el origen $O(0, 0)$ es un punto \textbf{interior} a $\mathcal{C}$ si se sabe que:
+\begin{enumerate}[label=(\arabic*)]
+    \item $h = 3$ y $k = 4$.
+    \item $h^2 + k^2 < r^2$.
+\end{enumerate}
+\opcionesSuficiencia
+
+\end{document}

@@ -1,0 +1,152 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../estilo_4to_medio}
+
+\setencabezado{Matemática 4° Medio — Solucionario 7}{Rectas en el Plano Cartesiano}
+
+\begin{document}
+
+\portada{Matemática 4° Medio · Solucionario}{Solucionario Guía 7: Rectas en el Plano Cartesiano}{Claves rápidas y resoluciones detalladas con análisis de distractores}
+
+\seccion{Claves Rápidas}
+
+\begin{center}
+\small
+\begin{tabular}{cccccccccc}
+\toprule
+\textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{10} \\
+\midrule
+\textbf{A} & \textbf{C} & \textbf{D} & \textbf{B} & \textbf{A} & \textbf{C} & \textbf{B} & \textbf{D} & \textbf{D} & \textbf{C} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\seccion{Resoluciones Paso a Paso}
+
+\begin{solucion}{1}{A}
+\metadatosol{Representar · Ecuación general a principal}{Paidago 4° Medio}
+Despejamos $y$ en $3x - 2y + 8 = 0$:
+\[
+2y = 3x + 8 \implies y = \frac{3}{2}x + 4.
+\]
+Así, $m = \frac{3}{2}$ y $n = 4$.
+\begin{itemize}
+    \item \textbf{B (incorrecta):} olvida el signo negativo de $B = -2$ al aplicar $m = -\frac{A}{B}$.
+    \item \textbf{C (incorrecta):} lee directamente $A = 3$ y $C = 8$ sin despejar $y$.
+    \item \textbf{D (incorrecta):} invierte el signo de $n$ al despejar $2y$.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{2}{C}
+\metadatosol{Resolver problemas · Recta paralela por un punto}{Paidago 4° Medio}
+De $4x + 2y - 5 = 0$ despejamos $y = -2x + \frac{5}{2}$, luego su pendiente es $m = -2$. Toda recta paralela comparte $m = -2$. Aplicando punto-pendiente con $(2, -3)$:
+\[
+y - (-3) = -2(x - 2) \implies y + 3 = -2x + 4 \implies y = -2x + 1.
+\]
+\begin{itemize}
+    \item \textbf{A (incorrecta):} usa pendiente $+2$ en lugar de $-2$.
+    \item \textbf{B (incorrecta):} comete un error de signo en $y - 3 = -2x + 4$ o al evaluar en $(2, -3)$.
+    \item \textbf{D (incorrecta):} calcula la recta perpendicular ($m = \frac{1}{2}$) en lugar de la paralela.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{3}{D}
+\metadatosol{Resolver problemas · Recta perpendicular por un punto}{Paidago 4° Medio}
+La recta dada tiene pendiente $m_1 = \frac{3}{4}$. La pendiente perpendicular cumple $m_2 = -\frac{1}{m_1} = -\frac{4}{3}$. Usando punto-pendiente con $(6, 1)$:
+\[
+y - 1 = -\frac{4}{3}(x - 6) \implies y - 1 = -\frac{4}{3}x + 8 \implies y = -\frac{4}{3}x + 9.
+\]
+\begin{itemize}
+    \item \textbf{A (incorrecta):} invierte la fracción pero olvida cambiar el signo ($m_2 = +\frac{4}{3}$).
+    \item \textbf{B (incorrecta):} cambia el signo pero no invierte la fracción ($m_2 = -\frac{3}{4}$).
+    \item \textbf{C (incorrecta):} distribuye mal $-\frac{4}{3}(-6)$ como $-8$ en lugar de $+8$.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{4}{B}
+\metadatosol{Modelar · Intersección y ángulo entre rectas}{Paidago 4° Medio}
+De $L_1: y = 2x - 1$ sustituimos en $L_2: x + 2(2x - 1) = 8 \implies 5x - 2 = 8 \implies x = 2$. Luego $y = 2(2) - 1 = 3$, por lo que se cruzan en $(2, 3)$.
+Además, $m_1 = 2$ y $m_2 = -\frac{1}{2}$, cuyo producto es $m_1 \cdot m_2 = 2\left(-\frac{1}{2}\right) = -1$: las trayectorias son perpendiculares y forman un ángulo de $90^\circ$.
+\begin{itemize}
+    \item \textbf{A (incorrecta):} $(3, 5)$ satisface $L_1$ pero no $L_2$ ($3 + 10 = 13 \neq 8$).
+    \item \textbf{C (incorrecta):} no reconoce que $m_1 m_2 = -1$ garantiza perpendicularidad.
+    \item \textbf{D (incorrecta):} $(4, 2)$ satisface $L_2$ pero no $L_1$ ($8 - 2 = 6 \neq 1$).
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{5}{A}
+\metadatosol{Resolver problemas · Distancia de un punto a una recta}{Paidago 4° Medio}
+Aplicamos la fórmula de distancia desde $O(0, 0)$ hasta $L: 3x + 4y - 12 = 0$:
+\[
+d(O, L) = \frac{|3(0) + 4(0) - 12|}{\sqrt{3^2 + 4^2}} = \frac{12}{\sqrt{25}} = \frac{12}{5}.
+\]
+(Alternativamente, el triángulo tiene catetos $4$ y $3$ e hipotenusa $5$; su área es $\frac{4 \cdot 3}{2} = 6 = \frac{5 \cdot d}{2} \implies d = \frac{12}{5}$.)
+\begin{itemize}
+    \item \textbf{B (incorrecta):} suma $3 + 4 = 7$ en el denominador en lugar de calcular $\sqrt{3^2 + 4^2} = 5$.
+    \item \textbf{C (incorrecta):} toma la mitad de la hipotenusa ($5/2$) como si la altura coincidiera con la mediana.
+    \item \textbf{D (incorrecta):} entrega el cateto menor ($3$) en vez de la altura sobre la hipotenusa.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{6}{C}
+\metadatosol{Resolver problemas · Simetral de un segmento}{Paidago 4° Medio}
+Calculamos el punto medio $M$ y la pendiente de $\seg{PQ}$:
+\[
+M = \left(\frac{-2 + 4}{2},\; \frac{1 + 5}{2}\right) = (1, 3), \qquad m_{PQ} = \frac{5 - 1}{4 - (-2)} = \frac{4}{6} = \frac{2}{3}.
+\]
+La simetral es perpendicular a $\seg{PQ}$, así que $m_{\perp} = -\frac{3}{2}$, y pasa por $M(1, 3)$:
+\[
+y - 3 = -\frac{3}{2}(x - 1) \implies 2y - 6 = -3x + 3 \implies 3x + 2y - 9 = 0.
+\]
+\begin{itemize}
+    \item \textbf{A (incorrecta):} corresponde a la recta que contiene al segmento $\seg{PQ}$, no a su simetral.
+    \item \textbf{B (incorrecta):} comete un error de signo al pasar el término independiente ($+9$ en vez de $-9$).
+    \item \textbf{D (incorrecta):} usa pendiente $+\frac{3}{2}$ en vez de $-\frac{3}{2}$.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{7}{B}
+\metadatosol{Argumentar · Rectas paralelas vs. coincidentes}{Paidago 4° Medio}
+Si multiplicamos la ecuación $L_1: 2x + 3y = 6$ por $2$, obtenemos exactamente $4x + 6y = 12$, que es $L_2$. Ambas tienen la misma pendiente ($-\frac{2}{3}$) y el mismo coeficiente de posición ($n = 2$), de modo que son rectas \textbf{coincidentes} y comparten infinitos puntos.
+\begin{itemize}
+    \item \textbf{A (incorrecta):} ambas pendientes son efectivamente $-\frac{2}{3}$ (en $L_2$, $-\frac{4}{6} = -\frac{2}{3}$).
+    \item \textbf{C (incorrecta):} ni $L_1$ ni $L_2$ pasan por el origen $(0,0)$, pues $0 \neq 6$.
+    \item \textbf{D (incorrecta):} el producto $-1$ caracteriza perpendicularidad, no paralelismo.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{8}{D}
+\metadatosol{Argumentar · Perpendicularidad en forma general}{Paidago 4° Medio}
+Usamos la condición general de perpendicularidad $A_1 A_2 + B_1 B_2 = 0$ con $(A_1, B_1) = (k, k - 1)$ y $(A_2, B_2) = (2, -3)$:
+\[
+2k - 3(k - 1) = 0 \implies 2k - 3k + 3 = 0 \implies -k + 3 = 0 \implies k = 3.
+\]
+Verificación: para $k = 3$, $L_1: 3x + 2y - 5 = 0$ tiene $m_1 = -\frac{3}{2}$, y $L_2: 2x - 3y + 1 = 0$ tiene $m_2 = \frac{2}{3}$, cumpliendo $m_1 m_2 = -1$.
+\begin{itemize}
+    \item \textbf{A (incorrecta):} cambia el signo al despejar $k$ ($-3$ da $m_1 = -\frac{3}{4}$).
+    \item \textbf{B (incorrecta):} plantea $2k + 3(k - 1) = 0$ olvidando el signo negativo de $B_2 = -3$.
+    \item \textbf{C (incorrecta):} con $k = 1$, $L_1$ es vertical ($x = 5$) y no es perpendicular a $L_2$ (que es oblicua).
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{9}{D}
+\metadatosol{Argumentar · Suficiencia de datos}{Paidago 4° Medio}
+Ya conocemos un punto de la recta: $P(2, 5)$. Para determinarla de manera única basta conocer su pendiente o un segundo punto distinto de $P$.
+\begin{itemize}
+    \item \textbf{Con (1) por sí sola:} la recta $3x - y + 4 = 0$ tiene pendiente $3$, luego $L$ tiene pendiente $m = -\frac{1}{3}$. Con $P(2, 5)$ la ecuación queda única: $y - 5 = -\frac{1}{3}(x - 2)$. Sí basta.
+    \item \textbf{Con (2) por sí sola:} el punto $(7, 0)$ es distinto de $P(2, 5)$, por lo que ambos puntos fijan una única pendiente $m = \frac{0 - 5}{7 - 2} = -1$ y una única recta $y = -x + 7$. Sí basta.
+\end{itemize}
+Por lo tanto, \textbf{cada una por sí sola, (1) ó (2)}, es suficiente y la alternativa correcta es \textbf{D}.
+\end{solucion}
+
+\begin{solucion}{10}{C}
+\metadatosol{Resolver problemas · Suficiencia de datos}{Paidago 4° Medio}
+Buscamos el valor exacto de $A + B$ en $L: Ax + By + 6 = 0$.
+\begin{itemize}
+    \item \textbf{Con (1) por sí sola:} sustituir $(3, 0)$ da $3A + 6 = 0 \implies A = -2$, pero $B$ queda libre. Contraejemplo: si $B = 0$, $A + B = -2$; si $B = 1$, $A + B = -1$. No basta.
+    \item \textbf{Con (2) por sí sola:} la pendiente $-\frac{A}{B} = \frac{2}{3}$ implica $B = -\frac{3}{2}A$ (con $A \neq 0, B \neq 0$), pero $A$ queda libre. Contraejemplo: si $A = -2, B = 3$, entonces $A + B = 1$; si $A = -4, B = 6$, entonces $A + B = 2$. No basta.
+    \item \textbf{Con ambas juntas, (1) y (2):} de (1) obtenemos $A = -2$ y, sustituyendo en (2), resulta $B = -\frac{3}{2}(-2) = 3$. Así, $A + B = -2 + 3 = 1$ queda determinado de forma única.
+\end{itemize}
+Por lo tanto, \textbf{ambas juntas, (1) y (2)}, son necesarias y la alternativa correcta es \textbf{C}.
+\end{solucion}
+
+\end{document}

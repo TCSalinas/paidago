@@ -1,0 +1,138 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../estilo_4to_medio}
+
+\setencabezado{Matemática 4° Medio — Clase 8}{Circunferencia en el Plano Cartesiano}
+
+\begin{document}
+
+\portada{Matemática 4° Medio · Geometría Analítica}{Clase 8: Circunferencia en el Plano Cartesiano}{Ecuación canónica y general, completación de cuadrados, posiciones relativas y rectas tangentes}
+
+Cuando instalas una antena de radio con alcance fijo en un mapa, o diseñas el borde circular de una rotonda, necesitas describir todos los puntos que están exactamente a una misma distancia de un punto central. Al traducir esa condición geométrica al plano cartesiano mediante el teorema de Pitágoras, surge la \textbf{ecuación de la circunferencia}.
+
+\seccion{Ecuación canónica y ecuación general}
+
+\begin{definicion}{Circunferencia en el plano cartesiano}
+La \textbf{circunferencia} de centro $C(h, k) \in \R^2$ y radio $r > 0$ es el conjunto de todos los puntos $P(x, y) \in \R^2$ cuya distancia a $C$ es igual a $r$:
+\[
+d(P, C) = r \iff \sqrt{(x - h)^2 + (y - k)^2} = r.
+\]
+Al elevar ambos miembros al cuadrado (operación equivalente pues $r > 0$) se obtiene la \textbf{ecuación canónica}:
+\[
+(x - h)^2 + (y - k)^2 = r^2, \qquad r > 0.
+\]
+Al desarrollar los cuadrados y agrupar términos, resulta la \textbf{ecuación general}:
+\[
+x^2 + y^2 + Dx + Ey + F = 0,
+\]
+donde $D = -2h$, $E = -2k$ y $F = h^2 + k^2 - r^2$. Completando cuadrados en $x$ e $y$ se recupera la forma canónica:
+\[
+\left(x + \frac{D}{2}\right)^2 + \left(y + \frac{E}{2}\right)^2 = \frac{D^2 + E^2 - 4F}{4}.
+\]
+En consecuencia, la ecuación general representa:
+\begin{itemize}
+    \item una \textbf{circunferencia real} de centro $\left(-\dfrac{D}{2},\, -\dfrac{E}{2}\right)$ y radio $r = \dfrac{\sqrt{D^2 + E^2 - 4F}}{2}$ si y solo si $D^2 + E^2 - 4F > 0$;
+    \item un \textbf{único punto} $\left(-\dfrac{D}{2},\, -\dfrac{E}{2}\right)$ si $D^2 + E^2 - 4F = 0$;
+    \item el \textbf{conjunto vacío} (ningún punto real) si $D^2 + E^2 - 4F < 0$.
+\end{itemize}
+\end{definicion}
+
+¿Por qué ambos términos cuadráticos $x^2$ e $y^2$ deben tener el mismo coeficiente (y no puede aparecer $xy$)? Porque la distancia euclidiana pondera por igual los desplazamientos horizontales $(x - h)$ y verticales $(y - k)$. Si los coeficientes de $x^2$ e $y^2$ son iguales a un número $a \neq 0$, basta dividir toda la ecuación por $a$ antes de completar cuadrados.
+
+\begin{ojoerror}[Signo del centro y raíz cuadrada del radio]
+En $(x + 4)^2 + (y - 1)^2 = 9$, el centro \textbf{no} es $(4, -1)$ ni el radio es $9$. Al escribir $(x - (-4))^2 + (y - 1)^2 = 3^2$, se lee directamente que el centro es $C(-4, 1)$ y el radio es $r = \sqrt{9} = 3$.
+\end{ojoerror}
+
+\begin{ojoerror}[No toda ecuación $x^2 + y^2 + Dx + Ey + F = 0$ es una circunferencia]
+Considera $x^2 + y^2 - 2x + 4y + 10 = 0$. Al completar cuadrados resulta $(x - 1)^2 + (y + 2)^2 = -5$. Como una suma de cuadrados de números reales jamás puede ser negativa, esta ecuación no tiene soluciones reales y \textbf{no} representa una circunferencia.
+\end{ojoerror}
+
+\seccion{Posiciones relativas de puntos y rectas}
+
+Una vez conocidos el centro $C(h, k)$ y el radio $r > 0$, la comparación de distancias clasifica por completo la posición de cualquier punto o recta respecto de la circunferencia $\mathcal{C}$.
+
+\begin{definicion}{Posición de un punto y de una recta respecto de una circunferencia}
+Sea $\mathcal{C}: (x - h)^2 + (y - k)^2 = r^2$ con centro $C(h, k)$ y radio $r > 0$.
+\begin{itemize}
+    \item \textbf{Posición de un punto $P(x_0, y_0)$:}
+    \begin{itemize}
+        \item $P$ es \textbf{interior} a $\mathcal{C}$ si $(x_0 - h)^2 + (y_0 - k)^2 < r^2$ (es decir, $d(P, C) < r$).
+        \item $P$ \textbf{pertenece} a $\mathcal{C}$ si $(x_0 - h)^2 + (y_0 - k)^2 = r^2$ (es decir, $d(P, C) = r$).
+        \item $P$ es \textbf{exterior} a $\mathcal{C}$ si $(x_0 - h)^2 + (y_0 - k)^2 > r^2$ (es decir, $d(P, C) > r$).
+    \end{itemize}
+    \item \textbf{Posición de una recta $L: Ax + By + C_0 = 0$:} comparando $d = d(C, L) = \dfrac{|Ah + Bk + C_0|}{\sqrt{A^2 + B^2}}$ con $r$:
+    \begin{itemize}
+        \item $L$ es \textbf{secante} (corta en $2$ puntos) si $d < r$.
+        \item $L$ es \textbf{tangente} (toca en exactamente $1$ punto $T$) si $d = r$. En este caso, el radio $\seg{CT}$ es \textbf{perpendicular} a la recta tangente $L$.
+        \item $L$ es \textbf{exterior} (no interseca a $\mathcal{C}$) si $d > r$.
+    \end{itemize}
+\end{itemize}
+\end{definicion}
+
+La perpendicularidad entre el radio $\seg{CT}$ y la recta tangente $L$ es el puente más directo entre rectas y circunferencias: si conoces el centro $C$ y el punto de tangencia $T$, calculas primero la pendiente del radio $m_{CT}$ y de inmediato obtienes la pendiente tangente $m_{\text{tan}} = -\frac{1}{m_{CT}}$ (o recta vertical/horizontal si el radio es horizontal/vertical).
+
+\begin{center}
+\begin{tikzpicture}[scale=0.68]
+    \draw[bordergray, thin] (-2,-3) grid (6,5);
+    \draw[->, thick, darkgray] (-2.3,0) -- (6.4,0) node[right] {$x$};
+    \draw[->, thick, darkgray] (0,-3.3) -- (0,5.4) node[above] {$y$};
+    \draw[very thick, azulinst] (2,1) circle (3);
+    \draw[thick, dashed, verdeinst] (2,1) -- (5,1);
+    \draw[very thick, naranjainst] (5,-2.5) -- (5,4.5);
+    \fill[azulinst] (2,1) circle (2.8pt) node[below left] {$C(2,1)$};
+    \fill[alerta] (5,1) circle (2.8pt) node[above right] {$T(5,1)$};
+    \node[verdeinst, font=\small] at (3.5,1.45) {$r = 3$};
+    \node[naranjainst, font=\small] at (5.55,3.8) {$L$};
+\end{tikzpicture}
+\end{center}
+
+\seccion{Ejemplos resueltos}
+
+\begin{ejemplo}{Ecuación canónica y general dados el centro y un punto}
+Determina la ecuación canónica y la ecuación general de la circunferencia con centro en $C(-3, 2)$ que pasa por el punto $P(1, 5)$.
+
+\textbf{Desarrollo:} El radio es la distancia entre $C(-3, 2)$ y $P(1, 5)$:
+\[
+r = \sqrt{(1 - (-3))^2 + (5 - 2)^2} = \sqrt{4^2 + 3^2} = \sqrt{25} = 5.
+\]
+Sustituyendo $h = -3$, $k = 2$ y $r = 5$ en la ecuación canónica obtenemos:
+\[
+(x + 3)^2 + (y - 2)^2 = 25.
+\]
+Al expandir los cuadrados resulta la ecuación general:
+\[
+x^2 + 6x + 9 + y^2 - 4y + 4 = 25 \implies x^2 + y^2 + 6x - 4y - 12 = 0.
+\]
+\end{ejemplo}
+
+\begin{ejemplo}{Completación de cuadrados en un caso degenerado}
+Analiza el lugar geométrico definido por la ecuación $x^2 + y^2 - 8x + 6y + 25 = 0$.
+
+\textbf{Desarrollo:} Agrupamos términos en $x$ y en $y$, y completamos cada cuadrado sumando $(\frac{-8}{2})^2 = 16$ y $(\frac{6}{2})^2 = 9$ a ambos miembros:
+\[
+(x^2 - 8x + 16) + (y^2 + 6y + 9) = -25 + 16 + 9 \implies (x - 4)^2 + (y + 3)^2 = 0.
+\]
+Una suma de dos cuadrados reales es cero si y solo si cada base es cero simultáneamente: $x - 4 = 0$ e $y + 3 = 0$. Por lo tanto, el lugar geométrico consiste únicamente en el \textbf{punto aislado $(4, -3)$} y \textbf{no} es una circunferencia (pues $r = 0$).
+\end{ejemplo}
+
+\begin{ejemplo}{Ecuación de la recta tangente en un punto de la circunferencia}
+Encuentra la ecuación general de la recta tangente a la circunferencia $(x - 1)^2 + (y + 2)^2 = 25$ en el punto $T(4, 2)$.
+
+\textbf{Desarrollo:} Primero comprobamos que $T(4, 2)$ pertenece efectivamente a la circunferencia:
+\[
+(4 - 1)^2 + (2 + 2)^2 = 3^2 + 4^2 = 9 + 16 = 25.
+\]
+El centro es $C(1, -2)$. Calculamos la pendiente del radio $\seg{CT}$:
+\[
+m_{CT} = \frac{2 - (-2)}{4 - 1} = \frac{4}{3}.
+\]
+Como la recta tangente es perpendicular al radio en el punto de tangencia $T$, su pendiente es $m_{\text{tan}} = -\dfrac{3}{4}$. Aplicando la ecuación punto-pendiente con $T(4, 2)$:
+\[
+y - 2 = -\frac{3}{4}(x - 4) \implies 4y - 8 = -3x + 12 \implies 3x + 4y - 20 = 0.
+\]
+\end{ejemplo}
+
+\seccion{Síntesis}
+
+Toda circunferencia en el plano queda determinada por su centro $C(h, k)$ y su radio estrictamente positivo $r > 0$ mediante $(x - h)^2 + (y - k)^2 = r^2$. Cuando la ecuación aparece expandida, completar cuadrados permite leer el centro y verificar que el miembro derecho sea positivo; a partir de allí, la distancia euclidiana y la perpendicularidad radio-tangente resuelven cualquier problema de posición relativa.
+
+\end{document}

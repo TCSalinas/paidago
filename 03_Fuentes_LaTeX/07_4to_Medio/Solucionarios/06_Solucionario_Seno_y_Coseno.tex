@@ -1,0 +1,169 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../estilo_4to_medio}
+
+\setencabezado{Matemática 4° Medio — Solucionario 6}{Funciones Seno y Coseno}
+
+\begin{document}
+
+\portada{Matemática 4° Medio · Solucionario}{Solucionario Guía 6: Funciones Seno y Coseno}{Claves rápidas y resoluciones detalladas con análisis de distractores}
+
+\seccion{Claves Rápidas}
+
+\begin{center}
+\small
+\begin{tabular}{cccccccccc}
+\toprule
+\textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{10} \\
+\midrule
+\textbf{B} & \textbf{D} & \textbf{A} & \textbf{C} & \textbf{B} & \textbf{D} & \textbf{C} & \textbf{A} & \textbf{A} & \textbf{E} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\seccion{Resoluciones Paso a Paso}
+
+\begin{solucion}{1}{B}
+\metadatosol{Resolver problemas · Evaluación en la circunferencia unitaria}{Paidago 4° Medio}
+El ángulo $\frac{5\pi}{6}$ pertenece al segundo cuadrante con ángulo de referencia $\pi - \frac{5\pi}{6} = \frac{\pi}{6}$; allí el coseno es negativo, por lo que $\cos\!\left(\frac{5\pi}{6}\right) = -\frac{\sqrt{3}}{2}$. Además, $\sen\!\left(\frac{3\pi}{2}\right) = -1$. Sumando ambos valores:
+\[
+-\frac{\sqrt{3}}{2} + (-1) = -\frac{\sqrt{3} + 2}{2}.
+\]
+\begin{itemize}
+    \item \textbf{A (incorrecta):} asigna signo positivo a $\cos\!\left(\frac{5\pi}{6}\right)$.
+    \item \textbf{C (incorrecta):} evalúa $\cos\!\left(\frac{5\pi}{6}\right) = -\frac{1}{2}$ (confundiéndolo con el seno de $\frac{\pi}{6}$).
+    \item \textbf{D (incorrecta):} asigna signo positivo a $\sen\!\left(\frac{3\pi}{2}\right) = 1$.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{2}{D}
+\metadatosol{Representar · Parámetros de la función sinusoidal}{Paidago 4° Medio}
+En $f(x) = -5\sen\!\left(3x + \frac{\pi}{2}\right) + 4$ identificamos $a = -5$, $b = 3$ y $d = 4$:
+\begin{itemize}
+    \item Amplitud: $A = |-5| = 5$.
+    \item Período: $T = \dfrac{2\pi}{|3|} = \dfrac{2\pi}{3}$.
+    \item Recorrido: $[d - A,\, d + A] = [4 - 5,\, 4 + 5] = [-1, 9]$.
+\end{itemize}
+\begin{itemize}
+    \item \textbf{A (incorrecta):} entrega amplitud negativa ($-5$).
+    \item \textbf{B (incorrecta):} multiplica $2\pi$ por $3$ en lugar de dividir para el período.
+    \item \textbf{C (incorrecta):} omite el desplazamiento vertical $d = 4$ en el recorrido.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{3}{A}
+\metadatosol{Representar · Desfase horizontal}{Paidago 4° Medio}
+Factorizamos el coeficiente de $x$ dentro del argumento del coseno:
+\[
+4x + \frac{2\pi}{3} = 4\!\left(x + \frac{2\pi}{12}\right) = 4\!\left(x + \frac{\pi}{6}\right).
+\]
+Como aparece $x + \frac{\pi}{6} = x - \left(-\frac{\pi}{6}\right)$, la gráfica se desplaza $\frac{\pi}{6}$ unidades hacia la izquierda.
+\begin{itemize}
+    \item \textbf{B (incorrecta):} invierte el sentido del desplazamiento horizontal.
+    \item \textbf{C (incorrecta):} olvida factorizar el coeficiente $b = 4$ antes de leer el desfase.
+    \item \textbf{D (incorrecta):} olvida factorizar $b = 4$ e invierte el sentido del desplazamiento.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{4}{C}
+\metadatosol{Modelar · Ecuación trigonométrica en contexto}{Paidago 4° Medio}
+Planteamos $T(t) = 21$:
+\[
+18 - 6\cos\!\left(\frac{\pi}{12}t\right) = 21 \implies -6\cos\!\left(\frac{\pi}{12}t\right) = 3 \implies \cos\!\left(\frac{\pi}{12}t\right) = -\frac{1}{2}.
+\]
+Para $t \in [0, 24]$, el argumento $\frac{\pi}{12}t$ recorre $[0, 2\pi]$. El primer ángulo en $[0, 2\pi]$ cuyo coseno es $-\frac{1}{2}$ se encuentra en el segundo cuadrante y vale $\frac{2\pi}{3}$:
+\[
+\frac{\pi}{12}t = \frac{2\pi}{3} \implies t = \frac{24}{3} = 8\text{ horas}.
+\]
+\begin{itemize}
+    \item \textbf{A (incorrecta):} resuelve $\cos\!\left(\frac{\pi}{12}t\right) = +\frac{1}{2}$ en vez de $-\frac{1}{2}$, obteniendo $t = 4$.
+    \item \textbf{B (incorrecta):} corresponde a $T(6) = 18^\circ\text{C}$ (cuando el coseno vale $0$).
+    \item \textbf{D (incorrecta):} corresponde a la \emph{segunda} vez que alcanza $21^\circ\text{C}$ ($\frac{\pi}{12}t = \frac{4\pi}{3} \implies t = 16$).
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{5}{B}
+\metadatosol{Representar · Lectura de ecuación desde gráfico}{Paidago 4° Medio}
+Leemos directamente los valores del gráfico:
+\begin{itemize}
+    \item El máximo es $5$ y el mínimo es $-1$, luego la línea media es $d = \frac{5 + (-1)}{2} = 2$ y la amplitud es $a = \frac{5 - (-1)}{2} = 3$.
+    \item Un ciclo completo (de máximo a máximo) se extiende desde $x = 0$ hasta $x = \pi \approx 3{,}14$, por lo que $T = \pi$. Como $T = \frac{2\pi}{b}$, se obtiene $b = 2$.
+\end{itemize}
+La ecuación es $y = 3\cos(2x) + 2$.
+\begin{itemize}
+    \item \textbf{A (incorrecta):} asume período $2\pi$ ($b = 1$) en lugar de $\pi$.
+    \item \textbf{C (incorrecta):} intercambia los valores de amplitud ($a = 3$) y línea media ($d = 2$).
+    \item \textbf{D (incorrecta):} calcula $b = \frac{1}{2}$, que correspondería a un período de $4\pi$.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{6}{D}
+\metadatosol{Modelar · Movimiento circular periódico}{Paidago 4° Medio}
+La amplitud es el radio ($a = 4$), la línea media es la altura del centro ($d = 5$) y el período es $T = 12\text{ s}$, lo que da $b = \frac{2\pi}{12} = \frac{\pi}{6}$. Como en $t = 0$ la paleta parte desde el punto más alto ($h(0) = 9$), el modelo es:
+\[
+h(t) = 4\cos\!\left(\frac{\pi}{6}t\right) + 5.
+\]
+Evaluamos en $t = 4$:
+\[
+h(4) = 4\cos\!\left(\frac{4\pi}{6}\right) + 5 = 4\cos\!\left(\frac{2\pi}{3}\right) + 5 = 4\left(-\frac{1}{2}\right) + 5 = -2 + 5 = 3\text{ m}.
+\]
+\begin{itemize}
+    \item \textbf{A (incorrecta):} corresponde a la altura mínima ($t = 6\text{ s}$), no a $t = 4\text{ s}$.
+    \item \textbf{B (incorrecta):} corresponde a $t = 3\text{ s}$ (cuarto de vuelta, donde el coseno es $0$).
+    \item \textbf{C (incorrecta):} usa $\cos\!\left(\frac{2\pi}{3}\right) = +\frac{1}{2}$ en vez de $-\frac{1}{2}$, dando $2 + 5 = 7\text{ m}$.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{7}{C}
+\metadatosol{Argumentar · Análisis de errores sobre período y recorrido}{Paidago 4° Medio}
+Tanto $f(x) = 2\sen(3x) + 1$ como $g(x) = 2\sen(6x) + 1$ tienen $a = 2$ y $d = 1$, por lo que comparten el mismo recorrido $[1 - 2,\, 1 + 2] = [-1, 3]$. Sin embargo, sus períodos son:
+\[
+T_f = \frac{2\pi}{3}, \qquad T_g = \frac{2\pi}{6} = \frac{\pi}{3} = \frac{1}{2}\,T_f.
+\]
+Al duplicar $b$, la onda oscila el doble de rápido y su período se reduce a la mitad, no al doble.
+\begin{itemize}
+    \item \textbf{A (incorrecta):} el período es inversamente proporcional a $|b|$, no directamente proporcional.
+    \item \textbf{B (incorrecta):} el coeficiente $b$ no altera el recorrido.
+    \item \textbf{D (incorrecta):} falla en ambos juicios (período y recorrido).
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{8}{A}
+\metadatosol{Resolver problemas · Conteo de soluciones trigonométricas}{Paidago 4° Medio}
+Despejamos $\sen(2x)$:
+\[
+2\sen(2x) + 1 = 0 \implies \sen(2x) = -\frac{1}{2}.
+\]
+Como $x \in [0, 2\pi)$, el argumento $u = 2x$ recorre el intervalo $[0, 4\pi)$, es decir, dos vueltas completas. En cada vuelta de $2\pi$ existen exactamente $2$ ángulos con seno igual a $-\frac{1}{2}$ (uno en el tercer cuadrante y otro en el cuarto):
+\[
+2x \in \left\{\frac{7\pi}{6},\; \frac{11\pi}{6},\; \frac{19\pi}{6},\; \frac{23\pi}{6}\right\} \implies x \in \left\{\frac{7\pi}{12},\; \frac{11\pi}{12},\; \frac{19\pi}{12},\; \frac{23\pi}{12}\right\}.
+\]
+En total hay $4$ soluciones en $[0, 2\pi)$.
+\begin{itemize}
+    \item \textbf{B (incorrecta):} cuenta solo las soluciones de una vuelta ($u \in [0, 2\pi)$) olvidando el factor $2$ en $2x$.
+    \item \textbf{C (incorrecta):} considera solo un ángulo por cuadrante.
+    \item \textbf{D (incorrecta):} omite una de las soluciones de la segunda vuelta.
+\end{itemize}
+\end{solucion}
+
+\begin{solucion}{9}{A}
+\metadatosol{Argumentar · Suficiencia de datos}{Paidago 4° Medio}
+Como $a > 0$, el valor máximo de $f(x) = a\sen(bx) + d$ es precisamente $d + |a| = d + a$.
+\begin{itemize}
+    \item \textbf{Con (1) por sí sola:} se entrega directamente que $a + d = 9$, lo cual fija el valor máximo de $f$ en $9$ sin necesidad de conocer $a$, $d$ ni $b$ por separado. Sí basta.
+    \item \textbf{Con (2) por sí sola:} la longitud del recorrido es $2a = 10 \implies a = 5$, pero $d$ permanece libre. Contraejemplo: si $d = 0$, el máximo es $5$; si $d = 3$, el máximo es $8$. No basta.
+\end{itemize}
+Por lo tanto, \textbf{(1) por sí sola} es suficiente y la alternativa correcta es \textbf{A}.
+\end{solucion}
+
+\begin{solucion}{10}{E}
+\metadatosol{Argumentar · Suficiencia de datos}{Paidago 4° Medio}
+Observamos que $g(0) = a\cos(0) + d = a + d$, por lo que necesitamos determinar el valor exacto de $a + d$ (incluyendo el signo de $a$).
+\begin{itemize}
+    \item \textbf{Con (1) por sí sola:} el recorrido $[-2, 8]$ fija $d = \frac{-2 + 8}{2} = 3$ y $|a| = \frac{8 - (-2)}{2} = 5$, pero no el signo de $a$. Contraejemplo: si $g_1(x) = 5\cos(bx) + 3$, entonces $g_1(0) = 8$; si $g_2(x) = -5\cos(bx) + 3$, entonces $g_2(0) = -2$. No basta.
+    \item \textbf{Con (2) por sí sola:} el período $\pi$ fija $b = 2$, pero $g(0) = a + d$ no depende de $b$. No basta.
+    \item \textbf{Con ambas juntas, (1) y (2):} aún siguen existiendo dos funciones válidas con distinto valor en $0$: $g_1(x) = 5\cos(2x) + 3$ ($g_1(0) = 8$) y $g_2(x) = -5\cos(2x) + 3$ ($g_2(0) = -2$).
+\end{itemize}
+En consecuencia, \textbf{se requiere información adicional} y la alternativa correcta es \textbf{E}.
+\end{solucion}
+
+\end{document}
