@@ -37,6 +37,17 @@ function AppToaster() {
   );
 }
 
+const LEGACY_MODULE_REDIRECTS: Record<string, string> = {
+  "2m-u1-reales": "2m-01",
+  "2m-u2-cuadratica": "2m-04",
+  "2m-u3-trig-vectores": "2m-09",
+  "2m-u4-probabilidad": "2m-11",
+  "4m-u1-incerteza": "4m-03",
+  "4m-u2-finanzas": "4m-01",
+  "4m-u3-potencia-trig": "4m-05",
+  "4m-u4-geometria-analitica": "4m-07",
+};
+
 export function App() {
   const basename = (import.meta.env.BASE_URL || "/").replace(/\/+$/, "") || "/";
 
@@ -48,6 +59,10 @@ export function App() {
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/ruta/:trackId" element={<TrackPage />} />
+              {Object.entries(LEGACY_MODULE_REDIRECTS).flatMap(([oldId, newId]) => [
+                <Route key={`clase-${oldId}`} path={`/clase/${oldId}`} element={<Navigate to={`/clase/${newId}`} replace />} />,
+                <Route key={`practica-${oldId}`} path={`/practica/${oldId}`} element={<Navigate to={`/practica/${newId}`} replace />} />,
+              ])}
               <Route path="/clase/:moduleId" element={<LessonPage />} />
               <Route path="/practica/:moduleId" element={<PracticePage />} />
               <Route path="/progreso" element={<DashboardPage />} />

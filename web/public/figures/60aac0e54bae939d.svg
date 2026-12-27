@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-227.5 -120.4 455.0 154.7" width="455" height="155" role="img">
+<defs><marker id="arr-60aac0e54b-334155" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155"/></marker></defs>
+<rect x="-88.2" y="-102.9" width="176.4" height="33.6" rx="4.0" fill="#eceff3" stroke="#133565" stroke-width="1.5"/>
+<text x="0.0" y="-86.1" fill="#133565" font-size="12.0" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">Potencia: 2³ = 8</text>
+<rect x="-210.0" y="-16.8" width="163.8" height="33.6" rx="4.0" fill="#edf3f1" stroke="#1b6e4b" stroke-width="1.5"/>
+<text x="-128.1" y="0.0" fill="#1b6e4b" font-size="12.0" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">Raíz: [3]8 = 2</text>
+<rect x="46.2" y="-16.8" width="163.8" height="33.6" rx="4.0" fill="#fbf0ed" stroke="#c8431a" stroke-width="1.5"/>
+<text x="128.1" y="0.0" fill="#c8431a" font-size="12.0" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">Logaritmo: log₂(8) = 3</text>
+<text x="-83.5" y="-44.1" fill="#334155" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">busca la base</text>
+<path d="M -42.0 -69.3 L -109.2 -18.9" fill="none" stroke="#334155" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-60aac0e54b-334155)"/>
+<text x="83.5" y="-44.1" fill="#334155" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">busca el exponente</text>
+<path d="M 42.0 -69.3 L 109.2 -18.9" fill="none" stroke="#334155" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-60aac0e54b-334155)"/>
+</svg>

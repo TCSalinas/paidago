@@ -64,7 +64,7 @@
       "name": "2° Medio",
       "fullName": "Matemática 2° Medio",
       "shortLabel": "2°M",
-      "description": "OA 01 al 12 · 4 unidades con clases, guías y solucionarios.",
+      "description": "12 clases enfocadas con teoría paso a paso, guías y solucionarios.",
       "order": 4,
       "sourceDir": "06_2do_Medio"
     },
@@ -84,7 +84,7 @@
       "name": "4° Medio",
       "fullName": "Matemática 4° Medio",
       "shortLabel": "4°M",
-      "description": "FG-MATE-4M-OAC-01 al 04 · 4 unidades con Suficiencia de Datos M2.",
+      "description": "8 clases enfocadas con preparación PAES M1/M2 y Suficiencia de Datos.",
       "order": 6,
       "sourceDir": "07_4to_Medio"
     }
@@ -285,7 +285,8 @@
         }
       },
       "relatedModules": [
-        "2m-u2-cuadratica",
+        "2m-04",
+        "2m-05",
         "paes-m2-04"
       ]
     },
@@ -458,7 +459,7 @@
         }
       },
       "relatedModules": [
-        "2m-u1-reales",
+        "2m-03",
         "paes-m2-04"
       ]
     },
@@ -488,8 +489,10 @@
         }
       },
       "relatedModules": [
-        "2m-u1-reales",
-        "4m-u2-finanzas",
+        "2m-01",
+        "2m-07",
+        "4m-01",
+        "4m-02",
         "paes-m1-01"
       ]
     },
@@ -547,7 +550,7 @@
       },
       "relatedModules": [
         "3m-oa03-exp-log",
-        "4m-u3-potencia-trig",
+        "4m-05",
         "paes-m2-01"
       ]
     },
@@ -575,7 +578,7 @@
         }
       },
       "relatedModules": [
-        "4m-u3-potencia-trig",
+        "4m-06",
         "paes-m2-07"
       ]
     },
@@ -633,7 +636,8 @@
         }
       },
       "relatedModules": [
-        "2m-u3-trig-vectores",
+        "2m-09",
+        "2m-10",
         "paes-m2-05"
       ]
     },
@@ -691,8 +695,8 @@
         }
       },
       "relatedModules": [
-        "2m-u1-reales",
-        "4m-u4-geometria-analitica"
+        "2m-08",
+        "4m-07"
       ]
     },
     {
@@ -747,7 +751,7 @@
         }
       },
       "relatedModules": [
-        "2m-u4-probabilidad",
+        "2m-12",
         "paes-m2-12"
       ]
     },
@@ -776,7 +780,8 @@
         }
       },
       "relatedModules": [
-        "4m-u1-incerteza",
+        "4m-03",
+        "4m-04",
         "paes-m2-11"
       ]
     },
@@ -1095,108 +1100,305 @@
       ]
     },
     {
-      "id": "2m-u1-reales",
+      "id": "2m-01",
       "trackId": "2m",
       "axisId": "numeros",
       "unitNumber": 1,
       "order": 1,
-      "code": "U1 · OA 01, 02, 07",
-      "title": "Números Reales, Raíces, Logaritmos y Esfera",
-      "subtitle": "Reales, raíces, logaritmos y esfera (novedad M2 2027).",
+      "code": "M01",
+      "title": "Números Reales e Irracionales",
+      "subtitle": "Irracionales, aproximación y operatoria en la recta real.",
       "oas": [
-        "MA2M OA 01",
-        "MA2M OA 02",
-        "MA2M OA 07"
+        "MA2M OA 01"
       ],
       "kind": "module",
-      "estimatedMinutes": 45,
+      "status": "published",
+      "estimatedMinutes": 30,
       "sources": {
-        "lessonTex": "06_2do_Medio/Clases/01_Numeros_OA01-02-07_Reales_Raices_Logaritmos_y_Esfera.tex",
-        "guideTex": "06_2do_Medio/Guias/01_Numeros_OA01-02-07_Guia_Reales_Raices_Logaritmos_y_Esfera.tex",
-        "solutionTex": "06_2do_Medio/Solucionarios/01_Numeros_OA01-02-07_Solucionario_Reales_Raices_Logaritmos_y_Esfera.tex"
+        "lessonTex": "06_2do_Medio/Clases/01_Numeros_Reales_e_Irracionales.tex",
+        "guideTex": "06_2do_Medio/Guias/01_Guia_Reales_e_Irracionales.tex",
+        "solutionTex": "06_2do_Medio/Solucionarios/01_Solucionario_Reales_e_Irracionales.tex"
       },
       "relatedModules": [
-        "paes-m1-02",
-        "paes-m2-01",
-        "paes-m2-02",
-        "paes-m2-09"
-      ]
-    },
-    {
-      "id": "2m-u2-cuadratica",
-      "trackId": "2m",
-      "axisId": "algebra_funciones",
-      "unitNumber": 2,
-      "order": 2,
-      "code": "U2 · OA 03–06",
-      "title": "Función y Ecuación Cuadrática, Inversa e Interés Compuesto",
-      "subtitle": "Cuadrática, inversa e interés compuesto recursivo.",
-      "oas": [
-        "MA2M OA 03",
-        "MA2M OA 04",
-        "MA2M OA 05",
-        "MA2M OA 06"
-      ],
-      "kind": "module",
-      "estimatedMinutes": 45,
-      "sources": {
-        "lessonTex": "06_2do_Medio/Clases/02_Algebra_OA03-06_Cuadratica_Inversa_e_Interes_Compuesto.tex",
-        "guideTex": "06_2do_Medio/Guias/02_Algebra_OA03-06_Guia_Cuadratica_Inversa_e_Interes_Compuesto.tex",
-        "solutionTex": "06_2do_Medio/Solucionarios/02_Algebra_OA03-06_Solucionario_Cuadratica_Inversa_e_Interes_Compuesto.tex"
-      },
-      "relatedModules": [
-        "paes-m1-07",
+        "2m-02",
         "paes-m2-02"
       ]
     },
     {
-      "id": "2m-u3-trig-vectores",
+      "id": "2m-02",
+      "trackId": "2m",
+      "axisId": "numeros",
+      "unitNumber": 1,
+      "order": 2,
+      "code": "M02",
+      "title": "Raíces Enésimas y Potencias de Exponente Racional",
+      "subtitle": "Raíces de cualquier índice, exponentes fraccionarios y dominio.",
+      "oas": [
+        "MA2M OA 02"
+      ],
+      "kind": "module",
+      "status": "published",
+      "estimatedMinutes": 35,
+      "sources": {
+        "lessonTex": "06_2do_Medio/Clases/02_Numeros_Raices_Enesimas.tex",
+        "guideTex": "06_2do_Medio/Guias/02_Guia_Raices_Enesimas.tex",
+        "solutionTex": "06_2do_Medio/Solucionarios/02_Solucionario_Raices_Enesimas.tex"
+      },
+      "relatedModules": [
+        "2m-01",
+        "2m-03",
+        "paes-m1-02"
+      ]
+    },
+    {
+      "id": "2m-03",
+      "trackId": "2m",
+      "axisId": "numeros",
+      "unitNumber": 1,
+      "order": 3,
+      "code": "M03",
+      "title": "Logaritmos y sus Propiedades",
+      "subtitle": "Despeje de exponentes, propiedades y escalas logarítmicas.",
+      "oas": [
+        "MA2M OA 02"
+      ],
+      "kind": "module",
+      "status": "published",
+      "estimatedMinutes": 35,
+      "sources": {
+        "lessonTex": "06_2do_Medio/Clases/03_Numeros_Logaritmos.tex",
+        "guideTex": "06_2do_Medio/Guias/03_Guia_Logaritmos.tex",
+        "solutionTex": "06_2do_Medio/Solucionarios/03_Solucionario_Logaritmos.tex"
+      },
+      "relatedModules": [
+        "2m-02",
+        "paes-m2-01"
+      ]
+    },
+    {
+      "id": "2m-04",
+      "trackId": "2m",
+      "axisId": "algebra_funciones",
+      "unitNumber": 2,
+      "order": 4,
+      "code": "M04",
+      "title": "Función Cuadrática y su Representación",
+      "subtitle": "Parábolas, vértice, discriminante y modelamiento óptimo.",
+      "oas": [
+        "MA2M OA 03"
+      ],
+      "kind": "module",
+      "status": "published",
+      "estimatedMinutes": 35,
+      "sources": {
+        "lessonTex": "06_2do_Medio/Clases/04_Algebra_Funcion_Cuadratica.tex",
+        "guideTex": "06_2do_Medio/Guias/04_Guia_Funcion_Cuadratica.tex",
+        "solutionTex": "06_2do_Medio/Solucionarios/04_Solucionario_Funcion_Cuadratica.tex"
+      },
+      "relatedModules": [
+        "2m-05",
+        "paes-m1-07"
+      ]
+    },
+    {
+      "id": "2m-05",
+      "trackId": "2m",
+      "axisId": "algebra_funciones",
+      "unitNumber": 2,
+      "order": 5,
+      "code": "M05",
+      "title": "Ecuación Cuadrática",
+      "subtitle": "Factorización, fórmula general, discriminante y raíces.",
+      "oas": [
+        "MA2M OA 04"
+      ],
+      "kind": "module",
+      "status": "published",
+      "estimatedMinutes": 35,
+      "sources": {
+        "lessonTex": "06_2do_Medio/Clases/05_Algebra_Ecuacion_Cuadratica.tex",
+        "guideTex": "06_2do_Medio/Guias/05_Guia_Ecuacion_Cuadratica.tex",
+        "solutionTex": "06_2do_Medio/Solucionarios/05_Solucionario_Ecuacion_Cuadratica.tex"
+      },
+      "relatedModules": [
+        "2m-04",
+        "paes-m1-07"
+      ]
+    },
+    {
+      "id": "2m-06",
+      "trackId": "2m",
+      "axisId": "algebra_funciones",
+      "unitNumber": 2,
+      "order": 6,
+      "code": "M06",
+      "title": "Función Inversa",
+      "subtitle": "Invertibilidad, simetría respecto de y = x y restricción de dominio.",
+      "oas": [
+        "MA2M OA 05"
+      ],
+      "kind": "module",
+      "status": "published",
+      "estimatedMinutes": 35,
+      "sources": {
+        "lessonTex": "06_2do_Medio/Clases/06_Algebra_Funcion_Inversa.tex",
+        "guideTex": "06_2do_Medio/Guias/06_Guia_Funcion_Inversa.tex",
+        "solutionTex": "06_2do_Medio/Solucionarios/06_Solucionario_Funcion_Inversa.tex"
+      },
+      "relatedModules": [
+        "2m-04",
+        "paes-m2-04"
+      ]
+    },
+    {
+      "id": "2m-07",
+      "trackId": "2m",
+      "axisId": "algebra_funciones",
+      "unitNumber": 2,
+      "order": 7,
+      "code": "M07",
+      "title": "Cambio Porcentual e Interés Compuesto",
+      "subtitle": "Variación porcentual sucesiva y modelos de interés compuesto.",
+      "oas": [
+        "MA2M OA 06"
+      ],
+      "kind": "module",
+      "status": "published",
+      "estimatedMinutes": 35,
+      "sources": {
+        "lessonTex": "06_2do_Medio/Clases/07_Algebra_Cambio_Porcentual_e_Interes_Compuesto.tex",
+        "guideTex": "06_2do_Medio/Guias/07_Guia_Cambio_Porcentual_e_Interes_Compuesto.tex",
+        "solutionTex": "06_2do_Medio/Solucionarios/07_Solucionario_Cambio_Porcentual_e_Interes_Compuesto.tex"
+      },
+      "relatedModules": [
+        "4m-01",
+        "paes-m2-02"
+      ]
+    },
+    {
+      "id": "2m-08",
       "trackId": "2m",
       "axisId": "geometria",
       "unitNumber": 3,
-      "order": 3,
-      "code": "U3 · OA 08–09",
-      "title": "Razones Trigonométricas y Vectores",
-      "subtitle": "Seno, coseno, tangente y proyección de vectores.",
+      "order": 8,
+      "code": "M08",
+      "title": "Área y Volumen de la Esfera",
+      "subtitle": "Elementos de la esfera, fórmulas, semiesferas y escalas.",
       "oas": [
-        "MA2M OA 08",
-        "MA2M OA 09"
+        "MA2M OA 07"
       ],
       "kind": "module",
-      "estimatedMinutes": 40,
+      "status": "published",
+      "estimatedMinutes": 30,
       "sources": {
-        "lessonTex": "06_2do_Medio/Clases/03_Geometria_OA08-09_Trigonometria_y_Vectores.tex",
-        "guideTex": "06_2do_Medio/Guias/03_Geometria_OA08-09_Guia_Trigonometria_y_Vectores.tex",
-        "solutionTex": "06_2do_Medio/Solucionarios/03_Geometria_OA08-09_Solucionario_Trigonometria_y_Vectores.tex"
+        "lessonTex": "06_2do_Medio/Clases/08_Geometria_Area_y_Volumen_Esfera.tex",
+        "guideTex": "06_2do_Medio/Guias/08_Guia_Area_y_Volumen_Esfera.tex",
+        "solutionTex": "06_2do_Medio/Solucionarios/08_Solucionario_Area_y_Volumen_Esfera.tex"
       },
       "relatedModules": [
+        "paes-m2-09"
+      ]
+    },
+    {
+      "id": "2m-09",
+      "trackId": "2m",
+      "axisId": "geometria",
+      "unitNumber": 3,
+      "order": 9,
+      "code": "M09",
+      "title": "Razones Trigonométricas en Triángulos Rectángulos",
+      "subtitle": "Seno, coseno, tangente, ángulos notables y aplicaciones.",
+      "oas": [
+        "MA2M OA 08"
+      ],
+      "kind": "module",
+      "status": "published",
+      "estimatedMinutes": 35,
+      "sources": {
+        "lessonTex": "06_2do_Medio/Clases/09_Geometria_Razones_Trigonometricas.tex",
+        "guideTex": "06_2do_Medio/Guias/09_Guia_Razones_Trigonometricas.tex",
+        "solutionTex": "06_2do_Medio/Solucionarios/09_Solucionario_Razones_Trigonometricas.tex"
+      },
+      "relatedModules": [
+        "2m-10",
         "paes-m2-07"
       ]
     },
     {
-      "id": "2m-u4-probabilidad",
+      "id": "2m-10",
+      "trackId": "2m",
+      "axisId": "geometria",
+      "unitNumber": 3,
+      "order": 10,
+      "code": "M10",
+      "title": "Vectores en el Plano y Descomposición Trigonométrica",
+      "subtitle": "Representación cartesiana, módulo, componentes y proyecciones.",
+      "oas": [
+        "MA2M OA 09"
+      ],
+      "kind": "module",
+      "status": "published",
+      "estimatedMinutes": 35,
+      "sources": {
+        "lessonTex": "06_2do_Medio/Clases/10_Geometria_Vectores_y_Trigonometria.tex",
+        "guideTex": "06_2do_Medio/Guias/10_Guia_Vectores_y_Trigonometria.tex",
+        "solutionTex": "06_2do_Medio/Solucionarios/10_Solucionario_Vectores_y_Trigonometria.tex"
+      },
+      "relatedModules": [
+        "2m-09",
+        "paes-m2-07"
+      ]
+    },
+    {
+      "id": "2m-11",
       "trackId": "2m",
       "axisId": "probabilidad_estadistica",
       "unitNumber": 4,
-      "order": 4,
-      "code": "U4 · OA 10–12",
-      "title": "Variables Aleatorias, Combinatoria y Probabilidad en Sociedad",
-      "subtitle": "Variables aleatorias, combinatoria y toma de decisiones.",
+      "order": 11,
+      "code": "M11",
+      "title": "Variables Aleatorias Finitas y Función de Probabilidad",
+      "subtitle": "Recorrido, función de probabilidad, esperanza y dispersión.",
       "oas": [
-        "MA2M OA 10",
+        "MA2M OA 10"
+      ],
+      "kind": "module",
+      "status": "published",
+      "estimatedMinutes": 35,
+      "sources": {
+        "lessonTex": "06_2do_Medio/Clases/11_Prob_Est_Variables_Aleatorias_Finitas.tex",
+        "guideTex": "06_2do_Medio/Guias/11_Guia_Variables_Aleatorias_Finitas.tex",
+        "solutionTex": "06_2do_Medio/Solucionarios/11_Solucionario_Variables_Aleatorias_Finitas.tex"
+      },
+      "relatedModules": [
+        "2m-12",
+        "4m-03",
+        "paes-m2-12"
+      ]
+    },
+    {
+      "id": "2m-12",
+      "trackId": "2m",
+      "axisId": "probabilidad_estadistica",
+      "unitNumber": 4,
+      "order": 12,
+      "code": "M12",
+      "title": "Combinatoria y Probabilidad en la Sociedad",
+      "subtitle": "Permutaciones, variaciones, combinaciones y decisiones con datos.",
+      "oas": [
         "MA2M OA 11",
         "MA2M OA 12"
       ],
       "kind": "module",
-      "estimatedMinutes": 40,
+      "status": "published",
+      "estimatedMinutes": 35,
       "sources": {
-        "lessonTex": "06_2do_Medio/Clases/04_Prob_Est_OA10-12_Variables_Aleatorias_Combinatoria_y_Decisiones.tex",
-        "guideTex": "06_2do_Medio/Guias/04_Prob_Est_OA10-12_Guia_Variables_Aleatorias_Combinatoria_y_Decisiones.tex",
-        "solutionTex": "06_2do_Medio/Solucionarios/04_Prob_Est_OA10-12_Solucionario_Variables_Aleatorias_Combinatoria_y_Decisiones.tex"
+        "lessonTex": "06_2do_Medio/Clases/12_Prob_Est_Combinatoria_y_Probabilidad_en_Sociedad.tex",
+        "guideTex": "06_2do_Medio/Guias/12_Guia_Combinatoria_y_Probabilidad_en_Sociedad.tex",
+        "solutionTex": "06_2do_Medio/Solucionarios/12_Solucionario_Combinatoria_y_Probabilidad_en_Sociedad.tex"
       },
       "relatedModules": [
-        "paes-m2-11",
-        "paes-m2-12"
+        "2m-11",
+        "paes-m2-11"
       ]
     },
     {
@@ -1341,96 +1543,207 @@
       "relatedModules": []
     },
     {
-      "id": "4m-u1-incerteza",
-      "trackId": "4m",
-      "axisId": "probabilidad_estadistica",
-      "unitNumber": 1,
-      "order": 1,
-      "code": "U1 · OAC 02",
-      "title": "Decisiones en Situaciones de Incerteza (Binomial y Normal)",
-      "subtitle": "Modelos binomial y normal · U2 decreto MINEDUC.",
-      "oas": [
-        "FG-MATE-4M-OAC-02"
-      ],
-      "kind": "module",
-      "estimatedMinutes": 45,
-      "sources": {
-        "lessonTex": "07_4to_Medio/Clases/01_Prob_Est_OAC02_Incerteza_Binomial_y_Normal.tex",
-        "guideTex": "07_4to_Medio/Guias/01_Prob_Est_OAC02_Guia_Incerteza_Binomial_y_Normal.tex",
-        "solutionTex": "07_4to_Medio/Solucionarios/01_Prob_Est_OAC02_Solucionario_Incerteza_Binomial_y_Normal.tex"
-      },
-      "relatedModules": [
-        "paes-m2-12"
-      ]
-    },
-    {
-      "id": "4m-u2-finanzas",
+      "id": "4m-01",
       "trackId": "4m",
       "axisId": "numeros",
-      "unitNumber": 2,
-      "order": 2,
-      "code": "U2 · OAC 01",
-      "title": "Toma de Decisiones Financieras y Económicas",
-      "subtitle": "Tasas de interés, ahorro y créditos · U1 decreto MINEDUC.",
+      "unitNumber": 1,
+      "order": 1,
+      "code": "M01",
+      "title": "Variación Porcentual e Interés Compuesto",
+      "subtitle": "Factores multiplicativos, capitalización compuesta y finanzas.",
       "oas": [
         "FG-MATE-4M-OAC-01"
       ],
       "kind": "module",
-      "estimatedMinutes": 45,
+      "status": "published",
+      "estimatedMinutes": 35,
       "sources": {
-        "lessonTex": "07_4to_Medio/Clases/02_Numeros_OAC01_Matematica_Financiera_y_Economica.tex",
-        "guideTex": "07_4to_Medio/Guias/02_Numeros_OAC01_Guia_Matematica_Financiera_y_Economica.tex",
-        "solutionTex": "07_4to_Medio/Solucionarios/02_Numeros_OAC01_Solucionario_Matematica_Financiera_y_Economica.tex"
+        "lessonTex": "07_4to_Medio/Clases/01_Numeros_Variacion_Porcentual_e_Interes_Compuesto.tex",
+        "guideTex": "07_4to_Medio/Guias/01_Guia_Variacion_Porcentual_e_Interes_Compuesto.tex",
+        "solutionTex": "07_4to_Medio/Solucionarios/01_Solucionario_Variacion_Porcentual_e_Interes_Compuesto.tex"
       },
       "relatedModules": [
+        "2m-07",
+        "4m-02",
         "paes-m2-02"
       ]
     },
     {
-      "id": "4m-u3-potencia-trig",
+      "id": "4m-02",
+      "trackId": "4m",
+      "axisId": "numeros",
+      "unitNumber": 1,
+      "order": 2,
+      "code": "M02",
+      "title": "Créditos, Ahorro, Pensiones e Índices Económicos",
+      "subtitle": "Costo total, CAE, ahorro sistemático, pensiones e índices.",
+      "oas": [
+        "FG-MATE-4M-OAC-01"
+      ],
+      "kind": "module",
+      "status": "published",
+      "estimatedMinutes": 35,
+      "sources": {
+        "lessonTex": "07_4to_Medio/Clases/02_Numeros_Creditos_Ahorro_Pensiones_e_Indices.tex",
+        "guideTex": "07_4to_Medio/Guias/02_Guia_Creditos_Ahorro_Pensiones_e_Indices.tex",
+        "solutionTex": "07_4to_Medio/Solucionarios/02_Solucionario_Creditos_Ahorro_Pensiones_e_Indices.tex"
+      },
+      "relatedModules": [
+        "4m-01",
+        "paes-m2-02"
+      ]
+    },
+    {
+      "id": "4m-03",
+      "trackId": "4m",
+      "axisId": "probabilidad_estadistica",
+      "unitNumber": 2,
+      "order": 3,
+      "code": "M03",
+      "title": "Modelo Binomial e Histogramas de Probabilidad",
+      "subtitle": "Ensayos de Bernoulli, función binomial e histogramas.",
+      "oas": [
+        "FG-MATE-4M-OAC-02"
+      ],
+      "kind": "module",
+      "status": "published",
+      "estimatedMinutes": 35,
+      "sources": {
+        "lessonTex": "07_4to_Medio/Clases/03_Prob_Est_Modelo_Binomial_e_Histogramas.tex",
+        "guideTex": "07_4to_Medio/Guias/03_Guia_Modelo_Binomial_e_Histogramas.tex",
+        "solutionTex": "07_4to_Medio/Solucionarios/03_Solucionario_Modelo_Binomial_e_Histogramas.tex"
+      },
+      "relatedModules": [
+        "2m-11",
+        "4m-04",
+        "paes-m2-12"
+      ]
+    },
+    {
+      "id": "4m-04",
+      "trackId": "4m",
+      "axisId": "probabilidad_estadistica",
+      "unitNumber": 2,
+      "order": 4,
+      "code": "M04",
+      "title": "Distribución Normal y Decisiones bajo Incerteza",
+      "subtitle": "Campana de Gauss, regla empírica, puntaje Z y riesgo.",
+      "oas": [
+        "FG-MATE-4M-OAC-02"
+      ],
+      "kind": "module",
+      "status": "published",
+      "estimatedMinutes": 35,
+      "sources": {
+        "lessonTex": "07_4to_Medio/Clases/04_Prob_Est_Distribucion_Normal_e_Incerteza.tex",
+        "guideTex": "07_4to_Medio/Guias/04_Guia_Distribucion_Normal_e_Incerteza.tex",
+        "solutionTex": "07_4to_Medio/Solucionarios/04_Solucionario_Distribucion_Normal_e_Incerteza.tex"
+      },
+      "relatedModules": [
+        "4m-03",
+        "paes-m2-12"
+      ]
+    },
+    {
+      "id": "4m-05",
       "trackId": "4m",
       "axisId": "algebra_funciones",
       "unitNumber": 3,
-      "order": 3,
-      "code": "U3 · OAC 03",
-      "title": "Funciones Potencia y Trigonométricas (Seno y Coseno)",
-      "subtitle": "Funciones potencia, seno y coseno.",
+      "order": 5,
+      "code": "M05",
+      "title": "Función Potencia",
+      "subtitle": "Paridad, signo del exponente, asíntotas y traslaciones.",
       "oas": [
         "FG-MATE-4M-OAC-03"
       ],
       "kind": "module",
-      "estimatedMinutes": 45,
+      "status": "published",
+      "estimatedMinutes": 35,
       "sources": {
-        "lessonTex": "07_4to_Medio/Clases/03_Funciones_OAC03_Funcion_Potencia_y_Trigonometricas.tex",
-        "guideTex": "07_4to_Medio/Guias/03_Funciones_OAC03_Guia_Funcion_Potencia_y_Trigonometricas.tex",
-        "solutionTex": "07_4to_Medio/Solucionarios/03_Funciones_OAC03_Solucionario_Funcion_Potencia_y_Trigonometricas.tex"
+        "lessonTex": "07_4to_Medio/Clases/05_Funciones_Funcion_Potencia.tex",
+        "guideTex": "07_4to_Medio/Guias/05_Guia_Funcion_Potencia.tex",
+        "solutionTex": "07_4to_Medio/Solucionarios/05_Solucionario_Funcion_Potencia.tex"
       },
       "relatedModules": [
-        "paes-m2-04",
+        "4m-06",
+        "paes-m2-04"
+      ]
+    },
+    {
+      "id": "4m-06",
+      "trackId": "4m",
+      "axisId": "algebra_funciones",
+      "unitNumber": 3,
+      "order": 6,
+      "code": "M06",
+      "title": "Funciones Seno y Coseno",
+      "subtitle": "Circunferencia unitaria, radianes, amplitud, período y desfase.",
+      "oas": [
+        "FG-MATE-4M-OAC-03"
+      ],
+      "kind": "module",
+      "status": "published",
+      "estimatedMinutes": 35,
+      "sources": {
+        "lessonTex": "07_4to_Medio/Clases/06_Funciones_Seno_y_Coseno.tex",
+        "guideTex": "07_4to_Medio/Guias/06_Guia_Seno_y_Coseno.tex",
+        "solutionTex": "07_4to_Medio/Solucionarios/06_Solucionario_Seno_y_Coseno.tex"
+      },
+      "relatedModules": [
+        "2m-09",
+        "4m-05",
         "paes-m2-05"
       ]
     },
     {
-      "id": "4m-u4-geometria-analitica",
+      "id": "4m-07",
       "trackId": "4m",
       "axisId": "geometria",
       "unitNumber": 4,
-      "order": 4,
-      "code": "U4 · OAC 04",
-      "title": "Geometría con Coordenadas: Rectas y Circunferencias",
-      "subtitle": "Rectas (novedad M2 2027), distancias y circunferencias.",
+      "order": 7,
+      "code": "M07",
+      "title": "Rectas en el Plano Cartesiano",
+      "subtitle": "Pendiente, ecuación principal y general, paralelismo y distancia.",
       "oas": [
         "FG-MATE-4M-OAC-04"
       ],
       "kind": "module",
-      "estimatedMinutes": 45,
+      "status": "published",
+      "estimatedMinutes": 35,
       "sources": {
-        "lessonTex": "07_4to_Medio/Clases/04_Geometria_OAC04_Rectas_y_Circunferencias_en_el_Plano.tex",
-        "guideTex": "07_4to_Medio/Guias/04_Geometria_OAC04_Guia_Rectas_y_Circunferencias_en_el_Plano.tex",
-        "solutionTex": "07_4to_Medio/Solucionarios/04_Geometria_OAC04_Solucionario_Rectas_y_Circunferencias_en_el_Plano.tex"
+        "lessonTex": "07_4to_Medio/Clases/07_Geometria_Rectas_en_el_Plano.tex",
+        "guideTex": "07_4to_Medio/Guias/07_Guia_Rectas_en_el_Plano.tex",
+        "solutionTex": "07_4to_Medio/Solucionarios/07_Solucionario_Rectas_en_el_Plano.tex"
       },
       "relatedModules": [
+        "4m-08",
         "paes-m2-09"
+      ]
+    },
+    {
+      "id": "4m-08",
+      "trackId": "4m",
+      "axisId": "geometria",
+      "unitNumber": 4,
+      "order": 8,
+      "code": "M08",
+      "title": "Circunferencia en el Plano Cartesiano",
+      "subtitle": "Ecuación canónica y general, posiciones relativas y tangentes.",
+      "oas": [
+        "FG-MATE-4M-OAC-04"
+      ],
+      "kind": "module",
+      "status": "published",
+      "estimatedMinutes": 35,
+      "sources": {
+        "lessonTex": "07_4to_Medio/Clases/08_Geometria_Circunferencia_en_el_Plano.tex",
+        "guideTex": "07_4to_Medio/Guias/08_Guia_Circunferencia_en_el_Plano.tex",
+        "solutionTex": "07_4to_Medio/Solucionarios/08_Solucionario_Circunferencia_en_el_Plano.tex"
+      },
+      "relatedModules": [
+        "4m-07",
+        "3m-oa04-01",
+        "paes-m2-08"
       ]
     }
   ]

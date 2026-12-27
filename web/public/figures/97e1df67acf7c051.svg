@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-58.8 -187.8 315.6 287.9" width="316" height="288" role="img">
+<defs><marker id="arr-97e1df67ac-334155" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155"/></marker></defs>
+<text x="221.4" y="0.0" fill="#334155" font-size="12.0" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">x</text>
+<path d="M -41.3 -0.0 L 213.5 -0.0" fill="none" stroke="#334155" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-97e1df67ac-334155)"/>
+<text x="0.0" y="-166.3" fill="#334155" font-size="12.0" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">y</text>
+<path d="M 0.0 82.7 L 0.0 -155.0" fill="none" stroke="#334155" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-97e1df67ac-334155)"/>
+<path d="M 68.9 75.8 L 68.9 -144.6" fill="none" stroke="#1b6e4b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,4"/>
+<text x="68.9" y="-155.3" fill="#1b6e4b" font-size="10.5" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">Eje x = 2</text>
+<circle cx="68.9" cy="34.4" r="3.15" fill="#b4232c" stroke="#b4232c" stroke-width="1.1"/>
+<text x="74.2" y="45.4" fill="#b4232c" font-size="10.5" font-weight="600" font-style="normal" text-anchor="start" dominant-baseline="hanging" font-family="IBM Plex Sans, system-ui, sans-serif">V(2,-1)</text>
+<circle cx="34.4" cy="-0.0" r="2.91" fill="#c8431a" stroke="#c8431a" stroke-width="1.1"/>
+<circle cx="103.3" cy="-0.0" r="2.91" fill="#c8431a" stroke="#c8431a" stroke-width="1.1"/>
+<text x="29.1" y="-8.1" fill="#c8431a" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">(1,0)</text>
+<text x="108.7" y="-8.1" fill="#c8431a" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="auto" font-family="IBM Plex Sans, system-ui, sans-serif">(3,0)</text>
+<circle cx="0.0" cy="-103.3" r="2.91" fill="#0076a8" stroke="#0076a8" stroke-width="1.1"/>
+<text x="-6.4" y="-103.3" fill="#0076a8" font-size="10.5" font-weight="600" font-style="normal" text-anchor="end" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">(0,3)</text>
+<text x="131.9" y="-110.2" fill="#133565" font-size="11.0" font-weight="600" font-style="normal" text-anchor="start" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">f(x) = x² - 4x + 3</text>
+</svg>
