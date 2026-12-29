@@ -155,7 +155,7 @@ def latex_label_to_text(raw: str) -> str:
         r"\centering", r"\strut", r"\displaystyle", r"\textstyle",
     ):
         s = s.replace(tok, " ")
-    s = s.replace(r"\\", "\n")
+    s = re.sub(r"\\\\\s*(?:\[[^\]]*\])?", "\n", s)
     s = s.replace(r"\$", "\x00DOLLAR\x00")
     s = re.sub(r"\\color\{[^}]*\}", "", s)
     s = re.sub(r"\\textbf\{([^{}]*)\}", r"\1", s)
@@ -163,12 +163,32 @@ def latex_label_to_text(raw: str) -> str:
     s = re.sub(r"\\text\{([^{}]*)\}", r"\1", s)
     s = re.sub(r"\\mathrm\{([^{}]*)\}", r"\1", s)
     s = re.sub(r"\\mathbf\{([^{}]*)\}", r"\1", s)
-    s = re.sub(r"\\overline\{([^{}]*)\}", r"\1", s)
+    _bb_map = {"R": "ℝ", "Q": "ℚ", "Z": "ℤ", "N": "ℕ", "I": "𝕀", "C": "ℂ"}
+    s = re.sub(
+        r"\\mathbb\{([^{}]*)\}",
+        lambda m: "".join(_bb_map.get(ch, ch) for ch in m.group(1).strip()),
+        s,
+    )
+    def _fmt_overline(m: re.Match[str]) -> str:
+        inner = m.group(1).strip()
+        if re.fullmatch(r"[0-9]+", inner):
+            return "".join(ch + "\u0304" for ch in inner)
+        return inner
+    s = re.sub(r"\\overline\{([^{}]*)\}", _fmt_overline, s)
+    s = re.sub(r"\\overrightarrow\{([^{}]*)\}", lambda m: m.group(1) + "\u20d7", s)
+    s = re.sub(r"\\vec\{([^{}]*)\}", lambda m: m.group(1) + "\u20d7", s)
     s = re.sub(r"\\widehat\{([^{}]*)\}", r"⌒\1", s)
     s = re.sub(r"\\seg\{([^{}]*)\}", r"\1", s)
     s = re.sub(r"\\arco\{([^{}]*)\}", r"⌒\1", s)
     s = re.sub(r"\\ang\{([^{}]*)\}", r"∠\1", s)
     s = s.replace(r"\textbar", "|")
+    _sup_idx_map = str.maketrans("0123456789+-nx", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿˣ")
+    def _fmt_nth_root(m: re.Match[str]) -> str:
+        idx = m.group(1).strip().translate(_sup_idx_map)
+        rad = m.group(2).strip()
+        return f"{idx}√{rad}"
+    s = re.sub(r"\\sqrt\[([^\]]+)\]\{([^{}]+)\}", _fmt_nth_root, s)
+    s = re.sub(r"\\sqrt\{([^{}]+)\}", r"√\1", s)
     def _fmt_frac(m: re.Match[str]) -> str:
         num = m.group(1).strip()
         den = m.group(2).strip()
@@ -177,7 +197,6 @@ def latex_label_to_text(raw: str) -> str:
         return f"{ns}/{ds}"
     for _ in range(3):
         s = re.sub(r"\\d?t?frac\{([^{}]+)\}\{([^{}]+)\}", _fmt_frac, s)
-    s = re.sub(r"\\sqrt\{([^{}]+)\}", r"√\1", s)
     s = s.replace("{,}", ",")
     s = s.replace(r"\%", "%").replace(r"\,", " ").replace(r"\;", " ").replace(r"\quad", "  ").replace(r"\qquad", "   ")
     s = s.replace(r"\ ", " ")
@@ -189,22 +208,30 @@ def latex_label_to_text(raw: str) -> str:
         (r"\times", "×"), (r"\cdot", "·"), (r"\pm", "±"), (r"\leq", "≤"), (r"\le", "≤"),
         (r"\geq", "≥"), (r"\ge", "≥"), (r"\neq", "≠"), (r"\approx", "≈"),
         (r"\infty", "∞"), (r"\Rightarrow", "⇒"), (r"\Leftarrow", "⇐"), (r"\Leftrightarrow", "⇔"),
+        (r"\nearrow", "↗"), (r"\searrow", "↘"), (r"\uparrow", "↑"), (r"\downarrow", "↓"),
         (r"\to", "→"), (r"\rightarrow", "→"), (r"\implies", "⇒"), (r"\iff", "⇔"),
+        (r"\notin", "∉"), (r"\in", "∈"), (r"\subseteq", "⊆"), (r"\subset", "⊂"),
+        (r"\cup", "∪"), (r"\cap", "∩"), (r"\emptyset", "∅"), (r"\ldots", "…"), (r"\dots", "…"),
         (r"\perp", "⊥"), (r"\parallel", "∥"), (r"\angle", "∠"), (r"\measuredangle", "∠"),
-        (r"\R", "ℝ"), (r"\Z", "ℤ"), (r"\Q", "ℚ"), (r"\N", "ℕ"),
+        (r"\triangle", "△"), (r"\cong", "≅"), (r"\sim", "~"),
+        (r"\R", "ℝ"), (r"\Z", "ℤ"), (r"\Q", "ℚ"), (r"\N", "ℕ"), (r"\I", "𝕀"),
         (r"\sen", "sen"), (r"\sin", "sen"), (r"\cos", "cos"), (r"\tan", "tan"),
         (r"\log", "log"), (r"\ln", "ln"),
     ]
     for a, b in replacements:
         s = s.replace(a, b)
-    sup_map = str.maketrans("0123456789+-n", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿ")
-    sub_map = str.maketrans("0123456789+-xy", "₀₁₂₃₄₅₆₇₈₉₊₋ₓᵧ")
-    s = re.sub(r"\^\{?([0-9+n-]+)\}?", lambda m: m.group(1).translate(sup_map), s)
-    s = re.sub(r"_\{?([0-9+xy-]+)\}?", lambda m: m.group(1).translate(sub_map), s)
+    sup_map = str.maketrans("0123456789+-nx", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿˣ")
+    sub_map = str.maketrans("0123456789+-aeijklmnoprstuvx", "₀₁₂₃₄₅₆₇₈₉₊₋ₐₑᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓ")
+    s = re.sub(r"\^\{?([0-9+nx-]+)\}?", lambda m: m.group(1).translate(sup_map), s)
+    s = re.sub(r"_\{([0-9+aeijklmnoprstuvx-]+)\}", lambda m: m.group(1).translate(sub_map), s)
+    s = re.sub(r"_([0-9+aeijklmnoprstuvx])", lambda m: m.group(1).translate(sub_map), s)
+    s = re.sub(r"_\{([^{}]+)\}", r" \1", s)
+    s = re.sub(r"_([A-Za-z])", r"\1", s)
     s = s.replace("$", "").replace("{", "").replace("}", "")
     s = re.sub(r"\\[a-zA-Z]+", "", s)
     s = s.replace("\x00DOLLAR\x00", "$")
-    s = re.sub(r"[ \t]+", " ", s).strip()
+    s = "\n".join(re.sub(r"[ \t]+", " ", ln).strip() for ln in s.split("\n"))
+    s = re.sub(r"\n{2,}", "\n", s).strip()
     return s
 
 
@@ -330,6 +357,10 @@ def parse_style_opts(opt_str: str) -> dict[str, Any]:
         "xshift": 0.0,
         "yshift": 0.0,
         "shift": None,
+        "text_width": None,
+        "align": None,
+        "domain": None,
+        "samples": 60,
     }
     if not opt_str:
         return style
@@ -473,6 +504,31 @@ def parse_style_opts(opt_str: str) -> dict[str, Any]:
                 style["pos_dist"] = max(0.08, safe_eval_math(m_dir.group(2), {}))
             except Exception:
                 style["pos_dist"] = 0.16
+            continue
+        if p.startswith("text width="):
+            try:
+                style["text_width"] = max(60.0, safe_eval_math(p[11:], {}) * 42.0)
+            except Exception:
+                pass
+            continue
+        if p.startswith("align="):
+            aval = p[6:].strip()
+            if aval in ("left", "center", "right"):
+                style["align"] = aval
+            continue
+        if p.startswith("domain="):
+            dparts = p[7:].split(":")
+            if len(dparts) == 2:
+                try:
+                    style["domain"] = (safe_eval_math(dparts[0], {}), safe_eval_math(dparts[1], {}))
+                except Exception:
+                    pass
+            continue
+        if p.startswith("samples="):
+            try:
+                style["samples"] = max(8, min(160, int(float(p[8:]))))
+            except Exception:
+                pass
             continue
         if p.startswith("rounded corners"):
             style["rounded_corners"] = 4.0
@@ -620,19 +676,58 @@ class TikzTranspiler:
                 ox += dist + 2.0
                 anchor = "start"
         tx, ty = sx + ox, sy + oy
-        lines = text.split("\n")
-        max_len = max(len(ln) for ln in lines)
-        est_w = max_len * fsize * 0.56
-        est_h = len(lines) * fsize * 1.25
-        if anchor == "middle":
-            self.expand_bbox(tx - est_w / 2, ty - est_h / 2)
-            self.expand_bbox(tx + est_w / 2, ty + est_h / 2)
-        elif anchor == "start":
-            self.expand_bbox(tx, ty - est_h / 2)
-            self.expand_bbox(tx + est_w, ty + est_h / 2)
+        if style.get("align") == "left" and not pos_dir:
+            anchor = "start"
+        elif style.get("align") == "right" and not pos_dir:
+            anchor = "end"
+        raw_lines = [ln for ln in text.split("\n") if ln]
+        tw = style.get("text_width")
+        if tw:
+            max_chars = max(16, int(tw / max(fsize * 0.54, 4.5)))
+            lines: list[str] = []
+            for rl in raw_lines:
+                if len(rl) <= max_chars:
+                    lines.append(rl)
+                else:
+                    cur = ""
+                    for word in rl.split(" "):
+                        if cur and len(cur) + 1 + len(word) > max_chars:
+                            lines.append(cur)
+                            cur = word
+                        else:
+                            cur = f"{cur} {word}".strip()
+                    if cur:
+                        lines.append(cur)
         else:
-            self.expand_bbox(tx - est_w, ty - est_h / 2)
-            self.expand_bbox(tx, ty + est_h / 2)
+            lines = raw_lines
+        if not lines:
+            return
+        max_len = max(len(ln) for ln in lines)
+        est_w = max_len * fsize * 0.58
+        lh = fsize * 1.28
+        if len(lines) == 1:
+            if baseline == "hanging":
+                y0, y1 = ty, ty + fsize * 1.15
+            elif baseline == "auto":
+                y0, y1 = ty - fsize * 1.05, ty + fsize * 0.25
+            else:
+                y0, y1 = ty - fsize * 0.65, ty + fsize * 0.65
+        else:
+            if pos_dir and "above" in pos_dir:
+                ty = ty - (len(lines) - 1) * lh
+            elif not pos_dir:
+                ty = ty - ((len(lines) - 1) * lh) / 2.0
+            y0 = ty - fsize * 0.95
+            y1 = ty + (len(lines) - 1) * lh + fsize * 0.35
+        if anchor == "middle":
+            self.expand_bbox(tx - est_w / 2, y0)
+            self.expand_bbox(tx + est_w / 2, y1)
+        elif anchor == "start":
+            self.expand_bbox(tx, y0)
+            self.expand_bbox(tx + est_w, y1)
+        else:
+            self.expand_bbox(tx - est_w, y0)
+            self.expand_bbox(tx, y1)
         if len(lines) == 1:
             self.elements.append(
                 f'<text x="{tx:.1f}" y="{ty:.1f}" fill="{color}" font-size="{fsize:.1f}" '
@@ -643,7 +738,7 @@ class TikzTranspiler:
         else:
             tspans = []
             for idx, ln in enumerate(lines):
-                dy = 0 if idx == 0 else fsize * 1.25
+                dy = 0 if idx == 0 else lh
                 tspans.append(f'<tspan x="{tx:.1f}" dy="{dy:.1f}">{html.escape(ln)}</tspan>')
             self.elements.append(
                 f'<text x="{tx:.1f}" y="{ty:.1f}" fill="{color}" font-size="{fsize:.1f}" '
@@ -902,15 +997,27 @@ class TikzTranspiler:
 
         if "xlabel" in opts:
             xl = latex_label_to_text(opts["xlabel"])
-            self.elements.append(f'<text x="{ax_x0 + ax_w / 2:.1f}" y="{ax_y0_bottom + 24:.1f}" fill="#334155" font-size="10.5" font-weight="600" text-anchor="middle" font-family="IBM Plex Sans, sans-serif">{html.escape(xl)}</text>')
-            self.expand_bbox(ax_x0 + ax_w / 2, ax_y0_bottom + 28)
+            xl_cx = ax_x0 + ax_w / 2
+            xl_hw = len(xl) * 3.2
+            self.elements.append(f'<text x="{xl_cx:.1f}" y="{ax_y0_bottom + 25:.1f}" fill="#334155" font-size="10.5" font-weight="600" text-anchor="middle" font-family="IBM Plex Sans, sans-serif">{html.escape(xl)}</text>')
+            self.expand_bbox(xl_cx - xl_hw, ax_y0_bottom + 29)
+            self.expand_bbox(xl_cx + xl_hw, ax_y0_bottom + 29)
         if "ylabel" in opts:
             yl = latex_label_to_text(opts["ylabel"])
-            self.elements.append(f'<text x="{ax_x0 - 24:.1f}" y="{ax_y0_top + ax_h / 2:.1f}" fill="#334155" font-size="10.5" font-weight="600" text-anchor="middle" transform="rotate(-90 {ax_x0 - 24:.1f} {ax_y0_top + ax_h / 2:.1f})" font-family="IBM Plex Sans, sans-serif">{html.escape(yl)}</text>')
-            self.expand_bbox(ax_x0 - 30, ax_y0_top + ax_h / 2)
+            max_ytick_chars = max((len(fmt_tick(yt)) for yt in yticks), default=2)
+            ylabel_x = ax_x0 - max(28.0, max_ytick_chars * 6.2 + 16.0)
+            ylabel_cy = ax_y0_top + ax_h / 2
+            yl_hh = len(yl) * 3.1
+            self.elements.append(f'<text x="{ylabel_x:.1f}" y="{ylabel_cy:.1f}" fill="#334155" font-size="10.5" font-weight="600" text-anchor="middle" transform="rotate(-90 {ylabel_x:.1f} {ylabel_cy:.1f})" font-family="IBM Plex Sans, sans-serif">{html.escape(yl)}</text>')
+            self.expand_bbox(ylabel_x - 10, ylabel_cy - yl_hh)
+            self.expand_bbox(ylabel_x + 4, ylabel_cy + yl_hh)
         if "title" in opts:
             tl = latex_label_to_text(opts["title"])
-            self.elements.append(f'<text x="{ax_x0 + ax_w / 2:.1f}" y="{ax_y0_top - 8:.1f}" fill="#132238" font-size="11" font-weight="600" text-anchor="middle" font-family="IBM Plex Sans, sans-serif">{html.escape(tl)}</text>')
+            tl_cx = ax_x0 + ax_w / 2
+            tl_hw = len(tl) * 3.4
+            self.elements.append(f'<text x="{tl_cx:.1f}" y="{ax_y0_top - 10:.1f}" fill="#132238" font-size="11" font-weight="600" text-anchor="middle" font-family="IBM Plex Sans, sans-serif">{html.escape(tl)}</text>')
+            self.expand_bbox(tl_cx - tl_hw, ax_y0_top - 22)
+            self.expand_bbox(tl_cx + tl_hw, ax_y0_top - 22)
 
         plot_group: list[str] = [f'<g clip-path="url(#{clip_id})">']
         for idx_p, (pst, pts) in enumerate(parsed_plots):
@@ -943,7 +1050,24 @@ class TikzTranspiler:
                         d = "M " + " L ".join(f"{sx:.1f} {sy:.1f}" for sx, sy in seg)
                         plot_group.append(f'<path d="{d}" fill="none" stroke="{stroke}" stroke-width="{sw:.1f}" stroke-linecap="round" stroke-linejoin="round"{dash}/>')
 
-        for fm in re.finditer(r"\\(fill|filldraw|draw)\s*(\[[^\]]*\])?\s*\(axis cs:([^)]+)\)\s*circle\s*\(([^)]+)\)", body):
+        for dm in re.finditer(r"\\draw\s*(\[[^\]]*\])?\s*((?:\((?:axis cs:)?[^)]+\)\s*(?:--\s*\((?:axis cs:)?[^)]+\)\s*)+));", body):
+            dst = parse_style_opts(dm.group(1)[1:-1] if dm.group(1) else "")
+            d_stroke = dst.get("draw") or dst.get("raw_color") or "#64748B"
+            d_sw = dst.get("stroke_width", 1.15)
+            d_dash = f' stroke-dasharray="{dst["dasharray"]}"' if dst.get("dasharray") else ""
+            raw_pts = re.findall(r"\((?:axis cs:)?([^)]+)\)", dm.group(2))
+            seg_pts: list[tuple[float, float]] = []
+            for rp in raw_pts:
+                parts = split_top_level(rp, ",")
+                if len(parts) == 2:
+                    try:
+                        seg_pts.append((map_x(safe_eval_math(parts[0], self.vars)), map_y(safe_eval_math(parts[1], self.vars))))
+                    except Exception:
+                        pass
+            if len(seg_pts) >= 2:
+                d_str = "M " + " L ".join(f"{sx:.1f} {sy:.1f}" for sx, sy in seg_pts)
+                plot_group.append(f'<path d="{d_str}" fill="none" stroke="{d_stroke}" stroke-width="{d_sw:.1f}" stroke-linecap="round"{d_dash}/>')
+        for fm in re.finditer(r"\\(fill|filldraw|draw)\s*(\[[^\]]*\])?\s*\((?:axis cs:)?([^)]+)\)\s*circle\s*\(([^)]+)\)", body):
             fst = parse_style_opts(fm.group(2)[1:-1] if fm.group(2) else "")
             parts = split_top_level(fm.group(3), ",")
             if len(parts) == 2:
@@ -954,16 +1078,32 @@ class TikzTranspiler:
                     plot_group.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="3.3" fill="{col}"/>')
                 except Exception:
                     pass
-        for nm in re.finditer(r"\\node\s*(\[[^\]]*\])?\s*at\s*\(axis cs:([^)]+)\)\s*\{([^}]*)\}", body):
-            nst = parse_style_opts(nm.group(1)[1:-1] if nm.group(1) else "")
-            parts = split_top_level(nm.group(2), ",")
-            if len(parts) == 2:
-                try:
-                    nx = map_x(safe_eval_math(parts[0], self.vars))
-                    ny = map_y(safe_eval_math(parts[1], self.vars))
-                    self.add_text(nx, ny, nm.group(3), nst)
-                except Exception:
-                    pass
+        n_pos = 0
+        while True:
+            nm = re.search(r"\\node\b", body[n_pos:])
+            if not nm:
+                break
+            cur_p = n_pos + nm.end()
+            while cur_p < len(body) and body[cur_p].isspace():
+                cur_p += 1
+            n_opts_s = ""
+            if cur_p < len(body) and body[cur_p] == "[":
+                n_opts_s, cur_p = read_balanced(body, cur_p, "[", "]")
+            m_at = re.match(r"\s*at\s*\((?:axis cs:)?([^)]+)\)\s*\{", body[cur_p:])
+            if m_at:
+                lbl_s, next_p = read_balanced(body, cur_p + m_at.end() - 1, "{", "}")
+                nst = parse_style_opts(n_opts_s)
+                parts = split_top_level(m_at.group(1), ",")
+                if len(parts) == 2:
+                    try:
+                        nx = map_x(safe_eval_math(parts[0], self.vars))
+                        ny = map_y(safe_eval_math(parts[1], self.vars))
+                        self.add_text(nx, ny, lbl_s, nst)
+                    except Exception:
+                        pass
+                n_pos = next_p
+            else:
+                n_pos = cur_p + 1
 
         plot_group.append("</g>")
         self.elements.extend(plot_group)
@@ -1021,7 +1161,7 @@ class TikzTranspiler:
                 vals = item.split("/") if len(var_names) > 1 else [item]
                 seg = loop_body
                 for vn, vv in zip(var_names, vals):
-                    seg = re.sub(rf"\\{vn}\b", vv.strip(), seg)
+                    seg = re.sub(rf"\\{vn}\b", lambda _m, val=vv.strip(): val, seg)
                 expanded_parts.append(seg)
             out = out[: m.start()] + "\n".join(expanded_parts) + out[after_body:]
         return out
@@ -1248,6 +1388,33 @@ class TikzTranspiler:
         m_start = f' marker-start="url(#{self.ensure_marker(stroke)})"' if st["arrow_start"] and stroke != "none" else ""
         m_end = f' marker-end="url(#{self.ensure_marker(stroke)})"' if st["arrow_end"] and stroke != "none" else ""
 
+        m_plot = re.match(r"^plot\s*(?:\[[^\]]*\])?\s*\(\s*\\x\s*,\s*(.+?)\s*\)\s*$", body)
+        if m_plot and st.get("domain"):
+            d0, d1 = st["domain"]
+            n_samp = st.get("samples", 60)
+            y_expr = m_plot.group(1).strip()
+            if y_expr.startswith("{") and y_expr.endswith("}"):
+                y_expr = y_expr[1:-1].strip()
+            y_expr = y_expr.replace(r"\x", "x")
+            pts_svg: list[tuple[float, float]] = []
+            for si in range(n_samp + 1):
+                xv = d0 + (d1 - d0) * si / n_samp
+                try:
+                    yv = safe_eval_math(y_expr, {**self.vars, "x": xv})
+                    if math.isfinite(yv) and abs(yv) < 1e4:
+                        sx, sy = self.to_svg_pt(xv, yv)
+                        self.expand_bbox(sx, sy, sw + 2)
+                        pts_svg.append((sx, sy))
+                except Exception:
+                    pass
+            if len(pts_svg) >= 2:
+                d = "M " + " L ".join(f"{sx:.1f} {sy:.1f}" for sx, sy in pts_svg)
+                self.elements.append(
+                    f'<path d="{d}" fill="none" stroke="{stroke}" stroke-width="{sw:.1f}" '
+                    f'stroke-linecap="round" stroke-linejoin="round"{dash}{op}{m_start}{m_end}/>'
+                )
+            return
+
         tokens: list[tuple[str, Any]] = []
         i = 0
         while i < len(body):
@@ -1408,20 +1575,16 @@ class TikzTranspiler:
                         cx = cur_pt[0] - rx * math.cos(math.radians(a1))
                         cy = cur_pt[1] - ry * math.sin(math.radians(a1))
                         steps = max(16, int(abs(a2 - a1) / 4))
-                        arc_pts: list[tuple[float, float]] = []
-                        for si in range(steps + 1):
+                        if not poly_pts:
+                            poly_pts.append(cur_pt)
+                        for si in range(1, steps + 1):
                             ang = a1 + (a2 - a1) * si / steps
                             px = cx + rx * math.cos(math.radians(ang))
                             py = cy + ry * math.sin(math.radians(ang))
-                            sx, sy = self.to_svg_pt(px, py)
-                            self.expand_bbox(sx, sy, sw + 2)
-                            arc_pts.append((sx, sy))
-                        d = "M " + " L ".join(f"{sx:.1f} {sy:.1f}" for sx, sy in arc_pts)
-                        self.elements.append(f'<path d="{d}" fill="none" stroke="{stroke}" stroke-width="{sw:.1f}" stroke-linecap="round"{dash}{op}{m_start}{m_end}/>')
+                            poly_pts.append((px, py))
                         cur_pt = (cx + rx * math.cos(math.radians(a2)), cy + ry * math.sin(math.radians(a2)))
                     except Exception:
                         pass
-                    poly_pts = []
             elif tk == "node":
                 n_opts, n_lbl = val
                 nst = parse_style_opts(n_opts)

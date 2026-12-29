@@ -2,6 +2,7 @@ import katex from "katex";
 import { ChevronDown } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useMemo, useState } from "react";
+import { splitExampleBlocks } from "../lib/exampleSplit";
 import { KATEX_MACROS } from "../lib/katexMacros";
 import type { ContentBlock, InlineNode } from "../types/content";
 import { CalloutBox } from "./CalloutBox";
@@ -118,40 +119,70 @@ function ExampleDisclosure({
   blocks: ContentBlock[];
   fallbackPdfUrl?: string | null;
 }) {
-  const [open, setOpen] = useState(false);
+  const { promptBlocks, solutionBlocks, defaultOpen } = useMemo(
+    () => splitExampleBlocks(blocks),
+    [blocks],
+  );
+  const [open, setOpen] = useState(defaultOpen);
+  const hasPrompt = promptBlocks.length > 0;
 
   return (
     <div
-      className="my-6 rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5"
+      className="my-6 rounded-[14px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5"
       style={{ minWidth: 0, overflowWrap: "anywhere" }}
     >
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0 flex-1 space-y-0.5">
-          <p className="text-[12.5px] font-medium text-[var(--text-muted)]">
-            Pensar primero · Intenta resolverlo antes de abrir la pauta
+          <p className="text-[12px] font-medium text-[var(--text-muted)]">
+            {hasPrompt ? "Ejemplo · Intenta resolverlo antes de ver el desarrollo" : "Ejemplo resuelto"}
           </p>
-          <p className="font-display text-[15.5px] font-bold leading-snug text-[var(--text-primary)]">
+          <p className="font-display text-[16px] font-bold leading-snug text-[var(--text-primary)]">
             {title}
           </p>
         </div>
 
-        <button
-          type="button"
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-          className="pressable inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 self-start rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 text-[13.5px] font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] sm:self-center md:min-h-[36px]"
-        >
-          <span>{open ? "Ocultar resolución" : "Ver resolución"}</span>
-          <ChevronDown
-            size={15}
-            strokeWidth={1.75}
-            className={`shrink-0 text-[var(--text-muted)] transition-transform duration-150 ${open ? "rotate-180" : ""}`}
-          />
-        </button>
+        {!hasPrompt && (
+          <button
+            type="button"
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+            className="pressable inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 self-start rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 text-[13px] font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] md:min-h-[34px]"
+          >
+            <span>{open ? "Ocultar ejemplo" : "Ver ejemplo"}</span>
+            <ChevronDown
+              size={15}
+              strokeWidth={1.75}
+              className={`shrink-0 text-[var(--text-muted)] transition-transform duration-150 ${open ? "rotate-180" : ""}`}
+            />
+          </button>
+        )}
       </div>
 
+      {hasPrompt && (
+        <div className="mt-3.5 space-y-3 text-[15.5px] leading-[1.68] text-[var(--text-primary)]">
+          <NestedSurfaceContext.Provider value={true}>
+            <ContentBlocks blocks={promptBlocks} fallbackPdfUrl={fallbackPdfUrl} />
+          </NestedSurfaceContext.Provider>
+          <div className="pt-1">
+            <button
+              type="button"
+              aria-expanded={open}
+              onClick={() => setOpen((v) => !v)}
+              className="pressable inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 text-[13.5px] font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] md:min-h-[36px]"
+            >
+              <span>{open ? "Ocultar resolución" : "Ver resolución"}</span>
+              <ChevronDown
+                size={15}
+                strokeWidth={1.75}
+                className={`shrink-0 text-[var(--text-muted)] transition-transform duration-150 ${open ? "rotate-180" : ""}`}
+              />
+            </button>
+          </div>
+        </div>
+      )}
+
       <AnimatePresence initial={false}>
-        {open && (
+        {open && solutionBlocks.length > 0 && (
           <motion.div
             initial={{ opacity: 0, y: -4 }}
             animate={{ opacity: 1, y: 0 }}
@@ -160,7 +191,7 @@ function ExampleDisclosure({
             className="mt-4 space-y-3 border-t border-[var(--border-subtle)] pt-4 text-[15px]"
           >
             <NestedSurfaceContext.Provider value={true}>
-              <ContentBlocks blocks={blocks} fallbackPdfUrl={fallbackPdfUrl} />
+              <ContentBlocks blocks={solutionBlocks} fallbackPdfUrl={fallbackPdfUrl} />
             </NestedSurfaceContext.Provider>
           </motion.div>
         )}
