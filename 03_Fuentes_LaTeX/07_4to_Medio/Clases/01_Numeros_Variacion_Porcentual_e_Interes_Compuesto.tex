@@ -18,11 +18,11 @@ C_1 = C_0 + \frac{p}{100}C_0 = C_0\left(1 + \frac{p}{100}\right).
 De igual modo, si disminuye en un $p\,\%$ (con $0 \le p < 100$), restamos $\frac{p}{100}C_0$ y obtenemos $C_1 = C_0\left(1 - \frac{p}{100}\right)$. Al aplicar varias variaciones sucesivas, cada nuevo factor multiplica al resultado anterior, porque cada porcentaje se calcula sobre la \textbf{base vigente} en ese momento y no sobre el monto original.
 
 \begin{definicion}{Factor de Variación y Variaciones Sucesivas}
-Sea $C_0 > 0$ una cantidad inicial y sea $r = \frac{p}{100}$ la tasa porcentual expresada como número decimal.
+Si tienes una cantidad inicial positiva $C_0 > 0$ y una tasa porcentual del $p\,\%$ expresada como número decimal ($r = \frac{p}{100}$):
 \begin{itemize}
     \item Un \textbf{aumento} del $p\,\%$ (con $r \ge 0$) transforma $C_0$ en $C_1 = C_0(1 + r)$.
     \item Un \textbf{descuento} del $p\,\%$ (con $0 \le r < 1$) transforma $C_0$ en $C_1 = C_0(1 - r)$.
-    \item Si se aplican $k$ variaciones sucesivas con factores $f_1, f_2, \dots, f_k > 0$, el valor final es
+    \item Si se aplican $k$ variaciones sucesivas con factores positivos $f_1, f_2, \dots, f_k$, el valor final es
     \[
     C_k = C_0 \cdot f_1 \cdot f_2 \cdots f_k,
     \]
@@ -30,9 +30,11 @@ Sea $C_0 > 0$ una cantidad inicial y sea $r = \frac{p}{100}$ la tasa porcentual 
 \end{itemize}
 \end{definicion}
 
+\textbf{Ejemplo rápido:} si un cuaderno de \$2\,000 sube un $10\,\%$ ($f_1 = 1{,}10$) y luego tiene un $10\,\%$ de descuento ($f_2 = 0{,}90$), su precio final es $\$2\,000 \cdot 1{,}10 \cdot 0{,}90 = \$1\,980$. El factor acumulado es $0{,}99$, lo que equivale a una baja neta del $1\,\%$.
+
 Esta estructura explica por qué subir un $p\,\%$ y luego bajar el mismo $p\,\%$ \textbf{no} devuelve al valor inicial cuando $p > 0$. Al multiplicar ambos factores obtenemos una suma por su diferencia:
 \[
-(1 + r)(1 - r) = 1 - r^2 < 1 \qquad \text{para todo } r \in (0, 1).
+(1 + r)(1 - r) = 1 - r^2 < 1 \qquad \text{cuando } 0 < r < 1.
 \]
 Como el segundo porcentaje se aplica sobre una base más grande, el descuento en pesos es mayor que el aumento previo, provocando una pérdida neta igual a $r^2 \cdot 100\,\%$. Además, gracias a la propiedad conmutativa de la multiplicación, el orden en que se aplican dos variaciones porcentuales sucesivas no altera el resultado final.
 
@@ -42,7 +44,7 @@ Un error muy común es suponer que un aumento del $20\,\%$ seguido de un descuen
 
 \seccion{2. Interés Simple versus Interés Compuesto}
 
-Cuando depositas dinero en un banco o pides un préstamo, el interés es el porcentaje que se paga por usar ese capital durante un tiempo determinado. Existen dos regímenes fundamentales:
+Cuando depositas dinero en un banco o pides un préstamo, el interés es el porcentaje que se paga por usar ese capital durante un tiempo determinado. Existen dos formas principales de calcularlo:
 
 \begin{itemize}
     \item En el \textbf{interés simple}, los intereses de cada período se calculan siempre sobre el capital inicial $C_0$. El crecimiento es lineal: cada período se suma la misma cantidad $C_0 \cdot i$, obteniendo $C_n = C_0(1 + n \cdot i)$.
@@ -50,15 +52,17 @@ Cuando depositas dinero en un banco o pides un préstamo, el interés es el porc
 \end{itemize}
 
 \begin{definicion}{Modelo de Interés Compuesto}
-Sea $C_0 > 0$ el capital inicial, $i > 0$ la tasa de interés efectiva por período de capitalización (en forma decimal) y $n \in \N_0$ el número total de períodos capitalizados. El capital final $C_n$ está dado por:
+Si $C_0 > 0$ es el capital inicial, $i > 0$ es la tasa de interés efectiva por período de capitalización (en forma decimal) y $n$ es la cantidad de períodos capitalizados ($0, 1, 2, \dots$), entonces el capital final $C_n$ está dado por:
 \[
 C_n = C_0(1 + i)^n.
 \]
-Si se entrega una \textbf{tasa nominal anual} $j > 0$ con $m \in \N$ capitalizaciones por año durante $t$ años (con $m \cdot t \in \N_0$), la tasa efectiva periódica es $i = \frac{j}{m}$ y el total de períodos es $n = m \cdot t$, resultando:
+Si se entrega una \textbf{tasa nominal anual} $j > 0$ con $m$ capitalizaciones al año ($m = 1, 2, 3, \dots$) durante $t$ años (completando una cantidad entera de períodos $n = m \cdot t$), la tasa efectiva de cada período es $i = \frac{j}{m}$, resultando:
 \[
 C_n = C_0\left(1 + \frac{j}{m}\right)^{m \cdot t}.
 \]
 \end{definicion}
+
+\textbf{Ejemplo rápido:} si depositas \$100\,000 al $10\,\%$ anual compuesto durante $2$ años, al final acumulas $C_2 = 100\,000 \cdot (1{,}10)^2 = \$121\,000$. Con una tasa nominal anual del $12\,\%$ capitalizada mensualmente ($m = 12$), cada mes se aplica $i = \frac{12\,\%}{12} = 1\,\%$, así que en $1$ año ($n = 12$ meses) el capital se multiplica por $(1{,}01)^{12}$.
 
 \begin{center}
 \begin{tikzpicture}
@@ -75,8 +79,8 @@ C_n = C_0\left(1 + \frac{j}{m}\right)^{m \cdot t}.
 ]
     \addplot[thick, azulinst, mark=*] coordinates {(0,100) (1,120) (2,144) (3,172.8) (4,207.4) (5,248.8)};
     \addplot[thick, dashed, naranjainst, mark=square*] coordinates {(0,100) (1,120) (2,140) (3,160) (4,180) (5,200)};
-    \node[font=\scriptsize, azulinst] at (axis cs:3.6,232) {Compuesto};
-    \node[font=\scriptsize, naranjainst] at (axis cs:4.1,168) {Simple};
+    \node[font=\scriptsize, azulinst] at (axis cs:3.5,232) {Compuesto};
+    \node[font=\scriptsize, naranjainst] at (axis cs:4.25,152) {Simple};
 \end{axis}
 \end{tikzpicture}
 \end{center}
@@ -135,7 +139,7 @@ Dado que $i > 0$, se cumple $1 + i > 1$, por lo que tomamos la raíz cuadrada po
 \[
 1 + i = \sqrt{1{,}69} = 1{,}3 \implies i = 0{,}3 = 30\,\%.
 \]
-Concluimos que \textbf{no} es necesario conocer $C_0$: la razón $\frac{C_n}{C_0} = (1 + i)^n$ depende únicamente de la tasa $i$ y del plazo $n$. Este tipo de cancelación es fundamental para analizar problemas de suficiencia de datos y despejar parámetros sin datos superfluos.
+Concluimos que \textbf{no} es necesario conocer $C_0$: la razón $\frac{C_n}{C_0} = (1 + i)^n$ depende únicamente de la tasa $i$ y del plazo $n$. Este tipo de cancelación es clave cuando necesitas determinar si los datos de un problema bastan para despejar una incógnita sin gastar tiempo en información que no hace falta.
 \end{ejemplo}
 
 \seccion{Síntesis}

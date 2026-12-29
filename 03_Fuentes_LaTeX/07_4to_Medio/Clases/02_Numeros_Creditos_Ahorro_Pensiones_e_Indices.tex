@@ -11,10 +11,10 @@
 
 Al financiar una compra o pedir un crédito de consumo en Chile, los bancos e instituciones financieras presentan dos indicadores obligatorios diseñados para comparar ofertas de forma transparente: el \textbf{Costo Total del Crédito (CTC)} y la \textbf{Carga Anual Equivalente (CAE)}.
 
-Cuando un crédito de capital $C_0 > 0$ se pacta en $n \in \N$ cuotas periódicas iguales de monto $M$, cada cuota incluye una parte de devolución del capital (\emph{amortización}), intereses y gastos obligatorios (como seguros o impuestos). Así, el desembolso total acumulado es simplemente el producto $n \cdot M$.
+Cuando un crédito de capital $C_0 > 0$ se pacta en $n$ cuotas periódicas iguales de monto $M$ (con $n = 1, 2, 3, \dots$), cada cuota incluye una parte de devolución del capital (\emph{amortización}), intereses y gastos obligatorios (como seguros o impuestos). Así, el desembolso total acumulado es simplemente el producto $n \cdot M$.
 
 \begin{definicion}{Indicadores de un Crédito en Cuotas Iguales}
-Sea $C_0 > 0$ el monto solicitado, $n \in \N$ el número de cuotas iguales y $M > 0$ el valor de cada cuota (incluyendo intereses y gastos obligatorios).
+Si solicitas un monto $C_0 > 0$ y lo pagas en $n$ cuotas iguales ($n = 1, 2, 3, \dots$) de valor $M > 0$ cada una (incluyendo intereses y gastos obligatorios):
 \begin{itemize}
     \item \textbf{Costo Total del Crédito (CTC):} $\text{CTC} = n \cdot M$.
     \item \textbf{Sobrecosto total (intereses y gastos):} $I_{\text{total}} = \text{CTC} - C_0$.
@@ -22,12 +22,14 @@ Sea $C_0 > 0$ el monto solicitado, $n \in \N$ el número de cuotas iguales y $M 
 \end{itemize}
 \end{definicion}
 
+\textbf{Ejemplo rápido:} si pides \$500\,000 en $10$ cuotas iguales de \$56\,000, el Costo Total del Crédito es $\text{CTC} = 10 \cdot 56\,000 = \$560\,000$ y el sobrecosto por intereses y gastos es $\$560\,000 - \$500\,000 = \$60\,000$. Si otro banco ofrece el mismo monto en $10$ cuotas con una CAE menor, su cuota y su CTC también serán más bajos.
+
 \begin{center}
 \begin{tikzpicture}
 \begin{axis}[
     ybar,
-    width=8.4cm, height=4.2cm,
-    ymin=0, ymax=1600,
+    width=8.4cm, height=4.6cm,
+    ymin=0, ymax=1850,
     xmin=0.4, xmax=3.6,
     xtick={1,2,3},
     xticklabels={Capital,Plan 12m,Plan 24m},
@@ -37,9 +39,12 @@ Sea $C_0 > 0$ el monto solicitado, $n \in \N$ el número de cuotas iguales y $M 
     title={Comparación del CTC para un crédito de \$1\,000 mil}
 ]
     \addplot[draw=azulinst, fill=azulluz!45] coordinates {(1,1000) (2,1152) (3,1392)};
-    \node[font=\scriptsize, azulinst] at (axis cs:1,1065) {1\,000};
-    \node[font=\scriptsize, azulinst] at (axis cs:2,1217) {1\,152};
-    \node[font=\scriptsize, azulinst] at (axis cs:3,1457) {1\,392};
+    \node[font=\scriptsize, azulinst] at (axis cs:1,1300) {Capital};
+    \node[font=\scriptsize, azulinst] at (axis cs:1,1135) {1\,000};
+    \node[font=\scriptsize, azulinst] at (axis cs:2,1455) {Plan 12m};
+    \node[font=\scriptsize, azulinst] at (axis cs:2,1290) {1\,152};
+    \node[font=\scriptsize, azulinst] at (axis cs:3,1700) {Plan 24m};
+    \node[font=\scriptsize, azulinst] at (axis cs:3,1535) {1\,392};
 \end{axis}
 \end{tikzpicture}
 \end{center}
@@ -57,11 +62,13 @@ En la planificación del ahorro y las pensiones, lo habitual no es hacer un úni
 ¿Cómo se acumula el ahorro si se deposita una cuota fija $R$ al final de cada período durante $n$ períodos a una tasa compuesta $i > 0$? El último depósito no alcanza a ganar intereses ($R$), el penúltimo capitaliza $1$ período ($R(1+i)$), y así sucesivamente hasta el primer depósito, que capitaliza $n - 1$ períodos ($R(1+i)^{n-1}$). Al sumar esta progresión geométrica de razón $1 + i$, se obtiene una fórmula cerrada muy útil.
 
 \begin{definicion}{Valor Futuro de Ahorro Periódico (Anualidad Vencida)}
-Si se deposita un monto constante $R > 0$ al final de cada uno de $n \in \N$ períodos en una cuenta con tasa de interés compuesto efectiva $i > 0$ por período, el capital acumulado inmediatamente después del último depósito es:
+Si depositas un monto constante $R > 0$ al final de cada uno de $n$ períodos ($n = 1, 2, 3, \dots$) en una cuenta con tasa de interés compuesto efectiva $i > 0$ por período, el capital acumulado justo después del último depósito es:
 \[
 A = R + R(1 + i) + \dots + R(1 + i)^{n-1} = R \cdot \frac{(1 + i)^n - 1}{i}.
 \]
 \end{definicion}
+
+\textbf{Ejemplo rápido:} si ahorras \$100\,000 al final de cada año durante $2$ años con rentabilidad anual del $5\,\%$ ($i = 0{,}05$), el primer depósito capitaliza $1$ año (\$105\,000) y el segundo se suma al final (\$100\,000), logrando \$205\,000. La fórmula confirma el mismo resultado: $A = 100\,000 \cdot \frac{(1{,}05)^2 - 1}{0{,}05} = 100\,000 \cdot \frac{0{,}1025}{0{,}05} = \$205\,000$.
 
 En el contexto previsional, el exponente $n$ cumple un rol decisivo: un aporte realizado al comienzo de la vida laboral tiene décadas para capitalizar interés sobre interés, por lo que suele generar un fondo mayor que un aporte más grande realizado tarde.
 
@@ -72,12 +79,14 @@ El \textbf{Índice de Precios al Consumidor (IPC)} mide la variación porcentual
 Cuando tu sueldo sube en pesos (variación \textbf{nominal}), eso no garantiza que puedas comprar más bienes: debes comparar el alza de tu sueldo con el alza de los precios (inflación $\pi$). Si tu sueldo se multiplica por $1 + r_{\text{nom}}$ y los precios se multiplican por $1 + \pi$, la cantidad de canastas que puedes comprar se multiplica por la razón de ambos factores.
 
 \begin{definicion}{Relación entre Variación Nominal, Inflación y Variación Real}
-Sea $r_{\text{nom}}$ la variación porcentual nominal de un monto (en decimal) y $\pi > -1$ la tasa de inflación del mismo período (medida por el IPC). La variación \textbf{real} $r_{\text{real}}$ (cambio efectivo en poder adquisitivo) satisface la identidad de Fisher:
+Si $r_{\text{nom}}$ es la variación porcentual nominal de un monto (en decimal) y $\pi$ es la tasa de inflación del mismo período medida por el IPC (con $1 + \pi > 0$), la variación \textbf{real} $r_{\text{real}}$ —es decir, el cambio efectivo en poder adquisitivo— se obtiene comparando ambos factores (relación de Fisher):
 \[
-1 + r_{\text{real}} = \frac{1 + r_{\text{nom}}}{1 + \pi} \iff r_{\text{real}} = \frac{1 + r_{\text{nom}}}{1 + \pi} - 1.
+1 + r_{\text{real}} = \frac{1 + r_{\text{nom}}}{1 + \pi}, \qquad \text{es decir,} \qquad r_{\text{real}} = \frac{1 + r_{\text{nom}}}{1 + \pi} - 1.
 \]
 En particular: si $r_{\text{nom}} > \pi$, el poder adquisitivo aumenta; si $r_{\text{nom}} = \pi$, se mantiene constante; y si $r_{\text{nom}} < \pi$, disminuye.
 \end{definicion}
+
+\textbf{Ejemplo rápido:} si una beca sube un $10\,\%$ nominal (factor $1{,}10$) mientras el IPC del año también sube un $10\,\%$ (factor $1{,}10$), la variación real es $\frac{1{,}10}{1{,}10} - 1 = 0\,\%$: compras exactamente lo mismo que antes. Si en cambio el IPC fuese $0\,\%$, toda el alza del $10\,\%$ sería ganancia real.
 
 \begin{ojoerror}[Restar la inflación linealmente cuando las tasas son significativas]
 Muchos estudiantes estiman $r_{\text{real}} \approx r_{\text{nom}} - \pi$, pero esa aproximación deja de ser exacta cuando las tasas no son muy pequeñas. \textbf{Contraejemplo:} si un sueldo sube $20\,\%$ ($r_{\text{nom}} = 0{,}20$) y los precios suben $20\,\%$ ($\pi = 0{,}20$), el poder adquisitivo es $\frac{1{,}20}{1{,}20} - 1 = 0\,\%$. En cambio, si el sueldo sube $10\,\%$ y el IPC sube $25\,\%$, el cálculo exacto da $\frac{1{,}10}{1{,}25} - 1 = 0{,}88 - 1 = -12\,\%$, mientras que la resta simple daría erróneamente $-15\,\%$.

@@ -16,17 +16,19 @@ Cuando cada repetición tiene exactamente dos resultados posibles (\textbf{éxit
 ¿Por qué aparece el número combinatorio $\binom{n}{k}$ en la fórmula? Si lanzas $5$ tiros libres con probabilidad $p$ de encestar y logras $2$ aciertos, esos $2$ éxitos pueden ocurrir en cualquiera de los $5$ intentos (por ejemplo, en el 1° y 3°, o en el 4° y 5°). Cada secuencia específica con $2$ éxitos y $3$ fracasos tiene la misma probabilidad $p^2(1-p)^3$, y existen exactamente $\binom{5}{2} = \frac{5!}{2!\,3!} = 10$ maneras distintas de elegir en qué posiciones ocurren los éxitos. Por eso multiplicamos $\binom{n}{k}$ por la probabilidad de una secuencia individual.
 
 \begin{definicion}{Distribución Binomial $X \sim B(n, p)$}
-Sea $X$ la variable aleatoria que cuenta el número de éxitos en $n \in \N$ ensayos que cumplen cuatro condiciones: (i) número fijo $n$ de intentos, (ii) exactamente dos resultados excluyentes por ensayo, (iii) probabilidad de éxito $p \in [0, 1]$ constante y (iv) ensayos independientes entre sí. Entonces la función de probabilidad de $X$ es:
+Sea $X$ la variable aleatoria que cuenta el número de éxitos en una cantidad fija $n$ de ensayos ($n = 1, 2, 3, \dots$) que cumplen cuatro condiciones: (i) el número $n$ de intentos está fijado de antemano, (ii) cada ensayo tiene exactamente dos resultados excluyentes (éxito o fracaso), (iii) la probabilidad de éxito $p$ (entre $0$ y $1$) se mantiene constante en cada intento y (iv) los ensayos son independientes entre sí. Entonces la función de probabilidad de $X$ es:
 \[
-P(X = k) = \binom{n}{k} \cdot p^k \cdot (1 - p)^{n - k}, \qquad k \in \{0, 1, 2, \dots, n\},
+P(X = k) = \binom{n}{k} \cdot p^k \cdot (1 - p)^{n - k}, \qquad \text{para } k = 0, 1, 2, \dots, n,
 \]
-con $\sum_{k=0}^{n} P(X = k) = 1$. Sus medidas resumen son:
+y al sumar todas las probabilidades desde $k = 0$ hasta $n$ siempre se obtiene $1$ ($\sum_{k=0}^{n} P(X = k) = 1$). Sus medidas resumen son:
 \begin{itemize}
     \item \textbf{Valor esperado (esperanza):} $\mu = E(X) = n \cdot p$.
     \item \textbf{Varianza:} $\sigma^2 = \operatorname{Var}(X) = n \cdot p \cdot (1 - p)$.
     \item \textbf{Desviación estándar:} $\sigma = \sqrt{n \cdot p \cdot (1 - p)}$.
 \end{itemize}
 \end{definicion}
+
+\textbf{Ejemplo rápido:} al lanzar una moneda equilibrada $n = 4$ veces ($p = 0{,}5$), la probabilidad de sacar exactamente $k = 3$ caras es $P(X = 3) = \binom{4}{3}(0{,}5)^3(0{,}5)^1 = 4 \cdot \frac{1}{16} = \frac{1}{4} = 0{,}25$. En promedio se esperan $\mu = 4 \cdot 0{,}5 = 2$ caras, con varianza $\sigma^2 = 4 \cdot 0{,}5 \cdot 0{,}5 = 1$ y desviación estándar $\sigma = \sqrt{1} = 1$.
 
 Un atajo indispensable al calcular probabilidades acumuladas es el \textbf{evento complemento}: calcular «al menos un éxito» ($P(X \ge 1)$) sumando desde $k = 1$ hasta $n$ es extenso, mientras que su complemento es «ningún éxito» ($k = 0$), por lo que:
 \[
@@ -42,14 +44,14 @@ P(X \ge 1) = 1 - P(X = 0) = 1 - (1 - p)^n.
 
 \seccion{2. Histogramas de Probabilidad, Simetría y Dispersión}
 
-Una distribución binomial discreta se representa visualmente mediante un \textbf{histograma de probabilidad} (o gráfico de barras de probabilidad), donde cada barra centrada en $k \in \{0, 1, \dots, n\}$ tiene altura igual a $P(X = k)$. La suma de las alturas de todas las barras es siempre igual a $1$, y la probabilidad de un rango como $P(a \le X \le b)$ se obtiene sumando las barras comprendidas entre $a$ y $b$.
+Una distribución binomial discreta se representa visualmente mediante un \textbf{histograma de probabilidad} (o gráfico de barras de probabilidad), donde cada barra centrada en un valor entero $k$ (desde $0$ hasta $n$) tiene altura igual a $P(X = k)$. La suma de las alturas de todas las barras es siempre igual a $1$, y la probabilidad de un rango como $P(a \le X \le b)$ se obtiene sumando las barras comprendidas entre $a$ y $b$.
 
 \begin{center}
 \begin{tikzpicture}
 \begin{axis}[
     ybar,
-    width=8.6cm, height=4.4cm,
-    ymin=0, ymax=0.40,
+    width=8.6cm, height=4.5cm,
+    ymin=0, ymax=0.43,
     xmin=-0.5, xmax=5.5,
     xtick={0,1,2,3,4,5},
     ytick={0,0.1,0.2,0.3,0.4},
@@ -59,7 +61,7 @@ Una distribución binomial discreta se representa visualmente mediante un \textb
     title={Histograma de probabilidad de B(5; 0,4)}
 ]
     \addplot[draw=azulinst, fill=azulluz!45] coordinates {(0,0.0778) (1,0.2592) (2,0.3456) (3,0.2304) (4,0.0768) (5,0.0102)};
-    \node[font=\scriptsize, azulinst] at (axis cs:2,0.37) {Media = 2};
+    \node[font=\scriptsize, azulinst] at (axis cs:2,0.388) {Media = 2};
 \end{axis}
 \end{tikzpicture}
 \end{center}
@@ -96,7 +98,7 @@ Una evaluación breve consta de $4$ preguntas de selección múltiple con $4$ al
 \end{ejemplo}
 
 \begin{ejemplo}{Lectura de histograma y máxima variabilidad}
-Considera el histograma de $X \sim B(5;\; 0{,}4)$ mostrado en la sección anterior. Calcula $P(X \ge 3)$ y determina qué valor de $p \in [0, 1]$ haría que la desviación estándar de $B(5, p)$ fuese máxima.
+Considera el histograma de $X \sim B(5;\; 0{,}4)$ mostrado en la sección anterior. Calcula $P(X \ge 3)$ y determina qué valor de $p$ (entre $0$ y $1$) haría que la desviación estándar de $B(5, p)$ fuese máxima.
 
 \textbf{Resolución:}
 \begin{enumerate}

@@ -12,11 +12,11 @@ Cuando instalas una antena de radio con alcance fijo en un mapa, o diseñas el b
 \seccion{Ecuación canónica y ecuación general}
 
 \begin{definicion}{Circunferencia en el plano cartesiano}
-La \textbf{circunferencia} de centro $C(h, k) \in \R^2$ y radio $r > 0$ es el conjunto de todos los puntos $P(x, y) \in \R^2$ cuya distancia a $C$ es igual a $r$:
+La \textbf{circunferencia} de centro $C(h, k)$ y radio $r > 0$ es el conjunto de todos los puntos $P(x, y)$ del plano cuya distancia a $C$ es igual a $r$:
 \[
-d(P, C) = r \iff \sqrt{(x - h)^2 + (y - k)^2} = r.
+d(P, C) = r, \qquad \text{es decir,} \qquad \sqrt{(x - h)^2 + (y - k)^2} = r.
 \]
-Al elevar ambos miembros al cuadrado (operación equivalente pues $r > 0$) se obtiene la \textbf{ecuación canónica}:
+Al elevar ambos lados al cuadrado (lo cual es equivalente porque $r > 0$) se obtiene la \textbf{ecuación canónica}:
 \[
 (x - h)^2 + (y - k)^2 = r^2, \qquad r > 0.
 \]
@@ -36,7 +36,9 @@ En consecuencia, la ecuación general representa:
 \end{itemize}
 \end{definicion}
 
-¿Por qué ambos términos cuadráticos $x^2$ e $y^2$ deben tener el mismo coeficiente (y no puede aparecer $xy$)? Porque la distancia euclidiana pondera por igual los desplazamientos horizontales $(x - h)$ y verticales $(y - k)$. Si los coeficientes de $x^2$ e $y^2$ son iguales a un número $a \neq 0$, basta dividir toda la ecuación por $a$ antes de completar cuadrados.
+\textbf{Ejemplo rápido:} la circunferencia de centro $C(2, -1)$ y radio $r = 4$ tiene ecuación canónica $(x - 2)^2 + (y + 1)^2 = 16$. Al expandir los cuadrados se obtiene su ecuación general $x^2 + y^2 - 4x + 2y - 11 = 0$, donde $D = -4$, $E = 2$, $F = -11$ y $D^2 + E^2 - 4F = 16 + 4 + 44 = 64 > 0$, recuperando $r = \frac{\sqrt{64}}{2} = 4$.
+
+¿Por qué ambos términos cuadráticos $x^2$ e $y^2$ deben tener el mismo coeficiente (y no puede aparecer $xy$)? Porque la distancia en el plano pondera por igual los desplazamientos horizontales $(x - h)$ y verticales $(y - k)$. Si los coeficientes de $x^2$ e $y^2$ son iguales a un número $a \neq 0$, basta dividir toda la ecuación por $a$ antes de completar cuadrados.
 
 \begin{ojoerror}[Signo del centro y raíz cuadrada del radio]
 En $(x + 4)^2 + (y - 1)^2 = 9$, el centro \textbf{no} es $(4, -1)$ ni el radio es $9$. Al escribir $(x - (-4))^2 + (y - 1)^2 = 3^2$, se lee directamente que el centro es $C(-4, 1)$ y el radio es $r = \sqrt{9} = 3$.
@@ -67,6 +69,8 @@ Sea $\mathcal{C}: (x - h)^2 + (y - k)^2 = r^2$ con centro $C(h, k)$ y radio $r >
     \end{itemize}
 \end{itemize}
 \end{definicion}
+
+\textbf{Ejemplo rápido:} para la circunferencia $(x - 2)^2 + (y - 1)^2 = 9$ (centro $C(2, 1)$ y radio $r = 3$), el punto $P(3, 2)$ cumple $(3 - 2)^2 + (2 - 1)^2 = 2 < 9$, por lo que es interior. En cambio, la recta vertical $L: x = 5$ está a distancia $d = |5 - 2| = 3 = r$ del centro, así que es tangente en el punto $T(5, 1)$ (ver figura).
 
 La perpendicularidad entre el radio $\seg{CT}$ y la recta tangente $L$ es el puente más directo entre rectas y circunferencias: si conoces el centro $C$ y el punto de tangencia $T$, calculas primero la pendiente del radio $m_{CT}$ y de inmediato obtienes la pendiente tangente $m_{\text{tan}} = -\frac{1}{m_{CT}}$ (o recta vertical/horizontal si el radio es horizontal/vertical).
 
@@ -104,14 +108,14 @@ x^2 + 6x + 9 + y^2 - 4y + 4 = 25 \implies x^2 + y^2 + 6x - 4y - 12 = 0.
 \]
 \end{ejemplo}
 
-\begin{ejemplo}{Completación de cuadrados en un caso degenerado}
-Analiza el lugar geométrico definido por la ecuación $x^2 + y^2 - 8x + 6y + 25 = 0$.
+\begin{ejemplo}{Completación de cuadrados cuando el radio resulta cero}
+Analiza el conjunto de puntos definido por la ecuación $x^2 + y^2 - 8x + 6y + 25 = 0$.
 
-\textbf{Desarrollo:} Agrupamos términos en $x$ y en $y$, y completamos cada cuadrado sumando $(\frac{-8}{2})^2 = 16$ y $(\frac{6}{2})^2 = 9$ a ambos miembros:
+\textbf{Desarrollo:} Agrupamos términos en $x$ y en $y$, y completamos cada cuadrado sumando $(\frac{-8}{2})^2 = 16$ y $(\frac{6}{2})^2 = 9$ a ambos lados:
 \[
 (x^2 - 8x + 16) + (y^2 + 6y + 9) = -25 + 16 + 9 \implies (x - 4)^2 + (y + 3)^2 = 0.
 \]
-Una suma de dos cuadrados reales es cero si y solo si cada base es cero simultáneamente: $x - 4 = 0$ e $y + 3 = 0$. Por lo tanto, el lugar geométrico consiste únicamente en el \textbf{punto aislado $(4, -3)$} y \textbf{no} es una circunferencia (pues $r = 0$).
+Una suma de dos cuadrados reales es cero si y solo si cada base es cero al mismo tiempo: $x - 4 = 0$ e $y + 3 = 0$. Por lo tanto, el conjunto consiste únicamente en el \textbf{punto aislado $(4, -3)$} y \textbf{no} es una circunferencia (pues $r = 0$).
 \end{ejemplo}
 
 \begin{ejemplo}{Ecuación de la recta tangente en un punto de la circunferencia}
@@ -133,6 +137,6 @@ y - 2 = -\frac{3}{4}(x - 4) \implies 4y - 8 = -3x + 12 \implies 3x + 4y - 20 = 0
 
 \seccion{Síntesis}
 
-Toda circunferencia en el plano queda determinada por su centro $C(h, k)$ y su radio estrictamente positivo $r > 0$ mediante $(x - h)^2 + (y - k)^2 = r^2$. Cuando la ecuación aparece expandida, completar cuadrados permite leer el centro y verificar que el miembro derecho sea positivo; a partir de allí, la distancia euclidiana y la perpendicularidad radio-tangente resuelven cualquier problema de posición relativa.
+Toda circunferencia en el plano queda determinada por su centro $C(h, k)$ y su radio positivo $r > 0$ mediante $(x - h)^2 + (y - k)^2 = r^2$. Cuando la ecuación aparece expandida, completar cuadrados permite leer el centro y verificar que el lado derecho sea positivo; a partir de allí, la distancia en el plano y la perpendicularidad radio-tangente resuelven cualquier problema de posición relativa.
 
 \end{document}

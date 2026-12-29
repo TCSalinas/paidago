@@ -13,15 +13,15 @@ Muchos fenómenos de la naturaleza y la ingeniería se repiten siguiendo un mism
 
 En el trabajo con funciones trigonométricas medimos los ángulos en \textbf{radianes}, ya que así el ángulo coincide directamente con la longitud del arco recorrido sobre la circunferencia de radio $1$. Como una vuelta completa tiene perímetro $2\pi$, la equivalencia fundamental es
 \[
-2\pi\text{ rad} = 360^\circ \iff \pi\text{ rad} = 180^\circ.
+2\pi\text{ rad} = 360^\circ, \qquad \text{es decir,} \qquad \pi\text{ rad} = 180^\circ.
 \]
 
 \begin{definicion}{Funciones seno y coseno en la circunferencia unitaria}
-Para cada ángulo $\theta \in \R$ medido en radianes desde el semieje positivo $X$ (en sentido antihorario si $\theta > 0$ y horario si $\theta < 0$), sea $P(\theta) = (x, y)$ el punto en que el lado terminal de $\theta$ interseca a la circunferencia unitaria $x^2 + y^2 = 1$. Se define:
+Para cualquier ángulo real $\theta$ medido en radianes desde el semieje positivo $X$ (en sentido antihorario si $\theta > 0$ y horario si $\theta < 0$), sea $P(\theta) = (x, y)$ el punto en que el lado terminal de $\theta$ interseca a la circunferencia unitaria $x^2 + y^2 = 1$. Se define:
 \[
 \cos(\theta) = x, \qquad \sen(\theta) = y.
 \]
-De esta definición se deducen directamente las siguientes propiedades para todo $\theta \in \R$:
+De esta definición se deducen directamente las siguientes propiedades para cualquier ángulo $\theta$:
 \begin{itemize}
     \item \textbf{Dominio y acotación:} $\mathrm{Dom}(\sen) = \mathrm{Dom}(\cos) = \R$ y $-1 \le \sen(\theta) \le 1$, $-1 \le \cos(\theta) \le 1$.
     \item \textbf{Identidad pitagórica:} $\sen^2(\theta) + \cos^2(\theta) = 1$.
@@ -29,6 +29,8 @@ De esta definición se deducen directamente las siguientes propiedades para todo
     \item \textbf{Paridad:} el coseno es par ($\cos(-\theta) = \cos(\theta)$) y el seno es impar ($\sen(-\theta) = -\sen(\theta)$).
 \end{itemize}
 \end{definicion}
+
+\textbf{Ejemplo rápido:} un cuarto de vuelta equivale a $\theta = \frac{\pi}{2}\text{ rad}$ ($90^\circ$) y llega al punto $(0, 1)$ de la circunferencia unitaria, por lo que $\cos\!\left(\frac{\pi}{2}\right) = 0$ y $\sen\!\left(\frac{\pi}{2}\right) = 1$. En cambio, media vuelta ($\theta = \pi\text{ rad}$ o $180^\circ$) llega a $(-1, 0)$, dando $\cos(\pi) = -1$ y $\sen(\pi) = 0$.
 
 Conviene recordar los valores exactos en los ángulos notables del primer cuadrante y en los ejes coordenados:
 
@@ -51,7 +53,7 @@ Para cualquier ángulo fuera del primer cuadrante, determina su cuadrante para f
 Al estirar, comprimir o trasladar las gráficas básicas de $y = \sen(x)$ e $y = \cos(x)$, obtenemos una familia capaz de modelar cualquier oscilación armónica.
 
 \begin{definicion}{Forma general de las funciones sinusoidales}
-Para constantes reales $a, b \in \R \setminus \{0\}$ y $c, d \in \R$, las funciones
+Para números reales $a, b, c$ y $d$, con $a \neq 0$ y $b \neq 0$, las funciones
 \[
 f(x) = a\sen(bx + c) + d \qquad \text{y} \qquad g(x) = a\cos(bx + c) + d
 \]
@@ -65,15 +67,17 @@ tienen dominio $\R$ y los siguientes parámetros estructurales:
 \end{itemize}
 \end{definicion}
 
+\textbf{Ejemplo rápido:} en $f(x) = 2\sen(2x) + 1$ (curva azul del gráfico), la línea media es $y = 1$, la amplitud es $A = 2$, el recorrido va desde $1 - 2 = -1$ hasta $1 + 2 = 3$, y el período se acorta a $T = \frac{2\pi}{2} = \pi$, por lo que caben $2$ ciclos completos entre $0$ y $2\pi$.
+
 ¿Por qué el período se divide por $|b|$ en lugar de multiplicarse? Un ciclo completo de seno o coseno exige que el argumento $bx + c$ avance exactamente $2\pi$. Si $x$ aumenta en una cantidad $T$, el argumento aumenta en $|b|\,T$; igualando $|b|\,T = 2\pi$ se obtiene $T = \frac{2\pi}{|b|}$. De manera análoga, el punto donde el argumento se anula satisface $bx + c = 0$, es decir, $x = -\frac{c}{b}$: por eso el desfase siempre exige factorizar $b$ primero.
 
 \begin{center}
 \begin{tikzpicture}
 \begin{axis}[
-    width=11cm, height=4.8cm,
+    width=11cm, height=5.0cm,
     axis lines=middle,
     xmin=-0.2, xmax=6.6,
-    ymin=-1.6, ymax=3.6,
+    ymin=-1.9, ymax=3.9,
     xtick={0,1.57,3.14,4.71,6.28},
     ytick={-1,1,2,3},
     grid=major,
@@ -83,8 +87,8 @@ tienen dominio $\R$ y los siguientes parámetros estructurales:
     \addplot[domain=0:6.28, thick, dashed, darkgray] {sin(deg(x))};
     \addplot[domain=0:6.28, very thick, azulinst] {2*sin(deg(2*x)) + 1};
     \draw[dashed, naranjainst] (axis cs:0,1) -- (axis cs:6.28,1);
-    \node[azulinst, font=\small] at (axis cs:4.2,3.25) {$2\sen(2x)+1$};
-    \node[darkgray, font=\small] at (axis cs:5.2,-1.25) {$\sen(x)$};
+    \node[azulinst, font=\small] at (axis cs:4.1,3.55) {$2\sen(2x)+1$};
+    \node[darkgray, font=\small] at (axis cs:4.71,-1.52) {$\sen(x)$};
 \end{axis}
 \end{tikzpicture}
 \end{center}

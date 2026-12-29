@@ -11,13 +11,13 @@
 
 Cuando medimos magnitudes continuas —como estaturas, masas de envases, tiempos de espera o puntajes en evaluaciones masivas—, los datos suelen concentrarse alrededor de un promedio $\mu$ y volverse cada vez menos frecuentes hacia los extremos, formando una curva simétrica con forma de campana: la \textbf{distribución normal}, denotada $X \sim N(\mu, \sigma)$.
 
-Aquí $\mu \in \R$ fija el centro de simetría de la campana y $\sigma > 0$ determina su dispersión: a menor $\sigma$, la campana es más angosta y alta (datos más concentrados); a mayor $\sigma$, la campana es más ancha y baja (datos más dispersos). Como $X$ es una variable continua, las probabilidades corresponden a \textbf{áreas bajo la curva} sobre un intervalo, y el área de un punto aislado es cero ($P(X = c) = 0$).
+Aquí la media $\mu$ (un número real) fija el centro de simetría de la campana y la desviación estándar $\sigma > 0$ determina su dispersión: a menor $\sigma$, la campana es más angosta y alta (datos más concentrados); a mayor $\sigma$, la campana es más ancha y baja (datos más dispersos). Como $X$ es una variable continua, las probabilidades corresponden a \textbf{áreas bajo la curva} sobre un intervalo, y el área de un punto aislado es cero ($P(X = c) = 0$).
 
 \begin{definicion}{Propiedades de la Distribución Normal $X \sim N(\mu, \sigma)$}
-Sea $X \sim N(\mu, \sigma)$ con $\mu \in \R$ y $\sigma > 0$. Entonces:
+Si $X \sim N(\mu, \sigma)$ tiene media $\mu$ y desviación estándar $\sigma > 0$, se cumple:
 \begin{itemize}
     \item \textbf{Simetría y área total:} la curva es simétrica respecto de $x = \mu$ (coinciden media, mediana y moda), el área total bajo la curva es $1$, y $P(X \le \mu) = P(X \ge \mu) = 0{,}5$.
-    \item \textbf{Continuidad:} para todo $c \in \R$, $P(X = c) = 0$, por lo que $P(X < c) = P(X \le c)$.
+    \item \textbf{Continuidad:} para cualquier valor puntual $c$, se cumple $P(X = c) = 0$, por lo que $P(X < c) = P(X \le c)$.
     \item \textbf{Regla empírica ($68\,\%$--$95\,\%$--$99{,}7\,\%$):}
     \[
     P(\mu - \sigma \le X \le \mu + \sigma) \approx 68\,\%, \quad
@@ -26,6 +26,8 @@ Sea $X \sim N(\mu, \sigma)$ con $\mu \in \R$ y $\sigma > 0$. Entonces:
     \]
 \end{itemize}
 \end{definicion}
+
+\textbf{Ejemplo rápido:} si los puntajes de un curso siguen $X \sim N(70,\; 5)$, cerca del $68\,\%$ de los estudiantes obtiene entre $70 - 5 = 65$ y $70 + 5 = 75$ puntos, y cerca del $95\,\%$ queda entre $60$ y $80$ puntos ($\mu \pm 2\sigma$). Además, exactamente la mitad ($50\,\%$) supera los $70$ puntos.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.92]
@@ -45,8 +47,8 @@ Sea $X \sim N(\mu, \sigma)$ con $\mu \in \R$ y $\sigma > 0$. Entonces:
     \node[below, font=\scriptsize] at (1,0) {$\mu+\sigma$};
     \node[below, font=\scriptsize] at (2,0) {$\mu+2\sigma$};
     \node[font=\scriptsize\bfseries, azulinst] at (0,1.25) {$68\,\%$};
-    \node[font=\scriptsize, azulluz!90!black] at (-1.48,0.45) {$13{,}5\,\%$};
-    \node[font=\scriptsize, azulluz!90!black] at (1.48,0.45) {$13{,}5\,\%$};
+    \node[font=\scriptsize, azulluz!90!black] at (-1.50,0.25) {$13{,}5\,\%$};
+    \node[font=\scriptsize, azulluz!90!black] at (1.50,0.25) {$13{,}5\,\%$};
 \end{tikzpicture}
 \end{center}
 
@@ -66,6 +68,8 @@ sigue la \textbf{distribución normal estándar} $Z \sim N(0, 1)$ (media $0$ y d
 P(Z \ge z) = 1 - P(Z \le z), \qquad P(Z \le -z) = P(Z \ge z) = 1 - P(Z \le z).
 \]
 \end{definicion}
+
+\textbf{Ejemplo rápido:} en una distribución con $\mu = 60$ y $\sigma = 8$, el valor $x = 72$ corresponde a $Z = \frac{72 - 60}{8} = 1{,}5$, lo que indica que está $1{,}5$ desviaciones estándar por encima del promedio. Si la tabla indica $P(Z \le 1{,}5) = 0{,}933$, entonces la probabilidad de superar $72$ es $1 - 0{,}933 = 0{,}067$ ($6{,}7\,\%$).
 
 El puntaje $Z$ también sirve para comparar resultados provenientes de distribuciones distintas: un puntaje con mayor $Z$ ocupa una posición relativa más alta dentro de su propio grupo, aunque su valor bruto sea menor.
 
