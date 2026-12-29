@@ -14,13 +14,13 @@ Cuando lanzas una pelota hacia arriba, su altura no crece a ritmo constante: sub
 Una función cuadrática se distingue por tener la variable elevada al cuadrado como término de mayor grado. Sus tres coeficientes $a$, $b$ y $c$ controlan por completo la geometría de su gráfica en el plano cartesiano.
 
 \begin{definicion}{Función Cuadrática y Elementos de su Gráfica}
-Una \textbf{función cuadrática} es una función $f: \mathbb{R} \to \mathbb{R}$ definida por:
+Una \textbf{función cuadrática} asocia a cada número real $x$ un valor $f(x)$ mediante la expresión:
 \[
     f(x) = ax^2 + bx + c, \qquad \text{con } a, b, c \in \mathbb{R} \text{ y } a \neq 0.
 \]
 Su gráfica es una \textbf{parábola} determinada por los siguientes elementos:
 \begin{itemize}
-    \item \textbf{Concavidad:} si $a > 0$, la parábola se abre \textbf{hacia arriba} y posee un \textbf{valor mínimo}; si $a < 0$, se abre \textbf{hacia abajo} y posee un \textbf{valor máximo}.
+    \item \textbf{Concavidad:} si $a > 0$, la parábola se abre \textbf{hacia arriba} y tiene un \textbf{valor mínimo}; si $a < 0$, se abre \textbf{hacia abajo} y tiene un \textbf{valor máximo}.
     \item \textbf{Intersección con el eje $Y$:} ocurre en $x = 0$, dando siempre el punto $(0, c)$.
     \item \textbf{Eje de simetría:} es la recta vertical $x = -\dfrac{b}{2a}$ que divide la parábola en dos ramas exactamente simétricas.
     \item \textbf{Vértice $V(x_v, y_v)$:} es el punto extremo (mínimo o máximo), cuyas coordenadas son:
@@ -31,34 +31,36 @@ Su gráfica es una \textbf{parábola} determinada por los siguientes elementos:
 \end{itemize}
 \end{definicion}
 
+\textbf{Ejemplo rápido:} Para $f(x) = x^2 - 4x + 3$ (donde $a = 1$, $b = -4$ y $c = 3$), como $a > 0$ la parábola abre hacia arriba, corta al eje $Y$ en $(0, 3)$ y su vértice está en $x_v = -\dfrac{-4}{2(1)} = 2$ con $y_v = 2^2 - 4(2) + 3 = -1$, es decir, $V(2, -1)$ y recorrido $[-1, +\infty)$ (como muestra el gráfico siguiente).
+
 ¿De dónde sale la fórmula del vértice $x_v = -\dfrac{b}{2a}$? Al completar el cuadrado en $ax^2 + bx + c$, se obtiene la \textbf{forma canónica}:
 \[
     f(x) = a\left(x + \frac{b}{2a}\right)^2 + \left(c - \frac{b^2}{4a}\right) = a(x - h)^2 + k.
 \]
-Como $(x - h)^2 \ge 0$ para todo $x \in \mathbb{R}$ y vale $0$ únicamente cuando $x = h$, el término $a(x - h)^2$ alcanza su extremo exactamente en $x = h = -\dfrac{b}{2a}$, donde la función toma el valor $y = k$.
+Como $(x - h)^2 \ge 0$ para cualquier número real $x$ y vale $0$ únicamente cuando $x = h$, el término $a(x - h)^2$ alcanza su punto más bajo o más alto exactamente en $x = h = -\dfrac{b}{2a}$, donde la función toma el valor $y = k$.
 
 \begin{center}
-\begin{tikzpicture}[scale=0.82]
-    \draw[->, thick, darkgray] (-1.2,0) -- (6.2,0) node[right, font=\small] {$x$};
-    \draw[->, thick, darkgray] (0,-2.4) -- (0,4.5) node[above, font=\small] {$y$};
+\begin{tikzpicture}[scale=0.92]
+    \draw[->, thick, darkgray] (-1.1,0) -- (6.3,0) node[right, font=\small] {$x$};
+    \draw[->, thick, darkgray] (0,-2.2) -- (0,4.5) node[above, font=\small] {$y$};
 
-    \draw[dashed, verdeinst, thick] (2,-2.2) -- (2,4.2);
+    \draw[dashed, verdeinst, thick] (2,-2.0) -- (2,4.2);
     \node[above, font=\scriptsize\bfseries, verdeinst] at (2,4.2) {Eje $x = 2$};
 
     \draw[very thick, azulinst, domain=-0.35:4.35, samples=60] plot (\x, {(\x - 2)^2 - 1});
 
     \filldraw[alerta] (2,-1) circle (2.6pt);
-    \node[below right=2pt, font=\scriptsize\bfseries, alerta] at (2,-1) {$V(2,-1)$};
+    \node[below=5pt, font=\scriptsize\bfseries, alerta] at (2,-1) {$V(2,-1)$};
 
     \filldraw[naranjainst] (1,0) circle (2.4pt);
     \filldraw[naranjainst] (3,0) circle (2.4pt);
-    \node[above left=2pt, font=\scriptsize, naranjainst] at (1,0) {$(1,0)$};
-    \node[above right=2pt, font=\scriptsize, naranjainst] at (3,0) {$(3,0)$};
+    \node[below left=3pt, font=\scriptsize, naranjainst] at (1,0) {$(1,0)$};
+    \node[below right=3pt, font=\scriptsize, naranjainst] at (3,0) {$(3,0)$};
 
     \filldraw[azulluz] (0,3) circle (2.4pt);
-    \node[left=3pt, font=\scriptsize\bfseries, azulluz] at (0,3) {$(0,3)$};
+    \node[left=4pt, font=\scriptsize\bfseries, azulluz] at (0,3) {$(0,3)$};
 
-    \node[right, font=\footnotesize\bfseries, azulinst] at (3.6,3.2) {$f(x) = x^2 - 4x + 3$};
+    \node[right=4pt, font=\footnotesize\bfseries, azulinst] at (4.2,3.4) {$f(x) = x^2 - 4x + 3$};
 \end{tikzpicture}
 \end{center}
 
@@ -77,10 +79,12 @@ Para saber cuántos cortes tiene la parábola con el eje $X$ sin resolver toda l
 Dada $f(x) = ax^2 + bx + c$ ($a \neq 0$), su \textbf{discriminante} es $\Delta = b^2 - 4ac$:
 \begin{itemize}
     \item Si $\Delta > 0$, la ecuación $f(x) = 0$ tiene dos soluciones reales distintas: la parábola corta al eje $X$ en \textbf{dos puntos}.
-    \item Si $\Delta = 0$, existe una única solución real doble: la parábola es \textbf{tangente} al eje $X$ en un único punto (su propio vértice).
-    \item Si $\Delta < 0$, no existen soluciones reales: la parábola \textbf{no intersecta} al eje $X$.
+    \item Si $\Delta = 0$, existe una única solución real repetida: la parábola toca al eje $X$ en \textbf{un único punto} (su propio vértice), sin cruzarlo.
+    \item Si $\Delta < 0$, no existen soluciones reales: la parábola \textbf{no corta} al eje $X$.
 \end{itemize}
 \end{definicion}
+
+\textbf{Ejemplo rápido:} Para $f(x) = x^2 - 4x + 5$ ($a = 1$, $b = -4$ y $c = 5$), su discriminante es $\Delta = (-4)^2 - 4(1)(5) = 16 - 20 = -4 < 0$. Esto asegura de inmediato que su parábola no corta al eje $X$.
 
 \begin{ojoerror}[Dos errores clásicos con signos al trabajar con parábolas]
 \begin{itemize}

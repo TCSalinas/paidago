@@ -5,39 +5,39 @@
 
 \begin{document}
 
-\portada{Matemática 2° Medio \textbar\ Clase 02}{Raíces Enésimas y Potencias de Exponente Racional}{Cómo extender la raíz cuadrada a cualquier índice, operar con exponentes fraccionarios y cuidar las restricciones de dominio}
+\portada{Matemática 2° Medio \textbar\ Clase 02}{Raíces Enésimas y Potencias de Exponente Racional}{Cómo extender la raíz cuadrada a cualquier índice, operar con exponentes fraccionarios y cuidar cuándo existe una raíz}
 
 Cuando conoces el área de un cuadrado y quieres encontrar su lado, preguntas «¿qué número no negativo elevado al cuadrado da esta área?» y usas la raíz cuadrada. Si ahora conoces el volumen de un cubo —por ejemplo, un estanque cúbico de $64\text{ m}^3$— la pregunta cambia: «¿qué número elevado al cubo da $64$?». La respuesta es $4$, porque $4^3 = 64$, y se escribe $\sqrt[3]{64} = 4$. Generalizar esta operación a cualquier índice entero $n \ge 2$ y conectarla con las potencias de exponente fraccionario te permitirá simplificar expresiones que parecen muy distintas usando un solo lenguaje.
 
-\seccion{1. Definición de raíz enésima y restricciones de dominio}
+\seccion{1. Definición de raíz enésima y condiciones de existencia}
 
 La raíz enésima es la operación inversa de elevar a la potencia $n$-ésima, pero hay una diferencia fundamental según si el índice $n$ es \textbf{par} o \textbf{impar}: cualquier número real elevado a un exponente par resulta mayor o igual que cero, mientras que una potencia de exponente impar conserva el signo de la base.
 
 \begin{definicion}{Raíz Enésima en $\mathbb{R}$ ($n \in \mathbb{N},\; n \ge 2$)}
-Sea $n \in \mathbb{N}$ con $n \ge 2$ y $a \in \mathbb{R}$. Se define la \textbf{raíz enésima} de $a$, denotada $\sqrt[n]{a}$, en dos casos:
+Considera un índice entero $n \ge 2$ y un número real $a$. La \textbf{raíz enésima} de $a$, escrita $\sqrt[n]{a}$, se define en dos casos:
 \begin{itemize}
-    \item \textbf{Si $n$ es par:} exige $a \ge 0$, y $\sqrt[n]{a} = b$ es el \textbf{único} número real $b \ge 0$ tal que $b^n = a$. Si $a < 0$, entonces $\sqrt[n]{a}$ \textbf{no existe en $\mathbb{R}$}.
-    \item \textbf{Si $n$ es impar:} está definida para \textbf{todo} $a \in \mathbb{R}$, y $\sqrt[n]{a} = b$ es el único número real $b$ tal que $b^n = a$ (conservando el signo de $a$).
+    \item \textbf{Si $n$ es par:} exige $a \ge 0$, y $\sqrt[n]{a} = b$ es el \textbf{único} número real $b \ge 0$ tal que $b^n = a$. Si $a < 0$, entonces $\sqrt[n]{a}$ \textbf{no existe en los números reales}.
+    \item \textbf{Si $n$ es impar:} existe para \textbf{cualquier} número real $a$, y $\sqrt[n]{a} = b$ es el único número real $b$ tal que $b^n = a$ (conservando el signo de $a$).
 \end{itemize}
-En particular, para todo $x \in \mathbb{R}$:
+En particular, para cualquier número real $x$:
 \[
     \sqrt[n]{x^n} = \begin{cases} |x| & \text{si } n \text{ es par,} \\ x & \text{si } n \text{ es impar.} \end{cases}
 \]
 \end{definicion}
 
-Observa por qué aparece el valor absoluto cuando $n$ es par: si $x = -5$, entonces $(-5)^2 = 25$, y la raíz cuadrada principal de $25$ es $5 = |-5|$, nunca $-5$. En cambio, con índice impar, $(-2)^3 = -8$ y $\sqrt[3]{-8} = -2$.
+\textbf{Ejemplo rápido:} Con índice par, $\sqrt[4]{81} = 3$ (porque $3^4 = 81$ y $3 \ge 0$), mientras que $\sqrt[4]{-16}$ no existe en $\mathbb{R}$; además, si $x = -5$, entonces $\sqrt{(-5)^2} = \sqrt{25} = 5 = |-5|$, nunca $-5$. En cambio, con índice impar el signo se mantiene: $(-2)^3 = -8$ y por eso $\sqrt[3]{-8} = -2$.
 
 \begin{center}
-\begin{tikzpicture}[scale=0.95]
-    \draw[thick, azulinst, fill=azulinst!6, rounded corners=5pt] (-4.4,-0.85) rectangle (-0.3,1.15);
-    \node[font=\small\bfseries, azulinst] at (-2.35,0.8) {Índice par ($n = 2, 4, \dots$)};
-    \node[font=\footnotesize, darkgray] at (-2.35,0.22) {Requiere $a \ge 0$ y entrega $b \ge 0$};
-    \node[font=\footnotesize, verdeinst] at (-2.35,-0.38) {$\sqrt[4]{81} = 3$, \; $\sqrt[4]{-16} \notin \mathbb{R}$};
+\begin{tikzpicture}[scale=1.0]
+    \draw[thick, azulinst, fill=azulinst!6, rounded corners=5pt] (-5.15,-0.9) rectangle (-0.2,1.2);
+    \node[font=\small\bfseries, azulinst] at (-2.675,0.82) {Índice par ($n = 2, 4, \dots$)};
+    \node[font=\footnotesize, darkgray] at (-2.675,0.22) {Requiere $a \ge 0$ y entrega $b \ge 0$};
+    \node[font=\footnotesize, verdeinst] at (-2.675,-0.4) {$\sqrt[4]{81} = 3$, \; $\sqrt[4]{-16} \notin \mathbb{R}$};
 
-    \draw[thick, naranjainst, fill=naranjainst!6, rounded corners=5pt] (0.3,-0.85) rectangle (4.4,1.15);
-    \node[font=\small\bfseries, naranjainst] at (2.35,0.8) {Índice impar ($n = 3, 5, \dots$)};
-    \node[font=\footnotesize, darkgray] at (2.35,0.22) {Admite todo $a \in \mathbb{R}$};
-    \node[font=\footnotesize, verdeinst] at (2.35,-0.38) {$\sqrt[3]{-64} = -4$, \; $\sqrt[5]{32} = 2$};
+    \draw[thick, naranjainst, fill=naranjainst!6, rounded corners=5pt] (0.2,-0.9) rectangle (5.15,1.2);
+    \node[font=\small\bfseries, naranjainst] at (2.675,0.82) {Índice impar ($n = 3, 5, \dots$)};
+    \node[font=\footnotesize, darkgray] at (2.675,0.22) {Admite todo $a \in \mathbb{R}$};
+    \node[font=\footnotesize, verdeinst] at (2.675,-0.4) {$\sqrt[3]{-64} = -4$, \; $\sqrt[5]{32} = 2$};
 \end{tikzpicture}
 \end{center}
 
@@ -46,22 +46,24 @@ Observa por qué aparece el valor absoluto cuando $n$ es par: si $x = -5$, enton
 ¿Por qué podemos escribir $\sqrt[n]{a}$ como una potencia? Si queremos que la regla de potencia de una potencia $(a^r)^n = a^{r\cdot n}$ siga funcionando, necesitamos un exponente $r$ tal que $(a^r)^n = a^1$, lo que obliga a elegir $r = \dfrac{1}{n}$. Así nace el puente entre raíces y potencias.
 
 \begin{definicion}{Potencia de Exponente Racional y Propiedades de Raíces Enésimas}
-Sea $a > 0$, $m \in \mathbb{Z}$ y $n \in \mathbb{N}$ con $n \ge 2$. Se define:
+Para cualquier número positivo $a > 0$, cualquier exponente entero $m$ y cualquier índice entero $n \ge 2$, se define:
 \[
     a^{\frac{m}{n}} = \sqrt[n]{a^m} = \left(\sqrt[n]{a}\right)^m.
 \]
-El numerador $m$ corresponde al exponente y el denominador $n$ al índice de la raíz. Para todo $a, b > 0$ y $m, n \in \mathbb{N}$ con $m, n \ge 2$, se cumplen las siguientes propiedades:
+El numerador $m$ corresponde al exponente y el denominador $n$ al índice de la raíz. Para números positivos $a, b > 0$ e índices enteros $m, n \ge 2$, se cumplen estas propiedades:
 \begin{itemize}
     \item \textbf{Producto de igual índice:} $\sqrt[n]{a} \cdot \sqrt[n]{b} = \sqrt[n]{a \cdot b}$.
     \item \textbf{Cociente de igual índice:} $\dfrac{\sqrt[n]{a}}{\sqrt[n]{b}} = \sqrt[n]{\dfrac{a}{b}}$.
     \item \textbf{Raíz de una raíz:} $\sqrt[m]{\sqrt[n]{a}} = \sqrt[m \cdot n]{a}$.
-    \item \textbf{Amplificación o simplificación de índice:} $\sqrt[n]{a^p} = \sqrt[n \cdot k]{a^{p \cdot k}}$ para todo $k \in \mathbb{N}$ ($k \ge 1$).
+    \item \textbf{Amplificación o simplificación de índice:} $\sqrt[n]{a^p} = \sqrt[n \cdot k]{a^{p \cdot k}}$ para cualquier entero positivo $k \ge 1$.
     \item \textbf{Racionalización de raíz enésima:} para $0 < k < n$,
     \[
         \frac{c}{\sqrt[n]{a^k}} = \frac{c \cdot \sqrt[n]{a^{n-k}}}{\sqrt[n]{a^k} \cdot \sqrt[n]{a^{n-k}}} = \frac{c\sqrt[n]{a^{n-k}}}{a}.
     \]
 \end{itemize}
 \end{definicion}
+
+\textbf{Ejemplo rápido:} Para evaluar $8^{\frac{2}{3}}$, el denominador $3$ indica raíz cúbica y el numerador $2$ indica potencia: $8^{\frac{2}{3}} = \left(\sqrt[3]{8}\right)^2 = 2^2 = 4$. De igual forma, $\sqrt[3]{2}\cdot\sqrt[3]{4} = \sqrt[3]{8} = 2$, $\sqrt{\sqrt[3]{64}} = \sqrt[6]{64} = 2$ y $\dfrac{6}{\sqrt[3]{3}} = \dfrac{6\sqrt[3]{3^2}}{3} = 2\sqrt[3]{9}$.
 
 La propiedad de amplificación de índice explica cómo multiplicar o comparar raíces con índices distintos: al llevarlas al mínimo común múltiplo de sus índices (o pasarlas a exponentes fraccionarios con denominador común), todas quedan expresadas en la misma escala y se pueden operar directamente.
 

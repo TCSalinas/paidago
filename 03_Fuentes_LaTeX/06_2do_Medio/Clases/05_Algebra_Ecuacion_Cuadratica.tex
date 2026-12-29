@@ -12,12 +12,14 @@
 En muchas situaciones geométricas y de modelación aparece una incógnita multiplicada por sí misma: el área de un terreno rectangular cuyo largo depende del ancho, el instante en que un objeto lanzado al aire vuelve a cierta altura o el precio que iguala ingresos y costos. Todas estas situaciones conducen a una \textbf{ecuación de segundo grado} o \textbf{ecuación cuadrática}.
 
 \begin{definicion}{Ecuación cuadrática en una incógnita}
-Una ecuación cuadrática en la variable real $x$ es toda igualdad reducible a la forma general
+Una ecuación cuadrática en la variable real $x$ es toda ecuación que se puede escribir en la forma general
 \[
     ax^2 + bx + c = 0, \qquad \text{con } a, b, c \in \mathbb{R} \text{ y } a \neq 0.
 \]
-Los números $a$, $b$ y $c$ se llaman coeficientes cuadrático, lineal e independiente, respectivamente. La restricción $a \neq 0$ es esencial: si $a = 0$, el término cuadrático desaparece y la ecuación pasa a ser lineal.
+Los números $a$, $b$ y $c$ se llaman coeficientes cuadrático, lineal e independiente, respectivamente. La condición $a \neq 0$ es esencial: si $a = 0$, el término con $x^2$ desaparece y la ecuación pasa a ser lineal.
 \end{definicion}
+
+\textbf{Ejemplo rápido:} En $2x^2 - 5x + 3 = 0$, los coeficientes son $a = 2$, $b = -5$ y $c = 3$. Si la ecuación viene desordenada, como $x^2 = 4x - 1$, primero agrupamos todo en un lado para igualarla a cero: $x^2 - 4x + 1 = 0$, donde $a = 1$, $b = -4$ y $c = 1$.
 
 Antes de recurrir a fórmulas generales, conviene reconocer dos casos particulares llamados \textbf{ecuaciones incompletas}, porque se resuelven en pocos pasos sin riesgo de errores aritméticos:
 
@@ -31,7 +33,7 @@ Antes de recurrir a fórmulas generales, conviene reconocer dos casos particular
 \end{itemize}
 
 \begin{ojoerror}[Error frecuente: dividir ambos lados por la incógnita]
-Al resolver $x^2 = 5x$, un error muy habitual consiste en dividir ambos miembros por $x$ para obtener $x = 5$. Al hacer esto se supone implícitamente que $x \neq 0$, lo que hace desaparecer una solución válida. En efecto, al reemplazar $x = 0$ en la ecuación original se cumple $0^2 = 5 \cdot 0$. El camino seguro es llevar todo a un lado y factorizar: $x^2 - 5x = 0 \implies x(x - 5) = 0$, cuyas soluciones son $x_1 = 0$ y $x_2 = 5$.
+Al resolver $x^2 = 5x$, un error muy habitual consiste en dividir ambos lados por $x$ para obtener $x = 5$. Al hacer esto se supone sin darse cuenta que $x \neq 0$, lo que hace desaparecer una solución válida. En efecto, al reemplazar $x = 0$ en la ecuación original se cumple $0^2 = 5 \cdot 0$. El camino seguro es llevar todo a un lado y factorizar: $x^2 - 5x = 0 \implies x(x - 5) = 0$, cuyas soluciones son $x_1 = 0$ y $x_2 = 5$.
 \end{ojoerror}
 
 \seccion{2. Factorización, completación de cuadrados y fórmula general}
@@ -47,7 +49,7 @@ Si logramos escribir $ax^2 + bx + c$ como producto de dos factores lineales, la 
 es decir, $p + q = b$ y $p \cdot q = c$.
 
 \begin{ejemplo}{Resolución directa por factorización}
-Resuelve en $\mathbb{R}$ la ecuación $x^2 - 7x + 12 = 0$.
+\textbf{Enunciado:} Resuelve en $\mathbb{R}$ la ecuación $x^2 - 7x + 12 = 0$.
 
 \textbf{Desarrollo:} Como $a = 1$, buscamos dos números que sumen $-7$ y cuyo producto sea $+12$. Como el producto es positivo y la suma es negativa, ambos números deben ser negativos: $-3$ y $-4$.
 \[
@@ -87,33 +89,35 @@ La cantidad de soluciones reales queda determinada por el signo de $\Delta$:
 \end{itemize}
 \end{definicion}
 
-Geométricamente, las soluciones reales de $ax^2 + bx + c = 0$ corresponden a las abscisas de los puntos donde la parábola $y = ax^2 + bx + c$ intersecta al eje $X$. Cuando $\Delta > 0$ la parábola cruza el eje en dos puntos; cuando $\Delta = 0$ es tangente al eje en su vértice; y cuando $\Delta < 0$ no lo toca.
+\textbf{Ejemplo rápido:} Para la ecuación $x^2 + 2x + 5 = 0$ ($a = 1$, $b = 2$ y $c = 5$), el discriminante es $\Delta = 2^2 - 4(1)(5) = 4 - 20 = -16 < 0$. Como es negativo, sabemos de inmediato que no tiene soluciones reales sin necesidad de despejar.
+
+Geométricamente, las soluciones reales de $ax^2 + bx + c = 0$ corresponden a las coordenadas $x$ de los puntos donde la parábola $y = ax^2 + bx + c$ corta al eje $X$. Cuando $\Delta > 0$ la parábola cruza el eje en dos puntos; cuando $\Delta = 0$ lo toca en un único punto (su vértice); y cuando $\Delta < 0$ no lo toca.
 
 \begin{center}
 \begin{tikzpicture}
     \begin{axis}[
-        width=9.2cm, height=4.8cm,
+        width=10.6cm, height=5.2cm,
         axis lines=middle,
-        xmin=-2.5, xmax=4.5,
-        ymin=-2.5, ymax=4.5,
-        xtick={-2,-1,1,2,3,4},
+        xmin=-2.1, xmax=5.9,
+        ymin=-2.3, ymax=4.8,
+        xtick={-2,-1,1,2,3,4,5},
         ytick={-2,-1,1,2,3,4},
         grid=both,
         xlabel={$x$},
         ylabel={$y$}
     ]
-        \addplot[domain=-1.2:3.2, very thick, azulinst] {(x-1)^2 - 1.5};
-        \addplot[domain=-1.1:3.1, very thick, verdeinst] {(x-1)^2};
-        \addplot[domain=-0.8:2.8, very thick, alerta] {(x-1)^2 + 1.5};
-        \node[right, font=\scriptsize\bfseries, azulinst] at (axis cs:2.9,2.2) {$\Delta > 0$ (2 cortes)};
-        \node[right, font=\scriptsize\bfseries, verdeinst] at (axis cs:2.5,3.2) {$\Delta = 0$ (1 corte)};
-        \node[left, font=\scriptsize\bfseries, alerta] at (axis cs:0.4,3.6) {$\Delta < 0$ (0 cortes)};
+        \addplot[domain=-1.1:3.1, very thick, azulinst] {(x-1)^2 - 1.5};
+        \addplot[domain=-0.85:2.85, very thick, verdeinst] {(x-1)^2};
+        \addplot[domain=-0.65:2.65, very thick, alerta] {(x-1)^2 + 1.5};
+        \node[right, font=\scriptsize\bfseries, alerta] at (axis cs:2.85,4.15) {$\Delta < 0$ (0 cortes)};
+        \node[right, font=\scriptsize\bfseries, verdeinst] at (axis cs:3.05,3.05) {$\Delta = 0$ (1 corte)};
+        \node[right, font=\scriptsize\bfseries, azulinst] at (axis cs:3.15,1.45) {$\Delta > 0$ (2 cortes)};
     \end{axis}
 \end{tikzpicture}
 \end{center}
 
 \begin{ejemplo}{Uso de la fórmula general y caso borde $\Delta = 0$}
-Resuelve las ecuaciones: \textbf{a)} $3x^2 - 2x - 5 = 0$ \quad y \quad \textbf{b)} $x^2 - 6x + 9 = 0$.
+\textbf{Enunciado:} Resuelve las ecuaciones: \textbf{a)} $3x^2 - 2x - 5 = 0$ \quad y \quad \textbf{b)} $x^2 - 6x + 9 = 0$.
 
 \textbf{Desarrollo:}
 \begin{enumerate}[label=\textbf{\alph*)}]
@@ -129,7 +133,7 @@ Resuelve las ecuaciones: \textbf{a)} $3x^2 - 2x - 5 = 0$ \quad y \quad \textbf{b
     \[
         \Delta = (-6)^2 - 4(1)(9) = 36 - 36 = 0.
     \]
-    Al ser $\Delta = 0$, la ecuación admite una única solución real doble: $x = -\dfrac{-6}{2(1)} = 3$. De hecho, la expresión es un cuadrado perfecto: $(x - 3)^2 = 0$.
+    Al ser $\Delta = 0$, la ecuación tiene una única solución real repetida: $x = -\dfrac{-6}{2(1)} = 3$. De hecho, la expresión es un cuadrado perfecto: $(x - 3)^2 = 0$.
 \end{enumerate}
 \end{ejemplo}
 
@@ -152,10 +156,12 @@ Si $x_1, x_2 \in \mathbb{R}$ son las soluciones de $ax^2 + bx + c = 0$ (con $a \
 \]
 \end{definicion}
 
+\textbf{Ejemplo rápido:} En la ecuación $x^2 - 7x + 12 = 0$ ($a = 1$, $b = -7$ y $c = 12$), sin resolverla sabemos que sus soluciones suman $x_1 + x_2 = -\dfrac{-7}{1} = 7$ y su producto es $x_1 \cdot x_2 = \dfrac{12}{1} = 12$, lo que coincide con $3 + 4 = 7$ y $3 \cdot 4 = 12$.
+
 En problemas aplicados, resolver la ecuación algebraica es solo la mitad del trabajo: siempre debes \textbf{interpretar las soluciones en el contexto} y descartar aquellas que contradigan las condiciones físicas o geométricas (por ejemplo, longitudes o tiempos negativos).
 
 \begin{ejemplo}{Modelación geométrica y descarte de soluciones}
-Un jardín rectangular mide $8\text{ m}$ de largo por $5\text{ m}$ de ancho. Se desea rodearlo por un sendero de ancho uniforme $x$ metros alrededor de los cuatro lados, de modo que el área total (jardín más sendero) sea de $88\text{ m}^2$. Determina el ancho $x$ del sendero.
+\textbf{Enunciado:} Un jardín rectangular mide $8\text{ m}$ de largo por $5\text{ m}$ de ancho. Se desea rodearlo por un sendero de ancho uniforme $x$ metros alrededor de los cuatro lados, de modo que el área total (jardín más sendero) sea de $88\text{ m}^2$. Determina el ancho $x$ del sendero.
 
 \textbf{Desarrollo:} Como el sendero rodea ambos extremos de cada lado, las nuevas dimensiones exteriores son $(8 + 2x)\text{ m}$ de largo y $(5 + 2x)\text{ m}$ de ancho, con $x > 0$. Planteamos la ecuación del área total:
 \[
@@ -172,6 +178,8 @@ Aplicamos la fórmula general con $a = 2$, $b = 13$ y $c = -24$:
 Obtenemos $x_1 = \dfrac{6}{4} = 1{,}5$ y $x_2 = \dfrac{-32}{4} = -8$. Como $x$ representa un ancho físico ($x > 0$), descartamos $x_2 = -8$. Así, el sendero debe medir $1{,}5\text{ m}$ de ancho. Verificación: $(8 + 3)(5 + 3) = 11 \cdot 8 = 88\text{ m}^2$.
 \end{ejemplo}
 
-\textbf{Síntesis:} Toda ecuación cuadrática $ax^2 + bx + c = 0$ ($a \neq 0$) puede abordarse eligiendo la estrategia más directa: despeje o factor común si es incompleta, factorización cuando los factores son visibles, o fórmula general en cualquier caso. El discriminante $\Delta = b^2 - 4ac$ anticipa cuántas soluciones reales existen, las relaciones de Vieta conectan directamente suma y producto de raíces con los coeficientes, y en todo problema contextualizado es indispensable verificar que las soluciones obtenidas tengan sentido físico.
+\seccion{Síntesis}
+
+Toda ecuación cuadrática $ax^2 + bx + c = 0$ ($a \neq 0$) puede abordarse eligiendo la estrategia más directa: despeje o factor común si es incompleta, factorización cuando los factores son visibles, o fórmula general en cualquier caso. El discriminante $\Delta = b^2 - 4ac$ anticipa cuántas soluciones reales existen, las relaciones de Vieta conectan directamente suma y producto de raíces con los coeficientes, y en todo problema contextualizado es indispensable verificar que las soluciones obtenidas tengan sentido físico.
 
 \end{document}

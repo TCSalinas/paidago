@@ -13,19 +13,21 @@ Si tomas una hoja cuadrada de lado $1\text{ m}$ y la cortas por su diagonal, pue
 
 Hasta ahora trabajaste principalmente con los números naturales ($\mathbb{N}$), los enteros ($\mathbb{Z}$) y los racionales ($\mathbb{Q}$), es decir, todos aquellos que pueden expresarse como un cociente $\dfrac{p}{q}$ con $p, q \in \mathbb{Z}$ y $q \neq 0$. En su forma decimal, todo número racional es o bien un decimal finito (como $\frac{3}{4} = 0{,}75$) o bien un decimal infinito periódico o semiperiódico (como $\frac{5}{11} = 0{,}\overline{45}$).
 
-Aun así, los racionales no alcanzan para llenar la recta numérica. Existen longitudes geométricas exactas —como la diagonal $\sqrt{2}$ de un cuadrado unitario o el perímetro $\pi$ de una circunferencia de diámetro $1$— cuya expansión decimal es infinita y \textbf{no periódica}.
+Aun así, los racionales no alcanzan para llenar la recta numérica. Existen longitudes geométricas exactas —como la diagonal $\sqrt{2}$ de un cuadrado de lado $1$ o el perímetro $\pi$ de una circunferencia de diámetro $1$— cuya escritura decimal es infinita y \textbf{no periódica}.
 
 \begin{definicion}{Números Irracionales ($\mathbb{I}$) y Números Reales ($\mathbb{R}$)}
-Un número es \textbf{irracional} si no puede escribirse como $\dfrac{p}{q}$ con $p, q \in \mathbb{Z}$ y $q \neq 0$; equivalentemente, su representación decimal es infinita y no periódica. El conjunto de los números irracionales se denota por $\mathbb{I}$.
+Un número es \textbf{irracional} si no puede escribirse como una fracción $\dfrac{p}{q}$ de dos números enteros (con $q \neq 0$); dicho de otro modo, sus cifras decimales son infinitas y no forman ningún período que se repita. El conjunto de los números irracionales se denota por $\mathbb{I}$.
 
-El conjunto de los \textbf{números reales} ($\mathbb{R}$) se define como la unión disjunta de los racionales y los irracionales:
+El conjunto de los \textbf{números reales} ($\mathbb{R}$) se forma al juntar los racionales y los irracionales, que no comparten ningún número:
 \[
-    \mathbb{R} = \mathbb{Q} \cup \mathbb{I}, \qquad \text{con } \mathbb{Q} \cap \mathbb{I} = \emptyset.
+    \mathbb{R} = \mathbb{Q} \cup \mathbb{I}, \qquad \text{sin elementos en común } (\mathbb{Q} \cap \mathbb{I} = \emptyset).
 \]
-Además, se cumple la cadena de inclusiones $\mathbb{N} \subset \mathbb{Z} \subset \mathbb{Q} \subset \mathbb{R}$, y cada número real corresponde a un único punto de la recta numérica.
+Además, cada conjunto queda contenido dentro del siguiente: $\mathbb{N} \subset \mathbb{Z} \subset \mathbb{Q} \subset \mathbb{R}$, y cada número real corresponde a un único punto de la recta numérica.
 \end{definicion}
 
-¿Por qué $\sqrt{2}$ no puede ser una fracción? Si suponemos que $\sqrt{2} = \dfrac{p}{q}$ en forma irreductible ($p, q \in \mathbb{Z}$, $q \neq 0$, sin factores comunes), al elevar al cuadrado resulta $p^2 = 2q^2$. Esto obliga a que $p^2$ sea par y, por tanto, $p$ también debe ser par ($p = 2k$). Al sustituir, $(2k)^2 = 2q^2 \implies 4k^2 = 2q^2 \implies q^2 = 2k^2$, de modo que $q$ también sería par. Eso contradice que la fracción fuera irreductible. El mismo razonamiento demuestra que $\sqrt{n}$ es irracional siempre que $n \in \mathbb{N}$ no sea un cuadrado perfecto.
+\textbf{Ejemplo rápido:} Los números $-5$, $\dfrac{3}{4} = 0{,}75$, $0{,}\overline{7} = \dfrac{7}{9}$ y $\sqrt{9} = 3$ son racionales ($\mathbb{Q}$), mientras que $\sqrt{5} \approx 2{,}236\dots$ y $\pi \approx 3{,}1415\dots$ son irracionales ($\mathbb{I}$). Aunque pertenecen a grupos separados, todos ellos son números reales ($\mathbb{R}$).
+
+¿Por qué $\sqrt{2}$ no puede ser una fracción? Si suponemos que $\sqrt{2} = \dfrac{p}{q}$ en forma irreductible (es decir, como un número racional ya simplificado al máximo, donde $p$ y $q$ son enteros, $q \neq 0$, y no tienen divisores comunes distintos de $1$), al elevar al cuadrado resulta $p^2 = 2q^2$. Esto obliga a que $p^2$ sea par y, por tanto, $p$ también debe ser par ($p = 2k$). Al sustituir, $(2k)^2 = 2q^2 \implies 4k^2 = 2q^2 \implies q^2 = 2k^2$, de modo que $q$ también sería par. Eso contradice que la fracción ya estuviera simplificada al máximo. El mismo razonamiento demuestra que $\sqrt{n}$ es irracional siempre que $n \in \mathbb{N}$ no sea un cuadrado perfecto.
 
 \begin{center}
 \begin{tikzpicture}[scale=1.0]
@@ -53,33 +55,36 @@ Además, se cumple la cadena de inclusiones $\mathbb{N} \subset \mathbb{Z} \subs
 Aunque no podamos escribir todas las cifras decimales de un irracional, sí podemos ubicarlo con exactitud geométrica y acotarlo tan cerca como queramos. Para $\sqrt{2}$, basta construir un cuadrado de lado $1$ sobre el intervalo $[0,1]$ y trasladar su diagonal con un compás hasta cortar la recta numérica.
 
 \begin{center}
-\begin{tikzpicture}[scale=1.05]
-    \draw[<->, thick, darkgray] (-0.5,0) -- (6.5,0);
+\begin{tikzpicture}[scale=1.18]
+    \draw[<->, thick, darkgray] (-0.55,0) -- (6.55,0);
     \foreach \x/\lbl in {0/0, 2/1, 4/2, 6/3} {
         \draw[thick, darkgray] (\x,-0.12) -- (\x,0.12);
-        \node[below=5pt, font=\small] at (\x,0) {$\lbl$};
+        \node[below=4pt, font=\small] at (\x,0) {$\lbl$};
     }
     \draw[thick, azulinst, fill=azulinst!8] (0,0) rectangle (2,2);
-    \draw[very thick, alerta] (0,0) -- (2,2) node[midway, above left=2pt, font=\footnotesize\bfseries, alerta] {$\sqrt{2}$};
+    \node[left=4pt, font=\footnotesize, darkgray] at (0,1) {$1$};
+    \draw[very thick, alerta] (0,0) -- (2,2) node[midway, above left=4pt, font=\footnotesize\bfseries, alerta] {$\sqrt{2}$};
     \draw[dashed, alerta, thick] (2.828,0) arc (0:45:2.828);
+    \draw[alerta, thick] (2.828,-0.08) -- (2.828,-0.55);
     \filldraw[alerta] (2.828,0) circle (2.4pt);
-    \node[below=5pt, font=\footnotesize\bfseries, alerta] at (2.828,0) {$\sqrt{2} \approx 1{,}41$};
-    \node[font=\scriptsize, darkgray] at (1.0,1.0) {$1 \times 1$};
+    \node[below=19pt, font=\footnotesize\bfseries, alerta] at (2.828,0) {$\sqrt{2} \approx 1{,}41$};
 \end{tikzpicture}
 \end{center}
 
-Para comparar o acotar raíces cuadradas sin calculadora nos apoyamos en una propiedad de orden muy directa: como la función $f(x) = x^2$ es estrictamente creciente para números no negativos, el orden entre dos reales positivos se conserva exactamente igual al elevar ambos al cuadrado.
+Para comparar o acotar raíces cuadradas sin calculadora nos apoyamos en una idea muy directa: como elevar al cuadrado siempre hace crecer a los números mayores o iguales que cero, el orden entre dos números positivos se mantiene igual al elevarlos al cuadrado o al sacarles raíz cuadrada.
 
 \begin{definicion}{Orden y Acotación de Raíces Cuadradas}
-Para todos los números reales $a, b \ge 0$ se cumple que:
+Para cualquier par de números reales $a, b \ge 0$, el orden se conserva al elevar al cuadrado o al extraer raíz cuadrada:
 \[
-    a < b \iff a^2 < b^2 \iff \sqrt{a} < \sqrt{b}.
+    a < b \quad \text{si y solo si} \quad a^2 < b^2 \quad \text{si y solo si} \quad \sqrt{a} < \sqrt{b}.
 \]
-En particular, si $k \in \mathbb{N}$ satisface $k^2 < n < (k+1)^2$, entonces $k < \sqrt{n} < k + 1$. Además, para comparar un producto $c\sqrt{d}$ (con $c > 0$ y $d \ge 0$) con otra raíz, conviene ingresar el factor positivo dentro del radical:
+En particular, si un número natural $k$ cumple $k^2 < n < (k+1)^2$, entonces $k < \sqrt{n} < k + 1$. Además, para comparar un producto $c\sqrt{d}$ (con $c > 0$ y $d \ge 0$) con otra raíz, conviene entrar el factor positivo dentro de la raíz:
 \[
     c\sqrt{d} = \sqrt{c^2 \cdot d}.
 \]
 \end{definicion}
+
+\textbf{Ejemplo rápido:} Para comparar $3\sqrt{5}$ con $\sqrt{42}$, entramos el $3$ dentro de la raíz: $3\sqrt{5} = \sqrt{3^2 \cdot 5} = \sqrt{45}$; como $45 > 42$, entonces $3\sqrt{5} > \sqrt{42}$. Además, como $6^2 = 36 < 42 < 49 = 7^2$, sabemos de inmediato que $6 < \sqrt{42} < 7$.
 
 \begin{ejemplo}{Acotar y estimar una raíz cuadrada con un decimal}
 \textbf{Enunciado:} Estima $\sqrt{50}$ entre dos enteros consecutivos y luego acótala con una cifra decimal.
@@ -95,29 +100,31 @@ Como $50$ está mucho más cerca de $49$ que de $64$, probamos decimales justo p
 Como $49{,}00 < 50 < 50{,}41$, concluimos que $\mathbf{7{,}0 < \sqrt{50} < 7{,}1}$ (y está más cerca de $7{,}1$, cerca de $7{,}07$).
 \end{ejemplo}
 
-\seccion{3. Operatoria exacta con raíces cuadradas y clausura}
+\seccion{3. Operatoria exacta con raíces cuadradas}
 
 Cuando trabajas con números reales en problemas geométricos o algebraicos, aproximar demasiado pronto introduce errores acumulados. Lo recomendable es mantener las raíces en forma exacta, descomponiéndolas y agrupando términos semejantes.
 
 \begin{definicion}{Propiedades de la Raíz Cuadrada y Racionalización Simple}
-Para todos los números reales $a \ge 0$ y $b > 0$:
+Para cualquier par de números reales $a \ge 0$ y $b > 0$:
 \begin{itemize}
     \item \textbf{Producto:} $\sqrt{a} \cdot \sqrt{b} = \sqrt{a \cdot b}$.
     \item \textbf{Cociente:} $\dfrac{\sqrt{a}}{\sqrt{b}} = \sqrt{\dfrac{a}{b}}$.
-    \item \textbf{Extracción de factor:} $\sqrt{k^2 \cdot m} = k\sqrt{m}$ para todo $k \ge 0$ y $m \ge 0$.
-    \item \textbf{Racionalización simple:} para eliminar una raíz cuadrada del denominador sin alterar el valor de la fracción, se amplifica por $\sqrt{b}$:
+    \item \textbf{Extracción de factor:} $\sqrt{k^2 \cdot m} = k\sqrt{m}$ para cualquier $k \ge 0$ y $m \ge 0$.
+    \item \textbf{Racionalización simple:} para eliminar una raíz cuadrada del denominador sin cambiar el valor de la fracción, se amplifica por $\sqrt{b}$:
     \[
         \frac{c}{\sqrt{b}} = \frac{c}{\sqrt{b}} \cdot \frac{\sqrt{b}}{\sqrt{b}} = \frac{c\sqrt{b}}{b} \qquad (c \in \mathbb{R},\; b > 0).
     \]
 \end{itemize}
 \end{definicion}
 
+\textbf{Ejemplo rápido:} Aplicando estas reglas con números concretos, $\sqrt{2}\cdot\sqrt{8} = \sqrt{16} = 4$; al extraer un factor cuadrado, $\sqrt{18} = \sqrt{9 \cdot 2} = 3\sqrt{2}$; y al racionalizar $\dfrac{10}{\sqrt{5}}$ obtenemos $\dfrac{10\sqrt{5}}{5} = 2\sqrt{5}$.
+
 ¿Por qué funciona la regla del producto $\sqrt{a}\cdot\sqrt{b} = \sqrt{ab}$, pero no existe una regla equivalente para la suma? Porque al elevar al cuadrado el producto $(\sqrt{a}\cdot\sqrt{b})^2 = (\sqrt{a})^2(\sqrt{b})^2 = ab$, mientras que al elevar al cuadrado la suma aparece un término cruzado: $(\sqrt{a}+\sqrt{b})^2 = a + 2\sqrt{ab} + b \neq a + b$ (siempre que $a, b > 0$).
 
-También es importante distinguir cómo se comportan la suma y el producto respecto a la pertenencia a $\mathbb{Q}$ o $\mathbb{I}$:
+También conviene saber qué tipo de número resulta al sumar o multiplicar racionales e irracionales:
 \begin{itemize}
-    \item Si sumas o multiplicas un racional no nulo con un irracional, el resultado \textbf{siempre es irracional} (por ejemplo, $3 + \sqrt{2} \in \mathbb{I}$ y $5\sqrt{2} \in \mathbb{I}$).
-    \item En cambio, el conjunto $\mathbb{I}$ \textbf{no es cerrado} bajo la suma ni bajo el producto: puedes operar dos irracionales y obtener un racional, como $\sqrt{2} + (-\sqrt{2}) = 0 \in \mathbb{Q}$ o $\sqrt{2} \cdot \sqrt{8} = \sqrt{16} = 4 \in \mathbb{Q}$.
+    \item Si sumas o multiplicas un número racional distinto de cero con un irracional, el resultado \textbf{siempre es irracional} (por ejemplo, $3 + \sqrt{2}$ y $5\sqrt{2}$ son irracionales).
+    \item En cambio, si sumas o multiplicas dos números irracionales, el resultado \textbf{no siempre es irracional}: a veces da un número racional, como $\sqrt{2} + (-\sqrt{2}) = 0$ o $\sqrt{2} \cdot \sqrt{8} = \sqrt{16} = 4$.
 \end{itemize}
 
 \begin{ojoerror}[No sumes radicandos ni canceles la raíz al restar]
