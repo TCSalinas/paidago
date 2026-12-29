@@ -115,7 +115,7 @@ Inscripción M1 + M2 & Cobro $2\times 1$ vigente & Se mantiene cobro $2\times 1$
 \begin{center}
 \begin{tikzpicture}[scale=0.86]
     % Panel izquierdo: Comparación cantidad de preguntas 2027 vs 2028
-    \node[font=\footnotesize\bfseries, demreblue] at (2.8, 3.65) {Cantidad de preguntas (2h20m en ambos casos)};
+    \node[font=\footnotesize\bfseries, demreblue] at (2.8, 4.15) {Cantidad de preguntas (2h20m en ambos casos)};
     \draw[thick, darkgray] (0.6, 0.5) -- (5.2, 0.5);
     \draw[thick, darkgray] (0.6, 0.5) -- (0.6, 3.25);
     % Escala: 1 unidad = 25 preguntas -> altura max 65 -> 2.6
@@ -131,16 +131,16 @@ Inscripción M1 + M2 & Cobro $2\times 1$ vigente & Se mantiene cobro $2\times 1$
     \node[above, font=\scriptsize\bfseries, estrategaorange] at (4.65, 2.10) {40};
     \node[below, font=\scriptsize\bfseries, darkgray] at (4.2, 0.45) {M2};
 
-    \filldraw[fill=demreblue, draw=demreblue] (0.7, -0.22) rectangle (1.0, 0.0);
-    \node[right, font=\scriptsize, darkgray] at (1.05, -0.11) {Adm. 2027};
-    \filldraw[fill=demrecyan, draw=demrecyan] (2.6, -0.22) rectangle (2.9, 0.0);
-    \node[right, font=\scriptsize, darkgray] at (2.95, -0.11) {M1 2028};
-    \filldraw[fill=estrategaorange, draw=estrategaorange] (4.2, -0.22) rectangle (4.5, 0.0);
-    \node[right, font=\scriptsize, darkgray] at (4.55, -0.11) {M2 2028};
+    \filldraw[fill=demreblue, draw=demreblue] (0.1, -0.78) rectangle (0.4, -0.52);
+    \node[right, font=\scriptsize, darkgray] at (0.45, -0.65) {Adm. 2027};
+    \filldraw[fill=demrecyan, draw=demrecyan] (2.5, -0.78) rectangle (2.8, -0.52);
+    \node[right, font=\scriptsize, darkgray] at (2.85, -0.65) {M1 2028};
+    \filldraw[fill=estrategaorange, draw=estrategaorange] (4.6, -0.78) rectangle (4.9, -0.52);
+    \node[right, font=\scriptsize, darkgray] at (4.95, -0.65) {M2 2028};
 
     % Panel derecho: Composición empírica M2 (2025-2026, n=76)
-    \begin{scope}[shift={(6.6, 0)}]
-        \node[font=\footnotesize\bfseries, m2purple] at (2.9, 3.65) {Composición M2 (2025–2026, n = 76)};
+    \begin{scope}[shift={(8.6, 0)}]
+        \node[font=\footnotesize\bfseries, m2purple] at (3.1, 4.15) {Composición M2 (2025–2026, n = 76)};
         % Barras horizontales (escala: 35% -> 4.2)
         \filldraw[fill=demreblue, draw=demreblue] (2.3, 2.70) rectangle (5.6, 3.08);
         \node[left, font=\scriptsize, darkgray] at (2.22, 2.89) {Álgebra y Func.};
@@ -162,7 +162,7 @@ Inscripción M1 + M2 & Cobro $2\times 1$ vigente & Se mantiene cobro $2\times 1$
         \node[left, font=\scriptsize, darkgray] at (2.22, 0.57) {Suf. de Datos};
         \node[right, font=\scriptsize\bfseries, estrategaorange] at (3.55, 0.57) {12\%};
 
-        \node[font=\scriptsize\bfseries, darkgray] at (2.9, -0.11) {$\approx$ 8 de cada 10 preg. M2 se resuelven con M1};
+        \node[font=\scriptsize\bfseries, darkgray] at (3.1, -0.65) {$\approx$ 8 de cada 10 preg. M2 se resuelven con M1};
     \end{scope}
 \end{tikzpicture}
 \end{center}

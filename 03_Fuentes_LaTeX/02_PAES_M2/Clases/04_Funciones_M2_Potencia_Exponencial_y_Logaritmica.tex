@@ -28,15 +28,15 @@ En $f(x) = a x^n$:
 \begin{tikzpicture}
 \begin{axis}[
     width=5.8cm, height=4.4cm,
-    axis lines=middle, xmin=-1.7, xmax=1.7, ymin=-1.7, ymax=1.7,
+    axis lines=middle, xmin=-1.7, xmax=1.8, ymin=-1.7, ymax=1.7,
     xtick={-1,1}, ytick={-1,1},
     label style={font=\tiny}, tick label style={font=\tiny},
-    legend style={at={(0.03,0.97)}, anchor=north west, font=\tiny, fill=white, fill opacity=0.9, draw=bordergray}
+    clip=false
 ]
     \addplot[domain=-1.25:1.25, samples=50, thick, demreblue] {x^2};
-    \addlegendentry{$x^2$ ($n$ par)}
     \addplot[domain=-1.18:1.18, samples=50, thick, estrategaorange] {x^3};
-    \addlegendentry{$x^3$ ($n$ impar)}
+    \node[right, font=\tiny\bfseries, demreblue] at (axis cs:0.25, -0.65) {$x^2$ ($n$ par)};
+    \node[right, font=\tiny\bfseries, estrategaorange] at (axis cs:0.25, -1.15) {$x^3$ ($n$ impar)};
 \end{axis}
 \end{tikzpicture}
 \end{center}

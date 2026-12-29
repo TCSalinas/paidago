@@ -64,16 +64,16 @@ La probabilidad de que ocurra $A$ \textbf{dado que ya ocurrió $B$} (con $P(B) >
 \begin{center}
 \begin{tikzpicture}[scale=0.8, >=Stealth]
     \coordinate (O) at (0,0);
-    \coordinate (M1) at (1.9,0.75);
-    \coordinate (M2) at (1.9,-0.75);
+    \coordinate (M1) at (1.9,1.15);
+    \coordinate (M2) at (1.9,-1.15);
     \draw[->, thick, demreblue] (O) -- (M1) node[midway, above left=-2pt, font=\tiny] {$0{,}6$};
     \draw[->, thick, m2purple] (O) -- (M2) node[midway, below left=-2pt, font=\tiny] {$0{,}4$};
     \node[right, font=\tiny\bfseries] at (M1) {$M_1$};
     \node[right, font=\tiny\bfseries] at (M2) {$M_2$};
-    \draw[->, thick, darkgray] (2.65,0.75) -- (4.3,1.1) node[midway, above, font=\tiny] {$0{,}05$} node[right, font=\tiny] {Falla};
-    \draw[->, thick, darkgray] (2.65,0.75) -- (4.3,0.4) node[midway, below, font=\tiny] {$0{,}95$} node[right, font=\tiny] {OK};
-    \draw[->, thick, alertred] (2.65,-0.75) -- (4.3,-0.4) node[midway, above, font=\tiny] {$0{,}10$} node[right, font=\tiny\bfseries] {Falla};
-    \draw[->, thick, darkgray] (2.65,-0.75) -- (4.3,-1.1) node[midway, below, font=\tiny] {$0{,}90$} node[right, font=\tiny] {OK};
+    \draw[->, thick, darkgray] (2.65,1.15) -- (4.4,1.65) node[midway, above, font=\tiny] {$0{,}05$} node[right, font=\tiny] {Falla};
+    \draw[->, thick, darkgray] (2.65,1.15) -- (4.4,0.65) node[midway, below, font=\tiny] {$0{,}95$} node[right, font=\tiny] {OK};
+    \draw[->, thick, alertred] (2.65,-1.15) -- (4.4,-0.65) node[midway, above, font=\tiny] {$0{,}10$} node[right, font=\tiny\bfseries] {Falla};
+    \draw[->, thick, darkgray] (2.65,-1.15) -- (4.4,-1.65) node[midway, below, font=\tiny] {$0{,}90$} node[right, font=\tiny] {OK};
 \end{tikzpicture}
 \end{center}
 \end{minipage}

@@ -68,15 +68,15 @@ Si invertimos un capital inicial $C_i$ a una tasa periódica de $i\,\%$ ($r = \f
     width=6.2cm, height=4.1cm,
     axis lines=left,
     xlabel={$t$ (períodos)}, ylabel={$C_f / C_i$},
-    xmin=0, xmax=10, ymin=0.9, ymax=4.4,
+    xmin=0, xmax=10, ymin=0.9, ymax=4.5,
     grid=major, grid style={dashed, gray!30},
     label style={font=\scriptsize}, tick label style={font=\tiny},
-    legend style={at={(0.03,0.97)}, anchor=north west, font=\tiny, fill=white, fill opacity=0.9, draw=bordergray}
+    clip=false
 ]
     \addplot[domain=0:10, samples=50, thick, demreblue] {1 + 0.15*x};
-    \addlegendentry{Simple ($15\%$)}
     \addplot[domain=0:10, samples=50, very thick, m2purple] {(1.15)^x};
-    \addlegendentry{Compuesto ($15\%$)}
+    \node[right, font=\tiny\bfseries, m2purple] at (axis cs:0.4, 4.05) {Compuesto ($15\%$)};
+    \node[right, font=\tiny\bfseries, demreblue] at (axis cs:0.4, 3.55) {Simple ($15\%$)};
 \end{axis}
 \end{tikzpicture}
 \end{center}

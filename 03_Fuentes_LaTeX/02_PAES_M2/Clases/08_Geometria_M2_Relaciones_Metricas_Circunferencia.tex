@@ -17,14 +17,14 @@ En PAES M2 la circunferencia se estudia desde dos pilares puramente métricos y 
 % 1. Central e inscrito
 \begin{scope}[shift={(0,0)}]
     \draw[thick, demreblue] (0,0) circle (1.25cm);
-    \fill[darkgray] (0,0) circle (1.5pt) node[left=1pt, font=\tiny] {$O$};
+    \fill[darkgray] (0,0) circle (1.5pt) node[above=2pt, font=\tiny] {$O$};
     \coordinate (A) at (225:1.25cm);
     \coordinate (B) at (320:1.25cm);
     \coordinate (C) at (75:1.25cm);
     \draw[thick, m2purple] (A) -- (0,0) -- (B);
     \draw[thick, estrategaorange] (A) -- (C) -- (B);
-    \node[font=\tiny\bfseries, m2purple] at (0.04,-0.45) {$2\beta$};
-    \node[font=\tiny\bfseries, estrategaorange!90!black] at (0.15,0.62) {$\beta$};
+    \node[font=\tiny\bfseries, m2purple] at (0.06,-0.58) {$2\beta$};
+    \node[font=\tiny\bfseries, estrategaorange!90!black] at (0.22,0.68) {$\beta$};
     \node[font=\tiny, align=center] at (0,-1.92) {\textbf{Central e Inscrito}\\$\alpha_{\text{centro}} = \widehat{AB} = 2\beta$};
 \end{scope}
 % 2. Interior
@@ -54,8 +54,8 @@ En PAES M2 la circunferencia se estudia desde dos pilares puramente métricos y 
     \draw[thick, demreblue] (0,0) circle (1.25cm);
     \draw[thick, darkgray] (-1.45,-1.25) -- (1.45,-1.25);
     \draw[thick, m2purple] (0,-1.25) -- (45:1.25cm);
-    \node[font=\tiny\bfseries, m2purple] at (0.65,-0.98) {$\gamma$};
-    \node[font=\tiny\bfseries, demreblue] at (1.15,-0.35) {$\widehat{PQ}$};
+    \node[font=\tiny\bfseries, m2purple] at (0.36,-1.08) {$\gamma$};
+    \node[font=\tiny\bfseries, demreblue] at (1.62,-0.35) {$\widehat{PQ}$};
     \node[font=\tiny, align=center] at (0,-1.92) {\textbf{Semiinscrito / Thales}\\$\gamma = \frac{\widehat{PQ}}{2}$ \textbar\ Diám. $\to 90^\circ$};
 \end{scope}
 \end{tikzpicture}

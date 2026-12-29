@@ -77,25 +77,23 @@ Cualquier pregunta sobre la parábola $f(x) = ax^2 + bx + c$ se domina leyendo t
 \begin{center}
 \begin{tikzpicture}
 \begin{axis}[
-    width=0.88\linewidth, height=3.4cm,
+    width=0.92\linewidth, height=4.2cm,
     axis lines=middle,
     xlabel={$x$}, ylabel={$y$},
     xlabel style={at={(ticklabel* cs:1.01)}, anchor=west, font=\scriptsize},
     ylabel style={at={(ticklabel* cs:1.01)}, anchor=south, font=\scriptsize},
-    xmin=-2.5, xmax=12.5, ymin=-2.0, ymax=5.2,
+    xmin=-0.8, xmax=16.5, ymin=-2.0, ymax=6.2,
     xtick={0}, ytick={0},
-    legend style={at={(0.5,-0.14)}, anchor=north, legend columns=3, font=\footnotesize, draw=bordergray, fill=white},
     clip=false
 ]
-\addplot[domain=-2.1:2.1, very thick, demreblue] {x^2 - 1.2};
-\addlegendentry{$\Delta > 0$ ($2$ cortes en $X$)}
-\addplot[domain=3.1:6.9, very thick, softgreen!85!black] {(x-5)^2};
-\addlegendentry{$\Delta = 0$ ($1$ corte tangente)}
-\addplot[domain=8.1:11.9, very thick, alertred] {(x-10)^2 + 1.0};
-\addlegendentry{$\Delta < 0$ ($0$ cortes en $X$)}
-\addplot[only marks, mark=*, mark size=2pt, demreblue] coordinates {(-1.095,0) (1.095,0)};
-\addplot[only marks, mark=*, mark size=2pt, softgreen!85!black] coordinates {(5,0)};
-\node[above, font=\scriptsize\bfseries, demreblue] at (axis cs:0,-1.2) {};
+\addplot[domain=1.1:4.9, very thick, demreblue] {(x-3.0)^2 - 1.2};
+\node[font=\scriptsize\bfseries, demreblue, align=center] at (axis cs:3.0,4.8) {$\Delta > 0$\\($2$ cortes en $X$)};
+\addplot[domain=6.7:10.3, very thick, softgreen!85!black] {(x-8.5)^2};
+\node[font=\scriptsize\bfseries, softgreen!85!black, align=center] at (axis cs:8.5,4.8) {$\Delta = 0$\\($1$ corte tangente)};
+\addplot[domain=12.4:15.6, very thick, alertred] {(x-14.0)^2 + 1.0};
+\node[font=\scriptsize\bfseries, alertred, align=center] at (axis cs:14.0,4.8) {$\Delta < 0$\\($0$ cortes en $X$)};
+\addplot[only marks, mark=*, mark size=2pt, demreblue] coordinates {(1.905,0) (4.095,0)};
+\addplot[only marks, mark=*, mark size=2pt, softgreen!85!black] coordinates {(8.5,0)};
 \end{axis}
 \end{tikzpicture}
 \end{center}

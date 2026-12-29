@@ -28,19 +28,22 @@ En la circunferencia unitaria centrada en el origen, cada ángulo $\theta$ marca
 \begin{minipage}[t]{0.42\textwidth}
 \vspace{0pt}
 \begin{center}
-\begin{tikzpicture}[scale=1.18]
-    \draw[->, gray] (-1.4,0) -- (1.45,0) node[right, font=\tiny] {$X\,(\cos)$};
-    \draw[->, gray] (0,-1.4) -- (0,1.45) node[above, font=\tiny] {$Y\,(\sen)$};
-    \draw[thick, demreblue] (0,0) circle (1.05cm);
-    \draw[dashed, estrategaorange] (0,0) -- (50:1.05cm);
-    \fill[m2purple] (50:1.05cm) circle (1.8pt);
-    \draw[thick, estrategaorange] (0.32,0) arc (0:50:0.32) node[midway, right=1pt, font=\tiny] {$\theta$};
-    \draw[dotted, thick, m2purple] (50:1.05cm) -- ({1.05*cos(50)},0) node[below, font=\tiny] {$\cos\theta$};
-    \draw[dotted, thick, softgreen!90!black] (50:1.05cm) -- (0,{1.05*sin(50)}) node[left=1pt, font=\tiny, fill=demrecyan!5, inner sep=1pt] {$\sen\theta$};
-    \node[above right, font=\tiny\bfseries, m2purple] at (50:1.05cm) {$P(\cos\theta,\sen\theta)$};
-    \node[below right, font=\tiny, darkgray] at (1.05,0) {$(1,0)$};
-    \node[above right, font=\tiny, darkgray] at (0,1.05) {$(0,1)$};
-    \node[above left, font=\tiny, darkgray] at (-1.05,0) {$(-1,0)$};
+\begin{tikzpicture}[scale=1.35]
+    \draw[->, gray] (-1.55,0) -- (1.65,0) node[right, font=\tiny] {$X\,(\cos)$};
+    \draw[->, gray] (0,-1.55) -- (0,1.65) node[above, font=\tiny] {$Y\,(\sen)$};
+    \draw[thick, demreblue] (0,0) circle (1.25cm);
+    \draw[dashed, estrategaorange] (0,0) -- (62:1.25cm);
+    \fill[m2purple] (62:1.25cm) circle (1.8pt);
+    \draw[thick, estrategaorange] (0.36,0) arc (0:62:0.36);
+    \node[font=\tiny\bfseries, estrategaorange] at (0.45,0.24) {$\theta$};
+    \draw[dotted, thick, softgreen!90!black] (62:1.25cm) -- (0.587,0);
+    \draw[very thick, m2purple] (0,0) -- (0.587,0);
+    \node[right=1pt, font=\tiny\bfseries, softgreen!90!black] at (0.60,0.46) {$\sen\theta$};
+    \node[below=2pt, font=\tiny\bfseries, m2purple] at (0.29,-0.02) {$\cos\theta$};
+    \node[above right, font=\tiny\bfseries, m2purple] at (62:1.25cm) {$P(\cos\theta,\sen\theta)$};
+    \node[below right, font=\tiny, darkgray] at (1.25,0) {$(1,0)$};
+    \node[above right, font=\tiny, darkgray] at (0,1.25) {$(0,1)$};
+    \node[above left, font=\tiny, darkgray] at (-1.25,0) {$(-1,0)$};
 \end{tikzpicture}
 \end{center}
 \end{minipage}
@@ -50,20 +53,20 @@ En la circunferencia unitaria centrada en el origen, cada ángulo $\theta$ marca
 \begin{center}
 \begin{tikzpicture}
 \begin{axis}[
-    width=12.6cm, height=4.4cm,
+    width=12.6cm, height=4.6cm,
     axis lines=middle,
-    xmin=-0.3, xmax=6.6, ymin=-1.35, ymax=1.45,
+    xmin=-0.3, xmax=6.6, ymin=-1.35, ymax=1.85,
     xtick={0, 1.5708, 3.14159, 4.71239, 6.28318},
     xticklabels={$0$, $\frac{\pi}{2}$, $\pi$, $\frac{3\pi}{2}$, $2\pi$},
     ytick={-1, 1},
     grid=major, grid style={dashed, gray!25},
     tick label style={font=\scriptsize},
-    legend style={at={(0.98,0.97)}, anchor=north east, font=\scriptsize, fill=white, fill opacity=0.92, draw=bordergray}
+    clip=false
 ]
     \addplot[domain=0:6.28318, samples=90, very thick, demreblue] {sin(deg(x))};
-    \addlegendentry{$y = \sen(x)$ (parte en $0$)}
     \addplot[domain=0:6.28318, samples=90, very thick, m2purple, dashed] {cos(deg(x))};
-    \addlegendentry{$y = \cos(x)$ (parte en máx. $1$)}
+    \node[font=\scriptsize\bfseries, demreblue] at (axis cs:1.8, 1.48) {$y = \sen(x)$ (parte en $0$)};
+    \node[font=\scriptsize\bfseries, m2purple] at (axis cs:5.1, 1.48) {$y = \cos(x)$ (parte en máx. $1$)};
 \end{axis}
 \end{tikzpicture}
 \end{center}
@@ -118,22 +121,22 @@ En la notación $f(x) = a + b\sen(cx + d)$ (equivalente a $A\sen(Bx + C) + D$), 
 \begin{center}
 \begin{tikzpicture}
 \begin{axis}[
-    width=11.6cm, height=3.9cm,
+    width=11.6cm, height=4.3cm,
     axis lines=middle,
-    xmin=0, xmax=6.5, ymin=-2.3, ymax=2.45,
+    xmin=0, xmax=6.8, ymin=-2.3, ymax=3.1,
     xtick={0, 1.5708, 3.14159, 4.71239, 6.28318},
     xticklabels={$0$, $\frac{\pi}{2}$, $\pi$, $\frac{3\pi}{2}$, $2\pi$},
     ytick={-2, -1, 1, 2},
     grid=major, grid style={dashed, gray!25},
     tick label style={font=\scriptsize},
-    legend style={at={(0.98,0.98)}, anchor=north east, font=\scriptsize, fill=white, fill opacity=0.92, draw=bordergray}
+    clip=false
 ]
     \addplot[domain=0:6.28318, samples=80, thick, darkgray, dashed] {sin(deg(x))};
-    \addlegendentry{$\sen(x)$ ($|b|=1$, $T=2\pi$)}
     \addplot[domain=0:6.28318, samples=80, very thick, demreblue] {2*sin(deg(x))};
-    \addlegendentry{$2\sen(x)$ ($|b|=2$ estira alto)}
     \addplot[domain=0:6.28318, samples=90, very thick, estrategaorange] {sin(deg(2*x))};
-    \addlegendentry{$\sen(2x)$ ($c=2$ acorta $T=\pi$)}
+    \node[right, font=\scriptsize\bfseries, darkgray] at (axis cs:3.6, 2.75) {$\sen(x)$ ($|b|=1$, $T=2\pi$)};
+    \node[right, font=\scriptsize\bfseries, demreblue] at (axis cs:3.6, 2.15) {$2\sen(x)$ ($|b|=2$ estira alto)};
+    \node[right, font=\scriptsize\bfseries, estrategaorange] at (axis cs:3.6, 1.55) {$\sen(2x)$ ($c=2$ acorta $T=\pi$)};
 \end{axis}
 \end{tikzpicture}
 \end{center}
