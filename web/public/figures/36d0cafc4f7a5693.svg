@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-58.6 -183.4 378.9 226.4" width="379" height="226" role="img">
+<defs><clipPath id="clip-36d0cafc4f-0"><rect x="0.0" y="-147.4" width="288.3" height="147.4"/></clipPath><marker id="arr-36d0cafc4f-334155" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155"/></marker></defs>
+<line x1="0.0" y1="-147.4" x2="0.0" y2="-0.0" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="3,3"/>
+<line x1="55.4" y1="-147.4" x2="55.4" y2="-0.0" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="3,3"/>
+<line x1="110.9" y1="-147.4" x2="110.9" y2="-0.0" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="3,3"/>
+<line x1="166.3" y1="-147.4" x2="166.3" y2="-0.0" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="3,3"/>
+<line x1="221.8" y1="-147.4" x2="221.8" y2="-0.0" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="3,3"/>
+<line x1="277.2" y1="-147.4" x2="277.2" y2="-0.0" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="3,3"/>
+<line x1="0.0" y1="-8.4" x2="288.3" y2="-8.4" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="3,3"/>
+<line x1="0.0" y1="-50.5" x2="288.3" y2="-50.5" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="3,3"/>
+<line x1="0.0" y1="-92.7" x2="288.3" y2="-92.7" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="3,3"/>
+<line x1="0.0" y1="-134.8" x2="288.3" y2="-134.8" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="3,3"/>
+<rect x="0.0" y="-147.4" width="288.3" height="147.4" fill="none" stroke="#334155" stroke-width="1.1"/>
+<line x1="0.0" y1="-3.0" x2="0.0" y2="3.0" stroke="#334155" stroke-width="0.9"/>
+<text x="0.0" y="13.0" fill="#475569" font-size="9.5" text-anchor="middle" font-family="IBM Plex Mono, monospace">0</text>
+<line x1="55.4" y1="-3.0" x2="55.4" y2="3.0" stroke="#334155" stroke-width="0.9"/>
+<text x="55.4" y="13.0" fill="#475569" font-size="9.5" text-anchor="middle" font-family="IBM Plex Mono, monospace">1</text>
+<line x1="110.9" y1="-3.0" x2="110.9" y2="3.0" stroke="#334155" stroke-width="0.9"/>
+<text x="110.9" y="13.0" fill="#475569" font-size="9.5" text-anchor="middle" font-family="IBM Plex Mono, monospace">2</text>
+<line x1="166.3" y1="-3.0" x2="166.3" y2="3.0" stroke="#334155" stroke-width="0.9"/>
+<text x="166.3" y="13.0" fill="#475569" font-size="9.5" text-anchor="middle" font-family="IBM Plex Mono, monospace">3</text>
+<line x1="221.8" y1="-3.0" x2="221.8" y2="3.0" stroke="#334155" stroke-width="0.9"/>
+<text x="221.8" y="13.0" fill="#475569" font-size="9.5" text-anchor="middle" font-family="IBM Plex Mono, monospace">4</text>
+<line x1="277.2" y1="-3.0" x2="277.2" y2="3.0" stroke="#334155" stroke-width="0.9"/>
+<text x="277.2" y="13.0" fill="#475569" font-size="9.5" text-anchor="middle" font-family="IBM Plex Mono, monospace">5</text>
+<line x1="-3.0" y1="-8.4" x2="3.0" y2="-8.4" stroke="#334155" stroke-width="0.9"/>
+<text x="-6.0" y="-5.4" fill="#475569" font-size="9.5" text-anchor="end" font-family="IBM Plex Mono, monospace">100</text>
+<line x1="-3.0" y1="-50.5" x2="3.0" y2="-50.5" stroke="#334155" stroke-width="0.9"/>
+<text x="-6.0" y="-47.5" fill="#475569" font-size="9.5" text-anchor="end" font-family="IBM Plex Mono, monospace">150</text>
+<line x1="-3.0" y1="-92.7" x2="3.0" y2="-92.7" stroke="#334155" stroke-width="0.9"/>
+<text x="-6.0" y="-89.7" fill="#475569" font-size="9.5" text-anchor="end" font-family="IBM Plex Mono, monospace">200</text>
+<line x1="-3.0" y1="-134.8" x2="3.0" y2="-134.8" stroke="#334155" stroke-width="0.9"/>
+<text x="-6.0" y="-131.8" fill="#475569" font-size="9.5" text-anchor="end" font-family="IBM Plex Mono, monospace">250</text>
+<text x="144.1" y="25.0" fill="#334155" font-size="10.5" font-weight="600" text-anchor="middle" font-family="IBM Plex Sans, sans-serif">Períodos (n)</text>
+<text x="-34.6" y="-73.7" fill="#334155" font-size="10.5" font-weight="600" text-anchor="middle" transform="rotate(-90 -34.6 -73.7)" font-family="IBM Plex Sans, sans-serif">Capital (miles de pesos)</text>
+<text x="144.1" y="-157.4" fill="#132238" font-size="11" font-weight="600" text-anchor="middle" font-family="IBM Plex Sans, sans-serif">Crecimiento de $100 mil al 20% por período</text>
+<text x="194.0" y="-119.6" fill="#133565" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">Compuesto</text>
+<text x="235.6" y="-52.2" fill="#c8431a" font-size="10.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">Simple</text>
+<g clip-path="url(#clip-36d0cafc4f-0)">
+<path d="M 0.0 -8.4 L 55.4 -25.3 L 110.9 -45.5 L 166.3 -69.8 L 221.8 -98.9 L 277.2 -133.8" fill="none" stroke="#133565" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 0.0 -8.4 L 55.4 -25.3 L 110.9 -42.1 L 166.3 -59.0 L 221.8 -75.8 L 277.2 -92.7" fill="none" stroke="#c8431a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,4"/>
+</g>
+</svg>

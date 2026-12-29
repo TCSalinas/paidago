@@ -1447,7 +1447,7 @@
       "sectionTitles": [
         "1. De los racionales a los números reales",
         "2. Ubicación en la recta, orden y aproximación sin calculadora",
-        "3. Operatoria exacta con raíces cuadradas y clausura",
+        "3. Operatoria exacta con raíces cuadradas",
         "Síntesis"
       ],
       "stats": {
@@ -1482,7 +1482,7 @@
       ],
       "pdfPaths": {},
       "sectionTitles": [
-        "1. Definición de raíz enésima y restricciones de dominio",
+        "1. Definición de raíz enésima y condiciones de existencia",
         "2. Potencias de exponente racional y propiedades operatorias",
         "3. Ejemplos guiados",
         "Síntesis"
@@ -1592,10 +1592,11 @@
       "sectionTitles": [
         "1. Forma general y ecuaciones incompletas",
         "2. Factorización, completación de cuadrados y fórmula general",
-        "3. Propiedades de las raíces y modelación"
+        "3. Propiedades de las raíces y modelación",
+        "Síntesis"
       ],
       "stats": {
-        "lessonSections": 3,
+        "lessonSections": 4,
         "questionCount": 10,
         "hasDataSufficiency": false,
         "hasOpenEnded": false,
@@ -1627,10 +1628,11 @@
       "sectionTitles": [
         "1. La idea de deshacer una función y condiciones de existencia",
         "2. Determinación algebraica y simetría gráfica",
-        "3. Restricción de dominio en funciones cuadráticas y modelación"
+        "3. Restricción de dominio en funciones cuadráticas y modelación",
+        "Síntesis"
       ],
       "stats": {
-        "lessonSections": 3,
+        "lessonSections": 4,
         "questionCount": 10,
         "hasDataSufficiency": false,
         "hasOpenEnded": false,

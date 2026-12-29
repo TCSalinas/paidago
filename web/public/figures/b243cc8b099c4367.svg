@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-94.8 -92.8 193.4 195.1" width="193" height="195" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-94.8 -97.6 193.4 206.1" width="193" height="206" role="img">
 <defs><marker id="arr-b243cc8b09-334155" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155"/></marker><marker id="arr-b243cc8b09-b4232c" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b4232c"/></marker></defs>
 <circle cx="0.0" cy="-0.0" r="69.55" fill="none" stroke="#13325e" stroke-width="1.5"/>
-<path d="M 67.2 18.0 L 68.3 13.3 L 69.0 8.5 L 69.5 3.6 L 69.5 -1.2 L 69.3 -6.1 L 68.7 -10.9 L 67.8 -15.6 L 66.5 -20.3 L 64.9 -24.9 L 63.0 -29.4 L 60.8 -33.7 L 58.3 -37.9 L 55.5 -41.9 L 52.5 -45.6 L 49.2 -49.2 L 45.6 -52.5 L 41.9 -55.5 L 37.9 -58.3 L 33.7 -60.8 L 29.4 -63.0" fill="none" stroke="#c8431a" stroke-width="2.1" stroke-linecap="round"/>
+<path d="M 67.2 18.0 L 68.3 13.3 L 69.0 8.5 L 69.5 3.6 L 69.5 -1.2 L 69.3 -6.1 L 68.7 -10.9 L 67.8 -15.6 L 66.5 -20.3 L 64.9 -24.9 L 63.0 -29.4 L 60.8 -33.7 L 58.3 -37.9 L 55.5 -41.9 L 52.5 -45.6 L 49.2 -49.2 L 45.6 -52.5 L 41.9 -55.5 L 37.9 -58.3 L 33.7 -60.8 L 29.4 -63.0" fill="none" stroke="#c8431a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M -67.2 -18.0 L 67.2 18.0" fill="none" stroke="#132238" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 0.0 -0.0 L 29.4 -63.0" fill="none" stroke="#0076a8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M -53.3 44.7 L 49.2 49.2" fill="none" stroke="#1b6e4b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>

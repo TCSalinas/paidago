@@ -46,6 +46,6 @@
 <circle cx="122.9" cy="-56.4" r="3.3" fill="#2b4c7e"/>
 </g>
 <text x="234.4" y="-142.0" fill="#334155" font-size="9.5" font-weight="600" text-anchor="end" font-family="IBM Plex Sans, sans-serif">y = x</text>
-<text x="234.4" y="-129.0" fill="#133565" font-size="9.5" font-weight="600" text-anchor="end" font-family="IBM Plex Sans, sans-serif">2^x</text>
+<text x="234.4" y="-129.0" fill="#133565" font-size="9.5" font-weight="600" text-anchor="end" font-family="IBM Plex Sans, sans-serif">2ˣ</text>
 <text x="234.4" y="-116.0" fill="#2b4c7e" font-size="9.5" font-weight="600" text-anchor="end" font-family="IBM Plex Sans, sans-serif">log₂(x)</text>
 </svg>

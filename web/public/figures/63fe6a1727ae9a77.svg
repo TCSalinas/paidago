@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-233.8 -67.9 467.6 123.2" width="468" height="123" role="img">
+
+<rect x="-216.3" y="-50.4" width="207.9" height="88.2" rx="4.0" fill="#f1f3f6" stroke="#133565" stroke-width="1.5"/>
+<text x="-112.3" y="-34.4" fill="#133565" font-size="12.0" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">Índice par (n = 2, 4, …)</text>
+<text x="-112.3" y="-9.2" fill="#334155" font-size="11.0" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">Requiere a ≥ 0 y entrega b ≥ 0</text>
+<text x="-112.3" y="16.8" fill="#1b6e4b" font-size="11.0" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">⁴√81 = 3, ⁴√-16 ∉ ℝ</text>
+<rect x="8.4" y="-50.4" width="207.9" height="88.2" rx="4.0" fill="#fcf4f1" stroke="#c8431a" stroke-width="1.5"/>
+<text x="112.3" y="-34.4" fill="#c8431a" font-size="12.0" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">Índice impar (n = 3, 5, …)</text>
+<text x="112.3" y="-9.2" fill="#334155" font-size="11.0" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">Admite todo a ∈ ℝ</text>
+<text x="112.3" y="16.8" fill="#1b6e4b" font-size="11.0" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Sans, system-ui, sans-serif">³√-64 = -4, ⁵√32 = 2</text>
+</svg>
