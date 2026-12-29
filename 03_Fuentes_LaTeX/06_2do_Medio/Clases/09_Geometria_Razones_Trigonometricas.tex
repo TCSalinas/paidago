@@ -30,17 +30,19 @@ Como los triángulos semejantes tienen lados correspondientes proporcionales, al
 En un triángulo rectángulo, la \textbf{hipotenusa} ($H$) es siempre el lado opuesto al ángulo recto y es el lado más largo. Los otros dos lados son los catetos, pero su nombre depende del ángulo agudo $\alpha$ que estés mirando: el \textbf{cateto opuesto} ($CO$) está frente a $\alpha$, mientras que el \textbf{cateto adyacente} ($CA$) forma el ángulo $\alpha$ junto con la hipotenusa.
 
 \begin{definicion}{Razones trigonométricas en un triángulo rectángulo}
-Para todo ángulo agudo $\alpha \in (0^\circ, 90^\circ)$ en un triángulo rectángulo de cateto opuesto $CO > 0$, cateto adyacente $CA > 0$ e hipotenusa $H > 0$, se definen:
+En cualquier triángulo rectángulo, si $\alpha$ es uno de sus ángulos agudos ($0^\circ < \alpha < 90^\circ$), con cateto opuesto $CO$, cateto adyacente $CA$ e hipotenusa $H$, se definen:
 \[
     \sen\alpha = \frac{CO}{H}, \qquad \cos\alpha = \frac{CA}{H}, \qquad \tan\alpha = \frac{CO}{CA}.
 \]
-Dado que $0 < CO < H$ y $0 < CA < H$, se cumple siempre que $0 < \sen\alpha < 1$, $0 < \cos\alpha < 1$ y $\tan\alpha > 0$.
+Como ambos catetos siempre son más cortos que la hipotenusa ($0 < CO < H$ y $0 < CA < H$), se cumple siempre que $0 < \sen\alpha < 1$, $0 < \cos\alpha < 1$ y $\tan\alpha > 0$.
 \end{definicion}
 
-Estas tres razones no son independientes entre sí. Si divides $\sen\alpha$ por $\cos\alpha$ (lo cual siempre es válido para $\alpha \in (0^\circ, 90^\circ)$ porque $\cos\alpha > 0$), la hipotenusa $H$ se simplifica y resulta $\tan\alpha$. Por otra parte, el teorema de Pitágoras establece que $CO^2 + CA^2 = H^2$; si divides toda esa igualdad por $H^2$, aparece de inmediato la identidad pitagórica.
+\textbf{Ejemplo rápido:} En un triángulo rectángulo de lados $3$, $4$ y $5$ (hipotenusa $H = 5$), si $\alpha$ es el ángulo agudo frente al cateto $3$ ($CO = 3$ y $CA = 4$), entonces $\sen\alpha = \frac{3}{5} = 0{,}6$, $\cos\alpha = \frac{4}{5} = 0{,}8$ y $\tan\alpha = \frac{3}{4} = 0{,}75$.
+
+Estas tres razones no son independientes entre sí. Si divides $\sen\alpha$ por $\cos\alpha$ (lo cual siempre es posible para un ángulo agudo porque $\cos\alpha > 0$), la hipotenusa $H$ se simplifica y resulta $\tan\alpha$. Por otra parte, el teorema de Pitágoras establece que $CO^2 + CA^2 = H^2$; si divides toda esa igualdad por $H^2$, aparece de inmediato la identidad pitagórica.
 
 \begin{definicion}{Relaciones fundamentales y ángulos complementarios}
-Para todo ángulo agudo $\alpha \in (0^\circ, 90^\circ)$ se verifican las siguientes identidades:
+Para cualquier ángulo agudo $\alpha$ ($0^\circ < \alpha < 90^\circ$), siempre se cumplen tres relaciones:
 \begin{enumerate}
     \item \textbf{Identidad del cociente:} $\tan\alpha = \dfrac{\sen\alpha}{\cos\alpha}$.
     \item \textbf{Identidad pitagórica:} $\sen^2\alpha + \cos^2\alpha = 1$.
@@ -51,8 +53,10 @@ Para todo ángulo agudo $\alpha \in (0^\circ, 90^\circ)$ se verifican las siguie
 \end{enumerate}
 \end{definicion}
 
+\textbf{Ejemplo rápido:} Con los valores del triángulo $3$–$4$–$5$ anterior ($\sen\alpha = \frac{3}{5}$ y $\cos\alpha = \frac{4}{5}$), comprueba que $\frac{\sen\alpha}{\cos\alpha} = \frac{3/5}{4/5} = \frac{3}{4} = \tan\alpha$ y que $\left(\frac{3}{5}\right)^2 + \left(\frac{4}{5}\right)^2 = \frac{9}{25} + \frac{16}{25} = 1$. Además, para el otro ángulo agudo $90^\circ - \alpha$ resulta $\sen(90^\circ - \alpha) = \frac{4}{5} = \cos\alpha$.
+
 \begin{ejemplo}{Cálculo directo en un triángulo rectángulo}
-En un triángulo rectángulo $ABC$, recto en $C$, los catetos miden $AC = 12\text{ cm}$ y $BC = 9\text{ cm}$. Calcula $\sen\alpha$, $\cos\alpha$ y $\tan\alpha$, donde $\alpha = \ang{BAC}$.
+\textbf{Enunciado:} En un triángulo rectángulo $ABC$, recto en $C$, los catetos miden $AC = 12\text{ cm}$ y $BC = 9\text{ cm}$. Calcula $\sen\alpha$, $\cos\alpha$ y $\tan\alpha$, donde $\alpha = \ang{BAC}$.
 
 \textbf{Desarrollo:}
 Primero obtenemos la hipotenusa $AB$ aplicando el teorema de Pitágoras:
@@ -68,7 +72,7 @@ Observa que $\left(\frac{3}{5}\right)^2 + \left(\frac{4}{5}\right)^2 = \frac{9+1
 
 \seccion{Valores exactos para los ángulos notables}
 
-Tres ángulos aparecen con mucha frecuencia en geometría y física porque sus razones trigonométricas tienen valores exactos sencillos: $30^\circ$, $45^\circ$ y $60^\circ$. No necesitas memorizarlos a ciegas; ambos provienen de dos figuras básicas:
+Tres ángulos aparecen con mucha frecuencia en geometría y física porque sus razones trigonométricas tienen valores exactos sencillos: $30^\circ$, $45^\circ$ y $60^\circ$. No necesitas memorizarlos a ciegas; todos provienen de dos figuras básicas:
 \begin{itemize}
     \item Al trazar la diagonal de un cuadrado de lado $1$, se forman dos triángulos rectángulos isósceles de ángulos $45^\circ$–$45^\circ$–$90^\circ$, con catetos $1$ e hipotenusa $\sqrt{2}$.
     \item Al trazar la altura de un triángulo equilátero de lado $2$, se obtienen dos triángulos rectángulos de ángulos $30^\circ$–$60^\circ$–$90^\circ$, con catetos $1$ y $\sqrt{3}$, e hipotenusa $2$.
@@ -89,9 +93,9 @@ $60^\circ$ & $\dfrac{\sqrt{3}}{2}$ & $\dfrac{1}{2}$ & $\sqrt{3}$ \\
 Fíjate en la simetría de la tabla: $\sen 30^\circ = \cos 60^\circ = \frac{1}{2}$ y $\cos 30^\circ = \sen 60^\circ = \frac{\sqrt{3}}{2}$, tal como predice la propiedad de los ángulos complementarios.
 
 \begin{ejemplo}{Hallar todas las razones a partir de una sola (sin conocer los lados)}
-Sea $\alpha \in (0^\circ, 90^\circ)$ un ángulo agudo tal que $\cos\alpha = \dfrac{5}{13}$. Determina los valores exactos de $\sen\alpha$ y $\tan\alpha$.
+\textbf{Enunciado:} Si $\alpha$ es un ángulo agudo ($0^\circ < \alpha < 90^\circ$) tal que $\cos\alpha = \dfrac{5}{13}$, determina los valores exactos de $\sen\alpha$ y $\tan\alpha$.
 
-\textbf{Análisis y desarrollo:}
+\textbf{Desarrollo:}
 Que $\cos\alpha = \frac{5}{13}$ no obliga a que los lados midan exactamente $5$ y $13$: en general, $CA = 5k$ y $H = 13k$ para algún factor de escala $k > 0$. Por el teorema de Pitágoras:
 \[
     CO = \sqrt{(13k)^2 - (5k)^2} = \sqrt{169k^2 - 25k^2} = \sqrt{144k^2} = 12k.
@@ -117,14 +121,14 @@ Un error habitual es ubicar el ángulo de depresión entre la pared vertical y l
 \end{ojoerror}
 
 \begin{ojoerror}[Suponer que el seno o el coseno se distribuyen sobre la suma]
-Las razones trigonométricas no son funciones lineales: en general, $\sen(\alpha + \beta) \neq \sen\alpha + \sen\beta$. Por ejemplo, para $\alpha = \beta = 30^\circ$:
+Las razones trigonométricas no se distribuyen sobre la suma de ángulos: en general, $\sen(\alpha + \beta) \neq \sen\alpha + \sen\beta$. Por ejemplo, para $\alpha = \beta = 30^\circ$:
 \[
     \sen(30^\circ + 30^\circ) = \sen 60^\circ = \frac{\sqrt{3}}{2} \approx 0{,}866, \quad \text{mientras que} \quad \sen 30^\circ + \sen 30^\circ = \frac{1}{2} + \frac{1}{2} = 1.
 \]
 \end{ojoerror}
 
 \begin{ejemplo}{Distancia entre dos puntos alineados desde una torre}
-Desde la terraza de una torre de vigilancia de $24\text{ m}$ de altura se observan dos boyas $P$ y $Q$ alineadas en el mar, al mismo lado de la torre, con ángulos de depresión de $45^\circ$ y $30^\circ$, respectivamente. ¿Cuál es la distancia exacta entre ambas boyas?
+\textbf{Enunciado:} Desde la terraza de una torre de vigilancia de $24\text{ m}$ de altura se observan dos boyas $P$ y $Q$ alineadas en el mar, al mismo lado de la torre, con ángulos de depresión de $45^\circ$ y $30^\circ$, respectivamente. ¿Cuál es la distancia exacta entre ambas boyas?
 
 \textbf{Desarrollo:}
 Por ángulos alternos internos entre paralelas, los ángulos de elevación desde $P$ y $Q$ hacia la terraza son $45^\circ$ y $30^\circ$. Sean $d_1$ y $d_2$ las distancias horizontales desde la base de la torre hasta $P$ y $Q$:

@@ -12,14 +12,16 @@
 Una pelota, una burbuja de jabón o un planeta comparten la misma forma geométrica fundamental: la \textbf{esfera}. A diferencia de los prismas, cilindros o conos, la esfera carece de vértices, aristas y caras planas; toda su geometría queda determinada por un único número positivo: su \textbf{radio} $r > 0$.
 
 \begin{definicion}{Esfera, radio, diámetro y círculo máximo}
-Dado un punto fijo $O$ en el espacio (el \textbf{centro}) y un número real positivo $r > 0$ (el \textbf{radio}):
+A partir de un punto fijo $O$ en el espacio (el \textbf{centro}) y una distancia positiva $r > 0$ (el \textbf{radio}):
 \begin{itemize}
     \item La \textbf{superficie esférica} es el conjunto de todos los puntos del espacio que se encuentran a distancia exacta $r$ de $O$.
     \item La \textbf{esfera sólida} es el cuerpo geométrico formado por todos los puntos del espacio cuya distancia a $O$ es menor o igual que $r$.
     \item El \textbf{diámetro} es todo segmento que une dos puntos de la superficie esférica pasando por $O$, y mide $d = 2r$.
-    \item Un \textbf{círculo máximo} es la intersección de la esfera con cualquier plano que pasa por su centro $O$; su radio es $r$ y su área es $\pi r^2$.
+    \item Un \textbf{círculo máximo} es el corte que se obtiene al intersectar la esfera con cualquier plano que pase por su centro $O$; tiene radio $r$ y área $\pi r^2$.
 \end{itemize}
 \end{definicion}
+
+\textbf{Ejemplo rápido:} En una pelota de radio $r = 5\text{ cm}$, el diámetro mide $d = 2 \cdot 5 = 10\text{ cm}$ y cualquier corte plano que pase por su centro forma un círculo máximo de área $\pi \cdot 5^2 = 25\pi\text{ cm}^2$.
 
 \begin{center}
 \begin{tikzpicture}[scale=1.1]
@@ -31,7 +33,7 @@ Dado un punto fijo $O$ en el espacio (el \textbf{centro}) y un número real posi
     \fill[azulinst] (0,0) circle (2.2pt);
     \node[below left, font=\small\bfseries, azulinst] at (0,0) {$O$};
     \node[above, font=\small\bfseries, alerta] at (0.95,0.05) {$r$};
-    \node[below, font=\scriptsize, darkgray] at (0,-0.62) {Círculo máximo ($\text{área} = \pi r^2$)};
+    \node[below, font=\scriptsize, darkgray] at (0,-2.15) {Círculo máximo ($\text{área} = \pi r^2$)};
 \end{tikzpicture}
 \end{center}
 
@@ -40,7 +42,7 @@ Dado un punto fijo $O$ en el espacio (el \textbf{centro}) y un número real posi
 ¿De dónde provienen los factores $\dfrac{4}{3}$ y $4$ en las fórmulas de la esfera? Ambos se explican mediante dos ideas geométricas clásicas muy claras:
 
 \begin{itemize}
-    \item \textbf{Volumen por el principio de Cavalieri:} Imagina una semiesfera de radio $r$ apoyada junto a un cilindro recto de radio $r$ y altura $r$ al que se le ha excavado un cono invertido de radio $r$ y altura $r$. Si cortamos ambos cuerpos con un plano horizontal a cualquier altura $h \in [0, r]$ desde la base, la sección de la semiesfera es un círculo de radio $\sqrt{r^2 - h^2}$ (por el teorema de Pitágoras) cuya área es $\pi(r^2 - h^2)$. En el cilindro sin cono, la sección a esa misma altura $h$ es una corona circular de radio exterior $r$ y radio interior $h$, cuya área es $\pi r^2 - \pi h^2 = \pi(r^2 - h^2)$. Como todas las secciones horizontales tienen igual área, ambos sólidos tienen el mismo volumen:
+    \item \textbf{Volumen por el principio de Cavalieri:} Imagina una semiesfera de radio $r$ apoyada junto a un cilindro recto de radio $r$ y altura $r$ al que se le ha excavado un cono invertido de radio $r$ y altura $r$. Si cortamos ambos cuerpos con un plano horizontal a cualquier altura $h$ entre $0$ y $r$ desde la base, la sección de la semiesfera es un círculo de radio $\sqrt{r^2 - h^2}$ (por el teorema de Pitágoras) cuya área es $\pi(r^2 - h^2)$. En el cilindro sin cono, la sección a esa misma altura $h$ es una corona circular de radio exterior $r$ y radio interior $h$, cuya área es $\pi r^2 - \pi h^2 = \pi(r^2 - h^2)$. Como todas las secciones horizontales tienen igual área, ambos sólidos tienen el mismo volumen:
     \[
         V_{\text{semiesfera}} = V_{\text{cilindro}} - V_{\text{cono}} = \pi r^3 - \frac{1}{3}\pi r^3 = \frac{2}{3}\pi r^3.
     \]
@@ -57,14 +59,16 @@ Para toda esfera de radio $r > 0$:
 \[
     A_{\text{esfera}} = 4\pi r^2 \qquad \text{y} \qquad V_{\text{esfera}} = \frac{4}{3}\pi r^3.
 \]
-Para una \textbf{semiesfera sólida} (cerrada con su tapa circular plana) de radio $r > 0$:
+Para una \textbf{semiesfera sólida} (media esfera maciza que incluye su tapa circular plana) de radio $r > 0$:
 \[
-    A_{\text{semiesfera cerrada}} = 2\pi r^2 + \pi r^2 = 3\pi r^2 \qquad \text{y} \qquad V_{\text{semiesfera}} = \frac{2}{3}\pi r^3.
+    A_{\text{semiesfera total}} = 2\pi r^2 + \pi r^2 = 3\pi r^2 \qquad \text{y} \qquad V_{\text{semiesfera}} = \frac{2}{3}\pi r^3.
 \]
 \end{definicion}
 
+\textbf{Ejemplo rápido:} Para una esfera de radio $r = 3\text{ cm}$, su área es $A = 4\pi(3)^2 = 36\pi\text{ cm}^2$ y su volumen es $V = \frac{4}{3}\pi(3)^3 = 36\pi\text{ cm}^3$. Si la cortas por la mitad (incluyendo la cara circular plana), la semiesfera sólida tiene área total $3\pi(3)^2 = 27\pi\text{ cm}^2$ y volumen $\frac{2}{3}\pi(3)^3 = 18\pi\text{ cm}^3$.
+
 \begin{ejemplo}{Cálculo directo de área y volumen a partir del diámetro}
-Calcula el área superficial y el volumen exactos (en función de $\pi$) de una esfera cuyo diámetro mide $12\text{ cm}$.
+\textbf{Enunciado:} Calcula el área superficial y el volumen exactos (en función de $\pi$) de una esfera cuyo diámetro mide $12\text{ cm}$.
 
 \textbf{Desarrollo:} Primero obtenemos el radio dividiendo el diámetro por $2$: $r = \dfrac{12}{2} = 6\text{ cm}$. Ahora sustituimos en las fórmulas:
 \[
@@ -88,7 +92,7 @@ En muchos problemas no se conoce el radio directamente, sino el área o el volum
 es decir, el área crece con el \textbf{cuadrado} de $k$ y el volumen con el \textbf{cubo} de $k$.
 
 \begin{ejemplo}{Despeje del radio a partir del volumen}
-Una esfera sólida tiene un volumen de $36\pi\text{ cm}^3$. Determina su radio y su área superficial.
+\textbf{Enunciado:} Una esfera sólida tiene un volumen de $36\pi\text{ cm}^3$. Determina su radio y su área superficial.
 
 \textbf{Desarrollo:} Igualamos la fórmula de volumen al dato conocido:
 \[
@@ -102,15 +106,15 @@ Con $r = 3\text{ cm}$, calculamos el área superficial: $A = 4\pi(3)^2 = 36\pi\t
 \end{ejemplo}
 
 \begin{ojoerror}[Error frecuente: olvidar la cara circular plana en una semiesfera sólida]
-Al cortar una esfera maciza por la mitad, aparece una cara circular plana de área $\pi r^2$. Por eso, el área superficial total de una semiesfera cerrada no es $2\pi r^2$, sino $2\pi r^2 + \pi r^2 = 3\pi r^2$. Solo se usa $2\pi r^2$ cuando el problema pregunta explícitamente por la superficie curva (sin tapa).
+Al cortar una esfera maciza por la mitad, aparece una cara circular plana de área $\pi r^2$. Por eso, el área superficial total de una semiesfera sólida con tapa no es $2\pi r^2$, sino $2\pi r^2 + \pi r^2 = 3\pi r^2$. Solo se usa $2\pi r^2$ cuando el problema pregunta explícitamente por la superficie curva (sin tapa).
 \end{ojoerror}
 
 \begin{ejemplo}{Modelación con semiesfera y cambio de escala}
-Un depósito cerrado tiene forma de semiesfera de radio $r = 4\text{ m}$ (incluyendo su base circular plana). \textbf{a)} Calcula su área exterior total. \textbf{b)} Si se construyera otro depósito semejante con el doble de radio, ¿en qué factor aumentaría su volumen?
+\textbf{Enunciado:} Un depósito metálico con tapa tiene forma de semiesfera de radio $r = 4\text{ m}$ (incluyendo su base circular plana). \textbf{a)} Calcula su área exterior total. \textbf{b)} Si se construyera otro depósito semejante con el doble de radio, ¿en qué factor aumentaría su volumen?
 
 \textbf{Desarrollo:}
 \begin{enumerate}[label=\textbf{\alph*)}]
-    \item Al ser cerrado, sumamos el casquete semiesférico y la base plana:
+    \item Al incluir su base plana, sumamos el casquete semiesférico y el círculo de la base:
     \[
         A_{\text{total}} = 3\pi r^2 = 3\pi(4)^2 = 48\pi\text{ m}^2.
     \]
